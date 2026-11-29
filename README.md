@@ -1,6 +1,6 @@
 # Blobora Automotive — Spécification de développement
 
-Nom définitif du dépôt : **Blobora Automotive**.
+Nom définitif du dépôt : **Blobora-Automotive**.
 
 Plateforme open source de rétrofit numérique automobile pour autoradios Android, prioritairement anciens, peu puissants et parfois imparfaitement documentés.
 
