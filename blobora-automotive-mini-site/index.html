@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Blobora Automotive — plateforme open source de rétrofit numérique automobile pour autoradios Android.">
+  <title>Blobora Automotive — Open Automotive Platform</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Blobora Automotive">
+      <img src="assets/blobora-logo.png" alt="Blobora Automotive">
+    </a>
+    <nav>
+      <a href="#vision">Vision</a>
+      <a href="#platform">Plateforme</a>
+      <a href="#simulator">Simulateur</a>
+      <a href="#roadmap">Roadmap</a>
+      <a class="nav-cta" href="https://github.com/" target="_blank" rel="noreferrer">Git</a>
+    </nav>
+    <button class="menu" aria-label="Ouvrir le menu">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> OPEN SOURCE · AUTOMOTIVE · MODULAR</p>
+        <h1>Donner une nouvelle vie<br><em>numérique</em> à l’automobile.</h1>
+        <p class="lead">
+          Blobora Automotive est une plateforme libre de rétrofit pour les autoradios Android,
+          pensée pour fonctionner même sur des matériels anciens, limités et hétérogènes.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#platform">Découvrir la plateforme <b>→</b></a>
+          <a class="button ghost" href="#roadmap">Voir la roadmap</a>
+        </div>
+        <div class="hero-meta">
+          <span><i></i> Core minimal</span>
+          <span><i></i> Extensions</span>
+          <span><i></i> Simulateur intégré</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal delay">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="grid-card">
+          <div class="card-top">
+            <span>VEHICLE / LIVE</span>
+            <span class="status">● ONLINE</span>
+          </div>
+          <div class="car-wire">
+            <div class="wire-car"></div>
+            <div class="signal s1"></div><div class="signal s2"></div>
+            <div class="signal s3"></div><div class="signal s4"></div>
+            <span class="node n1"></span><span class="node n2"></span><span class="node n3"></span>
+          </div>
+          <div class="telemetry">
+            <div><small>SPEED</small><strong>72</strong><em>km/h</em></div>
+            <div><small>RPM</small><strong>2.1</strong><em>×1000</em></div>
+            <div><small>FUEL</small><strong>68</strong><em>%</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="vision">
+      <div class="section-label">01 / VISION</div>
+      <div class="manifesto-grid">
+        <h2>Pas seulement<br>un launcher.</h2>
+        <div>
+          <p class="big-copy">
+            <strong>Blobora Automotive</strong> est pensé comme un
+            <span>socle automobile libre</span> : un noyau minimal,
+            des API, des profils véhicules, des adaptateurs matériels,
+            des extensions et des thèmes.
+          </p>
+          <p>
+            La Peugeot 307 SW de 2004 constitue le premier terrain d’expérimentation.
+            Elle n'est pas la frontière du projet : demain, un autre véhicule doit pouvoir
+            être ajouté sans réécrire le cœur de la plateforme.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="platform" id="platform">
+      <div class="section-label">02 / PLATFORM</div>
+      <div class="section-head">
+        <h2>Un noyau.<br><em>Un écosystème.</em></h2>
+        <p>Chaque brique peut évoluer indépendamment. Le Core reste petit, stable et agnostique du véhicule.</p>
+      </div>
+
+      <div class="architecture">
+        <div class="arch-row top">
+          <div class="arch-box accent">THEMES</div>
+          <div class="arch-box accent">EXTENSIONS</div>
+          <div class="arch-box accent">WIDGETS</div>
+        </div>
+        <div class="arch-line"></div>
+        <div class="arch-core">
+          <div class="core-glow"></div>
+          <span>CORE</span>
+          <small>API · EVENTS · PERMISSIONS · CAPABILITIES</small>
+        </div>
+        <div class="arch-line"></div>
+        <div class="arch-row bottom">
+          <div class="arch-box">VEHICLE PROFILE</div>
+          <div class="arch-box">HARDWARE ADAPTER</div>
+          <div class="arch-box">SIMULATOR</div>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-no">01</span>
+          <h3>Light by design</h3>
+          <p>Conçu pour les autoradios chinois peu puissants, avec modes dégradés et fonctionnalités lourdes désactivables.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-no">02</span>
+          <h3>Vehicle API</h3>
+          <p>Les extensions travaillent avec des états sémantiques, jamais avec des trames CAN spécifiques à une voiture.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-no">03</span>
+          <h3>Extension ready</h3>
+          <p>Fonctions, thèmes et intégrations sont conçus comme des modules indépendants avec permissions explicites.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-no">04</span>
+          <h3>Security first</h3>
+          <p>La lecture précède l’écriture. CAN/OBD write restent désactivés par défaut et strictement contrôlés.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="diagnostic">
+      <div class="diagnostic-copy">
+        <div class="section-label">03 / COMPATIBILITY</div>
+        <h2>Votre autoradio dit Android 13 ?<br><em>Vérifions.</em></h2>
+        <p>
+          Une des premières fonctions de l’Alpha consiste à mesurer l’environnement Android
+          réellement exposé par les API : SDK, ABI, RAM, WebView, OpenGL ES et capacités disponibles.
+        </p>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><span></span><span></span><span></span><b>blobora-diagnostic</b></div>
+        <pre><span class="muted">$</span> blobora diagnostics
+
+Android declared     <b>13</b>
+Android observed     <strong>9 · API 28</strong>
+
+<span class="warn">⚠ INCONSISTENCY DETECTED</span>
+The declared version differs from
+the Android environment exposed by APIs.
+
+RAM                  1024 MB
+ABI                  arm64-v8a
+OpenGL ES            2.0
+WebView              83.x
+
+<span class="ok">✓ degraded mode available</span></pre>
+      </div>
+    </section>
+
+    <section class="simulator" id="simulator">
+      <div class="section-label">04 / SIMULATOR</div>
+      <div class="sim-grid">
+        <div>
+          <h2>La voiture n’est pas<br><em>requise pour développer.</em></h2>
+          <p>
+            Un simulateur web constitue le banc d’intégration de Blobora Automotive.
+            Il permet de provoquer des événements, reproduire des scénarios et tester
+            les extensions avant de monter dans le véhicule.
+          </p>
+          <ul class="checks">
+            <li>États véhicule et événements</li>
+            <li>OBD / CAN logiques</li>
+            <li>Scénarios et replay</li>
+            <li>Tests BlueStacks / tablette</li>
+          </ul>
+        </div>
+        <div class="sim-ui">
+          <div class="sim-head"><span>SIMULATOR</span><span class="live">● LIVE</span></div>
+          <div class="sim-car"></div>
+          <div class="sim-controls">
+            <button data-demo="door">Porte conducteur</button>
+            <button data-demo="hazard">Warnings</button>
+            <button data-demo="brake">Frein</button>
+            <button data-demo="engine">Moteur</button>
+          </div>
+          <div class="event-log" id="eventLog">
+            <div><span>12:41:08</span> SYSTEM_READY</div>
+            <div><span>12:41:09</span> VEHICLE_CONNECTED</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="three-d">
+      <div class="section-label">05 / VEHICLE UI</div>
+      <div class="three-grid">
+        <div class="three-visual">
+          <div class="ring r1"></div><div class="ring r2"></div>
+          <div class="mini-car"></div>
+          <div class="float-tag tag-speed">72 km/h</div>
+          <div class="float-tag tag-door">DOOR · DRIVER OPEN</div>
+        </div>
+        <div>
+          <h2>Un véhicule<br><em>qui raconte son état.</em></h2>
+          <p>
+            La visualisation 3D est une extension. Elle consomme le Vehicle API et transforme
+            les états génériques en représentation visuelle : portes ouvertes, warnings,
+            éclairage, frein, marche arrière, carburant ou alertes.
+          </p>
+          <div class="chips">
+            <span>DOOR_DRIVER_OPEN</span>
+            <span>HAZARD_ON</span>
+            <span>LOW_FUEL</span>
+            <span>ENGINE_OVERHEAT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roadmap" id="roadmap">
+      <div class="section-label">06 / ROADMAP</div>
+      <div class="section-head">
+        <h2>Construire petit.<br><em>Valider souvent.</em></h2>
+        <p>Chaque jalon est découpé en petites Pull Requests testables.</p>
+      </div>
+      <div class="timeline">
+        <div class="milestone active"><span>J0</span><b>Audit & architecture</b><small>Licences · benchmarks · choix techniques</small></div>
+        <div class="milestone active"><span>J1</span><b>Diagnostic Android</b><small>SDK · RAM · WebView · capacités</small></div>
+        <div class="milestone"><span>J2</span><b>Core + Simulator</b><small>Events · API · scénarios · replay</small></div>
+        <div class="milestone"><span>J3</span><b>Vehicle API</b><small>États · événements · Fake Vehicle</small></div>
+        <div class="milestone"><span>J4</span><b>Peugeot 307</b><small>Profil · lecture OBD/CAN</small></div>
+        <div class="milestone"><span>J5</span><b>3D</b><small>Modèle · états · qualité adaptative</small></div>
+        <div class="milestone"><span>J6–J10</span><b>Écosystème</b><small>Trips · radio · extensions · OTA · réel</small></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-glow"></div>
+      <p class="eyebrow"><span></span> OPEN SOURCE AUTOMOTIVE PLATFORM</p>
+      <h2>Le matériel change.<br><em>Le cœur reste.</em></h2>
+      <p>Blobora Automotive transforme l’autoradio Android en plateforme automobile ouverte, modulaire et évolutive.</p>
+      <a class="button primary" href="https://github.com/" target="_blank" rel="noreferrer">Explorer le projet <b>→</b></a>
+    </section>
+  </main>
+
+  <footer>
+    <div><img src="assets/blobora-logo.png" alt="Blobora"></div>
+    <span>Blobora Automotive · Open Source · 2026</span>
+    <span>Built for old hardware.</span>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
