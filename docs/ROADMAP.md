@@ -1,121 +1,85 @@
-# Roadmap — jalons et Pull Requests
+# Roadmap commune — jalons et Pull Requests
 
-Une PR = une évolution testable.
+Cette roadmap décrit les résultats qui font avancer la plateforme entière. Les tâches détaillées restent suivies dans les cahiers des charges et les issues du composant concerné ; chaque évolution transversale référence ici le jalon commun correspondant. Éviter de recopier la même tâche dans plusieurs plans.
 
-## J0 — Audit et architecture
+Les jalons sont ordonnés par dépendance, pas par date. Le périmètre et les critères de sortie sont à préciser avec les cahiers des charges individuels. Une PR = une évolution testable.
 
-- J0.1 inventaire open source ;
-- J0.2 audit licences ;
-- J0.3 architecture ;
-- J0.4 choix technologiques ;
-- J0.5 minSdk après benchmark ;
-- J0.6 protocole simulateur.
+## J0 — Cadrage et décisions
 
-**Gate :** toutes les dépendances structurantes sont justifiées.
+- inventorier les cahiers des charges des quatre composants ;
+- confirmer les cibles Android du Launcher et du Companion ;
+- auditer les dépendances, licences et contraintes matérielles ;
+- cartographier les flux et les frontières de sécurité ;
+- choisir les premières interfaces et le protocole de simulation ;
+- préciser les critères de validation et de livraison.
 
-## J1 — Diagnostic Android
+**Gate :** périmètres, dépendances et décisions différées sont documentés ; aucune hypothèse de transport ou de matériel n'est présentée comme acquise.
 
-- J1.1 projet minimal ;
-- J1.2 SDK/version ;
-- J1.3 CPU/ABI/RAM ;
-- J1.4 WebView/OpenGL ;
-- J1.5 rapport JSON ;
-- J1.6 écran diagnostic ;
-- J1.7 Capability Manager ;
-- J1.8 profils de capacités.
+## J1 — Contrats et vertical slice simulée
 
-**Gate :** démarrage, diagnostic, export JSON, incohérence détectée et test sur environnement ancien.
+- définir les schémas de données véhicule et télémétrie ;
+- définir les identités, permissions, versions et erreurs des API ;
+- documenter les flux Launcher/Blackbox/Cloud/Companion ;
+- produire un simulateur ou des fixtures rejouables ;
+- démontrer un parcours de données de bout en bout sans véhicule réel.
 
-## J2 — Core + simulateur
+**Gate :** producteurs et consommateurs échangent des données simulées conformes aux contrats.
 
-- Core ;
-- Event Bus ;
-- VehicleState ;
-- VehicleEvent ;
-- serveur ;
-- transport ;
-- UI simulateur ;
-- scénarios/replay ;
-- tests intégration.
+## J2 — Socle embarqué et Launcher
 
-**Gate :** événements simulés reproductibles.
+- diagnostic réel de l'environnement Android ;
+- Core minimal, événements, capacités et permissions ;
+- Vehicle API et adaptateurs simulables ;
+- première interface Launcher et widgets ;
+- navigation et fonctionnement dégradé/hors ligne.
 
-## J3 — Vehicle API
+**Gate :** démarrage et parcours de base validés sur un environnement Android représentatif de la cible.
 
-- schéma ;
-- Fake Vehicle ;
-- portes ;
-- éclairage ;
-- moteur ;
-- carburant ;
-- défauts ;
-- scénarios complets.
+## J3 — Companion
 
-## J4 — Peugeot 307
+- application Android et diagnostic de compatibilité ;
+- affichage des paramètres autorisés ;
+- connexion et synchronisation selon contrats ;
+- gestion des états hors ligne, erreurs et confidentialité.
 
-Lecture uniquement :
-- profil ;
-- OBD ;
-- interfaces disponibles ;
-- CAN lecture si accessible ;
-- cartographie ;
-- documentation des inconnues.
+**Gate :** Companion utilisable avec backend simulé et données de test.
+
+## J4 — Cloud
+
+- ingestion authentifiée ;
+- modèle de stockage, rétention et suppression ;
+- API documentées et contrôle d'accès ;
+- publication vérifiée des métadonnées de mise à jour ;
+- observabilité et sauvegarde/restauration.
+
+**Gate :** flux simulé sécurisé, traçable et testable de bout en bout.
+
+## J5 — Blackbox et périphériques
+
+- architecture matérielle et alimentation ;
+- inventaire des interfaces périphériques, dont caméras ;
+- chaîne d'acquisition et transport des résultats ;
+- benchmark des traitements embarqués ;
+- mise à jour et récupération du matériel.
+
+**Gate :** prototype documenté, résultats reproductibles, limites et modes de panne connus.
+
+## J6 — Intégration véhicule et validation
+
+- profil du premier véhicule de référence ;
+- adapter matériel et accès OBD/CAN disponibles ;
+- tests lecture seule, performance, stabilité et consommation ;
+- intégration des flux réels vers Launcher, Companion et Cloud ;
+- documentation des inconnues et compatibilités.
 
 **Interdiction : CAN write.**
 
-## J5 — 3D
+## J7 — Extensions, mises à jour et industrialisation
 
-- extension ;
-- modèle low-poly ;
-- rotation/zoom ;
-- portes ;
-- éclairage ;
-- alertes ;
-- qualité adaptative ;
-- mode sans 3D.
+- catalogue et extension manager si retenus ;
+- signature, vérification, déploiement progressif et rollback ;
+- compatibilité et politique de version des contrats ;
+- audit de sécurité et de licences ;
+- documentation de contribution et de publication.
 
-## J6 — Trips
-
-- stockage ;
-- début/fin ;
-- distance ;
-- plein ;
-- prix/litre ;
-- coût/km.
-
-## J7 — Radio / média
-
-- abstraction ;
-- FM ;
-- DAB+ ;
-- média selon capacités réelles.
-
-## J8 — Extensions / thèmes
-
-- manifest ;
-- catalogue ;
-- installation ;
-- activation ;
-- permissions ;
-- thèmes ;
-- sandbox.
-
-## J9 — OTA
-
-- manifest ;
-- checksum ;
-- signature ;
-- téléchargement ;
-- installation ;
-- rollback.
-
-## J10 — Réel
-
-- autoradio ;
-- Peugeot ;
-- performances ;
-- stabilité ;
-- consommation ;
-- sécurité ;
-- récupération après panne ;
-- documentation.
+Les roadmaps détaillées par composant peuvent être ajoutées quand les équipes ou les cycles de publication deviennent autonomes. Elles doivent alors pointer vers les jalons communs et ne pas recopier leur statut.
