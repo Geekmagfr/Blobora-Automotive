@@ -9,7 +9,7 @@ Le dépôt reste un **monorepo** : les quatre composants partagent leurs contrat
 - **Launcher** — interface embarquée, écran d'accueil, navigation entre applications, widgets et affichage des données disponibles du véhicule.
 - **Companion** — application Android qui consulte et présente les paramètres de bord.
 - **Cloud** — services distants de réception et de stockage des données, ainsi que de distribution des éléments de mise à jour.
-- **Blackbox** — matériel embarqué pour relier des périphériques (par exemple des caméras) et exécuter des traitements qui dépassent les capacités de l'autoradio, comme l'interprétation de panneaux.
+- **Blockbox** — matériel embarqué pour relier des périphériques (par exemple des caméras) et exécuter des traitements qui dépassent les capacités de l'autoradio, comme l'interprétation de panneaux.
 
 Le périmètre fonctionnel détaillé de chaque composant est décrit dans son cahier des charges lorsqu'il est disponible. Les documents de cadrage actuellement présents dans le dépôt sont listés ci-dessous.
 
