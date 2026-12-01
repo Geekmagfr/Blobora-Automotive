@@ -14,7 +14,7 @@ Blobora Automotive est organisé en quatre composants qui coopèrent au moyen de
          ▲                                │
          │ résultats                Companion Android
          │
-    Blackbox + périphériques
+    Blockbox + périphériques
     (caméras, calcul complémentaire)
 
 Les flèches représentent des échanges logiques. Les transports, formats, règles de synchronisation et mécanismes d'identité ne sont pas encore figés : ils doivent être spécifiés et versionnés dans contracts/ avant d'être implémentés.
@@ -24,7 +24,7 @@ Les flèches représentent des échanges logiques. Les transports, formats, règ
 - **Launcher** : interface embarquée, widgets et navigation ; présente les états du véhicule exposés par des adaptateurs et les fonctions accessibles.
 - **Companion** : consultation mobile des paramètres de bord et des données autorisées.
 - **Cloud** : ingestion, conservation et accès contrôlé aux données ; publication de métadonnées et d'artefacts de mise à jour.
-- **Blackbox** : connexion de périphériques externes et exécution de traitements nécessitant du matériel ou des ressources complémentaires ; expose des résultats documentés.
+- **Blockbox** : connexion de périphériques externes et exécution de traitements nécessitant du matériel ou des ressources complémentaires ; expose des résultats documentés.
 
 Chaque composant possède son propre cycle de vie, sa configuration, ses tests et sa documentation. Les détails d'implémentation restent dans son dossier.
 
@@ -52,7 +52,7 @@ Chaque composant possède son propre cycle de vie, sa configuration, ses tests e
         ↓
     Profils véhicule ←→ adaptateurs matériels
         ↓
-    OBD / CAN / MCU / Blackbox
+    OBD / CAN / MCU / Blockbox
 
 Règle : UI → Vehicle API → Adapter → matériel, jamais UI → trame CAN constructeur.
 
