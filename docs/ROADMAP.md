@@ -19,7 +19,7 @@ Les jalons sont ordonnés par dépendance, pas par date. Le périmètre et les c
 
 - définir les schémas de données véhicule et télémétrie ;
 - définir les identités, permissions, versions et erreurs des API ;
-- documenter les flux Launcher/Blackbox/Cloud/Companion ;
+- documenter les flux Launcher/Blockbox/Cloud/Companion ;
 - produire un simulateur ou des fixtures rejouables ;
 - démontrer un parcours de données de bout en bout sans véhicule réel.
 
@@ -54,7 +54,7 @@ Les jalons sont ordonnés par dépendance, pas par date. Le périmètre et les c
 
 **Gate :** flux simulé sécurisé, traçable et testable de bout en bout.
 
-## J5 — Blackbox et périphériques
+## J5 — Blockbox et périphériques
 
 - architecture matérielle et alimentation ;
 - inventaire des interfaces périphériques, dont caméras ;
