@@ -1,6 +1,6 @@
 # Contrats partagés
 
-Ce répertoire contiendra les interfaces versionnées échangées entre le Launcher, le Companion, le Cloud et la Blackbox : schémas de télémétrie, API, événements, erreurs et métadonnées de mise à jour.
+Ce répertoire contiendra les interfaces versionnées échangées entre le Launcher, le Companion, le Cloud et la Blockbox : schémas de télémétrie, API, événements, erreurs et métadonnées de mise à jour.
 
 Aucun protocole ou format d'échange n'est fixé par ce README. Les premiers contrats doivent être décidés au jalon J0/J1 de la roadmap, documenter les producteurs et consommateurs, et inclure des exemples/fixtures synthétiques.
 
