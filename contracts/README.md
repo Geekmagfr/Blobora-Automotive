@@ -1,0 +1,13 @@
+# Contrats partagés
+
+Ce répertoire contiendra les interfaces versionnées échangées entre le Launcher, le Companion, le Cloud et la Blackbox : schémas de télémétrie, API, événements, erreurs et métadonnées de mise à jour.
+
+Aucun protocole ou format d'échange n'est fixé par ce README. Les premiers contrats doivent être décidés au jalon J0/J1 de la roadmap, documenter les producteurs et consommateurs, et inclure des exemples/fixtures synthétiques.
+
+## Règles
+
+- Toute interface consommée par plusieurs composants doit avoir une version et une politique de compatibilité.
+- Décrire unités, horodatage, provenance, valeurs manquantes, erreurs et sensibilité des données.
+- Ne pas publier de secrets ni de données véhicule identifiantes dans les exemples.
+- Valider les changements par des tests de compatibilité des producteurs et consommateurs.
+- Documenter les ruptures et coordonner les versions des composants concernés.
