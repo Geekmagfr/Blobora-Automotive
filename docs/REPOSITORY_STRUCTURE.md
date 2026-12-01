@@ -11,7 +11,7 @@ Blobora Automotive utilise un monorepo pour partager les contrats, décisions et
     ├── services/
     │   └── cloud/             # API, ingestion, stockage, mises à jour
     ├── hardware/
-    │   └── blackbox/          # Matériel, firmware et intégrations périphériques
+    │   └── blockbox/          # Matériel, firmware et intégrations périphériques
     ├── contracts/             # Schémas/API/événements partagés et versionnés
     ├── docs/
     │   ├── components/        # Cahiers des charges et documentation par brique
@@ -19,7 +19,7 @@ Blobora Automotive utilise un monorepo pour partager les contrats, décisions et
     ├── blobora-automotive-mini-site/  # Site de présentation existant
     └── CAHIER_DES_CHARGES.md  # Cahier des charges plateforme
 
-Les dossiers apps/launcher, apps/companion, services/cloud et hardware/blackbox sont des points d'accueil documentaires. Ils ne prétendent pas fixer un langage, un framework, une carte ou un protocole.
+Les dossiers apps/launcher, apps/companion, services/cloud et hardware/blockbox sont des points d'accueil documentaires. Ils ne prétendent pas fixer un langage, un framework, une carte ou un protocole.
 
 ## Règles de placement
 
