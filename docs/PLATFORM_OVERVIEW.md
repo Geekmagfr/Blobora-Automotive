@@ -13,7 +13,7 @@ Interface principale sur l'équipement embarqué : écran d'accueil, widgets, na
 Application Android associée. Elle récupère et présente les paramètres de bord autorisés, et peut servir d'interface mobile à la plateforme selon les contrats qui restent à définir.
 
 ### Cloud
-Services distants qui reçoivent et stockent les données produites par le système embarqué. Ils exposent l'accès autorisé à ces données et distribuent des métadonnées et artefacts de mise à jour vérifiables.
+Application de la suite Blobora Automotive intégrée à Blobora Portal, sans accès public anonyme. Elle reçoit et stocke les données produites par le système embarqué, permet leur consultation et leur saisie, et distribue des éléments de mise à jour vérifiables.
 
 ### Blobbox
 Équipement matériel complémentaire reliant des périphériques (par exemple des caméras) et fournissant des capacités de calcul supplémentaires. Les traitements envisagés comprennent la reconnaissance et l'interprétation de panneaux. Le matériel, les interfaces, le calcul et la stratégie de mise à jour restent à spécifier.
