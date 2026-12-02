@@ -2,12 +2,12 @@
 
 Blobora Automotive est une plateforme d'info-divertissement et de services embarqués pour l'automobile. Elle relie une interface sur autoradio, une application mobile, des services cloud et un matériel complémentaire.
 
-Le projet conserve les principes du cahier des charges global : légèreté sur les autoradios modestes, fonctionnement dégradé hors ligne, architecture modulaire, séparation entre données sémantiques et accès matériel, et testabilité sans véhicule réel.
+La cible prioritaire est un autoradio sous Android. À terme, la plateforme pourrait aussi être portée sur un système dédié tournant sur la Blobbox, dont le matériel envisagé est un ordinateur de type Raspberry Pi sous Android AOSP ou une distribution GNU/Linux. Ce portage reste une orientation future à cadrer.\n\nLe projet conserve les principes du cahier des charges global : légèreté sur les autoradios modestes, fonctionnement dégradé hors ligne, architecture modulaire, séparation entre données sémantiques et accès matériel, et testabilité sans véhicule réel.
 
 ## Composants
 
 ### Launcher
-Interface principale sur l'équipement embarqué : écran d'accueil, widgets, navigation vers les applications et affichage des informations véhicule. Il consomme les données fournies par les adaptateurs disponibles (OBD-II, interfaces de l'autoradio ou Blockbox). Il ne doit pas dépendre directement d'un protocole constructeur.
+Interface principale sur l'équipement embarqué : écran d'accueil, widgets, navigation vers les applications et affichage des informations véhicule. Il consomme les données fournies par les adaptateurs disponibles (OBD-II, interfaces de l'autoradio ou Blobbox). Il ne doit pas dépendre directement d'un protocole constructeur.
 
 ### Companion
 Application Android associée. Elle récupère et présente les paramètres de bord autorisés, et peut servir d'interface mobile à la plateforme selon les contrats qui restent à définir.
@@ -15,12 +15,12 @@ Application Android associée. Elle récupère et présente les paramètres de b
 ### Cloud
 Services distants qui reçoivent et stockent les données produites par le système embarqué. Ils exposent l'accès autorisé à ces données et distribuent des métadonnées et artefacts de mise à jour vérifiables.
 
-### Blockbox
+### Blobbox
 Équipement matériel complémentaire reliant des périphériques (par exemple des caméras) et fournissant des capacités de calcul supplémentaires. Les traitements envisagés comprennent la reconnaissance et l'interprétation de panneaux. Le matériel, les interfaces, le calcul et la stratégie de mise à jour restent à spécifier.
 
 ## Flux logiques
 
-1. Les adaptateurs du système embarqué et/ou la Blockbox produisent des données et résultats typés.
+1. Les adaptateurs du système embarqué et/ou la Blobbox produisent des données et résultats typés.
 2. Le Launcher affiche les informations utiles sous forme d'états et de widgets.
 3. Le système embarqué transmet au Cloud les données prévues, suivant les réglages et politiques de confidentialité.
 4. Le Companion consulte les paramètres et données auxquels il est autorisé.
@@ -31,7 +31,7 @@ Les flux ci-dessus expriment l'intention produit, pas un protocole déjà choisi
 ## Périmètre et sécurité
 
 - Les données véhicule sont en lecture seule par défaut ; aucune commande de conduite ou écriture CAN n'est impliquée.
-- La Blockbox apporte du calcul et des interfaces, mais ne contourne pas les permissions du système.
+- La Blobbox apporte du calcul et des interfaces, mais ne contourne pas les permissions du système.
 - Les données envoyées au Cloud doivent être minimisées, configurables et protégées en transit et au repos.
 - Les mises à jour doivent être signées/vérifiées et permettre un retour arrière documenté.
 - L'assistance à la conduite et la reconnaissance de panneaux ne remplacent pas l'attention du conducteur ni les systèmes homologués du véhicule.
