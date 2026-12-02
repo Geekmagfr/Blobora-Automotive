@@ -8,4 +8,4 @@ Le Launcher consomme des états sémantiques depuis la Vehicle API et des contra
 - Architecture : [architecture](../../docs/ARCHITECTURE.md)
 - Contrats : [répertoire partagé](../../contracts/README.md)
 
-Ce dossier est un point d'accueil documentaire ; il ne contient pas encore d'application compilable. Confirmer la cible exacte entre autoradio Android, Android Auto projeté et Android Automotive OS avant de choisir les API de lancement et d'intégration.
+La cible prioritaire est un autoradio sous Android. À terme, le Launcher pourrait être porté sur un système dédié tournant sur la Blobbox, dont le matériel pourrait être un ordinateur de type Raspberry Pi sous Android AOSP ou une distribution GNU/Linux. Le choix technique et la séparation des couches portables restent à étudier.
