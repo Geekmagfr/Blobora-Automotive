@@ -10,7 +10,11 @@ L'application a deux présentations :
 - **Mode Portail** : page web dynamique, ergonomie et apparence cohérentes avec Blobora Portal.
 - **Mode Autoradio** : interface plein écran destinée à être affichée sur l'écran embarqué, avec commandes tactiles adaptées à la voiture. Elle dispose d'un bouton de retour au portail et peut être parcourue au clavier, à la manette ou avec les commandes de navigation physiques prises en charge.
 
-Le Mode Autoradio s'inspire d'une interface lancée depuis le Launcher Blobora Automotive. La cible prioritaire de la suite est un autoradio sous Android. Une évolution future pourrait porter un système dédié sur la Blobbox, matériel de type ordinateur Raspberry Pi exécutant Android AOSP ou une distribution GNU/Linux.
+### UI commune Launcher / Mode Autoradio
+
+Le Mode Autoradio de Blobora Auto Cloud affiche **strictement la même interface que le Launcher Blobora Automotive**. Il ne s'agit pas d'une interface seulement inspirée du Launcher ni d'une seconde implémentation : l'UI est un composant commun, réutilisé par le Launcher et le Mode Autoradio de Cloud. Le Companion pourra également afficher cette même UI. Les différences de contexte (portail, navigateur, écran embarqué ou Companion) ne doivent pas créer de divergence visuelle ou fonctionnelle dans l'interface partagée.
+
+Le Mode Autoradio Cloud est hébergé en ligne. Il n'est pas connecté directement à la voiture et ne lit pas ses bus CAN/VAN ni son OBD2. Les données affichées proviennent du simulateur en ligne, hébergé sur le même serveur. Elles doivent être identifiées comme simulées (SIMULATED) et ne jamais être présentées comme des mesures réelles du véhicule. Cette séparation permet de développer et tester sans voiture ni autoradio ; un utilisateur peut également découvrir et tester l'interface sans disposer de l'autoradio.
 
 ## 2. Principes
 
@@ -21,6 +25,7 @@ Le Mode Autoradio s'inspire d'une interface lancée depuis le Launcher Blobora A
 - L'interface de consultation est en lecture seule par défaut ; l'utilisateur active explicitement le mode édition.
 - Ne pas exposer une fonction de commande du véhicule.
 - Le détail des protocoles et des formats ne doit pas être supposé : il est défini dans un jalon technique partagé.
+- Distinguer les données réelles reçues du Launcher/autoradio des états synthétiques fournis par le simulateur.
 
 ## 3. Jalons fonctionnels
 
@@ -40,15 +45,43 @@ Ces jalons reprennent le cahier des charges fourni. Les éléments marqués « p
 - Concevoir une icône représentant un autoradio moderne, avec quelques touches latérales et le logo Blobora Automotive à l'écran.
 - Fournir plusieurs tailles d'icône, avec un niveau de détail adapté à chaque taille.
 - Créer une page web dynamique et moderne.
-- Prévoir le bouton « Mode Autoradio » : passage en plein écran, interface indépendante de la charte du portail, commande tactile et navigation au clavier/manette si disponible.
+- Prévoir le bouton « Mode Autoradio » : passage en plein écran, affichant la même UI commune que le Launcher, avec commande tactile et navigation au clavier/manette si disponible.
+- Rendre cette UI commune réutilisable depuis le Companion.
 - Ajouter un bouton de retour au portail qui quitte le plein écran.
 - À ce jalon, afficher seulement « Hello World » dans la maquette fonctionnelle, hors éléments visuels nécessaires à la tester.
 
-**Critère de sortie :** maquette intégrée au portail et parcours aller/retour entre les deux modes démontré.
+**Critère de sortie :** maquette intégrée au portail et parcours aller/retour entre les deux modes démontré ; l'identité de l'UI commune avec celle du Launcher est établie.
 
-### Jalon Cloud 2 — Fonctionnalités et faisabilité
+### Jalon Cloud 2 — Simulateur, configuration et fonctionnalités
 
-La fonction principale est un backend du Launcher Android Blobora Automotive. L'autoradio connecté produit de la télémétrie et d'autres informations, qui sont transmises par Internet puis conservées dans le Cloud. L'utilisateur doit aussi pouvoir consulter ces informations et en saisir certaines lui-même.
+#### Mode Autoradio et simulateur en ligne
+
+Le Mode Autoradio Cloud et son simulateur en ligne sont hébergés sur le même serveur. Le simulateur produit les états et événements consommés directement par le Mode Autoradio ; celui-ci n'interroge pas la voiture et n'accède à aucun bus CAN/VAN ou OBD2. Cette voie doit rendre testables un maximum de fonctions sans matériel automobile. Les valeurs sont signalées comme simulées et restent distinctes des données réelles.
+
+**Scénario en ligne :**
+1. Sur le grand écran d'un ordinateur, l'utilisateur ouvre dans un navigateur le Mode Autoradio en plein écran.
+2. Sur un smartphone ou une tablette, il ouvre dans un autre navigateur l'interface du simulateur en ligne.
+3. Le téléphone ou la tablette sert de télécommande : les commandes, états et événements du simulateur sont transmis au Mode Autoradio affiché sur l'ordinateur, afin de tester l'interaction.
+
+L'utilisateur peut ainsi tester l'interface et ses fonctions sans autoradio.
+
+#### Configuration du Launcher depuis Cloud
+
+Le Mode Autoradio Cloud permet de préparer une configuration du Launcher et de visualiser le résultat dans l'UI commune avant transfert. La configuration peut notamment inclure :
+
+- l'activation ou la désactivation des widgets ;
+- l'ordre des raccourcis vers les applications ;
+- les icônes personnalisées choisies pour représenter ces applications ;
+- le mode d'affichage, notamment la taille et la disposition ;
+- le véhicule sélectionné pour l'affichage sur le Launcher.
+
+Un bouton **« Envoyer à l'autoradio »** transmet à l'autoradio associé un package de configuration afin qu'il reparamètre son interface à l'identique. Le transfert doit être authentifié et son résultat (réussite ou erreur) indiqué à l'utilisateur. Le format, le versionnement et le protocole de transfert sont à définir dans le jalon technique partagé.
+
+Le parcours hors ligne doit également être pris en charge : depuis l'autoradio, l'utilisateur peut copier/importer directement un package de configuration disponible localement, par exemple depuis une clé USB avec le gestionnaire de fichiers. Ce parcours est une fonction à implémenter, même si le transfert direct depuis Cloud évite ces manipulations lorsque l'autoradio est connecté.
+
+#### Simulateur hors ligne et autoradio
+
+**Scénario hors ligne :** le simulateur fonctionne localement et communique directement avec l'autoradio. L'interaction et son résultat sont visibles sur l'écran de l'autoradio. Ce mode complète le scénario en ligne et permet de tester l'interface embarquée sans serveur Cloud.
 
 #### Historique des trajets
 
@@ -92,6 +125,8 @@ Ce jalon est à réaliser avant les échanges réels et correspond au jalon « C
 - Définir les échanges autoradio/Launcher → Cloud et Cloud → clients.
 - Comparer les protocoles pertinents (API HTTPS, transfert de fichiers tel que SFTP, ou autres), sans présumer du choix.
 - Choisir et documenter les formats : GPX pour les traces si confirmé, schémas de télémétrie, métadonnées et erreurs.
+- Définir les échanges entre simulateur en ligne et Mode Autoradio Cloud, y compris les commandes du client télécommande vers le simulateur et les états/événements renvoyés à l'UI.
+- Définir le transfert du package de configuration Cloud → autoradio et son import local hors ligne, avec versionnement, validation, intégrité, erreurs et confirmation de résultat.
 - Définir authentification, autorisation, chiffrement, intégrité, reprise sur erreur, idempotence, taille maximale, fréquence et fonctionnement réseau intermittent.
 - Définir versionnement, compatibilité, rétention, export et suppression.
 - Produire des exemples et fixtures synthétiques ; valider les échanges avec un simulateur.
