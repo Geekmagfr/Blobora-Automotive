@@ -15,11 +15,11 @@
       <img src="assets/blobora-logo.png" alt="Blobora Automotive">
     </a>
     <nav>
-      <a href="#vision">Vision</a>
-      <a href="#platform">Plateforme</a>
-      <a href="#simulator">Simulateur</a>
+      <a href="#vision">Édito</a>
+      <a href="#components">Briques</a>
+      <a href="#cloud">Cloud</a>
       <a href="#roadmap">Roadmap</a>
-      <a class="nav-cta" href="https://github.com/" target="_blank" rel="noreferrer">Git</a>
+      <a href="#milestones">Jalons</a><a class="nav-cta" href="https://github.com/Geekmagfr/Blobora-Automotive" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
     <button class="menu" aria-label="Ouvrir le menu">☰</button>
   </header>
@@ -138,7 +138,35 @@
       </div>
     </section>
 
-    <section class="diagnostic">
+
+    <section class="components" id="components">
+      <div class="section-label">03 / LES QUATRE BRIQUES</div>
+      <div class="section-head"><h2>Quatre rôles.<br><em>Un même écosystème.</em></h2><p>Les briques partagent des contrats et des données, avec des responsabilités distinctes. Elles décrivent ici le périmètre visé, pas des fonctions déjà livrées.</p></div>
+      <div class="component-grid">
+        <article class="component-card" id="launcher"><div class="component-icon">01</div><p class="component-kicker">EMBARQUÉ · ANDROID</p><h3>Launcher</h3><p>Écran d’accueil, widgets, navigation entre applications et affichage des données véhicule disponibles. La cible prioritaire est un autoradio sous Android.</p><a href="https://github.com/Geekmagfr/Blobora-Automotive/blob/main/apps/launcher/README.md">Lire le cadrage →</a></article>
+        <article class="component-card" id="companion"><div class="component-icon">02</div><p class="component-kicker">MOBILE · ANDROID</p><h3>Companion</h3><p>Application Android associée pour récupérer et consulter les paramètres de bord autorisés, selon les règles de synchronisation à définir.</p><a href="https://github.com/Geekmagfr/Blobora-Automotive/blob/main/apps/companion/README.md">Lire le cadrage →</a></article>
+        <article class="component-card cloud-card" id="cloud"><div class="component-icon">03</div><p class="component-kicker">SERVICES · PORTAL</p><h3>Blobora Auto Cloud</h3><p>Application privée dans Blobora Portal : réception et consultation des données du véhicule, saisie par l’utilisateur et distribution d’éléments de mise à jour.</p><a href="#cloud-interpretation">Notre lecture de la demande ↓</a></article>
+        <article class="component-card" id="blobbox"><div class="component-icon">04</div><p class="component-kicker">MATÉRIEL · CALCUL</p><h3>Blobbox</h3><p>Matériel complémentaire pour connecter des périphériques, comme des caméras, et exécuter des traitements qui dépassent les capacités de l’autoradio.</p><a href="https://github.com/Geekmagfr/Blobora-Automotive/blob/main/hardware/blobbox/README.md">Lire le cadrage →</a></article>
+      </div>
+    </section>
+
+    <section class="cloud-detail" id="cloud-interpretation">
+      <div class="section-label">04 / ZOOM SUR LE CLOUD</div>
+      <div class="cloud-intro"><div><p class="component-kicker">LA DEMANDE D’ÉRIC</p><h2>Un carnet de bord<br><em>connecté à l’auto.</em></h2><p>Le brief demande une application privée intégrée à Blobora Portal. Elle doit d’abord définir les rôles d’accès et son identité visuelle, puis servir de backend au Launcher pour conserver et consulter les données de la voiture.</p></div><aside class="cloud-note"><span>COMMENT JE L’AI INTERPRÉTÉ</span><p>J’y vois un espace personnel de suivi automobile, accessible depuis le portail et doté d’un « mode autoradio » plein écran. Le premier périmètre fonctionnel couvre les trajets, les pleins et les statistiques. Les échanges techniques doivent être spécifiés avant le développement.</p></aside></div>
+      <div class="cloud-features">
+        <article><span>01 — TRAJETS</span><h3>Importer les traces GPX</h3><p>Un tableau par trajet : départ, arrivée, durée, distance, coût estimé, odomètre et nom libre. Les champs absents d’un GPX restent à saisir ou à obtenir de la télémétrie.</p></article>
+        <article><span>02 — COÛTS</span><h3>Distinguer mesuré et estimé</h3><p>Mesure disponible : quantité consommée × prix unitaire. Sinon : distance × consommation moyenne configurée ÷ 100 × prix du carburant. Pour l’électrique, calcul en kWh.</p></article>
+        <article><span>03 — TRACES</span><h3>Comparer des parcours</h3><p>Sélection simple ou multiple, couleurs distinctes, sans fond de carte au départ. Une vue agrandie permet d’inspecter les tracés.</p></article>
+        <article><span>04 — ÉNERGIE</span><h3>Suivre pleins et recharges</h3><p>Historique des énergies, prix et quantités ; filtres par période ; coûts cumulés, prix moyens pondérés et émissions estimées avec facteurs documentés.</p></article>
+      </div>
+      <div class="cloud-caveat"><b>À décider avant l’implémentation</b><span>Formats de télémétrie, protocole de transfert, rétention et règles de mise à jour restent à définir. Un jalon technique les compare ; SFTP n’est qu’une piste, pas un choix acté.</span></div>
+      <p class="ai-credit">Cette synthèse, sa mise en page et l’interprétation du brief Cloud ont été rédigées par Codex (modèle GPT-6), à partir des besoins transmis par Éric. Les exigences initiales restent celles du propriétaire du projet.</p>
+    </section>
+
+    <section class="editorial" id="editorial"><div class="section-label">05 / ÉDITO</div><div class="editorial-card"><p class="editorial-date">1er DÉCEMBRE 2026 · JOUR 1</p><h2>Un projet lancé<br><em>le 1er décembre 2026.</em></h2><p>Blobora Automotive part d’une idée simple : donner une seconde vie numérique à l’autoradio et faire dialoguer logiciel, données et matériel autour de la voiture.</p><p class="christmas">La version 1 sera peut-être au pied du sapin pour Noël… Enfin, ça dépendra du nombre d’IA qu’Éric mettra sur le coup et des tokens qu’il sera prêt à cramer — lui qui se dit écolo. ;)</p></div></section>
+
+    <section class="milestone-journal" id="milestones"><div class="section-label">06 / JOURNAL DES JALONS</div><div class="section-head"><h2>Chaque étape<br><em>laisse une trace.</em></h2><p>À chaque jalon franchi : date, version, évolutions livrées et capture d’écran illustrant la page mise à jour.</p></div><div class="journal-empty"><div class="journal-stamp">Jx<br><small>vX.Y.Z</small></div><div><h3>Les captures arriveront avec les jalons validés.</h3><p>Aucun jalon produit n’est déclaré terminé ici. Chaque entrée future indiquera la date, la version, les évolutions et une capture de la livraison réelle.</p></div><span class="status-pending">EN ATTENTE</span></div></section>
+\n    <section class="diagnostic">
       <div class="diagnostic-copy">
         <div class="section-label">03 / COMPATIBILITY</div>
         <h2>Votre autoradio dit Android 13 ?<br><em>Vérifions.</em></h2>
@@ -234,13 +262,13 @@ WebView              83.x
         <p>Chaque jalon est découpé en petites Pull Requests testables.</p>
       </div>
       <div class="timeline">
-        <div class="milestone active"><span>J0</span><b>Audit & architecture</b><small>Licences · benchmarks · choix techniques</small></div>
-        <div class="milestone active"><span>J1</span><b>Diagnostic Android</b><small>SDK · RAM · WebView · capacités</small></div>
-        <div class="milestone"><span>J2</span><b>Core + Simulator</b><small>Events · API · scénarios · replay</small></div>
-        <div class="milestone"><span>J3</span><b>Vehicle API</b><small>États · événements · Fake Vehicle</small></div>
-        <div class="milestone"><span>J4</span><b>Peugeot 307</b><small>Profil · lecture OBD/CAN</small></div>
-        <div class="milestone"><span>J5</span><b>3D</b><small>Modèle · états · qualité adaptative</small></div>
-        <div class="milestone"><span>J6–J10</span><b>Écosystème</b><small>Trips · radio · extensions · OTA · réel</small></div>
+        <div class="milestone"><span>J0</span><b>Cadrage & accès</b><small>Périmètres · rôles · décisions</small></div>
+        <div class="milestone"><span>J1</span><b>Contrats</b><small>Schémas · simulateur · parcours test</small></div>
+        <div class="milestone"><span>J2</span><b>Communications</b><small>Formats · protocole · sécurité</small></div>
+        <div class="milestone"><span>J3</span><b>Launcher</b><small>Socle embarqué · widgets</small></div>
+        <div class="milestone"><span>J4</span><b>Companion</b><small>Consultation · synchronisation</small></div>
+        <div class="milestone"><span>J5</span><b>Cloud</b><small>Portal · GPX · pleins · statistiques</small></div>
+        <div class="milestone"><span>J6–J8</span><b>Blobbox</b><small>Matériel · portabilité · validation</small></div>
       </div>
     </section>
 
@@ -249,14 +277,14 @@ WebView              83.x
       <p class="eyebrow"><span></span> OPEN SOURCE AUTOMOTIVE PLATFORM</p>
       <h2>Le matériel change.<br><em>Le cœur reste.</em></h2>
       <p>Blobora Automotive transforme l’autoradio Android en plateforme automobile ouverte, modulaire et évolutive.</p>
-      <a class="button primary" href="https://github.com/" target="_blank" rel="noreferrer">Explorer le projet <b>→</b></a>
+      <a class="button primary" href="https://github.com/Geekmagfr/Blobora-Automotive" target="_blank" rel="noreferrer">Explorer le projet <b>→</b></a>
     </section>
   </main>
 
   <footer>
     <div><img src="assets/blobora-logo.png" alt="Blobora"></div>
     <span>Blobora Automotive · Open Source · 2026</span>
-    <span>Built for old hardware.</span>
+    <span>Projet lancé le 1er décembre 2026 · V1 peut-être à Noël…</span>
   </footer>
 
   <script src="assets/app.js"></script>
