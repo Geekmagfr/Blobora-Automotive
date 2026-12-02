@@ -1,14 +1,23 @@
 # Companion — cadrage fonctionnel
 
 ## Rôle
-Application Android associée qui récupère et présente des paramètres de bord.
+Application associée accessible depuis smartphone, tablette et ordinateur, qui récupère et présente des paramètres de bord. Le Companion doit être entièrement responsive et rester utilisable sur les différentes tailles d'écran.
+
+## Progressive Web App (PWA)
+Le Companion est une Progressive Web App installable depuis le navigateur et ajoutable à l'écran d'accueil comme une application sur smartphone Android et iOS.
+
+- À la première utilisation, proposer un pop-up invitant l'utilisateur à installer l'application, avec les choix « Installer » / « Accepter » et « Rappeler plus tard ». Ne pas répéter l'invitation à chaque ouverture après un refus ; permettre de la retrouver dans le menu.
+- Ajouter au menu une option permettant à tout moment d'installer ou d'activer le mode PWA, selon les possibilités du navigateur et de la plateforme.
+- Adapter les instructions et le parcours d'installation aux différences entre Android et iOS.
+- L'installation PWA ne doit pas être obligatoire : le Companion reste utilisable dans le navigateur.
 
 ## Fonctions décrites à ce stade
 - récupération de paramètres de bord ;
-- affichage des paramètres récupérés.
+- affichage des paramètres récupérés ;
+- affichage possible de l'UI commune du Launcher, comme défini dans le cahier des charges Cloud.
 
 ## Dépendances et frontières
 Le Companion consomme des API et schémas partagés. Les données consultables, leur source (autoradio, Blobbox ou Cloud), la synchronisation, les permissions et le comportement hors ligne restent à préciser.
 
 ## À compléter depuis le cahier des charges individuel
-Parcours et écrans, paramètres exposés, appairage/identité, synchronisation, confidentialité, compatibilité Android, erreurs, fonctionnement hors ligne et critères d'acceptation.
+Parcours et écrans, paramètres exposés, appairage/identité, synchronisation, confidentialité, compatibilité Android/iOS, erreurs, fonctionnement hors ligne et critères d'acceptation.
