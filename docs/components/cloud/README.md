@@ -1,17 +1,173 @@
-# Cloud — cadrage fonctionnel
+# Blobora Auto Cloud — cahier des charges fonctionnel
 
-## Rôle
-Recevoir et conserver dans le Cloud les données produites par le système embarqué, et distribuer à Blobora Automotive des éléments de mise à jour.
+## 1. Rôle et intégration
 
-## Fonctions décrites à ce stade
-- réception de données depuis le système embarqué ;
-- stockage de ces données ;
-- distribution d'éléments de mise à jour vers les composants Blobora.
+Blobora Auto Cloud est la brique Cloud de la suite Blobora Automotive. Elle prend la forme d'une application déployée dans [Blobora Portal](https://github.com/Geekmagfr/Blobora-Portal), afin de réutiliser son cadre d'intégration et son identité visuelle pour la partie de configuration.
 
-## Points de conception à traiter
-API et formats, identité et autorisation des appareils, minimisation et rétention des données, chiffrement, disponibilité, observabilité, hébergement, validation d'intégrité/signature des mises à jour, déploiement et rollback.
+L'accès est privé : aucun mode public. Les autorisations et rôles doivent être définis avant d'exposer des données ou fonctions.
 
-Le Cloud ne commande pas directement les fonctions du véhicule. Les données et mises à jour sont servies selon les contrats et droits d'accès documentés.
+L'application a deux présentations :
+- **Mode Portail** : page web dynamique, ergonomie et apparence cohérentes avec Blobora Portal.
+- **Mode Autoradio** : interface plein écran destinée à être affichée sur l'écran embarqué, avec commandes tactiles adaptées à la voiture. Elle dispose d'un bouton de retour au portail et peut être parcourue au clavier, à la manette ou avec les commandes de navigation physiques prises en charge.
 
-## À compléter depuis le cahier des charges individuel
-Modèle de données, rôles, API, sauvegarde/suppression, politique de conservation, objectifs de disponibilité, exploitation, sécurité et critères d'acceptation.
+Le Mode Autoradio s'inspire d'une interface lancée depuis le Launcher Blobora Automotive. La cible prioritaire de la suite est un autoradio sous Android. Une évolution future pourrait porter un système dédié sur la Blobbox, matériel de type ordinateur Raspberry Pi exécutant Android AOSP ou une distribution GNU/Linux.
+
+## 2. Principes
+
+- Protéger les données privées par authentification, autorisation et séparation des utilisateurs/véhicules.
+- Enregistrer la provenance des valeurs : télémétrie, calcul depuis GPX, saisie utilisateur ou valeur inconnue.
+- Ne pas présenter une donnée non disponible comme une mesure réelle.
+- Conserver les données utiles avec une politique de rétention, d'export et de suppression à définir.
+- L'interface de consultation est en lecture seule par défaut ; l'utilisateur active explicitement le mode édition.
+- Ne pas exposer une fonction de commande du véhicule.
+- Le détail des protocoles et des formats ne doit pas être supposé : il est défini dans un jalon technique partagé.
+
+## 3. Jalons fonctionnels
+
+Ces jalons reprennent le cahier des charges fourni. Les éléments marqués « proposition » sont des options à valider avant implémentation.
+
+### Jalon Cloud 0 — Accès et autorisations
+
+- Définir les rôles et les autorisations d'accès.
+- Maintenir un accès privé, sans mode public.
+- Définir qui peut consulter, modifier, importer, exporter et supprimer les données.
+
+**Critère de sortie :** matrice des rôles et règles d'autorisation documentées.
+
+### Jalon Cloud 1 — Identité et première maquette
+
+- Intégrer la configuration à l'apparence et à l'ergonomie de Blobora Portal.
+- Concevoir une icône représentant un autoradio moderne, avec quelques touches latérales et le logo Blobora Automotive à l'écran.
+- Fournir plusieurs tailles d'icône, avec un niveau de détail adapté à chaque taille.
+- Créer une page web dynamique et moderne.
+- Prévoir le bouton « Mode Autoradio » : passage en plein écran, interface indépendante de la charte du portail, commande tactile et navigation au clavier/manette si disponible.
+- Ajouter un bouton de retour au portail qui quitte le plein écran.
+- À ce jalon, afficher seulement « Hello World » dans la maquette fonctionnelle, hors éléments visuels nécessaires à la tester.
+
+**Critère de sortie :** maquette intégrée au portail et parcours aller/retour entre les deux modes démontré.
+
+### Jalon Cloud 2 — Fonctionnalités et faisabilité
+
+La fonction principale est un backend du Launcher Android Blobora Automotive. L'autoradio connecté produit de la télémétrie et d'autres informations, qui sont transmises par Internet puis conservées dans le Cloud. L'utilisateur doit aussi pouvoir consulter ces informations et en saisir certaines lui-même.
+
+#### Historique des trajets
+
+Le Launcher enregistre un déplacement dans un fichier GPX. Cloud lit le fichier et crée une ligne par trajet dans un tableau avec les colonnes suivantes :
+
+- heure de départ ;
+- heure d'arrivée ;
+- durée totale ;
+- distance parcourue en kilomètres ;
+- durée de fonctionnement du moteur ;
+- volume de carburant consommé ;
+- coût estimé du trajet ;
+- nom libre du trajet (par exemple « vacances au ski ») ;
+- kilométrage à l'odomètre au départ ;
+- kilométrage à l'odomètre à l'arrivée.
+
+Le tableau est en lecture seule par défaut. Un bouton « Modifier » active l'édition et affiche notamment l'action permettant de parcourir les fichiers et de joindre un fichier GPX.
+
+**Provenance des champs :** un fichier GPX standard peut fournir une trace et des horodatages. Il ne garantit pas la durée moteur, le carburant consommé ou les relevés d'odomètre. Ces informations doivent venir de la télémétrie disponible, d'une saisie utilisateur ou rester explicitement inconnues. La distance calculée depuis la trace doit être distinguée d'une distance issue de l'odomètre.
+
+#### Estimation du coût d'un trajet
+
+**Proposition de calcul :**
+
+1. Si le véhicule fournit une mesure fiable de l'énergie consommée pendant le trajet :  
+   coût estimé = quantité consommée × prix unitaire correspondant.
+2. Sinon, pour un véhicule thermique :  
+   coût estimé (€) = distance (km) × consommation moyenne configurée (L/100 km) ÷ 100 × prix carburant (€/L).
+3. Pour un véhicule électrique :  
+   coût estimé (€) = distance (km) × consommation moyenne configurée (kWh/100 km) ÷ 100 × prix de l'électricité (€/kWh).
+4. Pour un hybride rechargeable, calculer séparément les parts carburant et électricité lorsqu'elles sont mesurables ; sinon préciser l'hypothèse utilisée.
+
+Les réglages permettent de saisir une consommation moyenne du véhicule si la consommation réelle n'est pas accessible. L'utilisateur doit pouvoir configurer le prix unitaire ou choisir une règle explicite, par exemple le dernier prix saisi pour le même type d'énergie. Chaque estimation conserve la méthode et les valeurs sources afin de pouvoir l'expliquer.
+
+**Critère de sortie :** le tableau indique si les valeurs sont mesurées, calculées ou saisies, et n'affiche pas de précision supérieure aux données disponibles.
+
+### Jalon technique Cloud — Communications et formats
+
+Ce jalon est à réaliser avant les échanges réels et correspond au jalon « Communications et formats » de la roadmap commune.
+
+- Définir les échanges autoradio/Launcher → Cloud et Cloud → clients.
+- Comparer les protocoles pertinents (API HTTPS, transfert de fichiers tel que SFTP, ou autres), sans présumer du choix.
+- Choisir et documenter les formats : GPX pour les traces si confirmé, schémas de télémétrie, métadonnées et erreurs.
+- Définir authentification, autorisation, chiffrement, intégrité, reprise sur erreur, idempotence, taille maximale, fréquence et fonctionnement réseau intermittent.
+- Définir versionnement, compatibilité, rétention, export et suppression.
+- Produire des exemples et fixtures synthétiques ; valider les échanges avec un simulateur.
+
+**Critère de sortie :** contrats versionnés et testables, choix techniques motivés, et démonstration de transfert sécurisé sur réseau simulé.
+
+### Jalon Cloud 3 — Visualisation des traces GPX
+
+- Afficher la trace du trajet sélectionné dans une zone carrée de la page, à côté du tableau.
+- Permettre l'affichage simultané de plusieurs trajets.
+- **Proposition d'interaction :** cases à cocher par ligne, sélection par plage avec Maj, et ajout/retrait au groupe avec Ctrl/Cmd sur ordinateur ; sur écran tactile, toucher une ligne ajoute ou retire le trajet du groupe sélectionné.
+- Donner une couleur distincte à chaque trace sélectionnée et afficher une légende avec nom et couleur.
+- Ne pas afficher de fond cartographique à ce jalon.
+- Permettre d'agrandir la carte en plein écran, en masquant le reste de l'interface, avec une commande de retour à la vue initiale.
+
+**Critère de sortie :** sélection simple et multiple fonctionne dans les vues tableau et tracé, avec état accessible au clavier et au tactile.
+
+### Jalon Cloud 4 — Historique des pleins et de l'énergie
+
+Enregistrer chaque ravitaillement ou recharge, avec :
+
+- date ;
+- énergie et sous-type ;
+- prix unitaire ;
+- quantité ;
+- coût total calculé ;
+- véhicule associé et odomètre si disponibles ;
+- commentaire ou pièce justificative, en option.
+
+**Proposition de types d'énergie :** essence (SP95-E10, SP98 et autres références configurables), gazole, GPL, GNV, hydrogène et électricité. Pour un hybride, enregistrer les pleins de carburant et recharges électriques séparément. Utiliser des unités cohérentes : litre, kWh ou kilogramme suivant l'énergie.
+
+Coût d'une opération = quantité × prix unitaire. Prévoir la correction d'une saisie erronée et afficher la provenance des conversions ou prix.
+
+Filtres : période de date à date, véhicule et type d'énergie. Pour la plage choisie, calculer et afficher :
+- coût cumulé ;
+- prix unitaire moyen pondéré (coût total ÷ quantité totale par type d'énergie) ;
+- quantité totale, séparée par unité et énergie ;
+- estimation des émissions de CO₂.
+
+**Proposition pour le CO₂ :** quantité d'énergie consommée ou achetée × facteur d'émission documenté et versionné, avec distinction entre émissions à l'échappement et émissions liées à l'énergie si les facteurs le permettent. Afficher la source et la date du facteur ; ne pas agréger des unités ou périmètres incomparables.
+
+Créer des graphiques dynamiques qui se recalculent avec les filtres : coût dans le temps, prix unitaire, volumes par énergie et émissions estimées. Les graphiques doivent permettre d'inspecter les valeurs sous-jacentes.
+
+### Jalon Cloud 5 — Données complémentaires et statistiques
+
+Ajouter en option le nombre d'occupants par trajet, conducteur inclus, afin d'établir des statistiques de covoiturage. Cette donnée est saisie ou confirmée par l'utilisateur.
+
+**Propositions à évaluer avec le propriétaire :**
+- motif du trajet et catégories personnelles configurables ;
+- péages, stationnement et autres frais du trajet ;
+- coûts d'entretien, réparations, pneus et assurance ;
+- rappels de maintenance selon date ou kilométrage ;
+- recharge électrique : énergie, coût, durée et lieu saisis manuellement ;
+- coût par kilomètre et coût par occupant-kilomètre ;
+- répartition des trajets par période ou motif.
+
+Ces données restent facultatives, privées et exportables/supprimables selon les règles de confidentialité définies au Jalon Cloud 0.
+
+### Jalon Cloud 6 — Refonte graphique
+
+Faire un point sur l'ergonomie et l'esthétique après validation des fonctions précédentes. Présenter des maquettes d'interface et des améliorations proposées au propriétaire du projet ; faire valider la direction avant de l'implémenter.
+
+## 4. Sécurité et confidentialité
+
+- Aucun accès public anonyme.
+- Vérifier les droits pour chaque véhicule et chaque opération.
+- Protéger les fichiers GPX et les données de trajet, potentiellement sensibles, en transit et au repos.
+- Contrôler les fichiers importés, leur taille et leur contenu avant traitement.
+- Journaliser les accès administratifs sans exposer de secrets ni de coordonnées détaillées.
+- Définir rétention, export et suppression avec le propriétaire.
+- Ne jamais intégrer de secrets de Blobora Portal ou de comptes de production dans le dépôt.
+
+## 5. Liens
+
+- [Vision de la plateforme](../../PLATFORM_OVERVIEW.md)
+- [Architecture commune](../../ARCHITECTURE.md)
+- [Roadmap commune](../../ROADMAP.md)
+- [Contrats partagés](../../../contracts/README.md)
+- [Projet Blobora Portal](https://github.com/Geekmagfr/Blobora-Portal)
