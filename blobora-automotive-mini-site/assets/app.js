@@ -22,3 +22,19 @@ const observer = new IntersectionObserver(entries => {
   });
 }, {threshold:.08});
 document.querySelectorAll('.feature,.milestone,.terminal,.sim-ui').forEach(el => observer.observe(el));
+
+
+const siteNav = document.getElementById('siteNav');
+const menuButton = document.querySelector('.menu');
+if (siteNav && menuButton) {
+  menuButton.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+  siteNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      siteNav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    });
+  });
+}

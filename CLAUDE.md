@@ -181,3 +181,21 @@ Une fonctionnalité est terminée seulement si elle est :
 - sans dépendance non auditée.
 
 En cas d'incertitude : ne pas inventer. Documenter `unknown`.
+
+
+## Mini-site de présentation
+
+Le mini-site statique fait partie des livrables du projet. Maintenir à jour ses rubriques Launcher, Companion, Cloud et Blobbox, sa vision, sa roadmap, ses liens et son journal des jalons. Présenter l'état réel du dépôt ; ne pas annoncer une fonction comme achevée avant sa validation.
+
+### À chaque jalon franchi
+
+Quand un jalon de docs/ROADMAP.md est terminé et validé :
+1. mettre à jour le site avec les évolutions réellement livrées ;
+2. ajouter au journal le numéro du jalon, le numéro de version, la date de validation au format AAAA-MM-JJ et un résumé des évolutions ;
+3. capturer une image de la page illustrant cette entrée et l'enregistrer sous blobora-automotive-mini-site/assets/captures/jalons/Jx-vX.Y.Z.png ;
+4. afficher la capture dans le journal avec un texte alternatif décrivant le jalon ;
+5. vérifier les dates, versions, liens et captures.
+
+Ne jamais fabriquer une capture ni une date de validation. Tant qu'un jalon n'est pas franchi, le laisser en attente sans lui attribuer une version livrée. Privilégier une capture de bureau et ajouter une capture mobile lorsque le changement touche cette mise en page. Vérifier la provenance et les droits des nouvelles images, et garder le site léger et utilisable sur téléphone.
+
+Distinguer dans le texte les exigences fournies par le propriétaire, leur interprétation et les fonctions effectivement implémentées.
