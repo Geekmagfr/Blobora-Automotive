@@ -14,7 +14,7 @@ Blobora Automotive est organisé en quatre composants qui coopèrent au moyen de
          ▲                                │
          │ résultats                Companion Android
          │
-    Blockbox + périphériques
+    Blobbox + périphériques
     (caméras, calcul complémentaire)
 
 Les flèches représentent des échanges logiques. Les transports, formats, règles de synchronisation et mécanismes d'identité ne sont pas encore figés : ils doivent être spécifiés et versionnés dans contracts/ avant d'être implémentés.
@@ -24,7 +24,7 @@ Les flèches représentent des échanges logiques. Les transports, formats, règ
 - **Launcher** : interface embarquée, widgets et navigation ; présente les états du véhicule exposés par des adaptateurs et les fonctions accessibles.
 - **Companion** : consultation mobile des paramètres de bord et des données autorisées.
 - **Cloud** : ingestion, conservation et accès contrôlé aux données ; publication de métadonnées et d'artefacts de mise à jour.
-- **Blockbox** : connexion de périphériques externes et exécution de traitements nécessitant du matériel ou des ressources complémentaires ; expose des résultats documentés.
+- **Blobbox** : connexion de périphériques externes et exécution de traitements nécessitant du matériel ou des ressources complémentaires ; expose des résultats documentés.
 
 Chaque composant possède son propre cycle de vie, sa configuration, ses tests et sa documentation. Les détails d'implémentation restent dans son dossier.
 
@@ -52,7 +52,7 @@ Chaque composant possède son propre cycle de vie, sa configuration, ses tests e
         ↓
     Profils véhicule ←→ adaptateurs matériels
         ↓
-    OBD / CAN / MCU / Blockbox
+    OBD / CAN / MCU / Blobbox
 
 Règle : UI → Vehicle API → Adapter → matériel, jamais UI → trame CAN constructeur.
 
@@ -60,4 +60,4 @@ Une rupture d'un contrat partagé doit être versionnée et coordonnée avec les
 
 ## Cadrage technique à confirmer
 
-Le dépôt cible des autoradios Android anciens et peu puissants. Le terme « Android Auto » peut aussi désigner la projection depuis un téléphone, tandis qu'Android Automotive OS est un système embarqué distinct. La cible exacte (autoradio Android, Android Auto projeté, Android Automotive OS, ou combinaison) doit être confirmée avant de figer les intégrations Launcher/Companion.
+La cible prioritaire est un autoradio sous Android, souvent ancien et peu puissant. À terme, un système dédié pourrait tourner sur la Blobbox, sur du matériel de type Raspberry Pi sous Android AOSP ou une distribution GNU/Linux. Le Launcher devra isoler les fonctions métier des API propres à une plateforme pour rendre un portage possible.
