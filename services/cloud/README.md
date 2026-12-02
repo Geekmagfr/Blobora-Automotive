@@ -1,11 +1,7 @@
-# Blobora Automotive Cloud
+# Blobora Auto Cloud
 
-**Rôle :** recevoir et stocker les données émises par le système embarqué et publier des éléments de mise à jour destinés aux composants Blobora autorisés.
+Brique Cloud de la suite Blobora Automotive, intégrée comme application dans Blobora Portal.
 
-Les API, l'identité des appareils, le contrôle d'accès, la rétention/suppression, le chiffrement, l'observabilité et la stratégie de publication des mises à jour restent à définir. Aucun protocole ni fournisseur cloud n'est présumé.
+Consulter le [cahier des charges fonctionnel Cloud](../../docs/components/cloud/README.md) pour les rôles, les deux modes d'interface, les historiques GPX, les pleins, les statistiques et les jalons.
 
-- Cadrage fonctionnel : [documentation Cloud](../../docs/components/cloud/README.md)
-- Sécurité : [politique de sécurité](../../docs/SECURITY.md)
-- Contrats : [répertoire partagé](../../contracts/README.md)
-
-Ce dossier est un point d'accueil documentaire ; il ne contient pas encore de service déployable.
+Les protocoles de communication, les formats autres que GPX, l'hébergement et les modèles de données restent à définir au jalon technique dédié. Le Cloud ne propose aucun accès public anonyme. Ce dossier est un point d'accueil ; il ne contient pas encore de service déployable.
