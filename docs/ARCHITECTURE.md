@@ -23,7 +23,7 @@ Les flèches représentent des échanges logiques. Les transports, formats, règ
 
 - **Launcher** : interface embarquée, widgets et navigation ; présente les états du véhicule exposés par des adaptateurs et les fonctions accessibles.
 - **Companion** : consultation mobile des paramètres de bord et des données autorisées.
-- **Cloud** : ingestion, conservation et accès contrôlé aux données ; publication de métadonnées et d'artefacts de mise à jour.
+- **Cloud** : application intégrée à Blobora Portal, avec accès privé ; ingestion, conservation et consultation contrôlée des données, ainsi que distribution des éléments de mise à jour.
 - **Blobbox** : connexion de périphériques externes et exécution de traitements nécessitant du matériel ou des ressources complémentaires ; expose des résultats documentés.
 
 Chaque composant possède son propre cycle de vie, sa configuration, ses tests et sa documentation. Les détails d'implémentation restent dans son dossier.
