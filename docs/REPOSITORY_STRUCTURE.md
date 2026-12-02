@@ -11,7 +11,7 @@ Blobora Automotive utilise un monorepo pour partager les contrats, décisions et
     ├── services/
     │   └── cloud/             # API, ingestion, stockage, mises à jour
     ├── hardware/
-    │   └── blockbox/          # Matériel, firmware et intégrations périphériques
+    │   └── blobbox/          # Matériel, firmware et intégrations périphériques
     ├── contracts/             # Schémas/API/événements partagés et versionnés
     ├── docs/
     │   ├── components/        # Cahiers des charges et documentation par brique
@@ -19,7 +19,7 @@ Blobora Automotive utilise un monorepo pour partager les contrats, décisions et
     ├── blobora-automotive-mini-site/  # Site de présentation existant
     └── CAHIER_DES_CHARGES.md  # Cahier des charges plateforme
 
-Les dossiers apps/launcher, apps/companion, services/cloud et hardware/blockbox sont des points d'accueil documentaires. Ils ne prétendent pas fixer un langage, un framework, une carte ou un protocole.
+Les dossiers apps/launcher, apps/companion, services/cloud et hardware/blobbox sont des points d'accueil documentaires. Ils ne prétendent pas fixer un langage, un framework, une carte ou un protocole.\n\nLa cible immédiate du Launcher est l'autoradio sous Android. Un portage futur sur un système dédié de la Blobbox (ordinateur de type Raspberry Pi sous Android AOSP ou GNU/Linux) devra garder les fonctions métier indépendantes des API de plateforme. Les sous-projets AOSP/Linux ne seront ajoutés qu'après validation de cette orientation et du matériel.
 
 ## Règles de placement
 
