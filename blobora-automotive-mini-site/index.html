@@ -15,7 +15,7 @@
       <img src="assets/blobora-logo.png" alt="Blobora Automotive">
     </a>
     <nav id="siteNav" aria-label="Navigation principale">
-      <a href="#editorial">Édito</a>
+      <a href="#simulation-guide">Simulations</a>\n      <a href="#editorial">Édito</a>
       <a href="#components">Briques</a>
       <a href="#cloud">Cloud</a>
       <a href="#roadmap">Roadmap</a>
@@ -144,8 +144,8 @@
       <div class="section-head"><h2>Quatre rôles.<br><em>Un même écosystème.</em></h2><p>Les briques partagent des contrats et des données, avec des responsabilités distinctes. Elles décrivent ici le périmètre visé, pas des fonctions déjà livrées.</p></div>
       <div class="component-grid">
         <article class="component-card" id="launcher"><div class="component-icon">01</div><p class="component-kicker">EMBARQUÉ · ANDROID</p><h3>Launcher</h3><p>Écran d’accueil, widgets, navigation entre applications et affichage des données véhicule disponibles. La cible prioritaire est un autoradio sous Android.</p><a href="https://github.com/Geekmagfr/Blobora-Automotive/blob/main/apps/launcher/README.md">Lire le cadrage →</a></article>
-        <article class="component-card" id="companion"><div class="component-icon">02</div><p class="component-kicker">MOBILE · ANDROID</p><h3>Companion</h3><p>Application Android associée pour récupérer et consulter les paramètres de bord autorisés, selon les règles de synchronisation à définir.</p><a href="https://github.com/Geekmagfr/Blobora-Automotive/blob/main/apps/companion/README.md">Lire le cadrage →</a></article>
-        <article class="component-card cloud-card" id="cloud"><div class="component-icon">03</div><p class="component-kicker">SERVICES · PORTAL</p><h3>Blobora Auto Cloud</h3><p>Application privée dans Blobora Portal : réception et consultation des données du véhicule, saisie par l’utilisateur et distribution d’éléments de mise à jour.</p><a href="#cloud-interpretation">Notre lecture de la demande ↓</a></article>
+        <article class="component-card" id="companion"><div class="component-icon">02</div><p class="component-kicker">MOBILE · ANDROID</p><h3>Companion</h3><p>Companion responsive sur smartphone, tablette et PC/Mac, installable comme PWA sur Android et iOS. Une invitation propose l’installation à la première visite (« Installer » ou « Rappeler plus tard ») ; l’option reste accessible dans le menu.</p><a href="https://github.com/Geekmagfr/Blobora-Automotive/blob/main/apps/companion/README.md">Lire le cadrage →</a></article>
+        <article class="component-card cloud-card" id="cloud"><div class="component-icon">03</div><p class="component-kicker">SERVICES · PORTAL</p><h3>Blobora Auto Cloud</h3><p>Application privée dans Portal avec Mode Autoradio affichant la même UI que le Launcher. En ligne, elle reçoit les états simulés du simulateur hébergé avec Cloud ; elle permet aussi de configurer puis d’envoyer un package à l’autoradio.</p><a href="#cloud-interpretation">Notre lecture de la demande ↓</a></article>
         <article class="component-card" id="blobbox"><div class="component-icon">04</div><p class="component-kicker">MATÉRIEL · CALCUL</p><h3>Blobbox</h3><p>Matériel complémentaire pour connecter des périphériques, comme des caméras, et exécuter des traitements qui dépassent les capacités de l’autoradio.</p><a href="https://github.com/Geekmagfr/Blobora-Automotive/blob/main/hardware/blobbox/README.md">Lire le cadrage →</a></article>
       </div>
     </section>
@@ -163,6 +163,40 @@
       <p class="ai-credit">Cette synthèse, sa mise en page et l’interprétation du brief Cloud ont été rédigées par Codex (modèle GPT-6), à partir des besoins transmis par Éric. Les exigences initiales restent celles du propriétaire du projet.</p>
     </section>
 
+        <section class="simulation-guide" id="simulation-guide" style="padding:5rem max(6vw,1.5rem);background:#101a2b;color:#f4f7fb">
+      <div class="section-label">05 / NOTICE DE SIMULATION</div>
+      <h2>Deux façons de tester.<br><em>Sans voiture pour le mode en ligne.</em></h2>
+      <p>Le Mode Autoradio Cloud réutilise strictement la même UI que le Launcher. Le simulateur en ligne fournit des états simulés (CAN/VAN/OBD2 logiques) ; aucun bus réel n'est lu par Cloud.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:1.5rem;margin-top:2rem">
+        <article style="padding:1.5rem;border:1px solid #28415e;border-radius:20px;background:#15243a">
+          <h3 style="color:#6ee7d8">Scénario 1 · En ligne</h3>
+          <p>Ordinateur : Mode Autoradio plein écran. Smartphone ou tablette : simulateur en navigateur, utilisé comme télécommande. Les actions pilotent les états affichés sur l'ordinateur.</p>
+          <svg viewBox="0 0 760 300" role="img" aria-labelledby="online-title online-desc" style="width:100%;height:auto">
+            <title id="online-title">Notice du scénario de simulation en ligne</title><desc id="online-desc">Le téléphone télécommande le simulateur hébergé avec Cloud, qui transmet les états simulés à l'interface autoradio affichée sur l'ordinateur.</desc>
+            <defs><marker id="arrow-online" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6ee7d8"/></marker></defs>
+            <rect x="14" y="24" width="220" height="112" rx="18" fill="#233b5b" stroke="#7aa7ff" stroke-width="2"/><text x="124" y="56" fill="#fff" text-anchor="middle" font-size="18" font-weight="700">ORDINATEUR</text><text x="124" y="84" fill="#b9c9e2" text-anchor="middle" font-size="15">Navigateur · plein écran</text><text x="124" y="110" fill="#7aa7ff" text-anchor="middle" font-size="15">Mode Autoradio / UI Launcher</text>
+            <rect x="270" y="24" width="220" height="112" rx="18" fill="#163d43" stroke="#6ee7d8" stroke-width="2"/><text x="380" y="56" fill="#fff" text-anchor="middle" font-size="18" font-weight="700">SERVEUR EN LIGNE</text><text x="380" y="84" fill="#c6f7ed" text-anchor="middle" font-size="15">Cloud + simulateur</text><text x="380" y="110" fill="#6ee7d8" text-anchor="middle" font-size="15">États simulés · pas de voiture</text>
+            <rect x="526" y="24" width="220" height="112" rx="18" fill="#493252" stroke="#d7a8ff" stroke-width="2"/><text x="636" y="56" fill="#fff" text-anchor="middle" font-size="18" font-weight="700">TÉLÉPHONE / TABLETTE</text><text x="636" y="84" fill="#ead7ff" text-anchor="middle" font-size="15">Navigateur · simulateur</text><text x="636" y="110" fill="#d7a8ff" text-anchor="middle" font-size="15">Télécommande tactile</text>
+            <path d="M526 80 H496" stroke="#6ee7d8" stroke-width="4" marker-end="url(#arrow-online)"/><text x="510" y="68" fill="#6ee7d8" text-anchor="middle" font-size="12">commandes</text>
+            <path d="M270 100 H240" stroke="#6ee7d8" stroke-width="4" marker-end="url(#arrow-online)"/><text x="254" y="123" fill="#6ee7d8" text-anchor="middle" font-size="12">états UI</text>
+            <rect x="160" y="190" width="440" height="66" rx="16" fill="#202c40" stroke="#ffcc66"/><text x="380" y="218" fill="#ffcc66" text-anchor="middle" font-size="16" font-weight="700">NOTICE</text><text x="380" y="241" fill="#e8edf5" text-anchor="middle" font-size="14">1. Ouvrir Cloud sur grand écran · 2. Simuler depuis mobile · 3. Observer l’UI</text>
+          </svg>
+        </article>
+        <article style="padding:1.5rem;border:1px solid #28415e;border-radius:20px;background:#15243a">
+          <h3 style="color:#ffcc66">Scénario 2 · Hors ligne</h3>
+          <p>Le simulateur local échange directement avec l'autoradio. L'interaction et son résultat s'observent sur l'écran embarqué, sans serveur Cloud.</p>
+          <svg viewBox="0 0 760 300" role="img" aria-labelledby="offline-title offline-desc" style="width:100%;height:auto">
+            <title id="offline-title">Notice du scénario de simulation hors ligne</title><desc id="offline-desc">Le simulateur hors ligne communique directement avec l'autoradio, dont l'écran affiche la même interface Launcher.</desc>
+            <defs><marker id="arrow-offline" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#ffcc66"/></marker></defs>
+            <rect x="50" y="32" width="270" height="126" rx="20" fill="#163d43" stroke="#6ee7d8" stroke-width="2"/><text x="185" y="68" fill="#fff" text-anchor="middle" font-size="19" font-weight="700">SIMULATEUR LOCAL</text><text x="185" y="99" fill="#c6f7ed" text-anchor="middle" font-size="16">Mode hors ligne</text><text x="185" y="129" fill="#6ee7d8" text-anchor="middle" font-size="15">États / événements simulés</text>
+            <rect x="440" y="32" width="270" height="126" rx="20" fill="#233b5b" stroke="#7aa7ff" stroke-width="2"/><text x="575" y="68" fill="#fff" text-anchor="middle" font-size="19" font-weight="700">AUTORADIO</text><text x="575" y="99" fill="#b9c9e2" text-anchor="middle" font-size="16">Écran embarqué</text><text x="575" y="129" fill="#7aa7ff" text-anchor="middle" font-size="15">UI Launcher partagée</text>
+            <path d="M320 84 H438" stroke="#ffcc66" stroke-width="5" marker-end="url(#arrow-offline)"/><text x="380" y="67" fill="#ffcc66" text-anchor="middle" font-size="13">liaison directe</text>
+            <path d="M440 130 H322" stroke="#d7a8ff" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow-offline)"/>
+            <rect x="160" y="206" width="440" height="58" rx="16" fill="#202c40" stroke="#ffcc66"/><text x="380" y="230" fill="#ffcc66" text-anchor="middle" font-size="16" font-weight="700">NOTICE</text><text x="380" y="251" fill="#e8edf5" text-anchor="middle" font-size="14">1. Lancer le simulateur local · 2. Connecter l’autoradio · 3. Tester sur son écran</text>
+          </svg>
+        </article>
+      </div>
+    </section>
     <section class="editorial" id="editorial"><div class="section-label">05 / ÉDITO</div><div class="editorial-card"><p class="editorial-date">1er DÉCEMBRE 2026 · JOUR 1</p><h2>Un projet lancé<br><em>le 1er décembre 2026.</em></h2><p>Blobora Automotive part d’une idée simple : donner une seconde vie numérique à l’autoradio et faire dialoguer logiciel, données et matériel autour de la voiture.</p><p class="christmas">La version 1 sera peut-être au pied du sapin pour Noël… Enfin, ça dépendra du nombre d’IA qu’Éric mettra sur le coup et des tokens qu’il sera prêt à cramer — lui qui se dit écolo. ;)</p></div></section>
 
     <section class="milestone-journal" id="milestones"><div class="section-label">06 / JOURNAL DES JALONS</div><div class="section-head"><h2>Chaque étape<br><em>laisse une trace.</em></h2><p>À chaque jalon franchi : date, version, évolutions livrées et capture d’écran illustrant la page mise à jour.</p></div><div class="journal-empty"><div class="journal-stamp">Jx<br><small>vX.Y.Z</small></div><div><h3>Les captures arriveront avec les jalons validés.</h3><p>Aucun jalon produit n’est déclaré terminé ici. Chaque entrée future indiquera la date, la version, les évolutions et une capture de la livraison réelle.</p></div><span class="status-pending">EN ATTENTE</span></div></section>
