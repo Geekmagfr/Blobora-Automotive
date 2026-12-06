@@ -7,40 +7,40 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 ## J0 — Cadrage et décisions
 
 - intégrer les cahiers des charges des quatre composants ;
-- confirmer les rôles, frontières de sécurité et cibles matérielles ;
-- auditer les dépendances, licences et contraintes matérielles ;
+- confirmer rôles, frontières de sécurité et cibles matérielles ;
+- auditer dépendances, licences et contraintes matérielles ;
 - inventorier les inconnues et établir les critères de validation.
 
-**Gate :** périmètres, dépendances et décisions différées sont documentés.
+**Gate :** périmètres, dépendances et décisions différées documentés.
 
 ## J1 — Contrats et parcours simulé
 
 - définir les schémas de données véhicule et télémétrie ;
-- définir les identités, permissions, versions et erreurs ;
+- définir identités, permissions, versions et erreurs ;
 - documenter les flux Launcher/Blobbox/Cloud/Companion ;
-- produire un simulateur ou des fixtures rejouables ;
+- produire simulateur ou fixtures rejouables ;
 - démontrer un parcours de données sans véhicule réel.
 
 **Gate :** producteurs et consommateurs échangent des données simulées conformes aux contrats.
 
 ## J2 — Communications, formats et transfert
 
-- comparer les transports possibles entre autoradio, Blobbox, Portal/Cloud et Companion ;
-- évaluer API HTTPS, transfert de fichiers tel que SFTP et solutions adaptées au réseau intermittent ;
-- décider des formats, dont GPX pour les traces et les schémas de télémétrie ;
+- comparer transports entre autoradio, Blobbox, Portal/Cloud et Companion ;
+- évaluer API HTTPS, transfert de fichiers et solutions adaptées au réseau intermittent ;
+- décider formats et schémas de télémétrie ;
 - définir authentification, autorisation, chiffrement, intégrité, reprise, idempotence, limites de taille et versionnement ;
-- produire des contrats, exemples synthétiques et tests d'interopérabilité.
+- produire contrats, exemples synthétiques et tests d'interopérabilité.
 
-**Gate :** choix motivés et échanges simulés, sécurisés et testables. Aucun protocole n'est considéré comme choisi avant ce jalon.
+**Gate :** choix motivés et échanges simulés, sécurisés et testables.
 
 ## J3 — Socle embarqué et Launcher
 
 - diagnostic réel de l'environnement Android ;
 - Core minimal, événements, capacités et permissions ;
-- Vehicle API et adaptateurs simulables ;
+- Vehicle API et DataProviders simulables ;
 - première interface Launcher et widgets ;
 - navigation et fonctionnement dégradé/hors ligne ;
-- isoler les fonctions métier des API Android pour faciliter un éventuel portage.
+- isoler les fonctions métier des API Android.
 
 **Gate :** parcours de base validé sur un autoradio Android représentatif.
 
@@ -55,10 +55,10 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 
 ## J5 — Blobora Auto Cloud dans Portal
 
-- définir l'accès privé et les rôles ;
+- définir accès privé et rôles ;
 - intégrer l'application à Blobora Portal ;
-- réaliser les deux présentations : Portail et Mode Autoradio ;
-- intégrer réception, stockage, consultation et saisie des données ;
+- réaliser les présentations Portail et Mode Autoradio ;
+- intégrer réception, stockage, consultation et saisie ;
 - importer les GPX et créer l'historique des trajets ;
 - développer visualisation des traces, pleins et statistiques par étapes ;
 - sécuriser les mises à jour distribuées par le Cloud.
@@ -75,23 +75,58 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 
 **Gate :** prototype documenté, résultats reproductibles, limites et modes de panne connus.
 
-## J7 — Portabilité et intégration véhicule
+## J7 — Intégration véhicule et portabilité
 
-- confirmer la plateforme matérielle de la Blobbox ;
-- étudier un système dédié sur ordinateur de type Raspberry Pi sous Android AOSP ou GNU/Linux ;
-- séparer les couches portables des API propres au Launcher Android ;
-- intégrer le profil du premier véhicule et les adaptateurs disponibles ;
-- valider en lecture seule, performance, stabilité et consommation ;
-- documenter les inconnues et compatibilités.
+J7 regroupe l'intégration du premier véhicule et la préparation des profils futurs. Il ne signifie pas que les fonctions sont déjà implémentées.
 
-**Interdiction : CAN write.**
+### J7.1 — Profil Peugeot 307 et VAN / PSAVanCanBridge
+
+- confirmer l'identification du véhicule, du BSI, des calculateurs et du faisceau ;
+- auditer compatibilité, firmware, matériel, sécurité et licences PSAVanCanBridge ;
+- valider la passerelle sur banc puis sur véhicule ;
+- intégrer un DataProvider HTTP/JSON indépendant du Core ;
+- mapper les signaux BSI/carrosserie validés ;
+- mesurer fréquence, latence, pertes et consommation ;
+- documenter les contraintes d'installation et de mise en veille.
+
+**Gate :** données VAN validées, provenance et fraîcheur conservées, aucune émission de commande par Blobora.
+
+### J7.2 — OBD-II complémentaire
+
+- identifier le protocole et les PID réellement supportés par le véhicule ;
+- tester un adaptateur USB et Bluetooth compatible avec l'autoradio ;
+- implémenter un fournisseur OBD-II séparé ;
+- comparer régime, vitesse et températures avec une source de référence ;
+- documenter les limites et la qualité des PID.
+
+**Gate :** matrice des PID mesurés, reconnexion fiable et données moteur exposées via Vehicle API.
+
+### J7.3 — CAN et profils futurs
+
+- définir l'interface abstraite CAN ;
+- étudier adaptateurs et transceivers compatibles ;
+- distinguer CAN classique et CAN FD ;
+- ajouter un profil véhicule distinct pour chaque architecture validée ;
+- fournir des fixtures et tests de décodage sans véhicule.
+
+**Gate :** un second profil véhicule utilise CAN sans modification du Core ni régression du profil Peugeot.
+
+### J7.4 — Portabilité Blobbox
+
+- confirmer plateforme matérielle ;
+- étudier un système dédié Android AOSP ou GNU/Linux ;
+- séparer les couches portables des API propres au Launcher Android.
+
+**Gate :** démonstrateur et limites de portage documentés.
+
+**Interdiction générale :** pas d'écriture CAN/VAN/OBD depuis le prototype Blobora.
 
 ## J8 — Extensions, mises à jour et industrialisation
 
-- catalogue et extension manager si retenus ;
+- catalogue et Extension Manager si retenus ;
 - signature, vérification, déploiement progressif et rollback ;
 - compatibilité et politique de version des contrats ;
 - audit de sécurité et de licences ;
 - documentation de contribution et de publication.
 
-Des roadmaps détaillées par composant peuvent être ajoutées lorsque les équipes ou cycles de livraison deviennent autonomes. Elles doivent référencer les jalons communs.
+Des roadmaps détaillées par composant peuvent être ajoutées lorsque les équipes ou cycles de livraison deviennent autonomes. Elles référencent les jalons communs.
