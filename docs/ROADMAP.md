@@ -129,4 +129,4 @@ J7 regroupe l'intégration du premier véhicule et la préparation des profils f
 - audit de sécurité et de licences ;
 - documentation de contribution et de publication.
 
-Des roadmaps détaillées par composant peuvent être ajoutées lorsque les équipes ou cycles de livraison deviennent autonomes. Elles référencent les jalons communs.
+Des roadmaps détaillées par composant peuvent être ajoutées lorsque les équipes ou cycles de livraison deviennent autonomes. Elles référencent les jalons communs.Ajout J7.1 : l'achat et le câblage sont cadrés dans [le plan matériel et d'installation](hardware/j7-1-peugeot-307-installation.md). La sortie CAN de la passerelle ne doit pas être raccordée au CAN du véhicule dans le prototype télémétrique.
