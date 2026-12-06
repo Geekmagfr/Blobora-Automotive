@@ -8,56 +8,91 @@ Blobora Automotive est organisé en quatre composants qui coopèrent au moyen de
     │          Blobora Automotive              │
     └──────────────────────────────────────────┘
          │                                │
- Launcher│ données véhicule              │Cloud
-         ▼                                ▲
-    Vehicle API / Adapters                │ données, mises à jour
+    Launcher                         Cloud
+         │ données véhicule               ▲
+         ▼                                │ données autorisées
+    Vehicle API / Data Hub                │
          ▲                                │
-         │ résultats                Companion Android
+         │                                │
+    Vehicle Profiles + DataProviders   Companion
+         ▲
          │
-    Blobbox + périphériques
-    (caméras, calcul complémentaire)
+    VAN / CAN / OBD-II / MCU / Blobbox
 
-Les flèches représentent des échanges logiques. Les transports, formats, règles de synchronisation et mécanismes d'identité ne sont pas encore figés : ils doivent être spécifiés et versionnés dans contracts/ avant d'être implémentés.
+Les flèches représentent des échanges logiques. Les transports, formats, règles de synchronisation et mécanismes d'identité sont spécifiés et versionnés dans contracts/ avant implémentation.
 
 ## Responsabilités
 
-- **Launcher** : interface embarquée, widgets et navigation ; présente les états du véhicule exposés par des adaptateurs et les fonctions accessibles.
+- **Launcher** : interface embarquée, widgets et navigation ; présente les états exposés par les fournisseurs.
 - **Companion** : consultation mobile des paramètres de bord et des données autorisées.
-- **Cloud** : application intégrée à Blobora Portal, avec accès privé ; ingestion, conservation et consultation contrôlée des données, ainsi que distribution des éléments de mise à jour.
-- **Blobbox** : connexion de périphériques externes et exécution de traitements nécessitant du matériel ou des ressources complémentaires ; expose des résultats documentés.
+- **Cloud** : application intégrée à Blobora Portal, avec accès privé ; ingestion, conservation et consultation contrôlée des données, ainsi que distribution des mises à jour.
+- **Blobbox** : connexion de périphériques externes et exécution de traitements nécessitant du matériel ou des ressources complémentaires.
 
-Chaque composant possède son propre cycle de vie, sa configuration, ses tests et sa documentation. Les détails d'implémentation restent dans son dossier.
+Chaque composant possède son propre cycle de vie, sa configuration, ses tests et sa documentation.
+
+## Architecture embarquée
+
+    UI / thèmes / extensions
+              |
+              v
+       Vehicle API sémantique
+              |
+              v
+        Vehicle Data Hub
+        - validation
+        - fraîcheur / TTL
+        - provenance
+        - arbitrage des sources
+              |
+              v
+       DataProvider abstrait
+         /      |       \
+        /       |        \
+      OBD2    PSA VAN    CAN / CAN FD
+        |       |        |
+      OBD      passerelle  adaptateur
+              externe
+
+Le profil véhicule configure les fournisseurs, les signaux attendus, les mappings et les priorités. Le DataProvider gère le transport et la conversion. La Vehicle API présente des états métier stables.
+
+Règle : UI → Vehicle API → Data Hub → DataProvider → matériel, jamais UI → trame CAN/VAN constructeur.
 
 ## Principes transverses
 
-- Le Core embarqué reste léger, testable sans véhicule et indépendant d'une marque de voiture.
-- Séparer l'API sémantique du véhicule, le profil véhicule et l'adaptateur matériel.
-- Le Launcher consomme des états sémantiques ; il ne décode pas directement des trames CAN spécifiques.
-- Le Companion et le Cloud n'accèdent qu'aux données autorisées par les contrats et politiques de sécurité.
+- Le Core embarqué reste léger, testable sans véhicule et indépendant d'une marque.
+- Séparer Vehicle API, Vehicle Profile, DataProvider et matériel.
+- Le Launcher ne décode jamais directement des trames constructeur.
+- Les données ont une provenance, une unité, une qualité, un horodatage et une durée de validité.
+- Plusieurs sources peuvent fournir le même signal ; l'arbitrage est défini par signal et par profil.
+- Le Companion et le Cloud n'accèdent qu'aux données autorisées.
 - Le Cloud ne commande pas directement les fonctions du véhicule.
-- Les mises à jour sont authentifiées, vérifiées et déployées avec une stratégie de récupération documentée.
-- Les fonctions essentielles doivent rester utilisables hors ligne lorsque c'est pertinent.
+- Les mises à jour sont authentifiées, vérifiées et déployées avec une stratégie de récupération.
+- Les fonctions essentielles restent utilisables hors ligne lorsque pertinent.
 
-## Architecture embarquée existante
+## Stratégie réseau du premier véhicule
 
-    UI / thèmes
-        ↓
-    Extensions / SDK
-        ↓
-    Core minimal
-     ├─ événements
-     ├─ Vehicle API
-     ├─ permissions et capacités
-     └─ gestion des mises à jour
-        ↓
-    Profils véhicule ←→ adaptateurs matériels
-        ↓
-    OBD / CAN / MCU / Blobbox
+La Peugeot 307 SW phase 1 2004 est le premier profil concret :
+- VAN via PSAVanCanBridge comme passerelle candidate pour les états BSI/carrosserie ;
+- OBD-II en complément pour les PID moteur standardisés ;
+- CAN générique pour les véhicules futurs.
 
-Règle : UI → Vehicle API → Adapter → matériel, jamais UI → trame CAN constructeur.
+La documentation amont décrit une génération PSA AEE2001 VAN + CAN et cite la 307 SW 2004. Cela reste une hypothèse de compatibilité à valider sur le véhicule exact. L'année seule ne suffit pas à fixer le faisceau, le BSI ou les calculateurs.
 
-Une rupture d'un contrat partagé doit être versionnée et coordonnée avec les composants consommateurs. Les schémas et décisions d'interopérabilité sont suivis dans contracts/README.md et docs/DECISIONS.md.
+PSAVanCanBridge est intégré initialement comme fournisseur HTTP/JSON externe. Son firmware et son matériel sont audités séparément ; il ne doit pas être supposé passif.
+
+## Sécurité et frontières
+
+Le prototype est en lecture seule côté Blobora. vehicle.write, obd.write et can.write sont désactivés. Aucune extension ne reçoit le bus brut. Les éventuelles émissions de messages par une passerelle tierce sont analysées au niveau de cette passerelle et de son installation.
+
+Une rupture de contrat partagé est versionnée et coordonnée avec les composants consommateurs. Les schémas et décisions d'interopérabilité sont suivis dans contracts/README.md et docs/DECISIONS.md.
 
 ## Cadrage technique à confirmer
 
-La cible prioritaire est un autoradio sous Android, souvent ancien et peu puissant. À terme, un système dédié pourrait tourner sur la Blobbox, sur du matériel de type Raspberry Pi sous Android AOSP ou une distribution GNU/Linux. Le Launcher devra isoler les fonctions métier des API propres à une plateforme pour rendre un portage possible.
+La cible prioritaire est un autoradio Android souvent ancien et peu puissant. À terme, un système dédié pourrait tourner sur Blobbox, sur du matériel de type Raspberry Pi sous Android AOSP ou GNU/Linux. Le Launcher isole les fonctions métier des API propres à une plateforme pour rendre un portage possible.
+
+## Documents associés
+
+- [Réseaux véhicule](VEHICLE_NETWORKS.md)
+- [Vehicle API](VEHICLE_API.md)
+- [Profil Peugeot 307 SW 2004](vehicles/peugeot-307-2004-aee2001.md)
+- [Adaptateur PSAVanCanBridge](adapters/psa-vancanbridge.md)

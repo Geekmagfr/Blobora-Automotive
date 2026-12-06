@@ -1,48 +1,151 @@
 # Vehicle API
 
-Contrat générique entre sources de données et extensions.
+Contrat sémantique générique entre les fournisseurs de données véhicule et les extensions Blobora.
 
-Exemples :
-```text
-vehicle.speed
-vehicle.rpm
-vehicle.fuel.level
-vehicle.engine.temperature
-vehicle.engine.running
-vehicle.doors.driver
-vehicle.doors.passenger
-vehicle.doors.rearLeft
-vehicle.doors.rearRight
-vehicle.tailgate
-vehicle.hood
-vehicle.lights.hazard
-vehicle.lights.leftIndicator
-vehicle.lights.rightIndicator
-vehicle.lights.lowBeam
-vehicle.lights.highBeam
-vehicle.lights.brake
-vehicle.lights.reverse
-```
+## 1. Principes
 
-Événements :
-```text
-DOOR_DRIVER_OPEN
-DOOR_DRIVER_CLOSED
-HAZARD_ON
-HAZARD_OFF
-ENGINE_STARTED
-ENGINE_STOPPED
-LOW_FUEL
-ENGINE_OVERHEAT
-BRAKE_ON
-REVERSE_ON
-```
+- La Vehicle API expose des états métier, jamais des trames VAN/CAN brutes.
+- Les noms sont indépendants du constructeur, du bus et de l'adaptateur.
+- Les valeurs sont typées et accompagnées d'unités lorsque pertinent.
+- L'absence, l'invalidité et la péremption sont distinctes d'une valeur égale à zéro.
+- State et Command sont strictement séparés.
+- L'API est versionnée ; les changements incompatibles nécessitent une nouvelle version du contrat.
 
-Provenance :
-`OBD_STANDARD`, `CAN`, `VEHICLE_SPECIFIC`, `HEAD_UNIT_MCU`, `SIMULATED`, `UNKNOWN`.
+## 2. Signaux initiaux
 
-Ne jamais fabriquer une donnée absente.
+### Moteur et déplacement
+- vehicle.speed
+- vehicle.rpm
+- vehicle.engine.temperature
+- vehicle.engine.running
+- vehicle.odometer
 
-Séparer strictement State et Command.
+### Carburant
+- vehicle.fuel.level
+- vehicle.fuel.range
+- vehicle.fuel.instantConsumption
 
-API versionnée.
+### Ouvrants
+- vehicle.doors.driver
+- vehicle.doors.passenger
+- vehicle.doors.rearLeft
+- vehicle.doors.rearRight
+- vehicle.tailgate
+- vehicle.hood
+
+### Éclairage et état
+- vehicle.lights.hazard
+- vehicle.lights.leftIndicator
+- vehicle.lights.rightIndicator
+- vehicle.lights.lowBeam
+- vehicle.lights.highBeam
+- vehicle.lights.brake
+- vehicle.lights.reverse
+- vehicle.gear.reverse
+
+Le vocabulaire peut s'étendre après validation d'un besoin réel. Un profil véhicule ne doit déclarer disponibles que les signaux effectivement acquis ou calculés avec une méthode documentée.
+
+## 3. Enveloppe d'observation
+
+Chaque observation doit fournir, lorsque applicable :
+- signal ;
+- value ;
+- unit ;
+- valid ;
+- quality ;
+- provider ;
+- origin ;
+- vehicleProfile ;
+- observedAt ;
+- receivedAt ;
+- ttlMs.
+
+Exemple indicatif :
+
+    {
+      "signal": "vehicle.rpm",
+      "value": 812,
+      "unit": "rpm",
+      "valid": true,
+      "quality": "measured",
+      "provider": "OBD2",
+      "origin": "STANDARD",
+      "vehicleProfile": "peugeot-307-sw-2004-aee2001",
+      "observedAt": "2026-12-06T12:00:00Z",
+      "receivedAt": "2026-12-06T12:00:00Z",
+      "ttlMs": 2500
+    }
+
+Cet exemple définit l'intention, pas encore le schéma final machine-readable. Celui-ci sera versionné dans contracts/.
+
+## 4. Provenance et fournisseur
+
+Séparer deux dimensions.
+
+**provider** indique le mécanisme d'acquisition :
+- OBD2
+- PSA_VAN
+- PSA_CAN
+- CAN_GENERIC
+- CAN_FD_GENERIC
+- PSA_DIAGNOSTICS
+- HEAD_UNIT_MCU
+- SIMULATOR
+
+**origin** indique la nature de la donnée :
+- STANDARD
+- OEM_SPECIFIC
+- CALCULATED
+- SIMULATED
+- UNKNOWN
+
+Ne pas conserver l'ancienne liste de provenance comme champ unique mélangeant OBD_STANDARD, CAN, VEHICLE_SPECIFIC, HEAD_UNIT_MCU et SIMULATED. La migration vers les deux dimensions doit être documentée et versionnée.
+
+## 5. Qualité, validité et fraîcheur
+
+Les états de qualité doivent permettre au minimum de distinguer :
+- measured : valeur mesurée ou décodée ;
+- calculated : valeur calculée ;
+- simulated : valeur synthétique ;
+- stale : observation périmée ;
+- invalid : observation invalide ;
+- unavailable : signal non disponible.
+
+Une valeur absente n'est pas égale à 0. Une valeur périmée peut être conservée pour diagnostic, mais les consommateurs doivent pouvoir la distinguer d'une valeur courante.
+
+Les fournisseurs horodatent la réception ; l'heure d'observation est renseignée si la source la fournit. Ne pas inventer un timestamp source.
+
+## 6. Multi-sources
+
+Un même signal peut provenir de plusieurs fournisseurs. Le Data Hub conserve les observations indépendamment, puis applique la politique de priorité du profil et du signal.
+
+La politique tient compte de validité, fraîcheur, qualité et cohérence. Les conflits doivent être traçables. Ne pas moyenner ou remplacer silencieusement deux sources.
+
+## 7. Événements
+
+Événements sémantiques possibles :
+- DOOR_DRIVER_OPEN / DOOR_DRIVER_CLOSED
+- HAZARD_ON / HAZARD_OFF
+- ENGINE_STARTED / ENGINE_STOPPED
+- LOW_FUEL
+- ENGINE_OVERHEAT
+- BRAKE_ON
+- REVERSE_ON
+
+Les événements dérivés doivent préciser leur règle de déclenchement et leur hystérésis si nécessaire.
+
+## 8. Sécurité
+
+Permissions par défaut :
+- vehicle.read : selon politique d'accès ;
+- vehicle.write : OFF ;
+- obd.write : OFF ;
+- can.write : OFF.
+
+Les extensions ne reçoivent pas les bus bruts. Les commandes de diagnostic, de codage et d'actionneur sont hors périmètre initial.
+
+## 9. Sources d'implémentation
+
+- [Réseaux véhicule](VEHICLE_NETWORKS.md)
+- [Profil Peugeot 307 SW 2004](vehicles/peugeot-307-2004-aee2001.md)
+- [Adaptateur PSAVanCanBridge](adapters/psa-vancanbridge.md)
