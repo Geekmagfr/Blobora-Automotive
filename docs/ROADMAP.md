@@ -130,3 +130,5 @@ J7 regroupe l'intégration du premier véhicule et la préparation des profils f
 - documentation de contribution et de publication.
 
 Des roadmaps détaillées par composant peuvent être ajoutées lorsque les équipes ou cycles de livraison deviennent autonomes. Elles référencent les jalons communs.
+
+Le plan d'achat et de raccordement de J7.1 est détaillé dans [J7.1 — Matériel et plan d'installation Peugeot 307](hardware/j7-1-peugeot-307-installation.md). La sortie CAN de la passerelle ne doit pas être raccordée au CAN du véhicule dans le prototype télémétrique.
