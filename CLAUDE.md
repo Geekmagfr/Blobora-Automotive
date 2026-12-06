@@ -19,10 +19,10 @@ La Peugeot 307 SW phase 1 diesel 2004 est le premier véhicule de référence, j
 
 Pour toute tâche non triviale :
 1. comprendre le besoin ;
-2. lire l'architecture existante ;
+2. lire l'architecture et les contrats existants ;
 3. rechercher les solutions open source ;
 4. vérifier licences et dépendances ;
-5. décider `REUSE / ADAPT / DEPEND / INSPIRE / REJECT` ;
+5. décider REUSE / ADAPT / DEPEND / INSPIRE / REJECT ;
 6. proposer une petite étape ;
 7. coder ;
 8. tester ;
@@ -32,170 +32,97 @@ Ne jamais effectuer un gros refactor opportuniste.
 
 ## Audit open source obligatoire
 
-Avant intégration significative, revérifier les dépôts de `docs/OSS_AUDIT.md`.
+Avant intégration significative, revérifier docs/OSS_AUDIT.md. Vérifier séparément licences du code, dépendances, modèles 3D, images, logos, noms et marques.
 
-Vérifier séparément :
-- licence du code ;
-- licences des dépendances ;
-- modèles 3D ;
-- images ;
-- logos ;
-- noms/marques.
-
-Ne jamais copier du code externe sans analyse de licence.
+Ne jamais copier du code externe sans analyse de licence. En l'absence de licence claire, ne pas réutiliser le code, le firmware ou les plans.
 
 ## Légèreté
 
-La cible peut avoir :
-- Android ancien ;
-- CPU ARM ancien ;
-- 1 Go de RAM ou moins ;
-- GPU faible ;
-- WebView ancien ;
-- OpenGL ES limité ;
-- firmware non standard.
+La cible peut avoir Android ancien, CPU ARM ancien, 1 Go de RAM ou moins, GPU faible, WebView ancien, OpenGL ES limité et firmware non standard.
 
 Toute nouvelle dépendance doit être justifiée par sa nécessité, taille, RAM, CPU, démarrage, compatibilité et licence.
 
 ## Première fonctionnalité Alpha : diagnostic Android
 
-Avant de construire une grosse UI, détecter :
-- `Build.VERSION.SDK_INT` ;
-- `Build.VERSION.RELEASE` ;
-- fabricant/modèle ;
-- ABI/CPU ;
-- RAM ;
-- stockage ;
-- résolution/densité ;
-- WebView ;
-- OpenGL ES ;
-- capacités utiles.
-
-Comparer les valeurs déclarées et observées.
-
-Exemple :
-```text
-Version annoncée : Android 13
-Version exposée par les API : Android 9 — API 28
-
-⚠ Incohérence détectée
-Les informations déclarées par le firmware diffèrent
-de l'environnement Android réellement exposé.
-```
-
-Ne pas accuser le constructeur de mentir sur un simple indice. Employer un vocabulaire factuel.
-
-Exporter le diagnostic en JSON.
+Détecter SDK/API, version RELEASE, fabricant/modèle, ABI/CPU, RAM, stockage, résolution/densité, WebView, OpenGL ES et capacités utiles. Comparer valeurs déclarées et observées. Employer un vocabulaire factuel, sans accuser un constructeur sur un simple indice. Exporter le diagnostic en JSON.
 
 ## Capability Manager
 
-Les extensions déclarent leurs prérequis :
-```json
-{
-  "requires": {
-    "androidApi": 26,
-    "webview": true,
-    "opengles": "2.0"
-  }
-}
-```
+Les extensions déclarent leurs prérequis. Résultats : compatible, compatible en mode dégradé ou incompatible. Une capacité manquante ne doit jamais provoquer un crash.
 
-Résultats :
-- compatible ;
-- compatible en mode dégradé ;
-- incompatible.
+## Architecture et réseaux véhicule
 
-Une capacité manquante ne doit jamais provoquer un crash.
-
-## Architecture
-
-Le Core ne connaît pas :
-- Peugeot ;
-- CAN Peugeot ;
-- OBD ;
-- FM/DAB+ ;
-- 3D ;
-- marque d'autoradio.
-
-Il connaît seulement :
-- Extension ;
-- Vehicle ;
-- VehicleState ;
-- VehicleEvent ;
-- DataProvider ;
-- Command ;
-- Widget ;
-- Theme ;
-- Permission ;
-- Capability ;
-- API version.
+Le Core ne connaît ni Peugeot, ni CAN Peugeot, ni OBD, ni VAN, ni FM/DAB+, ni 3D, ni marque d'autoradio. Il connaît des contrats génériques : Extension, Vehicle, VehicleState, VehicleEvent, DataProvider, Command, Widget, Theme, Permission, Capability et version d'API.
 
 Les spécificités vont dans Vehicle Profiles, Hardware Adapters et Extensions.
+
+Lire obligatoirement avant toute tâche véhicule :
+- docs/VEHICLE_NETWORKS.md ;
+- docs/VEHICLE_API.md ;
+- docs/vehicles/peugeot-307-2004-aee2001.md ;
+- docs/adapters/psa-vancanbridge.md.
+
+Stratégie du premier véhicule : VAN-first pour les états BSI/carrosserie via une passerelle PSAVanCanBridge candidate ; OBD-II en complément pour les PID moteur ; architecture ouverte aux fournisseurs CAN/CAN FD pour d'autres véhicules.
+
+Ne pas confondre prise OBD-II, protocole de diagnostic, réseau CAN et réseau VAN. La prise OBD-II ne donne pas automatiquement accès à tous les calculateurs ou signaux du véhicule.
+
+Ne pas coder en dur un code moteur, une référence ECU, un brochage ou une compatibilité non confirmés sur le véhicule réel. La motorisation déclarée est 1.6 HDi 110, mais le code moteur et l'ECU restent à relever par identification fiable.
+
+## Fournisseurs et données
+
+Chaque fournisseur doit convertir ses données vers des signaux Vehicle API sémantiques. Conserver provenance, unité, qualité, validité, horodatage et fraîcheur. Une valeur absente n'est jamais zéro. Gérer les déconnexions et les valeurs périmées.
+
+Plusieurs sources peuvent publier le même signal : conserver leurs observations et appliquer une politique d'arbitrage définie par signal et par profil. Ne jamais masquer silencieusement les conflits.
+
+L'intégration initiale de PSAVanCanBridge se fait via son API HTTP/JSON documentée, comme fournisseur externe. Ne pas embarquer son code ni son firmware sans audit de licence. Mesurer cadence et latence avant de concevoir un transport streaming.
 
 ## Sécurité
 
 Par défaut :
-```text
-vehicle.write = OFF
-obd.write = OFF
-can.write = OFF
-```
+- vehicle.write = OFF
+- obd.write = OFF
+- can.write = OFF
 
-Une extension web ne reçoit jamais directement le CAN, USB brut, filesystem global ou API Android arbitraire.
+Le prototype Blobora reste en lecture seule côté véhicule. Une extension web ne reçoit jamais directement le CAN/VAN brut, USB brut, filesystem global ou API Android arbitraire.
 
-Lecture avant écriture. Le prototype initial reste en lecture seule côté véhicule.
+Important : PSAVanCanBridge est une passerelle de conversion et ne doit pas être présumée passive. Auditer les émissions VAN/CAN de son firmware et son installation. L'API HTTP consommée en lecture seule ne garantit pas que le matériel n'émet aucun message.
 
 ## Simulateur
 
-Le simulateur est un composant officiel. Il doit permettre de tester états, événements, OBD logique, CAN logique, scénarios, replay et profils Android.
-
-Un contributeur doit pouvoir travailler sans posséder la Peugeot.
+Le simulateur est un composant officiel. Il doit permettre de tester états, événements, OBD logique, VAN/CAN logiques, scénarios, replay et profils Android. Un contributeur doit pouvoir travailler sans posséder la Peugeot. Les données synthétiques doivent être clairement identifiées.
 
 ## Validation
 
 Ordre privilégié :
-```text
-Unit → Integration → Simulator → Emulator/BlueStacks/Tablet → Head Unit → Peugeot
-```
+Unit → Integration → Simulator → Emulator/BlueStacks/Tablet → Head Unit → Peugeot.
 
-## PR
+Pour les intégrations véhicule, commencer sur banc avec alimentation et protections adaptées. Ne jamais expérimenter des commandes de bus sur route.
 
-Une PR doit avoir un objectif unique, des tests, une validation et une documentation minimale.
+## Pull requests
+
+Une PR doit avoir un objectif unique, des tests, une validation et une documentation minimale. Distinguer clairement hypothèses, fonctionnalités implémentées et tests réellement réalisés.
 
 ## 3D
 
-La 3D est une extension. Elle consomme des états sémantiques :
-`DOOR_DRIVER_OPEN`, `HAZARD_ON`, `HEADLIGHT_HIGH`, `BRAKE_ON`, `LOW_FUEL`, `ENGINE_OVERHEAT`.
-
-Jamais de trames CAN directement dans la 3D.
+La 3D est une extension. Elle consomme des états sémantiques (DOOR_DRIVER_OPEN, HAZARD_ON, HEADLIGHT_HIGH, BRAKE_ON, LOW_FUEL, ENGINE_OVERHEAT), jamais des trames CAN/VAN directement.
 
 ## Definition of Done
 
-Une fonctionnalité est terminée seulement si elle est :
-- testée ;
-- documentée ;
-- modulaire ;
-- légère ;
-- sécurisée ;
-- compatible ou explicitement dégradée ;
-- sans dépendance non auditée.
+Une fonctionnalité est terminée seulement si elle est testée, documentée, modulaire, légère, sécurisée, compatible ou explicitement dégradée et sans dépendance non auditée.
 
-En cas d'incertitude : ne pas inventer. Documenter `unknown`.
-
+En cas d'incertitude : ne pas inventer. Documenter unknown.
 
 ## Mini-site de présentation
 
-Le mini-site statique fait partie des livrables du projet. Maintenir à jour ses rubriques Launcher, Companion, Cloud et Blobbox, sa vision, sa roadmap, ses liens et son journal des jalons. Présenter l'état réel du dépôt ; ne pas annoncer une fonction comme achevée avant sa validation.
+Le mini-site statique fait partie des livrables. Maintenir à jour ses rubriques Launcher, Companion, Cloud et Blobbox, sa vision, sa roadmap, ses liens et son journal des jalons. Présenter l'état réel du dépôt ; ne pas annoncer une fonction comme achevée avant validation.
 
 ### À chaque jalon franchi
 
 Quand un jalon de docs/ROADMAP.md est terminé et validé :
 1. mettre à jour le site avec les évolutions réellement livrées ;
-2. ajouter au journal le numéro du jalon, le numéro de version, la date de validation au format AAAA-MM-JJ et un résumé des évolutions ;
-3. capturer une image de la page illustrant cette entrée et l'enregistrer sous blobora-automotive-mini-site/assets/captures/jalons/Jx-vX.Y.Z.png ;
-4. afficher la capture dans le journal avec un texte alternatif décrivant le jalon ;
-5. vérifier les dates, versions, liens et captures.
+2. ajouter au journal le numéro du jalon, le numéro de version, la date de validation AAAA-MM-JJ et un résumé ;
+3. capturer une image de la page et l'enregistrer sous blobora-automotive-mini-site/assets/captures/jalons/Jx-vX.Y.Z.png ;
+4. afficher la capture dans le journal avec un texte alternatif ;
+5. vérifier dates, versions, liens et captures.
 
-Ne jamais fabriquer une capture ni une date de validation. Tant qu'un jalon n'est pas franchi, le laisser en attente sans lui attribuer une version livrée. Privilégier une capture de bureau et ajouter une capture mobile lorsque le changement touche cette mise en page. Vérifier la provenance et les droits des nouvelles images, et garder le site léger et utilisable sur téléphone.
-
-Distinguer dans le texte les exigences fournies par le propriétaire, leur interprétation et les fonctions effectivement implémentées.
+Ne jamais fabriquer une capture ni une date de validation. Tant qu'un jalon n'est pas franchi, le laisser en attente sans lui attribuer une version livrée. Distinguer exigences du propriétaire, interprétation et fonctions effectivement implémentées.
