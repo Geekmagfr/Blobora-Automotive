@@ -16,7 +16,7 @@ Le dépôt reste un **monorepo** : les quatre composants partagent leurs contrat
 Le premier profil de référence est une Peugeot 307 SW phase 1 de 2004, motorisation déclarée 1.6 HDi 110.
 
 La stratégie est **VAN-first, OBD-II complémentaire, CAN-ready** :
-- VAN via PSAVanCanBridge comme passerelle candidate pour les informations BSI et carrosserie ;
+- VAN via [PSAVanCanBridge](https://github.com/morcibacsi/PSAVanCanBridge) comme passerelle candidate pour les informations BSI et carrosserie ;
 - OBD-II pour les paramètres moteur et diagnostics standardisés réellement disponibles ;
 - fournisseurs CAN/CAN FD génériques pour les véhicules plus récents.
 
