@@ -171,3 +171,7 @@ Avant de copier ou modifier le firmware, redistribuer un binaire, reprendre un s
 - [Architecture VAN-LP](https://github.com/morcibacsi/PSAVanCanBridge/blob/v3/docs/VAN-LP-CORE-ARCHITECTURE.md)
 
 Ces liens identifient les sources examinées ; ils ne valent ni validation matérielle ni autorisation de réutilisation.
+
+## 12. Matériel et installation sur Peugeot 307
+
+Le plan d'achat, les révisions matérielles compatibles, le faisceau réversible, les points de raccordement ISO-A et la procédure de validation sont décrits dans [J7.1 — Matériel et plan d'installation](../hardware/j7-1-peugeot-307-installation.md). Ce document reste conditionnel tant que le mode VAN source seule / sortie CAN isolée n'a pas été validé.

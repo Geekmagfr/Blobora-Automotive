@@ -38,3 +38,7 @@ La compatibilité du profil, le câblage et les signaux restent à valider sur l
 ## État du dépôt
 
 Le dépôt contient actuellement la documentation et le mini-site de présentation. Les dossiers des quatre composants sont des points d'accueil, pas des implémentations fonctionnelles. Les intégrations VAN, OBD-II et CAN décrites dans les documents sont des objectifs et décisions d'architecture, pas des fonctions déjà livrées.
+
+### Préparation matérielle J7.1
+
+Le plan d'achat et d'installation de la passerelle VAN sur la 307 est documenté dans [J7.1 — Matériel et installation](docs/hardware/j7-1-peugeot-307-installation.md). Le câblage reste soumis à confirmation du connecteur et du mode télémétrie seule avant toute intervention sur le véhicule.
