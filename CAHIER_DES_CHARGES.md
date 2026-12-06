@@ -13,63 +13,37 @@ Philosophie : « WordPress pour l'autoradio » :
 - catalogue ;
 - mises à jour.
 
-Positionnement :
-> Une plateforme open source de rétrofit numérique automobile.
+Positionnement : une plateforme open source de rétrofit numérique automobile.
 
-La Peugeot 307 SW phase 1 diesel 2004 est le premier profil, pas la limite du produit.
+La Peugeot 307 SW phase 1 diesel 2004 est le premier profil de validation, pas la limite du produit.
 
 ## 2. Contraintes fondamentales
 
 Le logiciel cible des autoradios Android chinois :
 - peu puissants ;
-- anciens ;
-- parfois limités en RAM ;
+- parfois anciens et limités en RAM ;
 - GPU modestes ;
 - firmware propriétaire ;
 - version Android parfois annoncée supérieure à celle réellement exposée.
 
-La légèreté est une exigence fonctionnelle.
-
-Fonctions essentielles hors ligne. Les fonctions lourdes sont désactivables.
+La légèreté est une exigence fonctionnelle. Les fonctions essentielles doivent fonctionner hors ligne ; les fonctions lourdes sont désactivables.
 
 ## 3. Diagnostic Android Alpha
 
-Une des toutes premières fonctions doit identifier l'environnement réel :
-- SDK/API ;
-- version RELEASE ;
+Une des toutes premières fonctions identifie l'environnement réel :
+- SDK/API et version RELEASE ;
 - fabricant/modèle ;
 - ABI/CPU ;
-- RAM ;
-- stockage ;
+- RAM et stockage ;
 - résolution/densité ;
-- WebView ;
-- OpenGL ES ;
+- WebView et OpenGL ES ;
 - Bluetooth/USB/réseau si utiles.
 
-Afficher séparément :
-- version annoncée ;
-- version observée ;
-- méthode ;
-- confiance.
-
-Exemple :
-```text
-Version annoncée : Android 13
-Version exposée par les API : Android 9 — API 28
-
-⚠ Incohérence détectée
-```
-
-Le diagnostic doit être exportable en JSON.
+Afficher séparément version annoncée, version observée, méthode et confiance. Le diagnostic doit être exportable en JSON.
 
 ## 4. Capability Manager
 
-Une extension déclare ses prérequis. Le noyau décide :
-- compatible ;
-- compatible dégradé ;
-- incompatible.
-
-Ne jamais supposer qu'une capacité existe parce qu'elle est annoncée par le firmware.
+Une extension déclare ses prérequis. Le noyau décide : compatible, compatible dégradé ou incompatible. Ne jamais supposer qu'une capacité existe parce qu'elle est annoncée par le firmware.
 
 ## 5. Core
 
@@ -82,220 +56,134 @@ Le Core fournit :
 - Capability Manager ;
 - Extension Manager ;
 - Vehicle API ;
+- gestion des fournisseurs de données et de leur fraîcheur ;
 - mise à jour.
 
-Il ne contient pas les fonctionnalités lourdes.
+Il ne contient pas les fonctionnalités lourdes ni les décodages propres à un constructeur.
 
-## 6. API véhicule
+## 6. Vehicle API et données
 
 API sémantique générique :
-```text
-vehicle.speed
-vehicle.rpm
-vehicle.fuel.level
-vehicle.engine.temperature
-vehicle.engine.running
-vehicle.doors.driver
-vehicle.doors.passenger
-vehicle.doors.rearLeft
-vehicle.doors.rearRight
-vehicle.tailgate
-vehicle.hood
-vehicle.lights.hazard
-vehicle.lights.leftIndicator
-vehicle.lights.rightIndicator
-vehicle.lights.lowBeam
-vehicle.lights.highBeam
-vehicle.lights.brake
-vehicle.lights.reverse
-```
+- vehicle.speed
+- vehicle.rpm
+- vehicle.fuel.level
+- vehicle.engine.temperature
+- vehicle.engine.running
+- vehicle.doors.driver / passenger / rearLeft / rearRight
+- vehicle.tailgate
+- vehicle.hood
+- vehicle.lights.hazard / leftIndicator / rightIndicator / lowBeam / highBeam / brake / reverse
 
-Provenance :
-`OBD_STANDARD`, `CAN`, `VEHICLE_SPECIFIC`, `HEAD_UNIT_MCU`, `SIMULATED`, `UNKNOWN`.
+Le vocabulaire pourra évoluer de façon versionnée. Séparer strictement State et Command.
 
-Ne jamais inventer une donnée absente.
+Chaque observation doit pouvoir conserver :
+- valeur typée et unité ;
+- validité et qualité ;
+- fournisseur d'acquisition ;
+- origine (standard, constructeur, calculée, simulée, inconnue) ;
+- horodatage d'observation et de réception ;
+- fraîcheur/TTL.
+
+Ne jamais fabriquer une donnée absente, confondre absence et zéro, ni masquer une valeur périmée. Conserver les observations par source et appliquer un arbitrage par signal et par profil véhicule.
 
 ## 7. Vehicle Profile / Hardware Adapter
 
 Séparer :
-```text
-Vehicle Profile = caractéristiques et signaux du véhicule
-Hardware Adapter = moyen technique d'accès aux données
-```
+- **Vehicle Profile** : caractéristiques du véhicule, réseaux présents, signaux attendus, mapping et priorités de sources ;
+- **Hardware Adapter / DataProvider** : moyen technique d'accès et de transport des données ;
+- **Vehicle API** : contrat sémantique stable consommé par les extensions.
 
-Ainsi une même voiture peut utiliser plusieurs autoradios et un même autoradio plusieurs véhicules.
+Une même voiture peut utiliser plusieurs adaptateurs ; un même adaptateur peut servir plusieurs profils compatibles.
 
-## 8. OBD / CAN
+## 8. Réseaux et stratégie d'intégration
 
-Distinguer :
-1. OBD standard ;
-2. CAN constructeur ;
-3. API/MCU de l'autoradio.
+Ne pas confondre :
+1. OBD-II : interface de diagnostic normalisée, dont la disponibilité des PID dépend du calculateur ;
+2. VAN : réseau PSA utilisé sur certaines générations pour des fonctions de carrosserie/confort ;
+3. CAN et CAN FD : réseaux présents sur différentes générations et architectures ;
+4. API/MCU de l'autoradio : source indépendante éventuelle.
 
-Aucune donnée ne doit être supposée accessible sans mesure.
+Stratégie de développement :
+- **VAN-first** sur la Peugeot 307 SW 2004, avec PSAVanCanBridge comme passerelle candidate pour les états BSI/carrosserie ;
+- **OBD-II complémentaire** pour les paramètres moteur et le diagnostic standard ;
+- **CAN-ready** pour les véhicules plus récents, via des fournisseurs distincts ;
+- simulateur comme source de référence pour le développement sans véhicule.
 
-## 9. 3D
+OBD-II ne donne pas automatiquement accès à toutes les données VAN ou à tous les calculateurs. Aucune donnée ni compatibilité ne doit être supposée sans mesure sur le véhicule.
 
-Extension facultative.
-États :
-- portes ;
-- coffre ;
-- capot ;
-- verrouillage ;
-- feux ;
-- clignotants ;
-- warnings ;
-- frein ;
-- recul ;
-- moteur ;
-- température ;
-- carburant ;
-- alertes.
+L'intégration initiale de PSAVanCanBridge consomme son API HTTP/JSON comme fournisseur externe. Le firmware et le matériel amont ne sont pas intégrés ou redistribués avant audit de licence et de sécurité.
 
-Prévoir :
-- désactivé ;
-- low ;
-- standard ;
-- high.
+## 9. Sécurité
 
-## 10. Interface
+Permissions possibles :
+- vehicle.read / vehicle.write
+- obd.read / obd.write
+- can.read / can.write
+- media.control
+- radio.control
+- location.read
+- network
+- storage
 
-Objectifs :
-- lisible ;
-- grandes zones tactiles ;
-- faible latence ;
-- peu d'animations ;
-- sombre ;
-- personnalisable ;
-- adaptable aux écrans.
+Par défaut :
+- vehicle.write = OFF
+- obd.write = OFF
+- can.write = OFF
 
-La 3D n'est jamais obligatoire pour utiliser le Core.
+Le prototype initial est en lecture seule côté Blobora. Une extension web ne reçoit jamais les trames CAN/VAN brutes. Une passerelle tierce peut néanmoins émettre sur les bus : cette propriété doit être auditée séparément.
 
-## 11. Extensions
+## 10. 3D
 
-Manifest minimal :
-```json
-{
-  "id": "vehicle-3d",
-  "name": "Visualisation 3D",
-  "version": "1.0.0",
-  "api": "1",
-  "license": "GPL-3.0-or-later",
-  "permissions": ["vehicle.read"]
-}
-```
+Extension facultative consommant exclusivement les états sémantiques. États possibles : portes, coffre, capot, verrouillage, feux, clignotants, warnings, frein, recul, moteur, température, carburant et alertes.
 
-Une extension peut être installée, activée, désactivée, mise à jour et supprimée lorsque possible.
+Prévoir des niveaux désactivé, low, standard et high. La 3D n'est jamais obligatoire pour utiliser le Core.
 
-Extensions web possibles en HTML/CSS/JS/TypeScript via bridge natif strictement contrôlé.
+## 11. Interface
 
-## 12. Thèmes
+Objectifs : lisible, grandes zones tactiles, faible latence, peu d'animations, thème sombre, personnalisable et adaptable aux écrans.
 
-Les thèmes modifient l'apparence mais pas la logique métier.
+## 12. Extensions et thèmes
+
+Une extension déclare son identifiant, nom, version, version API, licence, prérequis et permissions. Elle peut être installée, activée, désactivée, mise à jour et supprimée lorsque possible.
+
+Les extensions web HTML/CSS/JS/TypeScript utilisent un bridge natif strictement contrôlé. Les thèmes modifient l'apparence, jamais la logique métier.
 
 ## 13. Trips / carburant / coûts
 
-Enregistrer :
-- trajets ;
-- distance ;
-- durée ;
-- consommation ;
-- plein ;
-- litres ;
-- prix/litre.
-
-Calculer :
-- consommation ;
-- €/100 km ;
-- €/km ;
-- coût du trajet.
-
-Évolutions possibles : entretien, assurance, péages, stationnement, coût total/km.
+Enregistrer trajets, distance, durée, consommation, pleins, litres et prix/litre. Calculer consommation, €/100 km, €/km et coût du trajet. Les valeurs d'odomètre et de carburant doivent conserver leur source et leur qualité.
 
 ## 14. FM / DAB+
 
-Extensions facultatives. La disponibilité dépend du matériel.
+Extensions facultatives. La disponibilité dépend du matériel et de ses interfaces documentées.
 
 ## 15. Simulateur
 
-Serveur web + UI moderne.
-Fonctions :
-- états ;
-- événements ;
-- OBD logique ;
-- CAN logique ;
-- scénarios ;
-- enregistrement ;
-- replay ;
-- logs ;
-- profils Android.
+Serveur web + UI moderne. Fonctions : états, événements, OBD logique, VAN/CAN logiques, scénarios, enregistrement, replay, logs et profils Android.
 
-Il doit permettre de développer sans voiture.
+Les scénarios et fixtures sont identifiés comme synthétiques. Le simulateur permet de développer sans voiture.
 
-## 16. Sécurité
+## 16. OTA
 
-Permissions :
-```text
-vehicle.read
-vehicle.write
-obd.read
-obd.write
-can.read
-can.write
-media.control
-radio.control
-location.read
-network
-storage
-```
+Sources possibles : serveur privé, GitHub Releases, GitLab Releases. Vérifier compatibilité, checksum, signature, version et rollback.
 
-Par défaut :
-```text
-vehicle.write = OFF
-obd.write = OFF
-can.write = OFF
-```
+## 17. Roadmap
 
-Une extension web ne reçoit jamais le CAN brut.
+Les jalons communs sont dans docs/ROADMAP.md. Le premier parcours véhicule est détaillé ainsi :
+- J7.1 : profil Peugeot 307 et intégration VAN/PSAVanCanBridge ;
+- J7.2 : OBD-II complémentaire ;
+- J7.3 : fournisseurs CAN génériques et profils de véhicules plus récents.
 
-## 17. OTA
+Les autres jalons restent ceux de la roadmap commune.
 
-Sources possibles :
-- serveur privé ;
-- GitHub Releases ;
-- GitLab Releases.
+## 18. Critères de réussite
 
-Vérifier :
-- compatibilité ;
-- checksum ;
-- signature ;
-- version ;
-- rollback.
+Le projet doit fonctionner sur Android ancien compatible, diagnostiquer son environnement, rester léger, fonctionner hors ligne pour l'essentiel, être testable sans véhicule, séparer Core/véhicule/matériel, permettre le mode dégradé, protéger l'écriture véhicule et accueillir de nouveaux réseaux sans réécrire le Core.
 
-## 18. Roadmap
+## 19. Documentation technique
 
-J0 Audit
-J1 Diagnostic Android
-J2 Core + Simulateur
-J3 Vehicle API
-J4 Peugeot 307
-J5 3D
-J6 Trips
-J7 Radio/Média
-J8 Extensions/Thèmes
-J9 OTA
-J10 Validation réelle
-
-## 19. Critères de réussite
-
-Le projet doit :
-1. fonctionner sur Android ancien compatible ;
-2. diagnostiquer son environnement réel ;
-3. rester léger ;
-4. fonctionner hors ligne pour l'essentiel ;
-5. être testable sans véhicule ;
-6. séparer véhicule et matériel ;
-7. séparer Core et extensions ;
-8. permettre le mode dégradé ;
-9. protéger l'écriture véhicule ;
-10. permettre l'ajout d'autres véhicules sans réécrire le Core.
+- [Architecture](docs/ARCHITECTURE.md)
+- [Vehicle API](docs/VEHICLE_API.md)
+- [Réseaux véhicule](docs/VEHICLE_NETWORKS.md)
+- [Profil Peugeot 307 SW 2004](docs/vehicles/peugeot-307-2004-aee2001.md)
+- [Adaptateur PSAVanCanBridge](docs/adapters/psa-vancanbridge.md)
+- [Roadmap](docs/ROADMAP.md)
