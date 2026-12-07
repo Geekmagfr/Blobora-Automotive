@@ -57,6 +57,13 @@ def walk(folder):
             if p.is_file() and not p.is_symlink() and p.suffix.lower() in {".md",".markdown"}: result.append(p)
     return result
 
+def parse_target(raw):
+    raw=raw.strip()
+    if raw.startswith("<"):
+        end=raw.find(">")
+        if end>=0: return raw[1:end]
+    return raw.split(None,1)[0]
+
 def check_links(root,paths=None):
     root=root.resolve(); docs=[]
     for item in paths or ["."]:
@@ -77,7 +84,7 @@ def check_links(root,paths=None):
         links=[]
         for n,line in enumerate(lines,1):
             if DEF.match(line): continue
-            links.extend((n,m.group(1).strip().strip("<>")) for m in LINK.finditer(line))
+            links.extend((n,parse_target(m.group(1))) for m in LINK.finditer(line))
             for m in USE.finditer(line):
                 label=m.group(1) or line[:m.start()].rsplit("[",1)[-1]
                 target=refs.get(" ".join(label.casefold().split()))
