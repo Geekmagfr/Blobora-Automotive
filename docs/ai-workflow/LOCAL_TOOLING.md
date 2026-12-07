@@ -32,10 +32,10 @@ Après exécution locale, transmettre un résumé comprenant la commande, le sta
 
 ## Stockage local
 
-- Tous les rapports et caches sont placés sous `.local/`.
-- `.local/` est ignoré par Git et ne doit jamais être ajouté à une PR.
+- Tous les rapports et caches sont placés sous \`.local/\`.
+- \`.local/\` est ignoré par Git et ne doit jamais être ajouté à une PR.
 - Ne pas y stocker de clés, tokens, mots de passe ou dumps contenant des données personnelles.
-- Les outils doivent refuser une sortie qui résout en dehors de `.local/`.
+- Les outils doivent refuser une sortie qui résout en dehors de \`.local/\`.
 - Les données générées sont supprimables et reproductibles.
 
 ## Conventions des outils
@@ -48,17 +48,32 @@ Après exécution locale, transmettre un résumé comprenant la commande, le sta
 - Une erreur d'outil doit être distincte d'une anomalie détectée dans le dépôt.
 - Chaque commande doit documenter son périmètre, ses exclusions et ses limites.
 
+## Commandes communes A1
+
+Depuis la racine du dépôt :
+
+\`\`\`bash
+python3 scripts/ai-tools/cli.py --help
+python3 scripts/ai-tools/cli.py inventory
+python3 scripts/ai-tools/cli.py docs-check
+python3 scripts/ai-tools/cli.py docs-check --format json --output .local/reports/docs-check.json
+python3 -m unittest discover -s scripts/ai-tools/tests -v
+\`\`\`
+
+La commande \`docs-check\` valide les liens locaux et les ancres Markdown sans accès réseau. Le code de sortie \`1\` signale des anomalies documentaires ; \`2\` indique une erreur d'exécution. Les URL externes ne sont pas contrôlées.
+
 ## A0 disponible
 
-```bash
+Le script direct reste pris en charge :
+
+\`\`\`bash
 python3 scripts/ai-tools/inventory.py
 python3 scripts/ai-tools/inventory.py --format json
 python3 scripts/ai-tools/inventory.py --format json --output .local/reports/inventory.json
-python3 -m unittest discover -s scripts/ai-tools/tests -v
-```
+\`\`\`
 
-Le format Markdown est le résumé destiné à une lecture humaine et au contexte IA. Le JSON contient l'inventaire détaillé exploitable par les phases suivantes.
+L'inventaire décrit les fichiers présents dans le checkout courant. Il ne prouve ni la qualité du code, ni la complétude d'une fonctionnalité, ni la validité d'une documentation.
 
 ## Limites
 
-L'inventaire décrit les fichiers présents dans le checkout courant. Il ne prouve ni la qualité du code, ni la complétude d'une fonctionnalité, ni la validité d'une documentation. Les répertoires exclus sont explicitement listés dans le script.
+Les outils inspectent le checkout courant uniquement. Ils ne valident pas la qualité sémantique des documents, les liens distants, les contrats véhicule ou le comportement sur un véhicule réel.
