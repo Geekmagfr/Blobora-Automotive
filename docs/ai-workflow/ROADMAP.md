@@ -14,7 +14,7 @@ Les assistants restent responsables de l'architecture, des décisions, de la con
 - Ne jamais remplacer une analyse d'architecture par un simple contrôle automatique.
 - Ne jamais réduire ou omettre les tests pour économiser des tokens.
 - Les outils locaux ne modifient pas les sources métier ou les contrats sans commande explicite.
-- Toute sortie générée est reproductible et conservée sous \`.local/\`, jamais commitée.
+- Toute sortie générée est reproductible et conservée sous `.local/`, jamais commitée.
 - Les rapports distinguent erreur, avertissement, information et limite de couverture.
 - Les outils utilisent en priorité la bibliothèque standard Python et restent compatibles Python 3.11+.
 - Chaque outil possède des tests automatisés et une documentation de ses limites.
@@ -36,7 +36,7 @@ Les phases A2 à A4 seront adaptées à l'état réel du code lorsqu'elles seron
 ## A0 — critères de sortie
 
 - [x] Règles d'outillage local documentées.
-- [x] Répertoire \`.local/\` ignoré par Git.
+- [x] Répertoire `.local/` ignoré par Git.
 - [x] Inventaire local du dépôt disponible sans dépendance externe.
 - [x] Inventaire déterministe, compact et non destructif.
 - [x] Tests unitaires de l'inventaire.
@@ -45,9 +45,9 @@ Les phases A2 à A4 seront adaptées à l'état réel du code lorsqu'elles seron
 
 ## A1 — CLI et documentation
 
-- [x] Entrée CLI unique et stable (\`cli.py\`) avec sous-commandes.
+- [x] Entrée CLI unique et stable (`cli.py`) avec sous-commandes.
 - [x] Résumé Markdown court par défaut et JSON détaillé sur demande.
-- [x] Rapports écrits uniquement dans \`.local/\`.
+- [x] Rapports écrits uniquement dans `.local/`.
 - [x] Validation des liens Markdown internes, références et ancres.
 - [x] Codes de sortie stables pour intégration ultérieure à la CI.
 - [x] Tests unitaires couvrant liens valides, liens cassés, ancres, code et références.
