@@ -1,0 +1,22 @@
+site_name: Blobora Automotive — Hub local
+site_description: Plateforme libre de rétrofit numérique automobile.
+docs_dir: hub
+site_dir: .local/hub-local
+strict: true
+theme:
+  name: mkdocs
+extra_css:
+  - public/assets/stylesheets/extra.css
+nav:
+  - Vitrine:
+      - Accueil: public/index.md
+      - Vision: public/presentation.md
+      - Plateforme: public/features.md
+      - Composants: public/components.md
+      - Interface et simulations: public/interface.md
+      - Journal: public/changelog.md
+  - Documentation technique:
+      - Vue d'ensemble: internal/index.md
+      - Installation: internal/installation.md
+      - Exploitation: internal/operations.md
+      - Architecture: internal/development.md
