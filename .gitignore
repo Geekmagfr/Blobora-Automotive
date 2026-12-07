@@ -1,0 +1,13 @@
+# Rapports, caches et artefacts générés par les outils locaux
+.local/
+
+# Environnements Python locaux
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Outils et environnements de développement
+.DS_Store
+.idea/
+.vscode/
