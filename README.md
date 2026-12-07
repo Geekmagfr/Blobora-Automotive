@@ -51,3 +51,19 @@ Le dépôt contient actuellement la documentation et le mini-site de présentati
 ### Préparation matérielle J7.1
 
 Le plan d'achat et d'installation de la passerelle VAN sur la 307 est documenté dans [J7.1 — Matériel et installation](docs/hardware/j7-1-peugeot-307-installation.md). Le câblage reste soumis à confirmation du connecteur et du mode télémétrie seule avant toute intervention sur le véhicule.
+
+
+## Project Hub — vitrine et documentation
+
+Le mini-site de référence est désormais organisé avec le Project Hub : vitrine publique et documentation technique locale.
+
+```bash
+python3 -m pip install -r requirements-hub.txt
+python3 scripts/hub.py
+```
+
+- Prévisualisation locale : `python3 scripts/hub.py`
+- Validation : `python3 scripts/hub.py validate`
+- Build public : `python3 scripts/hub.py build-public`
+
+Les pages publiques sont dans `hub/public/`, les pages techniques internes dans `hub/internal/`. L'ancien mini-site `blobora-automotive-mini-site/` est conservé comme référence de transition ; le Project Hub devient la source éditoriale active.

@@ -1,23 +1,8 @@
-# Blobora Automotive — mini site
+# Ancien mini-site — référence historique
 
-Mini-site statique de présentation de la plateforme et de ses quatre briques : Launcher, Companion, Blobora Auto Cloud et Blobbox.
+Ce mini-site statique est conservé temporairement pour comparaison et récupération éventuelle de médias ou de contenus.
 
-## Mise à jour à chaque jalon
+Le Project Hub actif se trouve désormais dans `hub/`. Utiliser les commandes documentées dans le README racine :
+`python3 scripts/hub.py`, `python3 scripts/hub.py validate` et `python3 scripts/hub.py build-public`.
 
-À chaque jalon validé, mettre à jour la page et ajouter au journal son numéro, la version, la date et les évolutions livrées. Capturer ensuite l'image et l'enregistrer sous assets/captures/jalons/Jx-vX.Y.Z.png. Ne pas créer de capture ou d'entrée de livraison pour un jalon non validé. Les consignes complètes figurent dans CLAUDE.md à la racine du dépôt.
-
-## Structure
-
-- index.html
-- assets/style.css
-- assets/app.js
-- assets/blobora-logo.png
-- assets/captures/jalons/ (captures ajoutées au fil des jalons)
-
-## Utilisation
-
-Aucune dépendance serveur n'est nécessaire. Depuis ce dossier, lancer :
-
-    python3 -m http.server 8080
-
-Puis ouvrir http://localhost:8080.
+Ne pas maintenir les contenus en parallèle : `hub/` est la source éditoriale de référence.
