@@ -1,10 +1,16 @@
-# Documentation des composants
+# Documentation et roadmaps des composants
 
-Chaque brique possède un répertoire de documentation dédié. Les README dans les dossiers d'implémentation sont des portes d'entrée ; le cahier des charges fonctionnel détaillé doit être conservé ici.
+Chaque composant possède un cadrage fonctionnel et une roadmap détaillée. Les README dans les dossiers d'implémentation restent les portes d'entrée destinées aux futurs développeurs.
 
-- [Launcher](../../apps/launcher/README.md) — [cadrage](launcher/README.md)
-- [Companion](../../apps/companion/README.md) — [cadrage](companion/README.md)
-- [Cloud](../../services/cloud/README.md) — [cadrage](cloud/README.md)
-- [Blobbox](../../hardware/blobbox/README.md) — [cadrage](blobbox/README.md)
+| Composant | Point d'entrée | Cadrage | Roadmap |
+|---|---|---|---|
+| Launcher | [apps/launcher](../../apps/launcher/README.md) | [Launcher](launcher/README.md) | [ROADMAP](launcher/ROADMAP.md) |
+| Companion | [apps/companion](../../apps/companion/README.md) | [Companion](companion/README.md) | [ROADMAP](companion/ROADMAP.md) |
+| Cloud | [services/cloud](../../services/cloud/README.md) | [Cloud](cloud/README.md) | [ROADMAP](cloud/ROADMAP.md) |
+| Blobbox | [hardware/blobbox](../../hardware/blobbox/README.md) | [Blobbox](blobbox/README.md) | [ROADMAP](blobbox/ROADMAP.md) |
+| Core & Vehicle API | [Architecture](../ARCHITECTURE.md) | [Vehicle API](../VEHICLE_API.md) | [ROADMAP](../core/ROADMAP.md) |
+| Simulateur | [Simulateur](../SIMULATOR.md) | [Contrat de simulation](../SIMULATOR.md) | [ROADMAP](../simulator/ROADMAP.md) |
 
-Les cahiers des charges individuels mentionnés dans le cadrage du projet ne sont pas encore présents dans ce dépôt. À leur réception, les intégrer sous docs/components/<nom>/ en préservant leur contenu, puis relier les exigences aux contrats et aux jalons. Les descriptions actuelles sont un cadrage synthétique, pas une substitution à ces spécifications.
+Les roadmaps portent les tâches et leur état. Le document [ROADMAP.md à la racine](../../ROADMAP.md) agrège les progressions. Les jalons transversaux restent décrits dans [docs/ROADMAP.md](../ROADMAP.md).
+
+Les dossiers d'implémentation restent des points d'accueil documentaires tant que du code n'y a pas été ajouté. Une roadmap planifiée ne constitue pas une fonctionnalité livrée.
