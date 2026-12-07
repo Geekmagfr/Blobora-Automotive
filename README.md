@@ -7,22 +7,33 @@ Le dépôt reste un **monorepo** : les quatre composants partagent leurs contrat
 ## Les quatre composants
 
 - **Launcher** — interface embarquée, écran d'accueil, navigation, widgets et affichage des données disponibles du véhicule.
-- **Companion** — application Android qui consulte et présente les paramètres de bord.
-- **Cloud** — services distants de réception et de stockage des données, ainsi que de distribution des mises à jour.
-- **Blobbox** — matériel embarqué pour relier des périphériques et exécuter des traitements complémentaires.
+- **Companion** — application associée responsive/PWA pour consulter les données autorisées.
+- **Cloud** — application privée intégrée à Blobora Portal, pour configuration, trajets, historique et mises à jour.
+- **Blobbox** — matériel complémentaire pour périphériques et traitements nécessitant des ressources externes.
+
+## Pilotage du projet
+
+- [Roadmap maître et progression des composants](ROADMAP.md)
+- [Sprint courant — seules tâches autorisées](CURRENT_SPRINT.md)
+- [Boîte à idées](IDEES.md)
+- [Règles de travail des assistants IA](AI_WORKFLOW.md)
+- [Instructions Claude Code](CLAUDE.md)
+- [Cahier des charges global](CAHIER_DES_CHARGES.md)
+- [Roadmaps et cadrages détaillés](docs/components/README.md)
+- [Roadmap des jalons transversaux](docs/ROADMAP.md)
 
 ## Stratégie d'intégration véhicule
 
 Le premier profil de référence est une Peugeot 307 SW phase 1 de 2004, motorisation déclarée 1.6 HDi 110.
 
 La stratégie est **VAN-first, OBD-II complémentaire, CAN-ready** :
-- VAN via [PSAVanCanBridge](https://github.com/morcibacsi/PSAVanCanBridge) comme passerelle candidate pour les informations BSI et carrosserie ;
+- VAN via PSAVanCanBridge comme passerelle candidate pour les informations BSI et carrosserie ;
 - OBD-II pour les paramètres moteur et diagnostics standardisés réellement disponibles ;
 - fournisseurs CAN/CAN FD génériques pour les véhicules plus récents.
 
 La compatibilité du profil, le câblage et les signaux restent à valider sur le véhicule exact. Aucune écriture de bus n'est prévue dans le prototype Blobora.
 
-## Démarrer
+## Documentation technique
 
 - [Vision et périmètre de la plateforme](docs/PLATFORM_OVERVIEW.md)
 - [Architecture et interactions](docs/ARCHITECTURE.md)
@@ -31,13 +42,10 @@ La compatibilité du profil, le câblage et les signaux restent à valider sur l
 - [Profil Peugeot 307 SW 2004](docs/vehicles/peugeot-307-2004-aee2001.md)
 - [Adaptateur PSAVanCanBridge](docs/adapters/psa-vancanbridge.md)
 - [Structure du monorepo](docs/REPOSITORY_STRUCTURE.md)
-- [Roadmap commune](docs/ROADMAP.md)
-- [Cahier des charges global](CAHIER_DES_CHARGES.md)
-- [Consignes de développement](CLAUDE.md)
 
 ## État du dépôt
 
-Le dépôt contient actuellement la documentation et le mini-site de présentation. Les dossiers des quatre composants sont des points d'accueil, pas des implémentations fonctionnelles. Les intégrations VAN, OBD-II et CAN décrites dans les documents sont des objectifs et décisions d'architecture, pas des fonctions déjà livrées.
+Le dépôt contient actuellement la documentation et le mini-site de présentation. Les dossiers des composants sont des points d'accueil, pas des implémentations fonctionnelles. Les intégrations VAN, OBD-II et CAN décrites dans les documents sont des objectifs et décisions d'architecture, pas des fonctions déjà livrées.
 
 ### Préparation matérielle J7.1
 

@@ -1,0 +1,23 @@
+# Roadmap — Core & Vehicle API
+
+**Préfixe :** CORE · **Progression initiale :** 0/8
+
+| Jalon composant | Objectif | Tâches | Progression |
+|---|---|---|---:|
+| CORE-J1 | Contrats et fournisseurs | CORE-01 à CORE-02 | 0/2 |
+| CORE-J2 | Data Hub, sécurité et capacités | CORE-03 à CORE-05 | 0/3 |
+| CORE-J3 | Diagnostic et extensions | CORE-06 à CORE-07 | 0/2 |
+| CORE-J4 | Mise à jour et récupération | CORE-08 | 0/1 |
+
+## Tâches
+
+- ☐ **CORE-01 — Contrat machine-readable Vehicle API v1** : schéma, enveloppe d'observation, unités, qualité, validité, provenance, origine, horodatages et TTL. Exemples et tests de validation. Dépend de : cadrage dans `docs/VEHICLE_API.md`.
+- ☐ **CORE-02 — Interfaces DataProvider et cycle de vie** : connexion, déconnexion, découverte des capacités, publication des observations, erreurs et gestion des ressources. Dépend de : CORE-01.
+- ☐ **CORE-03 — Vehicle Data Hub et arbitrage multi-sources** : observations par fournisseur, fraîcheur/TTL, qualité, conflits et priorités par signal/profil. Dépend de : CORE-01, CORE-02.
+- ☐ **CORE-04 — Permissions et frontière de sécurité** : permissions, contrôle d'accès et isolation des extensions ; écritures véhicule désactivées. Dépend de : CORE-01.
+- ☐ **CORE-05 — Capability Manager** : prérequis matériels/logiciels et états compatible, compatible dégradé ou incompatible. Dépend de : CORE-04.
+- ☐ **CORE-06 — Diagnostic de l'environnement Android** : capacités réellement exposées, distinction déclarations/observations, rapport JSON. Dépend de : CORE-05.
+- ☐ **CORE-07 — Extension Manager et cycle de vie** : manifeste, version d'API, permissions, activation/désactivation et isolation. Dépend de : CORE-04, CORE-05.
+- ☐ **CORE-08 — Mise à jour et récupération du Core** : intégrité/signature, compatibilité, rollback et récupération. Dépend de : CORE-07.
+
+Aucune tâche de réalisation n'est déclarée terminée à l'ouverture de la roadmap. Les documents existants sont des spécifications, pas une implémentation.

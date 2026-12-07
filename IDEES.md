@@ -1,0 +1,51 @@
+# IDEES.md — Boîte à idées Blobora Automotive
+
+**Rôle :** conserver les pistes produit et techniques qui ne sont pas encore des tâches validées. Une idée n'est ni une spécification complète ni une promesse de réalisation.
+
+## Règles
+
+- Une idée reçoit un identifiant stable `ID-xx`, jamais renuméroté ni réutilisé.
+- Une idée reste ici tant qu'Eric n'a pas explicitement demandé son étude ou son intégration dans la roadmap.
+- Son passage en développement nécessite une décision explicite, une spécification, des critères d'acceptation et une ou plusieurs tâches dans la roadmap du composant concerné.
+- Ne pas transformer spontanément une idée en tâche de sprint.
+- Une idée écartée reste dans le fichier avec ⊘, la date et la raison.
+
+**Légende :** ☐ à étudier · ◐ étude en cours · ☑ acceptée et intégrée à une roadmap · ⊘ écartée.
+
+---
+
+## Interface et expérience embarquée
+
+- ☐ **ID-01 — Écran complémentaire en partie haute du tableau de bord**  
+  Étudier l'ajout d'un écran dédié installé dans la partie haute du tableau de bord, en complément de l'autoradio principal. Il pourrait afficher en un coup d'œil des informations utiles à la conduite et des états du véhicule : ouvrants (portes et coffre), éclairage et clignotants, warnings, ainsi que certaines données moteur ou de déplacement lorsque leur source est fiable. Pour la Peugeot 307 de référence, étudier une alimentation des états de carrosserie par VAN/BSI via le fournisseur validé, et l'OBD-II en complément pour les données moteur.  
+  **À préciser avant spécification :** emplacement et dimensions, lisibilité et luminosité, type d'écran, alimentation et mise en veille, liaison avec le système principal, contenu exact, comportement en cas de perte de données et contraintes de sécurité. Ne pas présumer que les signaux sont déjà disponibles ou validés.
+
+- ☐ **ID-02 — Personnalisation avancée du tableau de bord Launcher**  
+  Étudier la disposition, la taille et l'activation des widgets, ainsi que la sélection du véhicule et des sources de données. À articuler avec la configuration du Launcher décrite dans le cahier des charges Cloud.
+
+- ☐ **ID-03 — Visualisation 3D du véhicule**  
+  Étudier une représentation 3D interactive du véhicule dont les états visuels sont alimentés uniquement par la Vehicle API sémantique. La 3D reste une extension facultative et ne doit pas être une dépendance du Core.
+
+## Données, trajets et véhicule
+
+- ☐ **ID-04 — Rapports avancés de trajets et coûts**  
+  Approfondir les analyses par trajet, plein, kilométrage, coût carburant/énergie et comparaison de périodes, en conservant la provenance des valeurs mesurées, calculées ou saisies.
+- ☐ **ID-05 — Commandes au volant**  
+  Étudier la détection et la prise en charge des commandes au volant selon les interfaces réellement présentes sur chaque autoradio et véhicule. Ne pas supposer qu'elles passent toutes par le CAN.
+- ☐ **ID-06 — Contrôle FM / DAB+**  
+  Étudier les possibilités de contrôle radio selon le matériel et les API documentées de l'autoradio.
+- ☐ **ID-07 — Caméras et vision périphérique**  
+  Étudier les caméras compatibles, les flux, l'alimentation, la latence et les traitements possibles sur Blobbox. Toute fonction d'aide à la conduite nécessiterait une validation spécifique et ne serait pas présentée comme homologuée.
+
+## Plateforme et extensions
+
+- ☐ **ID-08 — Thèmes et forks de l'interface**  
+  Étudier les mécanismes de thèmes et de variantes de Launcher sans dupliquer le Core.
+- ☐ **ID-09 — Catalogue d'extensions communautaires**  
+  Étudier la distribution, la signature, les permissions et l'audit de licence des extensions.
+- ☐ **ID-10 — Installation multi-véhicules**  
+  Étudier la gestion de plusieurs profils véhicule et le changement de profil sans modifier le noyau.
+
+---
+
+Une idée ne devient pas automatiquement une fonctionnalité. Les propositions restent soumises à faisabilité, sécurité, performances, compatibilité matérielle et audit des licences.
