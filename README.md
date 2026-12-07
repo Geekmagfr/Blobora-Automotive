@@ -30,6 +30,7 @@ La compatibilité du profil, le câblage et les signaux restent à valider sur l
 - [Vehicle API](docs/VEHICLE_API.md)
 - [Profil Peugeot 307 SW 2004](docs/vehicles/peugeot-307-2004-aee2001.md)
 - [Adaptateur PSAVanCanBridge](docs/adapters/psa-vancanbridge.md)
+- [Idée future : remplacement de l'afficheur multifonction par un LCD couleur](docs/ideas/oem-mfd-color-display-replacement.md)
 - [Structure du monorepo](docs/REPOSITORY_STRUCTURE.md)
 - [Roadmap commune](docs/ROADMAP.md)
 - [Cahier des charges global](CAHIER_DES_CHARGES.md)
