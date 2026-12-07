@@ -1,7 +1,7 @@
 # CURRENT_SPRINT.md — Sprint actif
 
 **Ouverture :** 2026-12-07  
-**Objectif :** poser les premiers contrats techniques exécutables et les deux premiers bancs de validation, sans engager prématurément l'intégration sur la Peugeot.
+**Objectif :** poser le premier contrat Vehicle API exécutable, puis démarrer le simulateur et le diagnostic Android sur une base commune, sans engager prématurément l'intégration sur la Peugeot.
 
 ## Règles du sprint
 
@@ -54,13 +54,13 @@
 - [ ] Les tests automatisés couvrent au moins une séquence porte + warnings.
 - [ ] Le simulateur fonctionne sans véhicule ni connexion à une voiture réelle.
 
-## LCH-01 — Diagnostic réel de l'environnement Android · ☐
+## CORE-06 — Service de diagnostic des capacités Android · ☐
 
-**Branche :** `lch-01-diagnostic-android`  
-**Dépend de :** cadrage du diagnostic dans `CAHIER_DES_CHARGES.md` et règles de compatibilité dans `docs/ANDROID_COMPATIBILITY.md`.
+**Branche :** `core-06-diagnostic-capacites-android`  
+**Dépend de :** CORE-01 ☑ pour le format de rapport partagé. Cette tâche est indépendante du Capability Manager : elle collecte et qualifie les informations système.
 
 **Fichiers prévus**
-- `apps/launcher/` : premier module diagnostic et modèle de rapport.
+- `apps/launcher/` ou module Core dédié selon l'architecture retenue après inspection.
 - `docs/ANDROID_COMPATIBILITY.md`
 - Tests unitaires et fixtures de profils Android simulés.
 
@@ -69,9 +69,27 @@
 - [ ] SDK/API, version RELEASE, fabricant/modèle et ABI sont collectés avec la méthode de lecture.
 - [ ] RAM, stockage, résolution/densité, WebView et capacités graphiques sont collectés lorsque l'API le permet.
 - [ ] Une capacité inconnue ou inaccessible est indiquée comme inconnue, jamais devinée.
-- [ ] Un export JSON est disponible.
+- [ ] Un rapport JSON conforme au format défini est produit.
 - [ ] Les tests couvrent un profil cohérent, un profil incohérent et une capacité indisponible.
-- [ ] La fonction est vérifiée sur émulateur/BlueStacks ou appareil ; le résultat réel est consigné dans la PR.
+- [ ] Les résultats sont vérifiés sur émulateur/BlueStacks ou appareil ; le niveau de validation est consigné dans la PR.
+
+## LCH-01 — Écran de diagnostic Android · ☐
+
+**Branche :** `lch-01-ecran-diagnostic-android`  
+**Dépend de :** CORE-06 ☑.
+
+**Fichiers prévus**
+- `apps/launcher/` : écran de consultation du rapport de diagnostic.
+- `docs/ANDROID_COMPATIBILITY.md`
+- Tests d'interface ou tests de présentation adaptés à la pile retenue.
+
+**Fini quand**
+- [ ] L'écran présente les informations du rapport sans confondre valeurs déclarées, observées et inconnues.
+- [ ] Les informations sont regroupées de façon lisible et adaptées à l'écran embarqué.
+- [ ] Les capacités non disponibles sont présentées explicitement sans valeur inventée.
+- [ ] L'utilisateur peut exporter le rapport JSON produit par le service Core.
+- [ ] Les tests disponibles sont exécutés et leurs résultats consignés.
+- [ ] L'écran est vérifié sur émulateur/BlueStacks ou appareil ; le niveau de validation est indiqué.
 
 ---
 

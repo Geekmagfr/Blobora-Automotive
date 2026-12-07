@@ -10,7 +10,7 @@
 
 ## Tâches
 
-- ☐ **LCH-01 — Écran de diagnostic Android** : interface de consultation du rapport produit par le service CORE-06, avec distinction entre valeurs déclarées, observées et inconnues. Export JSON depuis le service Core.
+- ☐ **LCH-01 — Écran de diagnostic Android** : interface de consultation du rapport produit par le service CORE-06, avec distinction entre valeurs déclarées, observées et inconnues. Dépend de : CORE-06.
 - ☐ **LCH-02 — Socle Launcher et démarrage** : application minimale, cycle de vie, démarrage, navigation de base et erreurs. Dépend de : CORE-04, CORE-05.
 - ☐ **LCH-03 — UI commune et système de widgets** : composants partagés avec le Mode Autoradio Cloud et le Companion, sans implémentations divergentes. Dépend de : CLD-02, CORE-04.
 - ☐ **LCH-04 — Tableau de bord et widgets essentiels** : écran d'accueil, zones tactiles et informations réellement disponibles. Dépend de : LCH-03, CORE-01.
