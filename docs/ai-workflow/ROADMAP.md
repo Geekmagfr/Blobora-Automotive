@@ -1,6 +1,6 @@
 # INFRA-AI — Outillage local pour le développement assisté
 
-**Statut :** A0 en cours de revue  
+**Statut :** A1 en cours de réalisation  
 **Périmètre :** outillage transversal, indépendant des jalons produit CORE, LCH, CMP, CLD, BBX et SIM.
 
 ## Objectif
@@ -14,7 +14,7 @@ Les assistants restent responsables de l'architecture, des décisions, de la con
 - Ne jamais remplacer une analyse d'architecture par un simple contrôle automatique.
 - Ne jamais réduire ou omettre les tests pour économiser des tokens.
 - Les outils locaux ne modifient pas les sources métier ou les contrats sans commande explicite.
-- Toute sortie générée est reproductible, datée et conservée sous `.local/`, jamais commitée.
+- Toute sortie générée est reproductible et conservée sous `.local/`, jamais commitée.
 - Les rapports distinguent erreur, avertissement, information et limite de couverture.
 - Les outils utilisent en priorité la bibliothèque standard Python et restent compatibles Python 3.11+.
 - Chaque outil possède des tests automatisés et une documentation de ses limites.
@@ -24,8 +24,8 @@ Les assistants restent responsables de l'architecture, des décisions, de la con
 
 | Phase | Objet | État |
 |---|---|---|
-| A0 | Socle, règles, inventaire local du dépôt et tests | ◐ En revue |
-| A1 | CLI commune, rapports JSON/Markdown et validation documentaire | ☐ Planifiée |
+| A0 | Socle, règles, inventaire local du dépôt et tests | ✓ Fusionnée |
+| A1 | CLI commune, rapports JSON/Markdown et validation documentaire | ◐ En revue |
 | A2 | Contrats Vehicle API, JSON Schema, fixtures et cohérence des profils | ☐ Planifiée |
 | A3 | Simulateur : validation des scénarios, replay, exports et tests déterministes | ☐ Planifiée |
 | A4 | Android/Launcher : contrôles de configuration, build, tests et rapports ciblés | ☐ Planifiée |
@@ -35,21 +35,23 @@ Les phases A2 à A4 seront adaptées à l'état réel du code lorsqu'elles seron
 
 ## A0 — critères de sortie
 
-- [ ] Règles d'outillage local documentées.
-- [ ] Répertoire `.local/` ignoré par Git.
-- [ ] Inventaire local du dépôt disponible sans dépendance externe.
-- [ ] Inventaire déterministe, compact et non destructif.
-- [ ] Tests unitaires de l'inventaire.
-- [ ] Commandes et limites documentées.
-- [ ] Aucun changement dans les tâches produit ni validation artificielle d'un jalon.
+- [x] Règles d'outillage local documentées.
+- [x] Répertoire `.local/` ignoré par Git.
+- [x] Inventaire local du dépôt disponible sans dépendance externe.
+- [x] Inventaire déterministe, compact et non destructif.
+- [x] Tests unitaires de l'inventaire.
+- [x] Commandes et limites documentées.
+- [x] Aucun changement dans les tâches produit ni validation artificielle d'un jalon.
 
 ## A1 — CLI et documentation
 
-- Entrée CLI unique et stable.
-- Résumé court par défaut ; JSON/Markdown détaillés sur demande.
-- Rapports écrits uniquement dans `.local/`.
-- Validation des liens Markdown internes, ancres et références locales.
-- Codes de sortie stables pour intégration ultérieure à la CI.
+- [x] Entrée CLI unique et stable (`cli.py`) avec sous-commandes.
+- [x] Résumé Markdown court par défaut et JSON détaillé sur demande.
+- [x] Rapports écrits uniquement dans `.local/`.
+- [x] Validation des liens Markdown internes, références et ancres.
+- [x] Codes de sortie stables pour intégration ultérieure à la CI.
+- [x] Tests unitaires couvrant liens valides, liens cassés, ancres, code et références.
+- [ ] Exécution des tests sur macOS et revue des rapports par le propriétaire.
 
 ## A2 — contrats et données véhicule
 
