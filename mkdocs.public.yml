@@ -4,7 +4,8 @@ docs_dir: hub/public
 site_dir: .local/hub-public
 strict: true
 theme:
-  name: mkdocs
+  name: material
+  language: fr
 extra_css:
   - assets/stylesheets/extra.css
 nav:
