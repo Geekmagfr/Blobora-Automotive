@@ -1,2 +1,4 @@
 # Générateur statique du Project Hub, isolé des outils CLI T1/T2.
+# Material fournit les classes .md-* utilisées par les feuilles de style du projet.
 mkdocs==1.6.1
+mkdocs-material==9.6.14
