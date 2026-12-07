@@ -71,7 +71,7 @@ Ordre privilégié : Unit → Integration → Simulator → Emulator/BlueStacks/
 
 ## 7. Documentation, mini-site et progression
 
-Dans la même PR que la tâche : mettre à jour le README du composant, `CHANGELOG.md`, les tests, la roadmap du composant, `ROADMAP.md`, `CURRENT_SPRINT.md) et les critères archivés dans `ACCEPTANCE_TESTS.md`.
+Dans la même PR que la tâche : mettre à jour le README du composant, `CHANGELOG.md`, les tests, la roadmap du composant, `ROADMAP.md`, `CURRENT_SPRINT.md` et les critères archivés dans `ACCEPTANCE_TESTS.md`.
 
 Le mini-site `blobora-automotive-mini-site/` est un livrable documentaire : refléter l'état réel du dépôt. À la validation d'un jalon, mettre à jour sa présentation et son journal, avec date/version et captures réellement produites. Ne jamais fabriquer une capture ni annoncer une fonction non livrée.
 

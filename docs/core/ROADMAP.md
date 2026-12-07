@@ -16,8 +16,8 @@
 - ☐ **CORE-03 — Vehicle Data Hub et arbitrage multi-sources** : observations par fournisseur, fraîcheur/TTL, qualité, conflits et priorités par signal/profil. Dépend de : CORE-01, CORE-02.
 - ☐ **CORE-04 — Permissions et frontière de sécurité** : permissions, contrôle d'accès et isolation des extensions ; écritures véhicule désactivées. Dépend de : CORE-01.
 - ☐ **CORE-05 — Capability Manager** : prérequis matériels/logiciels et états compatible, compatible dégradé ou incompatible. Dépend de : CORE-04.
-- ☐ **CORE-06 — Diagnostic de l'environnement Android** : capacités réellement exposées, distinction déclarations/observations, rapport JSON. Dépend de : CORE-05.
+- ☐ **CORE-06 — Service de diagnostic des capacités Android** : collecte non-UI des API/SDK réellement exposés, distinction déclarations/observations et modèle de rapport JSON. Dépend de : CORE-05.
 - ☐ **CORE-07 — Extension Manager et cycle de vie** : manifeste, version d'API, permissions, activation/désactivation et isolation. Dépend de : CORE-04, CORE-05.
 - ☐ **CORE-08 — Mise à jour et récupération du Core** : intégrité/signature, compatibilité, rollback et récupération. Dépend de : CORE-07.
 
-Aucune tâche de réalisation n'est déclarée terminée à l'ouverture de la roadmap. Les documents existants sont des spécifications, pas une implémentation.
+Le diagnostic matériel/Android est partagé : CORE-06 fournit le service et le modèle de données ; LCH-01 construit l'écran de diagnostic. Aucune tâche de réalisation n'est déclarée terminée à l'ouverture de la roadmap. Les documents existants sont des spécifications, pas une implémentation.

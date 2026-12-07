@@ -25,7 +25,7 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 
 ## Jalons transversaux
 
-La roadmap historique et ses critères de sortie sont conservés dans [docs/ROADMAP.md](docs/ROADMAP.md). Les jalons transversaux restent la référence pour les dépendances entre composants :
+La roadmap des jalons transversaux et de leurs critères de sortie est conservée dans [docs/ROADMAP.md](docs/ROADMAP.md). Les jalons transversaux restent la référence pour les dépendances entre composants :
 
 | Jalon | Sujet | État initial | Dépendances principales |
 |---|---|---|---|
@@ -52,8 +52,8 @@ Le sprint actif est défini dans [CURRENT_SPRINT.md](CURRENT_SPRINT.md). Les tâ
 - [Instructions de travail IA](AI_WORKFLOW.md)
 - [Instructions Claude Code](CLAUDE.md)
 - [Critères d'acceptation validés](ACCEPTANCE_TESTS.md)
-- [Roadmap transversale détaillée historique](docs/ROADMAP.md)
+- [Roadmap des jalons transversaux](docs/ROADMAP.md)
 
 ## Historique et règle de mise à jour
 
-Les identifiants de tâches sont séquentiels, propres à leur composant, jamais renumérotés ni réutilisés. Toute modification d'état met à jour dans la même PR la roadmap du composant, cette roadmap maître, le sprint si nécessaire et les critères d'acceptation. Les progressions sont recalculées depuis les tâches, jamais estimées à la main.
+Les identifiants de tâches sont séquentiels, propres à leur composant, jamais renumérotés ni réutilisés. Toute modification d'état met à jour dans la même PR la roadmap du composant, cette roadmap maître, le sprint si nécessaire et les critères d'acceptation. Les progressions sont recalculées depuis les états des tâches, jamais estimées à la main.
