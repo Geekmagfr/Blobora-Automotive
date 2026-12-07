@@ -32,10 +32,10 @@ Après exécution locale, transmettre un résumé comprenant la commande, le sta
 
 ## Stockage local
 
-- Tous les rapports et caches sont placés sous \`.local/\`.
-- \`.local/\` est ignoré par Git et ne doit jamais être ajouté à une PR.
+- Tous les rapports et caches sont placés sous `.local/`.
+- `.local/` est ignoré par Git et ne doit jamais être ajouté à une PR.
 - Ne pas y stocker de clés, tokens, mots de passe ou dumps contenant des données personnelles.
-- Les outils doivent refuser une sortie qui résout en dehors de \`.local/\`.
+- Les outils doivent refuser une sortie qui résout en dehors de `.local/`.
 - Les données générées sont supprimables et reproductibles.
 
 ## Conventions des outils
@@ -52,25 +52,25 @@ Après exécution locale, transmettre un résumé comprenant la commande, le sta
 
 Depuis la racine du dépôt :
 
-\`\`\`bash
+```bash
 python3 scripts/ai-tools/cli.py --help
 python3 scripts/ai-tools/cli.py inventory
 python3 scripts/ai-tools/cli.py docs-check
 python3 scripts/ai-tools/cli.py docs-check --format json --output .local/reports/docs-check.json
 python3 -m unittest discover -s scripts/ai-tools/tests -v
-\`\`\`
+```
 
-La commande \`docs-check\` valide les liens locaux et les ancres Markdown sans accès réseau. Le code de sortie \`1\` signale des anomalies documentaires ; \`2\` indique une erreur d'exécution. Les URL externes ne sont pas contrôlées.
+La commande `docs-check` valide les liens locaux et les ancres Markdown sans accès réseau. Le code de sortie `1` signale des anomalies documentaires ; `2` indique une erreur d'exécution. Les URL externes ne sont pas contrôlées.
 
 ## A0 disponible
 
 Le script direct reste pris en charge :
 
-\`\`\`bash
+```bash
 python3 scripts/ai-tools/inventory.py
 python3 scripts/ai-tools/inventory.py --format json
 python3 scripts/ai-tools/inventory.py --format json --output .local/reports/inventory.json
-\`\`\`
+```
 
 L'inventaire décrit les fichiers présents dans le checkout courant. Il ne prouve ni la qualité du code, ni la complétude d'une fonctionnalité, ni la validité d'une documentation.
 
