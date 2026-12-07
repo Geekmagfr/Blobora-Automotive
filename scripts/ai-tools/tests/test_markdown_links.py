@@ -22,7 +22,7 @@ class MarkdownLinksTests(unittest.TestCase):
   r=check_links(self.root); self.assertEqual(r["summary"]["local_links_checked"],1); self.assertEqual(r["summary"]["issue_count"],0)
  def test_duplicate_anchors(self):
   (self.root/"docs"/"guide.md").write_text("# Répétition\n\n# Répétition\n",encoding="utf-8")
-  (self.root/"README.md").write_text("[second](docs/guide.md#repetition-2)\n",encoding="utf-8")
+  (self.root/"README.md").write_text("[second](docs/guide.md#répétition-2)\n",encoding="utf-8")
   self.assertEqual(check_links(self.root)["summary"]["issue_count"],0)
  def test_path_escape_rejected(self):
   with self.assertRaises(ValueError): check_links(self.root,["../outside"])
