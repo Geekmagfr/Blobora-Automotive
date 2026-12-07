@@ -7,7 +7,7 @@ class MarkdownLinksTests(unittest.TestCase):
  def setUp(self):
   self.temp=tempfile.TemporaryDirectory(); self.root=Path(self.temp.name); (self.root/"docs").mkdir()
   (self.root/"docs"/"guide.md").write_text("# Guide utile\n\n## Deuxième section\n\n[retour](../README.md#accueil)\n",encoding="utf-8")
-  (self.root/"README.md").write_text("# Accueil\n\n[guide](docs/guide.md#guide-utile "guide")\n[section](docs/guide.md#deuxième-section)\n",encoding="utf-8")
+  (self.root/"README.md").write_text('# Accueil\n\n[guide](docs/guide.md#guide-utile "guide")\n[section](docs/guide.md#deuxième-section)\n',encoding="utf-8")
  def tearDown(self): self.temp.cleanup()
  def test_valid_links(self):
   r=check_links(self.root); self.assertEqual(r["summary"]["issue_count"],0); self.assertEqual(r["summary"]["local_links_checked"],3)
