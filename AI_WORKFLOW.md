@@ -54,6 +54,10 @@ La progression est calculée comme suit : nombre de tâches ☑ / nombre de tâc
 - La 3D est une extension facultative.
 - Toute dépendance externe significative doit être justifiée et auditée (code, licence, sécurité, maintenance, ressources).
 
+## CI et qualification des changements
+
+Suivre [la stratégie de validation continue](docs/CI-STRATEGY.md). Avant chaque PR, qualifier le changement : documentation, exemples/contrats/configuration, code, ou PR mixte. Une modification rédactionnelle seule ne déclenche pas automatiquement les tests Android, simulateur, build ou matrices de plateformes ; les manifestes, schémas et exemples exécutables restent contrôlés de manière ciblée. Les builds et tests automatisés ne remplacent jamais les validations sur émulateur, autoradio, passerelle ou véhicule réel. Une simulation n'est pas une preuve matérielle. Rapporter séparément les contrôles passés, échoués, ignorés, non applicables et manuels. Les décisions d'architecture, de sécurité et les exigences nécessitent une revue humaine.
+
 ## Definition of Done
 
 Une tâche est terminée lorsque son périmètre est respecté, ses critères d'acceptation satisfaits, ses tests réellement exécutés, ses limites documentées, ses contrats et sa sécurité respectés, sa documentation cohérente et sa PR validée puis fusionnée. La validation sur un autoradio ou sur la Peugeot est distincte des tests automatisés et ne peut pas être simulée par une affirmation.
