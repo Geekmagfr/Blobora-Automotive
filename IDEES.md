@@ -49,3 +49,25 @@
 ---
 
 Une idée ne devient pas automatiquement une fonctionnalité. Les propositions restent soumises à faisabilité, sécurité, performances, compatibilité matérielle et audit des licences.
+
+## Mémoire des idées, ressources et enseignements
+
+Le présent registre conserve également les pistes de veille et les enseignements, pas uniquement les fonctionnalités à développer. Les règles communes sont définies dans [Blobora Project Template — gouvernance des idées et connaissances](https://github.com/Geekmagfr/Blobora-Project-Template/blob/main/docs/IDEAS-AND-KNOWLEDGE.md).
+
+- Préserver les identifiants, les textes et les états existants ; ne jamais renuméroter ni réutiliser un identifiant.
+- Pour toute nouvelle entrée, séparer la proposition initiale, les compléments, les faits vérifiés et la décision du mainteneur.
+- Préciser l'origine lorsqu'elle est connue (mainteneur, contributeur, agent IA, co-construction, projet tiers ou expérimentation). Ne pas inventer la provenance des idées historiques.
+- Une idée acceptée reste liée à la spécification, aux critères d'acceptation et à la roadmap correspondants.
+- Conserver les ressources open source utiles même lorsqu'elles ne sont pas retenues. Noter la source officielle, la date d'étude, la licence et l'état de maintenance uniquement lorsqu'ils ont été vérifiés, ainsi que l'intérêt envisagé ou la raison du rejet.
+- Les analyses détaillées, tests de compatibilité et audits de licence restent dans des fiches dédiées, reliées depuis le registre.
+- Conserver les enseignements qui évitent de refaire une étude, avec un lien vers les preuves, tests ou décisions.
+- Ne pas archiver de secrets, données personnelles ou détails de sécurité exploitables.
+
+### Veille et ressources open source
+
+Aucune ressource tierce supplémentaire n'est enregistrée par cette mise à jour. Ajouter une entrée seulement après identification d'une source fiable ; ne pas présenter une piste comme auditée ou approuvée.
+
+### Décisions et enseignements
+
+Les décisions techniques restent dans les documents normatifs et les ADR lorsqu'ils existent. Ajouter ici un résumé et un lien seulement si l'enseignement est réutilisable ; éviter les copies divergentes.
+
