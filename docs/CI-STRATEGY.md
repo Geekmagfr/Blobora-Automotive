@@ -74,3 +74,9 @@ Pour chaque PR, l'agent doit :
 Les commandes, runtimes, plateformes et contrôles applicatifs sont définis par les workflows et documents techniques de ce dépôt. Les exclusions doivent être motivées par la nature du projet, et non par la seule commodité.
 
 Pour une PR documentaire normative, la CI vérifie la forme, les liens et les artefacts associés ; la revue humaine reste responsable du fond et de l'approbation.
+
+## 8. Pilote CI-04.3 — action Hub commune
+
+Le workflow `Project Hub` conserve ses déclencheurs, son job `validate-and-build` et les trois contrôles existants (frontières/liens, build complet strict et build public). L'action composite est issue de `Geekmagfr/Blobora-Project-Template/.github/actions/project-hub`, épinglée au commit immuable `fb5a30ce92b2dac0f113e27fe126a8e4ed0f53f6` (PR Template 32). Les dépendances et scripts restent ceux du dépôt consommateur ; aucune publication ni validation véhicule n'est effectuée.
+
+Toute mise à jour du SHA nécessite une PR et la vérification effective des trois contrôles. En cas de régression, revenir à la version précédente du workflow par une PR de revert. La compatibilité Forgejo et les gains de durée restent à mesurer.

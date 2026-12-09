@@ -5,18 +5,13 @@ on:
   push:
     branches: [main]
     paths: ["hub/**", "mkdocs*.yml", "scripts/hub.py", "requirements-hub.txt", ".github/workflows/project-hub.yml"]
+permissions:
+  contents: read
 jobs:
   validate-and-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          python-version: "3.11"
-      - run: python -m pip install -r requirements-hub.txt
-      - name: Validate audience boundaries and Markdown links
-        run: python scripts/hub.py validate
-      - name: Build complete local Hub (public + internal)
-        run: python -m mkdocs build --strict --clean --config-file mkdocs.yml
-      - name: Build public-only site
-        run: python scripts/hub.py build-public
+          persist-credentials: false
+      - uses: Geekmagfr/Blobora-Project-Template/.github/actions/project-hub@fb5a30ce92b2dac0f113e27fe126a8e4ed0f53f6
