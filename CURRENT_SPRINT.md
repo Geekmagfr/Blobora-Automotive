@@ -15,22 +15,20 @@
 
 ---
 
-## SIM-10 — Scénarios de conduite et indicateur de rapport · ◐
+## CORE-09 — Diagnostic terrain enrichi et configuration privée · ◐
 
-**Branche :** `sim-10-conseil-rapport`  
-**Dépend de :** SIM-02 ☑, SIM-09 ☑. Activé à la demande d'Eric le 10/12/2026.
+**Branche :** `core-09-diagnostic-partage`  
+**Dépend de :** CORE-06 ☑. Activé à la demande d'Eric le 10/12/2026 ; prototype autonome, pas le Launcher final.
 
 **Fichiers prévus**
-- Moteur de conseil et scénarios de conduite, serveur et interface.
-- Tests unitaires, HTTP et navigateur, documentation.
+- APK de diagnostic, configuration privée, partage par URI, qualification Android.
+- Documentation ID-15, ID-16, roadmaps et exemple fictif.
 
 **Fini quand**
-- [x] Conseil adjacent consultatif paramétrable, temporisation, hystérésis, absence de conseil en cas d'incertitude et transitions.
-- [x] Scénario de conduite reproductible avec montée et descente, import/export intégral, arrêt/reset et validation atomique.
-- [x] Compatibilité des scénarios existants ; aucune écriture véhicule ni validation terrain revendiquée.
-- [ ] Tests unitaires, HTTP et navigateur exécutés et consignés.
-
-Contrôles locaux : 35 tests Python réussis (5 nouveaux), syntaxe JavaScript OK ; CI Chrome à confirmer. Inspection visuelle non effectuée.
+- [x] Import local volontaire d'un fichier JSON v1 borné et validé, seul le destinataire est utilisé ; adresse visible et effaçable.
+- [x] Export JSON, capture PNG de l'écran applicatif visible, partage et préremplissage d'un e-mail avec pièce jointe et confirmation ; aucune émission automatique ni permission réseau.
+- [x] Données personnelles séparées du rapport et packs communautaires, diagnostic permanent Launcher et adaptation progressive documentés.
+- [ ] Compilation, tests natifs et démarrage sur émulateur ; APK signé de qualification remis. Test interactif sur autoradio restant.
 
 ## LCH-01 — Écran de diagnostic Android · ☐
 

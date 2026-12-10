@@ -1,6 +1,7 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.blobora.automotive.diagnostic.probe">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.blobora.automotive.diagnostic.probe" android:versionCode="2" android:versionName="0.2-test">
     <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="28"/>
-    <application android:label="Blobora Diagnostic" android:allowBackup="false" android:theme="@android:style/Theme.Holo.Light.NoActionBar">
+    <application android:label="Blobora Diagnostic" android:allowBackup="false" android:theme="@android:style/Theme.Holo.NoActionBar">
+        <provider android:name="org.blobora.automotive.diagnostic.ReportProvider" android:authorities="org.blobora.automotive.diagnostic.probe.reports" android:exported="false" android:grantUriPermissions="true"/>
         <activity android:name="org.blobora.automotive.diagnostic.DiagnosticActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
