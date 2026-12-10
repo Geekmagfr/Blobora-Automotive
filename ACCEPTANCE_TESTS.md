@@ -34,3 +34,27 @@ Ce fichier archive les critères d'acceptation réellement satisfaits par tâche
 
 
 Fusion : [PR #15](https://github.com/Geekmagfr/Blobora-Automotive/pull/15), 2026-12-10, commit 2f94fa349065fedadee45187d8d2a8e9d29f4078. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48552314074) : 7 tests réussis, aucune validation véhicule applicable.
+
+
+## SIM-01 — Socle du simulateur web · ☑
+
+**Branche :** `sim-01-simulateur-web-socle`  
+**Dépend de :** CORE-01 ☑ (contrat validé avant implémentation du consommateur).
+
+**Fichiers prévus**
+- `simulator/` : structure du service, interface web et documentation d'exécution.
+- `docs/SIMULATOR.md`
+- Fixtures, tests d'intégration et adaptation CI.
+
+**Fini quand**
+- [x] Le simulateur démarre localement selon une procédure documentée.
+- [x] L'interface permet de visualiser et modifier les états synthétiques prévus ; vitesse et régime sont affichés simultanément sous forme de compteurs à aiguille et de valeurs numériques, avec un état visuel distinct pour donnée indisponible.
+- [x] Les événements sont transmis selon le contrat Vehicle API versionné.
+- [x] Les données simulées sont toujours identifiées comme telles.
+- [x] Export/import JSON d'un scénario minimal fonctionne.
+- [x] Les tests automatisés couvrent au moins une séquence porte + warnings.
+- [x] Le simulateur fonctionne sans véhicule ni connexion à une voiture réelle.
+
+Contrôles SIM-01 : PR #17 et #18 fusionnées. CI Chrome headless : démarrage, valeurs numériques, déplacement de l'aiguille de vitesse, commandes, perte de signal et reset ; 13 tests Python réussis. Inspection visuelle ergonomique sur écran embarqué non effectuée (distincte du critère fonctionnel).
+
+Fusion : PR #17, commit 17cf36022cbc8ef8852740450e452d9d77fc0035 ; PR #18, commit 4892f5a1dcb7acdf7152947e463fff380b63d71f, 10/12/2026. [CI navigateur](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48564823429).

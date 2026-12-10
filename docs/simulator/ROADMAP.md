@@ -1,17 +1,17 @@
 # Roadmap — Simulateur
 
-**Préfixe :** SIM · **Progression initiale :** 0/10
+**Préfixe :** SIM · **Progression initiale :** 1/10
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
-| SIM-J1 | Socle et scénarios | SIM-01 à SIM-02 | 0/2 |
+| SIM-J1 | Socle et scénarios | SIM-01 à SIM-02 | 1/2 |
 | SIM-J2 | Données et profils simulés | SIM-03 à SIM-05 | 0/3 |
 | SIM-J3 | Replay et intégrations | SIM-06 à SIM-08 | 0/3 |
 | SIM-J4 | Simulation dynamique et conseils | SIM-09 à SIM-10 | 0/2 |
 
 ## Tâches
 
-- ◐ **SIM-01 — Socle du simulateur web** : application locale, interface et démarrage reproductible ; états synthétiques éditables ; compteurs de vitesse et régime à aiguille avec valeur numérique simultanée, états indisponibles distincts de zéro.
+- ☑ **SIM-01 — Socle du simulateur web** : application locale, interface et démarrage reproductible ; états synthétiques éditables ; compteurs de vitesse et régime à aiguille avec valeur numérique simultanée, états indisponibles distincts de zéro. PR #17 et #18 fusionnées, CI navigateur réussie.
 - ☐ **SIM-02 — Événements et scénarios** : format de scénario, séquences temporisées, import/export JSON et validation. Dépend de : CORE-01.
 - ☐ **SIM-03 — Compatibilité Vehicle API** : observations et événements conformes au contrat versionné, origine SIMULATED. Dépend de : CORE-01, CORE-02.
 - ☐ **SIM-04 — Profils véhicule et réseaux logiques** : profils génériques et Peugeot, sources logiques VAN/OBD/CAN sans prétendre reproduire des trames physiques non validées.
