@@ -92,6 +92,17 @@ try {
   await until(()=>evaluate('document.getElementById("profile-info").textContent.includes("Peugeot 307")'),"profile selection");
   assert.equal(await evaluate('document.querySelector("#controls .control small").textContent'),"Source logique : OBD");
   await ready("0","850");
+  await until(()=>evaluate('document.querySelector("#mechanical-profile").options.length === 2'),"mechanical catalog");
+  await evaluate('document.getElementById("drive-mode").click()');
+  await until(()=>evaluate('document.getElementById("mode").textContent.includes("DYNAMIQUE")'),"dynamic mode");
+  await evaluate(`(()=>{document.getElementById("gear").value="1";document.getElementById("engagement").value="50";document.getElementById("throttle").value="100";document.getElementById("drive-step").click();})()`);
+  await until(()=>evaluate('Number(document.getElementById("speed-value").textContent)>0'),"dynamic launch");
+  assert.equal(await evaluate('document.getElementById("export").disabled'),true);
+  await evaluate('document.getElementById("drive-run").click()');
+  await until(()=>evaluate('Number(document.getElementById("speed-value").textContent)>5'),"continuous dynamics");
+  await evaluate('document.getElementById("drive-run").click()');
+  await evaluate('document.getElementById("reset").click()');
+  await ready("0","850");
   assert.deepEqual(errors,[]);
   console.log("PASS: browser startup, analog/digital gauges, input changes, unavailable, reset, timed preset, stop, manual mode.");
 } finally {

@@ -182,6 +182,31 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(self.call("/api/v1/scenario"), scenario)
         self.call("/api/v1/stop", {})
 
+    def test_dynamic_mode_contract_and_reset(self):
+        profiles = self.call("/api/v1/mechanical-profiles")
+        self.assertEqual(len(profiles), 2)
+        state = self.call("/api/v1/drive-mode", {"id": profiles[1]["id"]})
+        self.assertEqual(state["playback"]["status"], "dynamic")
+        self.assertEqual(state["profile"]["id"], "generic-demo")
+        self.verify(state)
+        cmd = {"gear": 1, "engagement": 50, "throttle": 100, "brake": 0, "ms": 1000}
+        state = self.call("/api/v1/drive", cmd)
+        self.verify(state)
+        self.assertGreater(state["observations"][0]["value"], 0)
+        self.assertEqual(state["powertrain"]["status"], "slipping")
+        with self.assertRaises(HTTPError):
+            self.call("/api/v1/change", {"signal": "vehicle.rpm", "value": 20})
+        with self.assertRaises(HTTPError) as err:
+            self.call("/api/v1/scenario")
+        self.assertEqual(err.exception.code, 409)
+        before = self.call("/api/v1/state")["powertrain"]
+        with self.assertRaises(HTTPError):
+            self.call("/api/v1/drive", {**cmd, "gear": 9})
+        self.assertEqual(self.call("/api/v1/state")["powertrain"], before)
+        state = self.call("/api/v1/reset", {})
+        self.assertIsNone(state["powertrain"])
+        self.assertEqual(state["playback"]["status"], "manual")
+
     def test_preset_is_synthetic_and_valid(self):
         scenario = self.call("/examples/sapin-noel.json")
         self.assertEqual(scenario["origin"], "SIMULATED")

@@ -59,3 +59,8 @@ Le format v2 (voir [documentation](../simulator/README.md)) utilise des offsets 
 ## SIM-04 — Profils et réseaux logiques
 
 Catalogue de profils synthétiques sélectionnable dans le banc ; générique, Peugeot (hypothèse de travail VAN-first/OBD complémentaire) et générique CAN. Les sources logiques sont affichées à côté des signaux sans changer la provenance SIMULATOR. Voir [documentation HTTP et limites](../simulator/README.md). Aucun décodage de trame ni moteur mécanique ; le profil Peugeot ne constitue pas une qualification terrain.
+
+
+## SIM-09 — Modèle mécanique dynamique
+
+Deux profils mécaniques indépendants du catalogue électronique, pas déterministes de 100 ms, transmission manuelle N/1–5, embrayage, accélérateur, frein, calage et régime hors plage explicite. Voir [utilisation et limites](../simulator/README.md). SIM-10 apportera les scénarios et le moteur de conseil ; aucune validation matérielle ni nouvelle API de rapport réel.

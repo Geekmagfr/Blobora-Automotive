@@ -8,6 +8,7 @@ from threading import Event, RLock, Thread
 from time import monotonic
 
 from simulator.profiles import catalog
+from simulator.powertrain import Powertrain, PROFILES as MECHANICAL, catalog as mechanical_catalog
 
 STATIC = Path(__file__).with_name("static")
 SIGNALS = {
@@ -105,6 +106,7 @@ class Bench:
             self.events = []
             self.scenario = None
             self.playback = "manual"
+            self.powertrain = None
 
     def select_profile(self, data):
         if (not isinstance(data, dict) or set(data) != {"id"}
@@ -113,6 +115,37 @@ class Bench:
         with self.lock:
             self.profile = data["id"]
             self.reset()
+
+    def select_drive(self, data):
+        if (not isinstance(data, dict) or set(data) != {"id"}
+                or not isinstance(data["id"], str) or data["id"] not in MECHANICAL):
+            raise ValueError("Profil mécanique inconnu")
+        with self.lock:
+            self.reset()
+            self.powertrain = Powertrain(MECHANICAL[data["id"]])
+            self.playback = "dynamic"
+            self._sync_drive()
+
+    def _sync_drive(self):
+        model = self.powertrain
+        self.values["vehicle.speed"] = round(model.speed, 1)
+        self.values["vehicle.rpm"] = None if model.rpm is None else round(model.rpm)
+        self.values["vehicle.engine.running"] = model.running
+        self.values["vehicle.lights.brake"] = model.brake > 0
+
+    def drive(self, data):
+        with self.lock:
+            if self.powertrain is None:
+                raise ValueError("Mode dynamique requis")
+            self.powertrain.step(data)
+            self._sync_drive()
+
+    def restart_drive(self, data):
+        with self.lock:
+            if data != {} or self.powertrain is None:
+                raise ValueError("Mode dynamique requis")
+            self.powertrain.restart()
+            self._sync_drive()
 
     def _apply(self, signal, value):
         self.values[signal] = value
@@ -133,6 +166,7 @@ class Bench:
     def snapshot(self):
         with self.lock:
             return {"profile": PROFILES[self.profile],
+                    "powertrain": self.powertrain.snapshot() if self.powertrain else None,
                     "observations": [observation(s, v, self.profile) for s, v in self.values.items()],
                     "events": list(self.events),
                     "playback": {"status": self.playback,
@@ -142,6 +176,8 @@ class Bench:
 
     def export(self):
         with self.lock:
+            if self.powertrain is not None:
+                raise ValueError("Le replay dynamique relève de SIM-10")
             if self.scenario is not None:
                 return {**self.scenario, "steps": [dict(s) for s in self.scenario["steps"]]}
             return {"scenarioVersion": 1, "origin": "SIMULATED", "steps": list(self.steps)}
@@ -217,8 +253,13 @@ class Handler(BaseHTTPRequestHandler):
             self.send_data(200, self.server.bench.snapshot())
         elif self.path == "/api/v1/profiles":
             self.send_data(200, list(PROFILES.values()))
+        elif self.path == "/api/v1/mechanical-profiles":
+            self.send_data(200, mechanical_catalog())
         elif self.path == "/api/v1/scenario":
-            self.send_data(200, self.server.bench.export())
+            try:
+                self.send_data(200, self.server.bench.export())
+            except ValueError:
+                self.send_data(409, {"error": "Export dynamique non disponible"})
         elif self.path == "/examples/sapin-noel.json":
             self.send_data(200, json.loads((STATIC.parent / "examples/sapin-noel.json").read_text()))
         elif self.path in {"/", "/app.js", "/style.css"}:
@@ -231,7 +272,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized():
             return
-        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile"}:
+        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile", "/api/v1/drive-mode", "/api/v1/drive", "/api/v1/drive-restart"}:
             self.send_data(404, {"error": "Introuvable"})
             return
         try:
@@ -247,6 +288,12 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.bench.load(data)
             elif self.path == "/api/v1/profile":
                 self.server.bench.select_profile(data)
+            elif self.path == "/api/v1/drive-mode":
+                self.server.bench.select_drive(data)
+            elif self.path == "/api/v1/drive":
+                self.server.bench.drive(data)
+            elif self.path == "/api/v1/drive-restart":
+                self.server.bench.restart_drive(data)
             elif self.path == "/api/v1/stop" and data == {}:
                 self.server.bench.stop()
             elif self.path == "/api/v1/reset" and data == {}:

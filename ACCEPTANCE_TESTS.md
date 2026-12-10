@@ -103,3 +103,21 @@ Fusion : PR #20 et #21, commit b395d75541c4f9d684aaae02c2de1765ef0d6f67, 10/12/2
 Contrôles : 22 tests Python locaux réussis (4 nouveaux), syntaxe JavaScript OK. CI Chrome headless réussie. Inspection visuelle ergonomique non effectuée.
 
 Fusion : [PR #22](https://github.com/Geekmagfr/Blobora-Automotive/pull/22), 10/12/2026, commit 364f2f58c351ee951155424c295bb0254c93ed81. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48591556321) réussie.
+
+## SIM-04 — Profils véhicule et réseaux logiques · ☑
+
+**Branche :** `sim-04-profils-logiques`  
+**Dépend de :** SIM-01 ☑ (activé sur accord d'Eric le 10/12/2026).
+
+**Fichiers prévus**
+- `simulator/profiles.py`, serveur et interface.
+- Tests HTTP et navigateur, documentation de catalogue.
+
+**Fini quand**
+- [x] Catalogue sélectionnable générique, Peugeot et générique CAN ; hypothèses explicites, origine SIMULATED.
+- [x] Cartographie logique des signaux sans prétendre décoder une trame physique ; source inconnue explicite.
+- [x] Observations et événements portent le profil actif, provider SIMULATOR ; changement réinitialise le banc sans événement résiduel.
+- [x] API et scénarios v1/v2 compatibles avec profil sélectionné, rejet atomique d'un identifiant inconnu.
+- [x] Tests HTTP, contrat et navigateur exécutés et consignés.
+
+Fusion : [PR #23](https://github.com/Geekmagfr/Blobora-Automotive/pull/23), 10/12/2026, commit 6193a18cd27e7b590b6301ed235642dcd4afc59f. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48597382200) : 24 tests et Chrome réussis. Pas de qualification matérielle ni inspection visuelle.
