@@ -31,7 +31,7 @@
 - [ ] Les transitions enregistrée, activée, désactivée et supprimée sont explicites, cohérentes et testées, y compris les refus et révocations.
 - [ ] Aucune extension n'est chargée ni exécutée sans adaptateur de runtime de confiance ; ce prototype ne prétend pas fournir une sandbox OS.
 - [x] Tests locaux dédiés (11) et documentation exécutés ; aucune intégration Android ni exécution d'extension réelle n'est revendiquée. Suite Python complète : 81 tests réussis.
-- [ ] CI complète verte ; l'isolation OS et l'intégration Android restent hors lot.
+- [x] CI complète verte (PR #34, workflow Vehicle API contract) ; l'isolation OS et l'intégration Android restent hors lot.
 
 ---
 
