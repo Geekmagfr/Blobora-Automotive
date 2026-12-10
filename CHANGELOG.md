@@ -19,3 +19,5 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - CORE-06 : contrat Android v1 et collecteur Kotlin candidat ; compilation et validation native restantes.
 
 - CORE-06 : banc CI natif isolé (compilation Kotlin, APK test éphémère et qualification sur émulateur Android 9), résultat à confirmer.
+
+- CORE-06 : qualification native Android 9 réussie ; APK de diagnostic terrain autonome (comparaison version, sondes API, export JSON) proposé à Eric.

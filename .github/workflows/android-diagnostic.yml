@@ -24,6 +24,10 @@ jobs:
         run: python -m pip install -r requirements-contracts.txt
       - name: Compile and sign ephemeral test APK
         run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
+      - name: Build standalone diagnostic APK
+        run: |
+          bash apps/core/android-diagnostic/probe/build.sh "$RUNNER_TEMP/probe"
+          (cd "$RUNNER_TEMP/probe" && sha256sum blobora-diagnostic.apk > SHA256SUMS)
       - name: Install Android 9 emulator image
         run: |
           export ANDROID_AVD_HOME="$RUNNER_TEMP/blobora-avd"
@@ -61,3 +65,18 @@ jobs:
           adb install "$RUNNER_TEMP/diagnostic/qualification.apk"
           adb shell am instrument -w org.blobora.automotive.diagnostic.qualifier/org.blobora.automotive.diagnostic.Qualification > "$RUNNER_TEMP/reports.txt"
           python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" 28
+          adb install "$RUNNER_TEMP/probe/blobora-diagnostic.apk"
+          adb shell am start -W -n org.blobora.automotive.diagnostic.probe/org.blobora.automotive.diagnostic.DiagnosticActivity
+          adb shell uiautomator dump /sdcard/blobora-probe.xml
+          adb pull /sdcard/blobora-probe.xml "$RUNNER_TEMP/probe-ui.xml"
+          grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/probe-ui.xml"
+          grep -q 'Exporter JSON' "$RUNNER_TEMP/probe-ui.xml"
+      - name: Upload qualified diagnostic APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blobora-diagnostic-test
+          path: |
+            ${{ runner.temp }}/probe/blobora-diagnostic.apk
+            ${{ runner.temp }}/probe/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14

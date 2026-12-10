@@ -10,3 +10,6 @@ Sources API officielles :
 - https://developer.android.com/reference/android/app/ActivityManager.MemoryInfo
 
 Contrat : ../../../contracts/android-diagnostic/v1/README.md.
+
+
+Complément demandé par Eric : [APK autonome de qualification terrain](probe/README.md), distinct du Launcher ; version minimale produit inchangée.
