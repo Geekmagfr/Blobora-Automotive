@@ -27,3 +27,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - SIM-02 : PR #22 fusionnée, CI navigateur réussie.
 - SIM-04 : catalogue de profils et sources logiques proposé ; aucune qualification physique.
+
+- SIM-04 : PR #23 fusionnée, CI verte.
+- SIM-09 : modèle mécanique dynamique synthétique proposé, distinct du profil électronique.

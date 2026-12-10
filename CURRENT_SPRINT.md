@@ -15,21 +15,23 @@
 
 ---
 
-## SIM-04 — Profils véhicule et réseaux logiques · ◐
+## SIM-09 — Simulation dynamique moteur/transmission · ◐
 
-**Branche :** `sim-04-profils-logiques`  
-**Dépend de :** SIM-01 ☑ (activé sur accord d'Eric le 10/12/2026).
+**Branche :** `sim-09-modele-mecanique`  
+**Dépend de :** SIM-01 ☑, SIM-04 ☑. Activé à la demande d'Eric le 10/12/2026.
 
 **Fichiers prévus**
-- `simulator/profiles.py`, serveur et interface.
-- Tests HTTP et navigateur, documentation de catalogue.
+- `simulator/powertrain.py`, serveur et interface.
+- Tests unitaires, HTTP et navigateur, documentation.
 
 **Fini quand**
-- [x] Catalogue sélectionnable générique, Peugeot et générique CAN ; hypothèses explicites, origine SIMULATED.
-- [x] Cartographie logique des signaux sans prétendre décoder une trame physique ; source inconnue explicite.
-- [x] Observations et événements portent le profil actif, provider SIMULATOR ; changement réinitialise le banc sans événement résiduel.
-- [x] API et scénarios v1/v2 compatibles avec profil sélectionné, rejet atomique d'un identifiant inconnu.
-- [ ] Tests HTTP, contrat et navigateur exécutés et consignés.
+- [x] Profils mécaniques séparés et provenance explicite ; modèle générique sans dépendance Peugeot.
+- [x] Corrélation reproductible vitesse/régime/rapport, embrayage ouvert/point mort indépendants, patinage, accélération/freinage.
+- [x] Calage, redémarrage et régime hors plage traités explicitement ; observations synthétiques conformes.
+- [x] Mode manuel préservé ; export dynamique non disponible explicitement, scénarios dynamiques et conseil hors lot.
+- [ ] Tests unitaires, HTTP et navigateur exécutés et consignés.
+
+Contrôles locaux : 30 tests Python réussis (6 nouveaux), syntaxe JavaScript OK ; CI Chrome à confirmer, inspection visuelle non effectuée.
 
 ## LCH-01 — Écran de diagnostic Android · ☐
 
