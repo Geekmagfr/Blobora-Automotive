@@ -51,6 +51,8 @@
 - ☐ **ID-10 — Installation multi-véhicules**  
   Étudier la gestion de plusieurs profils véhicule et le changement de profil sans modifier le noyau.
 
+- ☐ **ID-13 — Packs de profils véhicule importables et partage communautaire** — Proposition d'Eric du 10/12/2026 : regrouper dans une archive le modèle 3D, les profils VAN/CAN et fournisseurs, les apprentissages des commandes, la fiche technique et les calibrations moteur/transmission pour une expérience plug-and-play maximale. Les packs incomplets doivent rester utilisables, avec finalisation guidée par l'utilisateur. Étudier une bibliothèque communautaire permettant de partager les profils complets ou partiels. Voir [fiche de cadrage ID-13](docs/ideas/vehicle-profile-packs.md). Liens : ID-03, ID-05, ID-09, ID-10, ID-11 et ID-12 ; proposition à spécifier avant développement.
+
 ---
 
 Une idée ne devient pas automatiquement une fonctionnalité. Les propositions restent soumises à faisabilité, sécurité, performances, compatibilité matérielle et audit des licences.
