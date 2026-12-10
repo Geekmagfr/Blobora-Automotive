@@ -26,15 +26,21 @@ jobs:
         run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
       - name: Install Android 9 emulator image
         run: |
-          sdkmanager 'system-images;android-28;google_apis;x86_64' 'emulator'
-          echo no | avdmanager create avd --force --name blobora-ci --package 'system-images;android-28;google_apis;x86_64'
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          if [[ ! -x "$tools/sdkmanager" ]]; then
+            tools="$(dirname "$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)")"
+          fi
+          test -x "$tools/sdkmanager"
+          test -x "$tools/avdmanager"
+          "$tools/sdkmanager" 'system-images;android-28;google_apis;x86_64' 'emulator'
+          echo no | "$tools/avdmanager" create avd --force --name blobora-ci --package 'system-images;android-28;google_apis;x86_64'
           test -e /dev/kvm
           sudo chmod 666 /dev/kvm
       - name: Run native diagnostic qualification
         shell: bash
         run: |
           set -euo pipefail
-          emulator -avd blobora-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd blobora-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           export ANDROID_SERIAL=emulator-5554
