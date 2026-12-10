@@ -164,3 +164,7 @@ Fusion : [PR #25](https://github.com/Geekmagfr/Blobora-Automotive/pull/25), 10/1
 ## CORE-09 et CORE-11 — Diagnostic terrain et modernisation · ☑
 
 PR [#26](https://github.com/Geekmagfr/Blobora-Automotive/pull/26) et [#28](https://github.com/Geekmagfr/Blobora-Automotive/pull/28) fusionnées. Import, partage et export implémentés ; configuration privée exclue du JSON de diagnostic. Qualification CORE-09 sur API 28 [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48611989869). CORE-11 : cible API 36, minimum technique 19 inchangé ; [CI API 28 et 36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48615996942) réussie. APK 0.2 et 0.3 livrés. Vérification interactive des exports, mail, USB, Play Protect et autoradio toujours distincte et non revendiquée.
+
+## LCH-01 — Écran de diagnostic permanent · ☑
+
+PR [#29](https://github.com/Geekmagfr/Blobora-Automotive/pull/29) fusionnée. [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48618950504) : compilation/signature, diagnostic partagé, navigation aller-retour sur API 28/36 et présence des actions ; [non-régression](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48618950490) réussie. Export interactif, partage et matériel réel restent à qualifier. Aucun rôle HOME.

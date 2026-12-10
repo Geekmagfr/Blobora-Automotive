@@ -15,23 +15,22 @@
 
 ---
 
-## LCH-01 — Écran de diagnostic Android · ◐
+## CORE-10 — Contrat et inspection de packs véhicule · ◐
 
-**Branche :** `lch-01-ecran-diagnostic-android`  
-**Dépend de :** CORE-06, CORE-09, CORE-11 ☑.
+**Branche :** `core-10-contrat-packs`  
+**Dépend de :** CORE-01 ☑, SIM-04 ☑. Activé à la demande d'Eric le 10/12/2026, reprise ID-13/15.
 
 **Fichiers prévus**
-- `apps/launcher/` : écran de consultation du rapport de diagnostic.
-- `docs/ANDROID_COMPATIBILITY.md`
-- Tests d'interface ou tests de présentation adaptés à la pile retenue.
+- Contrat JSON v1, exemple minimal, inspecteur hors ligne sans extraction et tests.
+- Documentation et roadmaps.
 
 **Fini quand**
-- [x] L'écran présente les informations du rapport sans confondre valeurs déclarées, observées et inconnues.
-- [x] Les informations sont regroupées de façon lisible et adaptées à l'écran embarqué.
-- [x] Les capacités non disponibles sont présentées explicitement sans valeur inventée.
-- [x] L'utilisateur peut exporter le rapport JSON produit par le service Core.
-- [ ] Les tests disponibles sont exécutés et leurs résultats consignés.
-- [ ] L'écran est vérifié sur émulateur/BlueStacks ou appareil ; le niveau de validation est indiqué.
+- [x] Manifeste versionné, sections facultatives, identité minimale, taille, digest, licence et provenance.
+- [x] Inspection non destructive avec limites, chemins exacts, refus des entrées inconnues, liens et doublons ; pas d'activation.
+- [x] Fichier privé facultatif uniquement sur option explicite ; jamais affiché, export communautaire à implémenter séparément.
+- [ ] Tests de contrat et sécurité exécutés et consignés.
+
+Contrôles locaux : 41 tests Python (6 nouveaux) ; CI à confirmer.
 
 ---
 
