@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.blobora.automotive.diagnostic.qualifier">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="28"/>
+    <application android:label="Blobora diagnostic qualification" android:debuggable="true" android:allowBackup="false"/>
+    <instrumentation android:name="org.blobora.automotive.diagnostic.Qualification" android:targetPackage="org.blobora.automotive.diagnostic.qualifier"/>
+</manifest>

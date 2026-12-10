@@ -17,3 +17,5 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - SIM-01 : PR #18 fusionnée, test Chrome headless réussi.
 - CORE-06 : contrat Android v1 et collecteur Kotlin candidat ; compilation et validation native restantes.
+
+- CORE-06 : banc CI natif isolé (compilation Kotlin, APK test éphémère et qualification sur émulateur Android 9), résultat à confirmer.

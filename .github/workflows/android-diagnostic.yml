@@ -1,0 +1,45 @@
+name: Android diagnostic qualification
+on:
+  pull_request:
+    paths:
+      - 'apps/core/android-diagnostic/**'
+      - 'contracts/android-diagnostic/**'
+      - '.github/workflows/android-diagnostic.yml'
+      - 'requirements-contracts.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify-android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install contract validator
+        run: python -m pip install -r requirements-contracts.txt
+      - name: Compile and sign ephemeral test APK
+        run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
+      - name: Install Android 9 emulator image
+        run: |
+          sdkmanager 'system-images;android-28;google_apis;x86_64' 'emulator'
+          echo no | avdmanager create avd --force --name blobora-ci --package 'system-images;android-28;google_apis;x86_64'
+          test -e /dev/kvm
+          sudo chmod 666 /dev/kvm
+      - name: Run native diagnostic qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          emulator -avd blobora-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          export ANDROID_SERIAL=emulator-5554
+          timeout 240 adb wait-for-device
+          timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          adb install "$RUNNER_TEMP/diagnostic/qualification.apk"
+          adb shell am instrument -w org.blobora.automotive.diagnostic.qualifier/org.blobora.automotive.diagnostic.Qualification > "$RUNNER_TEMP/reports.txt"
+          python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" 28
