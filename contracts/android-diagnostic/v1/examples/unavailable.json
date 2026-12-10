@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "origin": "SIMULATED",
+  "declaredRelease": null,
+  "releaseConsistency": "unknown",
+  "capabilities": {
+    "sdk": {
+      "value": 28,
+      "method": "synthetic fixture",
+      "status": "reported",
+      "unit": "API",
+      "confidence": "reported"
+    },
+    "release": {
+      "value": "9",
+      "method": "synthetic fixture",
+      "status": "reported",
+      "unit": null,
+      "confidence": "reported"
+    },
+    "manufacturer": {
+      "value": "Synthetic",
+      "method": "synthetic fixture",
+      "status": "reported",
+      "unit": null,
+      "confidence": "reported"
+    },
+    "model": {
+      "value": "HeadUnit",
+      "method": "synthetic fixture",
+      "status": "reported",
+      "unit": null,
+      "confidence": "reported"
+    },
+    "hardware": {
+      "value": "demo",
+      "method": "synthetic fixture",
+      "status": "reported",
+      "unit": null,
+      "confidence": "reported"
+    },
+    "board": {
+      "value": "demo",
+      "method": "synthetic fixture",
+      "status": "reported",
+      "unit": null,
+      "confidence": "reported"
+    },
+    "abis": {
+      "value": [
+        "armeabi-v7a"
+      ],
+      "method": "synthetic fixture",
+      "status": "reported",
+      "unit": null,
+      "confidence": "reported"
+    },
+    "ramBytes": {
+      "value": 1073741824,
+      "method": "synthetic fixture",
+      "status": "observed",
+      "unit": "bytes",
+      "confidence": "api-observed"
+    },
+    "storageBytes": {
+      "value": 8589934592,
+      "method": "synthetic fixture",
+      "status": "observed",
+      "unit": "bytes",
+      "confidence": "api-observed"
+    },
+    "widthPx": {
+      "value": 1024,
+      "method": "synthetic fixture",
+      "status": "observed",
+      "unit": "px",
+      "confidence": "api-observed"
+    },
+    "heightPx": {
+      "value": 600,
+      "method": "synthetic fixture",
+      "status": "observed",
+      "unit": "px",
+      "confidence": "api-observed"
+    },
+    "densityDpi": {
+      "value": 160,
+      "method": "synthetic fixture",
+      "status": "observed",
+      "unit": "dpi",
+      "confidence": "api-observed"
+    },
+    "webViewVersion": {
+      "value": null,
+      "method": "synthetic fixture",
+      "status": "unknown",
+      "unit": null,
+      "confidence": "unknown"
+    },
+    "glEsVersion": {
+      "value": "2.0",
+      "method": "synthetic fixture",
+      "status": "reported",
+      "unit": null,
+      "confidence": "reported"
+    }
+  }
+}

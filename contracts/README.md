@@ -11,3 +11,5 @@ Le premier contrat d'observation proposé est [Vehicle API v1](vehicle-api/v1/RE
 - Ne pas publier de secrets ni de données véhicule identifiantes dans les exemples.
 - Valider les changements par des tests de compatibilité des producteurs et consommateurs.
 - Documenter les ruptures et coordonner les versions des composants concernés.
+
+- [Rapport Android v1 (CORE-06, proposition)](android-diagnostic/v1/README.md).

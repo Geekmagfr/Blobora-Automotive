@@ -14,3 +14,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - SIM-01 : banc local manuel proposé, compteurs analogiques/numériques, observations synthétiques et scénario minimal import/export.
 
 - SIM-01 : PR #17 fusionnée ; ajout proposé d’un test navigateur headless des compteurs et commandes, sans dépendance npm.
+
+- SIM-01 : PR #18 fusionnée, test Chrome headless réussi.
+- CORE-06 : contrat Android v1 et collecteur Kotlin candidat ; compilation et validation native restantes.

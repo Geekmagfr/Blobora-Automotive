@@ -50,3 +50,8 @@ Android ancien
 OpenGL ES 2.0
 WebView ancien
 ```
+
+
+## CORE-06 : rapport v1 proposé
+
+Voir [contrat et exemples](../contracts/android-diagnostic/v1/README.md) et [source Kotlin candidate](../apps/core/android-diagnostic/README.md). Les champs Build et GL ES sont déclarés, les mesures via API ne constituent pas une preuve indépendante. Le minSdk reste à décider ; aucune compilation ou validation matérielle à ce stade.

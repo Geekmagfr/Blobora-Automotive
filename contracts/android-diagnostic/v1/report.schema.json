@@ -1,0 +1,1771 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Android capability diagnostic v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "origin",
+    "declaredRelease",
+    "releaseConsistency",
+    "capabilities"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "origin": {
+      "enum": [
+        "ANDROID",
+        "SIMULATED"
+      ]
+    },
+    "declaredRelease": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "releaseConsistency": {
+      "enum": [
+        "consistent",
+        "inconsistent",
+        "unknown"
+      ]
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sdk",
+        "release",
+        "manufacturer",
+        "model",
+        "hardware",
+        "board",
+        "abis",
+        "ramBytes",
+        "storageBytes",
+        "widthPx",
+        "heightPx",
+        "densityDpi",
+        "webViewVersion",
+        "glEsVersion"
+      ],
+      "properties": {
+        "sdk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": "API"
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "release": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "manufacturer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "model": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "hardware": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "board": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "abis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "ramBytes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": "bytes"
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "storageBytes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": "bytes"
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "widthPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": "px"
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "heightPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": "px"
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "densityDpi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": "dpi"
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "webViewVersion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "glEsVersion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "method",
+            "status",
+            "unit",
+            "confidence"
+          ],
+          "properties": {
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "status": {
+              "enum": [
+                "observed",
+                "reported",
+                "unknown"
+              ]
+            },
+            "unit": {
+              "const": null
+            },
+            "confidence": {
+              "enum": [
+                "reported",
+                "api-observed",
+                "unknown"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "value": {
+                    "type": "null"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "reported"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "reported"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "observed"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "api-observed"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "confidence": {
+                    "const": "unknown"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "declaredRelease": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "properties": {
+              "capabilities": {
+                "properties": {
+                  "release": {
+                    "properties": {
+                      "value": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "releaseConsistency": {
+            "const": "unknown"
+          }
+        }
+      }
+    }
+  ]
+}
