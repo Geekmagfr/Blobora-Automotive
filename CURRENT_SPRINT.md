@@ -15,27 +15,7 @@
 
 ---
 
-## CORE-01 — Contrat machine-readable Vehicle API v1 · ◐
-
-**Branche :** `core-01-vehicle-api-contract-v1`  
-**Dépend de :** cadrage existant dans `docs/VEHICLE_API.md`, `docs/VEHICLE_NETWORKS.md` et `contracts/README.md`.
-
-**Fichiers prévus**
-- `contracts/README.md`
-- `contracts/vehicle-api/v1/` (schéma, exemples et documentation de version)
-- `docs/VEHICLE_API.md`
-- Tests de validation du schéma et exemples synthétiques ; workflow CI dédié et dépendances de test.
-
-**Fini quand**
-- [x] Les champs obligatoires et facultatifs sont définis et validés par un schéma versionné.
-- [x] Validité, qualité, unité, fournisseur, origine, profil, horodatage et TTL sont explicitement définis.
-- [x] Une donnée absente, invalide ou périmée ne peut pas être confondue avec zéro.
-- [x] Les exemples couvrent au moins régime moteur, porte, coffre et valeur indisponible.
-- [x] Les exemples sont identifiés comme synthétiques ; aucune donnée véhicule n'est inventée.
-- [x] Les tests de validation du schéma passent en environnement distant Python 3.12.16 (7 tests), commande dans la PR ; CI Python 3.11 et revue humaine à confirmer.
-- [x] La documentation décrit la compatibilité et la règle de versionnement.
-
-## SIM-01 — Socle du simulateur web · ☐
+## SIM-01 — Socle du simulateur web · ◐
 
 **Branche :** `sim-01-simulateur-web-socle`  
 **Dépend de :** CORE-01 ☑ (contrat validé avant implémentation du consommateur).
@@ -43,16 +23,18 @@
 **Fichiers prévus**
 - `simulator/` : structure du service, interface web et documentation d'exécution.
 - `docs/SIMULATOR.md`
-- Fixtures et tests d'intégration.
+- Fixtures, tests d'intégration et adaptation CI.
 
 **Fini quand**
-- [ ] Le simulateur démarre localement selon une procédure documentée.
+- [x] Le simulateur démarre localement selon une procédure documentée.
 - [ ] L'interface permet de visualiser et modifier les états synthétiques prévus ; vitesse et régime sont affichés simultanément sous forme de compteurs à aiguille et de valeurs numériques, avec un état visuel distinct pour donnée indisponible.
-- [ ] Les événements sont transmis selon le contrat Vehicle API versionné.
-- [ ] Les données simulées sont toujours identifiées comme telles.
-- [ ] Export/import JSON d'un scénario minimal fonctionne.
-- [ ] Les tests automatisés couvrent au moins une séquence porte + warnings.
-- [ ] Le simulateur fonctionne sans véhicule ni connexion à une voiture réelle.
+- [x] Les événements sont transmis selon le contrat Vehicle API versionné.
+- [x] Les données simulées sont toujours identifiées comme telles.
+- [x] Export/import JSON d'un scénario minimal fonctionne.
+- [x] Les tests automatisés couvrent au moins une séquence porte + warnings.
+- [x] Le simulateur fonctionne sans véhicule ni connexion à une voiture réelle.
+
+Contrôles SIM-01 : tests HTTP exécutés ; revue visuelle navigateur et CI à confirmer avant validation.
 
 ## CORE-06 — Service de diagnostic des capacités Android · ☐
 

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blobora Automotive | Simulateur</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main><header><div><p class="eyebrow">BLOBORA AUTOMOTIVE / SIM-01</p><h1>Banc véhicule virtuel</h1></div><span class="badge">SIMULATION · MANUEL</span></header>
+<p>Profil générique · aucune connexion véhicule. Les signaux sont indépendants pour provoquer des anomalies.</p>
+<section class="gauges"><article><h2>Vitesse</h2><svg id="speed-gauge" viewBox="0 0 220 170" role="img" aria-label="Compteur de vitesse"></svg><output id="speed-value">—</output><span>km/h</span></article>
+<article><h2>Régime moteur</h2><svg id="rpm-gauge" viewBox="0 0 220 170" role="img" aria-label="Compte-tours"></svg><output id="rpm-value">—</output><span>tr/min</span></article></section>
+<p id="status" role="status">Connexion au banc…</p>
+<section class="panel"><h2>Commandes synthétiques</h2><div id="controls" class="controls"></div></section>
+<section class="panel"><h2>Scénario et journal</h2><div class="actions"><button id="export">Exporter JSON</button><label class="file">Importer JSON <input id="import" type="file" accept=".json,application/json"></label><button id="reset">Réinitialiser</button></div><p>Import : applique les étapes dans l’ordre, sans temporisation (SIM-02 ultérieur).</p><pre id="journal" aria-label="Journal des observations"></pre></section></main></body></html>
