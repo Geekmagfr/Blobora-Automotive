@@ -36,3 +36,5 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - SIM-10 : PR #25 fusionnée après CI verte.
 - CORE-09 : import de contact privé et exports/partage du diagnostic, cible Launcher adaptative documentée.
+
+- CORE-11 : correctif de cible Android moderne (API 36), minSdk technique conservé, gestion des marges système et visibilité mail ; CI API 28/36 proposée. Exploitation des capacités avancées et Blobbox documentée.

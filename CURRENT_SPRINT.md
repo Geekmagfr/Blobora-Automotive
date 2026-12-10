@@ -30,6 +30,19 @@
 - [x] Données personnelles séparées du rapport et packs communautaires, diagnostic permanent Launcher et adaptation progressive documentés.
 - [ ] Compilation, tests natifs et démarrage sur émulateur ; APK signé de qualification remis. Test interactif sur autoradio restant.
 
+## CORE-11 — Correctif diagnostic Android moderne · ◐
+
+**Branche :** `core-11-diagnostic-android-moderne`  
+**Dépend de :** CORE-09 (#26 fusionnée). Priorité corrective demandée par Eric le 10/12/2026 après alerte Play Protect ; CORE-10 (#27) reste en revue séparée.
+
+**Fichiers prévus**
+- Manifeste du probe, activité, workflow Android, documentation de compatibilité et roadmaps.
+
+**Fini quand**
+- [x] Cible API 36, minimum technique inchangé ; gestion des marges système et visibilité des clients mail limitée.
+- [ ] Qualification CI sur API 28 et 36 ; APK de test livré, validation interactive sur appareils restant distincte.
+- [x] Exigence de compatibilité moderne et exploitation Blobbox documentée, sans figer le minSdk produit.
+
 ## LCH-01 — Écran de diagnostic Android · ☐
 
 **Branche :** `lch-01-ecran-diagnostic-android`  

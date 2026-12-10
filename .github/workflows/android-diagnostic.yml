@@ -12,7 +12,11 @@ permissions:
 jobs:
   qualify-android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [28, 36]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,7 +32,7 @@ jobs:
         run: |
           bash apps/core/android-diagnostic/probe/build.sh "$RUNNER_TEMP/probe"
           (cd "$RUNNER_TEMP/probe" && sha256sum blobora-diagnostic.apk > SHA256SUMS)
-      - name: Install Android 9 emulator image
+      - name: Install emulator image (API ${{ matrix.api }})
         run: |
           export ANDROID_AVD_HOME="$RUNNER_TEMP/blobora-avd"
           mkdir -p "$ANDROID_AVD_HOME"
@@ -38,8 +42,8 @@ jobs:
           fi
           test -x "$tools/sdkmanager"
           test -x "$tools/avdmanager"
-          "$tools/sdkmanager" 'system-images;android-28;google_apis;x86_64' 'emulator'
-          echo no | "$tools/avdmanager" create avd --force --name blobora-ci --package 'system-images;android-28;google_apis;x86_64'
+          "$tools/sdkmanager" 'system-images;android-${{ matrix.api }};google_apis;x86_64' 'emulator'
+          echo no | "$tools/avdmanager" create avd --force --name blobora-ci --package 'system-images;android-${{ matrix.api }};google_apis;x86_64'
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx blobora-ci
           test -e /dev/kvm
           sudo chmod 666 /dev/kvm
@@ -64,7 +68,7 @@ jobs:
           timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
           adb install "$RUNNER_TEMP/diagnostic/qualification.apk"
           adb shell am instrument -w org.blobora.automotive.diagnostic.qualifier/org.blobora.automotive.diagnostic.Qualification > "$RUNNER_TEMP/reports.txt"
-          python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" 28
+          python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" ${{ matrix.api }}
           adb install "$RUNNER_TEMP/probe/blobora-diagnostic.apk"
           adb shell am start -W -n org.blobora.automotive.diagnostic.probe/org.blobora.automotive.diagnostic.DiagnosticActivity
           adb shell uiautomator dump /sdcard/blobora-probe.xml
@@ -74,6 +78,7 @@ jobs:
           grep -q 'Importer info-perso.json' "$RUNNER_TEMP/probe-ui.xml"
           grep -q 'Envoyer par mail' "$RUNNER_TEMP/probe-ui.xml"
       - name: Upload qualified diagnostic APK
+        if: matrix.api == 36
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: blobora-diagnostic-test
