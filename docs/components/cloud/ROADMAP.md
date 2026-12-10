@@ -1,6 +1,6 @@
 # Roadmap — Blobora Auto Cloud
 
-**Préfixe :** CLD · **Progression initiale :** 0/12
+**Préfixe :** CLD · **Progression initiale :** 0/12 · **En cours :** CLD-01
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
@@ -11,7 +11,7 @@
 
 ## Tâches
 
-- ☐ **CLD-01 — Accès privé, identité et rôles** : utilisateurs, véhicules, rôles, autorisations, sessions et séparation des données.
+- ◐ **CLD-01 — Accès privé, identité et rôles** : utilisateurs, véhicules, rôles, autorisations, sessions et séparation des données.
 - ☐ **CLD-02 — Intégration à Blobora Portal et première maquette** : cadre visuel, parcours, icône et maquette Hello World.
 - ☐ **CLD-03 — UI commune et Mode Autoradio** : interface commune du Launcher en plein écran, retour portail et navigation tactile/clavier/manette. Aucun accès direct au véhicule.
 - ☐ **CLD-04 — Simulateur en ligne et télécommande** : simulateur hébergé et pilotable depuis un second appareil ; données SIMULATED. Dépend de : SIM-01, J2.

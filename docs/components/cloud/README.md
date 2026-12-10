@@ -26,6 +26,7 @@ Le Mode Autoradio Cloud est hébergé en ligne. Il n'est pas connecté directeme
 - Ne pas exposer une fonction de commande du véhicule.
 - Le détail des protocoles et des formats ne doit pas être supposé : il est défini dans un jalon technique partagé.
 - Distinguer les données réelles reçues du Launcher/autoradio des états synthétiques fournis par le simulateur.
+- Appliquer le [modèle d'accès Cloud](ACCESS_CONTROL.md) avant d'exposer toute donnée ou action.
 
 ## 3. Jalons fonctionnels
 
