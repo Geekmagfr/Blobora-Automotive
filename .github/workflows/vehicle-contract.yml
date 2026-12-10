@@ -23,3 +23,9 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check simulator JavaScript syntax
         run: node --check simulator/static/app.js
+
+      - name: Browser smoke test (Chrome)
+        run: |
+          node --version
+          google-chrome --version
+          node tests/browser/simulator.mjs

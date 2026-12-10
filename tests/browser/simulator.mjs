@@ -1,0 +1,93 @@
+// Real browser smoke test via Chrome DevTools Protocol; no npm dependencies.
+// Requires Node >=22 and a locally installed Chrome/Chromium.
+import assert from "node:assert/strict";
+import {spawn} from "node:child_process";
+import {mkdtemp, readFile, rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
+import {once} from "node:events";
+import {setTimeout as delay} from "node:timers/promises";
+
+const profile = await mkdtemp(join(tmpdir(), "blobora-ui-"));
+const server = spawn("python", ["-m", "simulator.server", "--port", "0"], {stdio:["ignore","pipe","inherit"]});
+let browser, ws;
+async function until(fn, description) {
+  for (let i=0;i<100;i++) {
+    const value=await fn();
+    if(value) return value;
+    await delay(100);
+  }
+  throw Error("Timeout: "+description);
+}
+try {
+  let output="";
+  server.stdout.on("data", chunk=>output+=chunk);
+  const base=await until(()=>output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0],"server");
+  browser=spawn(process.env.CHROME_BIN || "google-chrome",[
+    "--headless","--disable-gpu","--disable-dev-shm-usage","--no-first-run",
+    "--no-default-browser-check","--remote-debugging-port=0",
+    "--user-data-dir="+profile,"about:blank"
+  ],{stdio:"ignore"});
+  let startupError;
+  browser.on("error", error=>startupError=error);
+  const port=await until(async()=>{
+    if(startupError) throw startupError;
+    return (await readFile(join(profile,"DevToolsActivePort"),"utf8").catch(()=> "")).split("\n")[0];
+  },"Chrome DevTools port");
+  const targets=await (await fetch("http://127.0.0.1:"+port+"/json/list")).json();
+  ws=new WebSocket(targets.find(target=>target.type==="page").webSocketDebuggerUrl);
+  await once(ws,"open");
+  let id=0;
+  const pending=new Map(), errors=[];
+  ws.addEventListener("message",({data})=>{
+    const msg=JSON.parse(data);
+    if(msg.method==="Runtime.exceptionThrown") errors.push(msg.params.exceptionDetails.text);
+    if(pending.has(msg.id)){
+      const {resolve,reject}=pending.get(msg.id);
+      pending.delete(msg.id);
+      msg.error?reject(Error(JSON.stringify(msg.error))):resolve(msg.result);
+    }
+  });
+  const call=(method,params={})=>new Promise((resolve,reject)=>{
+    const seq=++id;
+    pending.set(seq,{resolve,reject});
+    ws.send(JSON.stringify({id:seq,method,params}));
+  });
+  const evaluate=async expression=>{
+    const response=await call("Runtime.evaluate",{expression,returnByValue:true});
+    if(response.exceptionDetails) throw Error(JSON.stringify(response.exceptionDetails));
+    return response.result.value;
+  };
+  await call("Runtime.enable");
+  await call("Page.enable");
+  await call("Page.navigate",{url:base});
+  const ready=async (speed,rpm)=>until(()=>evaluate(
+    `document.getElementById("speed-value")?.textContent === ${JSON.stringify(speed)} &&
+      document.getElementById("rpm-value")?.textContent === ${JSON.stringify(rpm)}`), "gauge readings "+speed+"/"+rpm);
+  await ready("0","850");
+  const needle=async id=>evaluate(`(()=>{const n=document.querySelector("#${id}-gauge line[visibility]");return [n.getAttribute("visibility"),n.getAttribute("x2"),n.getAttribute("y2")];})()`);
+  const initial=await needle("speed");
+  assert.equal(initial[0],"visible");
+  // Exercise actual input listeners, not direct HTTP mutation.
+  const change=async (index,value)=>evaluate(`(()=>{const n=document.querySelectorAll('#controls input[type=range]')[${index}];n.value=${value};n.dispatchEvent(new Event('change',{bubbles:true}));})()`);
+  await change(0,90);
+  await change(1,2200);
+  await ready("90","2200");
+  assert.notDeepEqual(await needle("speed"),initial);
+  await evaluate(`document.querySelector("#controls .control input[type=checkbox]").click()`);
+  await ready("—","2200");
+  assert.equal((await needle("speed"))[0],"hidden");
+  await evaluate(`document.getElementById("reset").click()`);
+  await ready("0","850");
+  assert.deepEqual(await needle("speed"),initial);
+  assert.deepEqual(errors,[]);
+  console.log("PASS: browser startup, analog/digital gauges, input changes, unavailable, reset.");
+} finally {
+  ws?.close();
+  for(const child of [browser,server]){
+    if(child?.pid && child.exitCode===null && child.signalCode===null){
+      const ended=once(child,"exit"); child.kill(); await ended;
+    }
+  }
+  await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});
+}

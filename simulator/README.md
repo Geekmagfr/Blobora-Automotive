@@ -16,3 +16,6 @@ Installer `requirements-contracts.txt` dans un environnement isolé puis `python
 
 ## Choix technique
 Python standard library HTTP et HTML/CSS/JS/SVG natifs : aucun framework ni moteur graphique à embarquer. Les alternatives Flask/FastAPI et un framework UI restent des pistes si les besoins de service ou réutilisation augmentent ; ne pas les rendre obligatoires pour ce banc local. Le transport du futur Launcher et le framework de production ne sont pas figés.
+
+
+Le contrôle navigateur automatisé (Chrome/Chromium installé, Node.js 22+ sans dépendance npm) se lance avec `node tests/browser/simulator.mjs` ; définir `CHROME_BIN` pour un exécutable différent. Il vérifie le démarrage, les commandes de vitesse/régime, les aiguilles SVG et valeurs numériques, la perte de signal et la réinitialisation. La CI l'exécute dans un navigateur headless via DevTools. Cette vérification DOM ne remplace pas l'inspection visuelle de l'ergonomie sur écran embarqué.

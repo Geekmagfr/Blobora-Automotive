@@ -34,7 +34,7 @@
 - [x] Les tests automatisés couvrent au moins une séquence porte + warnings.
 - [x] Le simulateur fonctionne sans véhicule ni connexion à une voiture réelle.
 
-Contrôles SIM-01 : tests HTTP exécutés ; revue visuelle navigateur et CI à confirmer avant validation.
+Contrôles SIM-01 : PR #17 fusionnée et CI HTTP verte. Test navigateur headless ajouté pour vérifier les compteurs et les commandes ; résultat CI à confirmer avant clôture. Inspection visuelle ergonomique distincte.
 
 ## CORE-06 — Service de diagnostic des capacités Android · ☐
 
@@ -79,3 +79,4 @@ Contrôles SIM-01 : tests HTTP exécutés ; revue visuelle navigateur et CI à c
 
 - Les autres tâches des roadmaps composants restent planifiées ou à placer.
 - Aucun travail sur le véhicule réel, la lecture VAN/OBD ou une commande de bus n'est autorisé par ce sprint.
+
