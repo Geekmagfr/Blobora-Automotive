@@ -15,20 +15,22 @@
 
 ---
 
-## CORE-09 — Diagnostic terrain enrichi et configuration privée · ◐
+## CORE-10 — Contrat et inspection de packs véhicule · ◐
 
-**Branche :** `core-09-diagnostic-partage`  
-**Dépend de :** CORE-06 ☑. Activé à la demande d'Eric le 10/12/2026 ; prototype autonome, pas le Launcher final.
+**Branche :** `core-10-contrat-packs`  
+**Dépend de :** CORE-01 ☑, SIM-04 ☑. Activé à la demande d'Eric le 10/12/2026, reprise ID-13/15.
 
 **Fichiers prévus**
-- APK de diagnostic, configuration privée, partage par URI, qualification Android.
-- Documentation ID-15, ID-16, roadmaps et exemple fictif.
+- Contrat JSON v1, exemple minimal, inspecteur hors ligne sans extraction et tests.
+- Documentation et roadmaps.
 
 **Fini quand**
-- [x] Import local volontaire d'un fichier JSON v1 borné et validé, seul le destinataire est utilisé ; adresse visible et effaçable.
-- [x] Export JSON, capture PNG de l'écran applicatif visible, partage et préremplissage d'un e-mail avec pièce jointe et confirmation ; aucune émission automatique ni permission réseau.
-- [x] Données personnelles séparées du rapport et packs communautaires, diagnostic permanent Launcher et adaptation progressive documentés.
-- [ ] Compilation, tests natifs et démarrage sur émulateur ; APK signé de qualification remis. Test interactif sur autoradio restant.
+- [x] Manifeste versionné, sections facultatives, identité minimale, taille, digest, licence et provenance.
+- [x] Inspection non destructive avec limites, chemins exacts, refus des entrées inconnues, liens et doublons ; pas d'activation.
+- [x] Fichier privé facultatif uniquement sur option explicite ; jamais affiché, export communautaire à implémenter séparément.
+- [ ] Tests de contrat et sécurité exécutés et consignés.
+
+Contrôles locaux : 41 tests Python (6 nouveaux) ; CI à confirmer.
 
 ## LCH-01 — Écran de diagnostic Android · ☐
 

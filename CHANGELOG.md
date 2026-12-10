@@ -36,3 +36,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - SIM-10 : PR #25 fusionnée après CI verte.
 - CORE-09 : import de contact privé et exports/partage du diagnostic, cible Launcher adaptative documentée.
+
+- CORE-09 : PR #26 fusionnée et APK qualifié sur Android 9.
+- CORE-10 : manifeste v1 et inspection hors ligne de packs véhicules, sans extraction ni activation.

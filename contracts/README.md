@@ -13,3 +13,5 @@ Le premier contrat d'observation proposé est [Vehicle API v1](vehicle-api/v1/RE
 - Documenter les ruptures et coordonner les versions des composants concernés.
 
 - [Rapport Android v1 (CORE-06, proposition)](android-diagnostic/v1/README.md).
+
+- [Manifeste de pack véhicule v1 (CORE-10, proposition)](vehicle-profile-pack/v1/README.md).

@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blobora Vehicle Profile Pack v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packVersion",
+    "id",
+    "revision",
+    "identity",
+    "vehicleApi",
+    "license",
+    "sections"
+  ],
+  "properties": {
+    "packVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,127}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "make",
+        "model"
+      ],
+      "properties": {
+        "make": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "generation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "engine": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "transmission": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        }
+      }
+    },
+    "vehicleApi": {
+      "const": 1
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "technical": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "bytes",
+            "license",
+            "provenance"
+          ],
+          "properties": {
+            "path": {
+              "const": "vehicle.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "provenance": {
+              "enum": [
+                "documented",
+                "estimated",
+                "measured",
+                "simulated",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "networks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "bytes",
+            "license",
+            "provenance"
+          ],
+          "properties": {
+            "path": {
+              "const": "networks.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "provenance": {
+              "enum": [
+                "documented",
+                "estimated",
+                "measured",
+                "simulated",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "powertrain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "bytes",
+            "license",
+            "provenance"
+          ],
+          "properties": {
+            "path": {
+              "const": "powertrain.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "provenance": {
+              "enum": [
+                "documented",
+                "estimated",
+                "measured",
+                "simulated",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "learning": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "bytes",
+            "license",
+            "provenance"
+          ],
+          "properties": {
+            "path": {
+              "const": "learning.json"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 262144
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "provenance": {
+              "enum": [
+                "documented",
+                "estimated",
+                "measured",
+                "simulated",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "model3d": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "bytes",
+            "license",
+            "provenance"
+          ],
+          "properties": {
+            "path": {
+              "const": "assets/vehicle.glb"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20971520
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "provenance": {
+              "enum": [
+                "documented",
+                "estimated",
+                "measured",
+                "simulated",
+                "unknown"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

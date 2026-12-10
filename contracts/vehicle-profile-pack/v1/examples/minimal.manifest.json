@@ -1,0 +1,12 @@
+{
+  "packVersion": 1,
+  "id": "generic-synthetic",
+  "revision": 1,
+  "identity": {
+    "make": "Generic",
+    "model": "Synthetic demo"
+  },
+  "vehicleApi": 1,
+  "license": "CC0-1.0",
+  "sections": {}
+}

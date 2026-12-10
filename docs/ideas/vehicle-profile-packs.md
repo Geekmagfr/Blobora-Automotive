@@ -47,3 +47,8 @@ Recherche des standards et formats (modèles 3D, packaging, catalogues et profil
 ## Personnalisation privée (ID-15, acceptée le 10/12/2026)
 
 Un fichier facultatif info-perso.json peut compléter une archive privée avant remise au propriétaire ; import explicite, stockage séparé du profil et exclusion automatique des exports communautaires. Voir [ID-15/16](personal-config-diagnostic.md). Aucun VIN ni e-mail dans le dépôt ou les fixtures réelles.
+
+
+## Premier lot accepté CORE-10
+
+[Contrat de manifeste et inspection](../../contracts/vehicle-profile-pack/v1/README.md). ZIP et JSON Schema réutilisent les bibliothèques et dépendances de test existantes ; pas de moteur 3D ni nouveau runtime. GLB est un emplacement réservé, non interprété ni déclaré valide. Les schémas des sections, la qualification, le catalogue et les signatures sont des travaux ultérieurs.

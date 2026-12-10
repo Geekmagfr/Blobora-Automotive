@@ -1,13 +1,14 @@
 # Roadmap — Core & Vehicle API
 
-**Préfixe :** CORE · **Progression initiale :** 2/9
+**Préfixe :** CORE · **Progression initiale :** 3/10
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
 | CORE-J1 | Contrats et fournisseurs | CORE-01 à CORE-02 | 1/2 |
 | CORE-J2 | Data Hub, sécurité et capacités | CORE-03 à CORE-05 | 0/3 |
-| CORE-J3 | Diagnostic et extensions | CORE-06, CORE-07, CORE-09 | 1/3 |
+| CORE-J3 | Diagnostic et extensions | CORE-06, CORE-07, CORE-09 | 2/3 |
 | CORE-J4 | Mise à jour et récupération | CORE-08 | 0/1 |
+| CORE-J5 | Packs véhicule | CORE-10 | 0/1 |
 
 ## Tâches
 
@@ -20,6 +21,8 @@
 - ☐ **CORE-07 — Extension Manager et cycle de vie** : manifeste, version d'API, permissions, activation/désactivation et isolation. Dépend de : CORE-04, CORE-05.
 - ☐ **CORE-08 — Mise à jour et récupération du Core** : intégrité/signature, compatibilité, rollback et récupération. Dépend de : CORE-07.
 
-- ◐ **CORE-09 — Diagnostic terrain enrichi et configuration privée (ID-15/16)** : import volontaire de contact, export PNG/JSON, partage et e-mail avec confirmation. Dépend de : CORE-06. APK autonome de qualification, non Launcher final.
+- ☑ **CORE-09 — Diagnostic terrain enrichi et configuration privée (ID-15/16)** : import volontaire de contact, export PNG/JSON, partage et e-mail avec confirmation. Dépend de : CORE-06. APK autonome de qualification, non Launcher final.
+
+- ◐ **CORE-10 — Contrat et inspection de packs véhicule (ID-13/15)** : manifeste v1, intégrité, contrôle structurel hors ligne, sections facultatives, séparation privé/partageable. Pas d’installation ni validation sémantique. Dépend de : CORE-01, SIM-04.
 
 Le service CORE-06 fournit les données et le modèle de diagnostic ; LCH-01 en construit l'écran. Aucune tâche de réalisation n'est déclarée terminée à l'ouverture de la roadmap. Les documents existants sont des spécifications, pas une implémentation.
