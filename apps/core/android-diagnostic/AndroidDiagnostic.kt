@@ -50,7 +50,7 @@ object AndroidDiagnostic {
         field("storageBytes", "StatFs.totalBytes (API 18+, app data volume)", "bytes") {
             if (Build.VERSION.SDK_INT >= 18) StatFs(context.filesDir.path).totalBytes.takeIf { it > 0 } else null
         }
-                field("widthPx", "Resources.displayMetrics.widthPixels", "px") { context.resources.displayMetrics.widthPixels.takeIf { it > 0 } }
+        field("widthPx", "Resources.displayMetrics.widthPixels", "px") { context.resources.displayMetrics.widthPixels.takeIf { it > 0 } }
         field("heightPx", "Resources.displayMetrics.heightPixels", "px") { context.resources.displayMetrics.heightPixels.takeIf { it > 0 } }
         field("densityDpi", "Resources.displayMetrics.densityDpi", "dpi") { context.resources.displayMetrics.densityDpi.takeIf { it > 0 } }
         field("webViewVersion", "WebView.getCurrentWebViewPackage (API 26+)") {

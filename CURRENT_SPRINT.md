@@ -35,7 +35,7 @@
 - [x] Les fixtures de contrat couvrent un profil cohérent, un profil incohérent et une capacité indisponible ; tests de collecteur natif à réaliser.
 - [ ] Les résultats sont vérifiés sur émulateur/BlueStacks ou appareil ; le niveau de validation est consigné dans la PR.
 
-Contrôles CORE-06 : 18 tests Python locaux (dont 5 du contrat Android). Source Kotlin non compilée ; choix J0 minSdk et configuration build Android à valider, tests émulateur/appareil à réaliser. Ne pas clôturer CORE-06.
+Contrôles CORE-06 : 18 tests Python locaux (dont 5 du contrat Android). PR #20 fusionnée. Banc de compilation et qualification native Android 9 proposé ; résultats CI à confirmer. minSdk produit reste à décider, validation autoradio réelle distincte. Ne pas clôturer CORE-06 avant confirmation et fusion.
 
 ## LCH-01 — Écran de diagnostic Android · ☐
 

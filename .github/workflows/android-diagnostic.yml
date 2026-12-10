@@ -1,0 +1,82 @@
+name: Android diagnostic qualification
+on:
+  pull_request:
+    paths:
+      - 'apps/core/android-diagnostic/**'
+      - 'contracts/android-diagnostic/**'
+      - '.github/workflows/android-diagnostic.yml'
+      - 'requirements-contracts.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify-android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install contract validator
+        run: python -m pip install -r requirements-contracts.txt
+      - name: Compile and sign ephemeral test APK
+        run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
+      - name: Build standalone diagnostic APK
+        run: |
+          bash apps/core/android-diagnostic/probe/build.sh "$RUNNER_TEMP/probe"
+          (cd "$RUNNER_TEMP/probe" && sha256sum blobora-diagnostic.apk > SHA256SUMS)
+      - name: Install Android 9 emulator image
+        run: |
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/blobora-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          if [[ ! -x "$tools/sdkmanager" ]]; then
+            tools="$(dirname "$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)")"
+          fi
+          test -x "$tools/sdkmanager"
+          test -x "$tools/avdmanager"
+          "$tools/sdkmanager" 'system-images;android-28;google_apis;x86_64' 'emulator'
+          echo no | "$tools/avdmanager" create avd --force --name blobora-ci --package 'system-images;android-28;google_apis;x86_64'
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx blobora-ci
+          test -e /dev/kvm
+          sudo chmod 666 /dev/kvm
+      - name: Run native diagnostic qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/blobora-avd"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx blobora-ci
+          "$ANDROID_HOME/emulator/emulator" -avd blobora-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'status=$?; if [[ $status != 0 ]]; then tail -50 "$RUNNER_TEMP/emulator.log"; fi; kill "$pid" 2>/dev/null || true' EXIT
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          command -v adb
+          export ANDROID_SERIAL=emulator-5554
+          for attempt in {1..48}; do
+            kill -0 "$pid" || exit 1
+            if adb get-state 2>/dev/null | grep -Fxq device; then break; fi
+            sleep 5
+          done
+          adb get-state | grep -Fx device
+          timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          adb install "$RUNNER_TEMP/diagnostic/qualification.apk"
+          adb shell am instrument -w org.blobora.automotive.diagnostic.qualifier/org.blobora.automotive.diagnostic.Qualification > "$RUNNER_TEMP/reports.txt"
+          python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" 28
+          adb install "$RUNNER_TEMP/probe/blobora-diagnostic.apk"
+          adb shell am start -W -n org.blobora.automotive.diagnostic.probe/org.blobora.automotive.diagnostic.DiagnosticActivity
+          adb shell uiautomator dump /sdcard/blobora-probe.xml
+          adb pull /sdcard/blobora-probe.xml "$RUNNER_TEMP/probe-ui.xml"
+          grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/probe-ui.xml"
+          grep -q 'Exporter JSON' "$RUNNER_TEMP/probe-ui.xml"
+      - name: Upload qualified diagnostic APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blobora-diagnostic-test
+          path: |
+            ${{ runner.temp }}/probe/blobora-diagnostic.apk
+            ${{ runner.temp }}/probe/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
