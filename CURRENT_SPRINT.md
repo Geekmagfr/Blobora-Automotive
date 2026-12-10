@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — LCH-02 Launcher
+# CURRENT_SPRINT.md — Aucune tâche active
 
 **Ouverture :** 2026-12-07  
-**État :** LCH-02 en cours depuis le 10/12/2026.
+**État :** LCH-02 fusionné le 10/12/2026 ; aucun nouveau chantier actif.
 
 ## Règles du sprint
 
@@ -17,16 +17,11 @@
 
 ## État
 
-Le lot initial Core est terminé : CORE-01 à CORE-11 sont fusionnées et leurs critères sont archivés dans `ACCEPTANCE_TESTS.md`. Le CI post-fusion de CORE-08 est vert (PR #35).
+Le lot initial Core est terminé : CORE-01 à CORE-11 sont fusionnées et leurs critères sont archivés dans `ACCEPTANCE_TESTS.md`. Le CI post-fusion de CORE-08 est vert (PR #35). LCH-02 est fusionné (PR #37) ; la qualification Android API 28/36 et le CI post-fusion du contrat sont verts. Ses critères sont archivés dans `ACCEPTANCE_TESTS.md`.
 
 ---
 
 ## Prochaine planification
 
-### LCH-02 — Socle Launcher et démarrage
-
-- **Branche :** `feature/lch-02-launcher-foundation`
-- **Dépend de :** CORE-04 ☑, CORE-05 ☑
-- **Fichiers prévus :** `apps/launcher/`, `apps/core/android-diagnostic/probe/build.sh`, `.github/workflows/android-diagnostic.yml`, `docs/components/launcher/ROADMAP.md`, `apps/launcher/README.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`
-- **Fini quand :** démarrage dans un profil léger conservateur après diagnostic local ; navigation de base et gestion visible des erreurs ; aucun accès véhicule/réseau ; build et tests CI Android applicables réussis ; limites matérielles distinguées.
+Les tâches restantes des roadmaps composants sont hors sprint et nécessitent une sélection explicite avant démarrage. Aucun travail sur le véhicule réel, la lecture VAN/OBD ou une commande de bus n'est autorisé par ce sprint.
 
