@@ -31,7 +31,7 @@
 - [ ] Compatibilité et politique de version sont contrôlées avant staging ; rollback uniquement selon une décision explicite et vérifiée.
 - [ ] Les transitions de transaction (préparation, staging, activation, validation de santé, commit ou rollback) sont atomiques et testées avec fautes injectées ; l'échec préserve la version active.
 - [x] Tests locaux dédiés (13) et documentation exécutés ; aucun téléchargement réseau, remplacement de fichiers système ni déploiement Android réel n'est revendiqué. Suite Python complète : 94 tests réussis.
-- [ ] CI complète verte ; gestion des clés et intégration de production hors lot.
+- [x] CI complète verte (PR #35, workflow Vehicle API contract) ; gestion des clés et intégration de production hors lot.
 
 ---
 

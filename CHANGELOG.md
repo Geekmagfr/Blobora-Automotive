@@ -51,4 +51,4 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - CORE-04 : référence hôte de permissions fusionnée (PR #32) ; refus par défaut, octroi explicite et lecteur sémantique médiatisé, sans sandbox OS ni écriture véhicule ; 7 tests ciblés, suite Python complète (62 tests) et CI réussis.
 - CORE-05 : référence hôte du Capability Manager fusionnée (PR #33) ; 8 tests ciblés, suite Python complète (70 tests) et CI réussis.
 - CORE-07 : Extension Manager fusionné (PR #34) ; manifeste et transitions d'autorisation testés, sans exécution d'extension ni sandbox OS revendiquée. 11 tests ciblés, suite complète (81 tests) et CI réussis.
-- CORE-08 : référence hôte de mise à jour et récupération ; 13 tests ciblés et suite Python complète (94 tests) réussis localement. CI PR en attente ; aucun déploiement sur appareil.
+- CORE-08 : référence hôte de mise à jour et récupération ; 13 tests ciblés et suite Python complète (94 tests) réussis localement, CI de la PR #35 verte. Aucun déploiement sur appareil.
