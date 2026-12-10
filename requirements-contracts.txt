@@ -1,0 +1,2 @@
+# Test-only dependency; not installed on Android or in the runtime.
+jsonschema==4.26.0

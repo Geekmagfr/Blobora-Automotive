@@ -1,0 +1,449 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blobora Vehicle API v1 — Observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "signal",
+    "value",
+    "unit",
+    "valid",
+    "quality",
+    "provider",
+    "origin",
+    "vehicleProfile",
+    "receivedAt",
+    "ttlMs"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "signal": {
+      "enum": [
+        "vehicle.speed",
+        "vehicle.rpm",
+        "vehicle.engine.temperature",
+        "vehicle.odometer",
+        "vehicle.fuel.level",
+        "vehicle.fuel.range",
+        "vehicle.fuel.instantConsumption",
+        "vehicle.engine.running",
+        "vehicle.doors.driver",
+        "vehicle.doors.passenger",
+        "vehicle.doors.rearLeft",
+        "vehicle.doors.rearRight",
+        "vehicle.tailgate",
+        "vehicle.hood",
+        "vehicle.lights.hazard",
+        "vehicle.lights.leftIndicator",
+        "vehicle.lights.rightIndicator",
+        "vehicle.lights.lowBeam",
+        "vehicle.lights.highBeam",
+        "vehicle.lights.brake",
+        "vehicle.lights.reverse",
+        "vehicle.gear.reverse"
+      ]
+    },
+    "value": {
+      "type": [
+        "number",
+        "boolean",
+        "null"
+      ]
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valid": {
+      "type": "boolean"
+    },
+    "quality": {
+      "enum": [
+        "measured",
+        "calculated",
+        "simulated",
+        "stale",
+        "invalid",
+        "unavailable"
+      ]
+    },
+    "provider": {
+      "enum": [
+        "OBD2",
+        "PSA_VAN",
+        "PSA_CAN",
+        "CAN_GENERIC",
+        "CAN_FD_GENERIC",
+        "PSA_DIAGNOSTICS",
+        "HEAD_UNIT_MCU",
+        "SIMULATOR"
+      ]
+    },
+    "origin": {
+      "enum": [
+        "STANDARD",
+        "OEM_SPECIFIC",
+        "CALCULATED",
+        "SIMULATED",
+        "UNKNOWN"
+      ]
+    },
+    "vehicleProfile": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,127}$"
+    },
+    "observedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "receivedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$"
+    },
+    "ttlMs": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "signal": {
+            "const": "vehicle.speed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "const": "km/h"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signal": {
+            "const": "vehicle.rpm"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "const": "rpm"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signal": {
+            "const": "vehicle.engine.temperature"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "const": "degC"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signal": {
+            "const": "vehicle.odometer"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "const": "km"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signal": {
+            "const": "vehicle.fuel.level"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "unit": {
+            "const": "%"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signal": {
+            "const": "vehicle.fuel.range"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "const": "km"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signal": {
+            "const": "vehicle.fuel.instantConsumption"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "unit": {
+            "const": "L/100km"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signal": {
+            "enum": [
+              "vehicle.engine.running",
+              "vehicle.doors.driver",
+              "vehicle.doors.passenger",
+              "vehicle.doors.rearLeft",
+              "vehicle.doors.rearRight",
+              "vehicle.tailgate",
+              "vehicle.hood",
+              "vehicle.lights.hazard",
+              "vehicle.lights.leftIndicator",
+              "vehicle.lights.rightIndicator",
+              "vehicle.lights.lowBeam",
+              "vehicle.lights.highBeam",
+              "vehicle.lights.brake",
+              "vehicle.lights.reverse",
+              "vehicle.gear.reverse"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality": {
+            "enum": [
+              "measured",
+              "calculated",
+              "simulated"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "valid": {
+            "const": true
+          },
+          "value": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "valid": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality": {
+            "enum": [
+              "invalid",
+              "unavailable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "SIMULATOR"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "const": "SIMULATED"
+          },
+          "quality": {
+            "not": {
+              "const": "measured"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "origin": {
+            "const": "SIMULATED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quality": {
+            "not": {
+              "const": "measured"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality": {
+            "const": "simulated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "const": "SIMULATED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "quality": {
+            "const": "calculated"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "enum": [
+              "CALCULATED",
+              "SIMULATED"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
