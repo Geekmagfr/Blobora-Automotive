@@ -15,23 +15,21 @@
 
 ---
 
-## SIM-02 — Événements et scénarios temporisés · ◐
+## SIM-04 — Profils véhicule et réseaux logiques · ◐
 
-**Branche :** `sim-02-scenarios-temporises`  
-**Dépend de :** CORE-01 ☑, SIM-01 ☑. Activé à la suite de la demande d'Eric du 10/12/2026 de poursuivre un chantier indépendant en attendant son diagnostic terrain.
+**Branche :** `sim-04-profils-logiques`  
+**Dépend de :** SIM-01 ☑ (activé sur accord d'Eric le 10/12/2026).
 
 **Fichiers prévus**
-- `simulator/server.py`, interface et fixture synthétique.
-- Tests HTTP et navigateur, documentation de format.
+- `simulator/profiles.py`, serveur et interface.
+- Tests HTTP et navigateur, documentation de catalogue.
 
 **Fini quand**
-- [x] Format v2 avec offsets temporels absolus, validation intégrale avant modification et compatibilité v1.
-- [x] Séquence non bloquante, ordre stable à offset égal, arrêt et réinitialisation sans événement résiduel.
-- [x] Export du scénario v2 complet ; aucune confusion entre scénario et journal exécuté.
-- [x] Démonstration synthétique « Sapin de Noël » avec les signaux déjà disponibles ; aucune nouvelle donnée véhicule.
-- [ ] Vérification navigateur de démarrage, arrêt et retour au mode manuel (CI à confirmer).
-
-Contrôles : 22 tests Python locaux réussis (4 nouveaux), syntaxe JavaScript OK. Inspection visuelle ergonomique non effectuée.
+- [x] Catalogue sélectionnable générique, Peugeot et générique CAN ; hypothèses explicites, origine SIMULATED.
+- [x] Cartographie logique des signaux sans prétendre décoder une trame physique ; source inconnue explicite.
+- [x] Observations et événements portent le profil actif, provider SIMULATOR ; changement réinitialise le banc sans événement résiduel.
+- [x] API et scénarios v1/v2 compatibles avec profil sélectionné, rejet atomique d'un identifiant inconnu.
+- [ ] Tests HTTP, contrat et navigateur exécutés et consignés.
 
 ## LCH-01 — Écran de diagnostic Android · ☐
 

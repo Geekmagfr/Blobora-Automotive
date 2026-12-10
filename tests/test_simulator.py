@@ -143,6 +143,45 @@ class SimulatorTests(unittest.TestCase):
             self.assertEqual(self.call("/api/v1/scenario"), valid)
         self.call("/api/v1/stop", {})
 
+    def test_logical_profile_catalog_and_observations(self):
+        profiles = self.call("/api/v1/profiles")
+        self.assertEqual(len(profiles), 3)
+        signals = {o["signal"] for o in self.call("/api/v1/state")["observations"]}
+        for p in profiles:
+            self.assertEqual(p["origin"], "SIMULATED")
+            self.assertEqual(set(p["sources"]), signals)
+            self.assertTrue(set(p["sources"].values()) <= set(p["channels"]) | {"UNASSIGNED"})
+            state = self.call("/api/v1/profile", {"id": p["id"]})
+            self.assertEqual(state["profile"], p)
+            self.verify(state)
+            state = self.call("/api/v1/change", {"signal": "vehicle.rpm", "value": 0})
+            self.verify(state)
+            self.assertTrue(all(o["vehicleProfile"] == p["id"]
+                                for o in state["observations"] + state["events"]))
+        psa = profiles[1]
+        self.assertEqual(psa["sources"]["vehicle.rpm"], "OBD")
+        self.assertEqual(psa["sources"]["vehicle.doors.driver"], "VAN")
+        self.assertEqual(psa["sources"]["vehicle.fuel.level"], "UNASSIGNED")
+
+    def test_profile_switch_cancels_playback_and_preserves_selection(self):
+        scenario = self.timed_scenario(500)
+        self.call("/api/v1/scenario", scenario)
+        with self.assertRaises(HTTPError):
+            self.call("/api/v1/profile", {"id": "../unknown"})
+        self.assertEqual(self.call("/api/v1/scenario"), scenario)
+        state = self.call("/api/v1/profile", {"id": "generic-can-demo"})
+        self.assertEqual(state["playback"]["status"], "manual")
+        time.sleep(.6)
+        state = self.call("/api/v1/state")
+        self.assertEqual(state["events"], [])
+        self.assertEqual(state["profile"]["id"], "generic-can-demo")
+        self.call("/api/v1/reset", {})
+        state = self.call("/api/v1/scenario", scenario)
+        self.assertEqual(state["profile"]["id"], "generic-can-demo")
+        self.assertEqual(state["events"][0]["vehicleProfile"], "generic-can-demo")
+        self.assertEqual(self.call("/api/v1/scenario"), scenario)
+        self.call("/api/v1/stop", {})
+
     def test_preset_is_synthetic_and_valid(self):
         scenario = self.call("/examples/sapin-noel.json")
         self.assertEqual(scenario["origin"], "SIMULATED")

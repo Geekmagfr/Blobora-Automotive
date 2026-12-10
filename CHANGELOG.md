@@ -24,3 +24,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - CORE-06 : qualification native Android 9 validée, APK terrain disponible, PR #21 fusionnée.
 - SIM-02 : scénarios v2 temporisés, arrêt et retour manuel, démo synthétique Sapin de Noël proposés.
+
+- SIM-02 : PR #22 fusionnée, CI navigateur réussie.
+- SIM-04 : catalogue de profils et sources logiques proposé ; aucune qualification physique.

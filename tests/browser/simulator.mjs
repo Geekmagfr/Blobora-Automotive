@@ -87,6 +87,11 @@ try {
   await until(()=>evaluate(`document.getElementById("playback").textContent.includes("Arrêté")`),"preset stops");
   await evaluate(`document.getElementById("reset").click()`);
   await until(()=>evaluate(`!document.querySelector("#controls input[type=range]").disabled`),"manual mode restored");
+  await until(()=>evaluate('document.querySelector("#profile").options.length === 3'),"profile catalog");
+  await evaluate(`(()=>{const n=document.getElementById("profile");n.value="peugeot-307-2004-aee2001-demo";n.dispatchEvent(new Event("change"));document.getElementById("apply-profile").click();})()`);
+  await until(()=>evaluate('document.getElementById("profile-info").textContent.includes("Peugeot 307")'),"profile selection");
+  assert.equal(await evaluate('document.querySelector("#controls .control small").textContent'),"Source logique : OBD");
+  await ready("0","850");
   assert.deepEqual(errors,[]);
   console.log("PASS: browser startup, analog/digital gauges, input changes, unavailable, reset, timed preset, stop, manual mode.");
 } finally {
