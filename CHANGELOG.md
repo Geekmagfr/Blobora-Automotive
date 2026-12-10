@@ -9,3 +9,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - Aucune fonctionnalité applicative n'est déclarée livrée par cette réorganisation.
 
 - CORE-01 : premier contrat d'observation Vehicle API v1 proposé avec schéma, fixtures synthétiques et tests ciblés ; aucune intégration matérielle.
+
+- CORE-01 : PR #15 fusionnée après CI verte sous Node.js 24.
+- SIM-01 : banc local manuel proposé, compteurs analogiques/numériques, observations synthétiques et scénario minimal import/export.

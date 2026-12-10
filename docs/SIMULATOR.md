@@ -46,3 +46,7 @@ Il manipule l'API sémantique autant que possible et ne doit pas imposer les dé
 ## Évolutions planifiées
 
 Voir [cadrage simulation dynamique et indicateur de changement de rapport](ideas/dynamic-simulator-gear-advisor.md) et [roadmap du simulateur](simulator/ROADMAP.md). SIM-01 reste un socle manuel ; le modèle dynamique et les conseils sont des lots ultérieurs.
+
+## Socle SIM-01 proposé
+
+Voir [démarrage, limites et tests](../simulator/README.md). HTTP loopback uniquement, interface manuelle en SVG/HTML, observations conformes au contrat v1, scénario local séquentiel. Le diagramme cible ci-dessus ne signifie pas que WebSocket, replay temporisé ou bus logiques sont implémentés.

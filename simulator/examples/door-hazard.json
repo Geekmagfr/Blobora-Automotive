@@ -1,0 +1,22 @@
+{
+  "scenarioVersion": 1,
+  "origin": "SIMULATED",
+  "steps": [
+    {
+      "signal": "vehicle.doors.driver",
+      "value": true
+    },
+    {
+      "signal": "vehicle.lights.hazard",
+      "value": true
+    },
+    {
+      "signal": "vehicle.doors.driver",
+      "value": false
+    },
+    {
+      "signal": "vehicle.lights.hazard",
+      "value": false
+    }
+  ]
+}
