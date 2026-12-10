@@ -44,3 +44,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - LCH-01 : PR #29 fusionnée, CI API 28/36 verte.
 - CORE-10 : manifeste v1 et inspection hors ligne de packs véhicules, sans extraction ni activation.
+
+- CORE-10 : PR #27 fusionnée après réconciliation et CI verte.
+- CORE-02 : interface et cycle de vie du DataProvider, référence Python hors véhicule et sept tests locaux réussis.
