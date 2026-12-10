@@ -42,7 +42,9 @@ jobs:
           set -euo pipefail
           "$ANDROID_HOME/emulator/emulator" -avd blobora-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
-          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          trap 'status=$?; if [[ $status != 0 ]]; then tail -50 "$RUNNER_TEMP/emulator.log"; fi; kill "$pid" 2>/dev/null || true' EXIT
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          command -v adb
           export ANDROID_SERIAL=emulator-5554
           timeout 240 adb wait-for-device
           timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
