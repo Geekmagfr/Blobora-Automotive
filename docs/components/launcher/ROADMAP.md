@@ -1,12 +1,13 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression initiale :** 0/7
+**Préfixe :** LCH · **Progression initiale :** 0/9
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
 | LCH-J1 | Diagnostic et socle | LCH-01 à LCH-02 | 0/2 |
 | LCH-J2 | Interface et navigation | LCH-03 à LCH-05 | 0/3 |
 | LCH-J3 | Données véhicule et validation | LCH-06 à LCH-07 | 0/2 |
+| LCH-J4 | Aide consultative au changement de rapport | LCH-08 à LCH-09 | 0/2 |
 
 ## Tâches
 
@@ -17,5 +18,8 @@
 - ☐ **LCH-05 — Navigation et raccourcis applications** : ordre, icônes et comportement selon les possibilités de l'autoradio. Dépend de : LCH-02, LCH-04.
 - ☐ **LCH-06 — Affichage des états véhicule** : vitesse, régime, carburant, ouvrants et éclairage selon disponibilité, fraîcheur et provenance. Dépend de : CORE-03, SIM-01, J7.
 - ☐ **LCH-07 — Performance et compatibilité autoradios** : démarrage, mémoire, fluidité et mode dégradé sur émulateurs et appareils représentatifs. Dépend de : LCH-02 à LCH-06.
+
+- ☐ **LCH-08 — Estimation du rapport et widget consultatif (ID-12)** : extension hors Core, moteur de conseil partagé avec le simulateur ; rapport direct seulement si prouvé, sinon estimation avec confiance et provenance, flèches montée/descente, aucun conseil en cas d'incertitude. Dépend de : LCH-03, CORE-03, SIM-10. Critères : tests du moteur, mode indisponible, temporisation, désactivation et absence d'écriture.
+- ☐ **LCH-09 — Calibration et validation véhicule (ID-12)** : analyse hors trajet de relevés autorisés et stables, validation du profil moteur/boîte et de la pertinence des conseils ; différencier mesures et estimations. Dépend de : LCH-08, J7. Critères : rapport de calibration, essais réels documentés et validation humaine avant activation sur véhicule ; aucune interaction exigée du conducteur roulant.
 
 Le répertoire `apps/launcher/` est actuellement un point d'accueil documentaire. Aucune application Launcher fonctionnelle n'est déclarée livrée.

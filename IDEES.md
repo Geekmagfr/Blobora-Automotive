@@ -37,6 +37,11 @@
 - ☐ **ID-07 — Caméras et vision périphérique**  
   Étudier les caméras compatibles, les flux, l'alimentation, la latence et les traitements possibles sur Blobbox. Toute fonction d'aide à la conduite nécessiterait une validation spécifique et ne serait pas présentée comme homologuée.
 
+## Simulation dynamique et aide au changement de rapport
+
+- ☑ **ID-11 — Simulation cohérente moteur/transmission et instrumentation** — Proposition d'Eric du 10/12/2026, enrichie en collaboration avec l'assistant : mode manuel indépendant pour les anomalies et mode dynamique corrélant vitesse, régime, rapport et charge ; compteurs à aiguille doublés d'une valeur numérique. Orientation acceptée le 10/12/2026, réalisation planifiée dans [SIM-01, SIM-09 et SIM-10](docs/simulator/ROADMAP.md). Voir [cadrage](docs/ideas/dynamic-simulator-gear-advisor.md).
+- ☑ **ID-12 — Indicateur de changement de rapport et calibration** — Proposition d'Eric du 10/12/2026 : reproduire un indicateur de changement de rapport moderne dans le simulateur, puis en faire une fonctionnalité de rétrofit consultative. Complément de l'assistant approuvé : estimation par vitesse/régime si aucun signal direct fiable, calibration et suppression des conseils en cas d'incertitude. Voir [LCH-08 et LCH-09](docs/components/launcher/ROADMAP.md) et [cadrage](docs/ideas/dynamic-simulator-gear-advisor.md). Aucun accès véhicule validé.
+
 ## Plateforme et extensions
 
 - ☐ **ID-08 — Thèmes et forks de l'interface**  

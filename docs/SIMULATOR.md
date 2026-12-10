@@ -18,6 +18,7 @@ Simulator Server
 
 UI :
 - état courant ;
+- compteurs vitesse et régime à aiguille, doublés d'une valeur numérique simultanée et de l'unité ; indication explicite « indisponible » plutôt que zéro ;
 - boutons ;
 - sliders ;
 - journal ;
@@ -41,3 +42,7 @@ Exemple :
 Le simulateur peut exposer des profils Android (`androidApi`, `ramMb`, `webView`, `openGlEs`, `abi`) afin de tester les limitations.
 
 Il manipule l'API sémantique autant que possible et ne doit pas imposer les détails Peugeot au reste du projet.
+
+## Évolutions planifiées
+
+Voir [cadrage simulation dynamique et indicateur de changement de rapport](ideas/dynamic-simulator-gear-advisor.md) et [roadmap du simulateur](simulator/ROADMAP.md). SIM-01 reste un socle manuel ; le modèle dynamique et les conseils sont des lots ultérieurs.

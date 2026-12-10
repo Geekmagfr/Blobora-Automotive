@@ -1,16 +1,17 @@
 # Roadmap — Simulateur
 
-**Préfixe :** SIM · **Progression initiale :** 0/8
+**Préfixe :** SIM · **Progression initiale :** 0/10
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
 | SIM-J1 | Socle et scénarios | SIM-01 à SIM-02 | 0/2 |
 | SIM-J2 | Données et profils simulés | SIM-03 à SIM-05 | 0/3 |
 | SIM-J3 | Replay et intégrations | SIM-06 à SIM-08 | 0/3 |
+| SIM-J4 | Simulation dynamique et conseils | SIM-09 à SIM-10 | 0/2 |
 
 ## Tâches
 
-- ☐ **SIM-01 — Socle du simulateur web** : application locale, interface et démarrage reproductible ; états synthétiques éditables.
+- ☐ **SIM-01 — Socle du simulateur web** : application locale, interface et démarrage reproductible ; états synthétiques éditables ; compteurs de vitesse et régime à aiguille avec valeur numérique simultanée, états indisponibles distincts de zéro.
 - ☐ **SIM-02 — Événements et scénarios** : format de scénario, séquences temporisées, import/export JSON et validation. Dépend de : CORE-01.
 - ☐ **SIM-03 — Compatibilité Vehicle API** : observations et événements conformes au contrat versionné, origine SIMULATED. Dépend de : CORE-01, CORE-02.
 - ☐ **SIM-04 — Profils véhicule et réseaux logiques** : profils génériques et Peugeot, sources logiques VAN/OBD/CAN sans prétendre reproduire des trames physiques non validées.
@@ -18,5 +19,8 @@
 - ☐ **SIM-06 — Enregistrement et replay** : capture, rejeu à vitesse contrôlée et export d'un journal reproductible.
 - ☐ **SIM-07 — Intégration Emulator / BlueStacks** : tests APK automatisables lorsque possible ; distinguer émulation et matériel réel.
 - ☐ **SIM-08 — Simulateur en ligne et télécommande Cloud** : fonctions du Mode Autoradio Cloud et scénario multi-appareils, avec authentification. Dépend de : CLD-04, J2.
+
+- ☐ **SIM-09 — Simulation dynamique moteur/transmission (ID-11)** : profil mécanique distinct du profil électronique, corrélation vitesse/régime/rapport, embrayage, charge et modes manuel/dynamique. Dépend de : SIM-01, SIM-04. Critères : calcul reproductible par rapport, absence de couplage au point mort et embrayage ouvert, cas de calage ou incohérence traités explicitement, données synthétiques partout.
+- ☐ **SIM-10 — Scénarios de conduite et indicateur de rapport (ID-12)** : tester le même moteur de conseil que le futur Launcher, scénarios stables, accélération, rétrogradage et incidents ; règles et seuils paramétrables, hystérésis, absence de conseil si données incertaines. Dépend de : SIM-02, SIM-09. Critères : séquences rejouables, tests positifs et négatifs avec données synthétiques, aucune commande véhicule.
 
 Le document [SIMULATOR.md](../SIMULATOR.md) décrit une cible fonctionnelle, pas un simulateur implémenté.
