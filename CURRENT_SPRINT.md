@@ -15,23 +15,22 @@
 
 ---
 
-## SIM-09 — Simulation dynamique moteur/transmission · ◐
+## SIM-10 — Scénarios de conduite et indicateur de rapport · ◐
 
-**Branche :** `sim-09-modele-mecanique`  
-**Dépend de :** SIM-01 ☑, SIM-04 ☑. Activé à la demande d'Eric le 10/12/2026.
+**Branche :** `sim-10-conseil-rapport`  
+**Dépend de :** SIM-02 ☑, SIM-09 ☑. Activé à la demande d'Eric le 10/12/2026.
 
 **Fichiers prévus**
-- `simulator/powertrain.py`, serveur et interface.
+- Moteur de conseil et scénarios de conduite, serveur et interface.
 - Tests unitaires, HTTP et navigateur, documentation.
 
 **Fini quand**
-- [x] Profils mécaniques séparés et provenance explicite ; modèle générique sans dépendance Peugeot.
-- [x] Corrélation reproductible vitesse/régime/rapport, embrayage ouvert/point mort indépendants, patinage, accélération/freinage.
-- [x] Calage, redémarrage et régime hors plage traités explicitement ; observations synthétiques conformes.
-- [x] Mode manuel préservé ; export dynamique non disponible explicitement, scénarios dynamiques et conseil hors lot.
+- [x] Conseil adjacent consultatif paramétrable, temporisation, hystérésis, absence de conseil en cas d'incertitude et transitions.
+- [x] Scénario de conduite reproductible avec montée et descente, import/export intégral, arrêt/reset et validation atomique.
+- [x] Compatibilité des scénarios existants ; aucune écriture véhicule ni validation terrain revendiquée.
 - [ ] Tests unitaires, HTTP et navigateur exécutés et consignés.
 
-Contrôles locaux : 30 tests Python réussis (6 nouveaux), syntaxe JavaScript OK ; CI Chrome à confirmer, inspection visuelle non effectuée.
+Contrôles locaux : 35 tests Python réussis (5 nouveaux), syntaxe JavaScript OK ; CI Chrome à confirmer. Inspection visuelle non effectuée.
 
 ## LCH-01 — Écran de diagnostic Android · ☐
 

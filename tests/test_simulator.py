@@ -207,6 +207,46 @@ class SimulatorTests(unittest.TestCase):
         self.assertIsNone(state["powertrain"])
         self.assertEqual(state["playback"]["status"], "manual")
 
+    def test_drive_scenario_replay_and_invalid_import(self):
+        step = {"gear": 1, "engagement": 50, "throttle": 100, "brake": 0, "ms": 100}
+        scenario = {"driveScenarioVersion": 1, "origin": "SIMULATED", "name": "test",
+                    "profile": "generic-diesel", "steps": [step, step]}
+        snapshots = []
+        for _ in range(2):
+            self.call("/api/v1/drive-scenario", scenario)
+            deadline = time.monotonic() + 3
+            while time.monotonic() < deadline:
+                state = self.call("/api/v1/state")
+                if state["driveScenario"]["status"] == "completed":
+                    break
+                time.sleep(.025)
+            self.assertEqual(state["driveScenario"]["applied"], 2)
+            self.verify(state)
+            snapshots.append((state["powertrain"], [o["value"] for o in state["observations"]]))
+            self.assertEqual(self.call("/api/v1/scenario"), scenario)
+        self.assertEqual(*snapshots)
+        with self.assertRaises(HTTPError):
+            self.call("/api/v1/drive-scenario", {**scenario, "steps": [step, {**step, "gear": 9}]})
+        self.assertEqual(self.call("/api/v1/scenario"), scenario)
+        with self.assertRaises(HTTPError):
+            self.call("/api/v1/drive", step)
+
+    def test_drive_scenario_stop_and_reset(self):
+        step = {"gear": 1, "engagement": 50, "throttle": 100, "brake": 0, "ms": 500}
+        scenario = {"driveScenarioVersion": 1, "origin": "SIMULATED", "name": "test",
+                    "profile": "generic-diesel", "steps": [step, step]}
+        self.call("/api/v1/drive-scenario", scenario)
+        state = self.call("/api/v1/stop", {})
+        self.assertEqual(state["driveScenario"]["status"], "cancelled")
+        time.sleep(.6)
+        self.assertEqual(self.call("/api/v1/state")["driveScenario"]["applied"], 0)
+        self.call("/api/v1/drive-scenario", scenario)
+        self.call("/api/v1/reset", {})
+        time.sleep(.6)
+        state = self.call("/api/v1/state")
+        self.assertIsNone(state["driveScenario"])
+        self.assertIsNone(state["powertrain"])
+
     def test_preset_is_synthetic_and_valid(self):
         scenario = self.call("/examples/sapin-noel.json")
         self.assertEqual(scenario["origin"], "SIMULATED")

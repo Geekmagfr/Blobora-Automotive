@@ -64,3 +64,8 @@ Catalogue de profils synthétiques sélectionnable dans le banc ; générique, P
 ## SIM-09 — Modèle mécanique dynamique
 
 Deux profils mécaniques indépendants du catalogue électronique, pas déterministes de 100 ms, transmission manuelle N/1–5, embrayage, accélérateur, frein, calage et régime hors plage explicite. Voir [utilisation et limites](../simulator/README.md). SIM-10 apportera les scénarios et le moteur de conseil ; aucune validation matérielle ni nouvelle API de rapport réel.
+
+
+## SIM-10 — Conseil et scénarios de conduite
+
+Moteur de conseil indépendant du transport, règles paramétrables dans le profil mécanique, temporisation et hystérésis sur temps simulé. Format distinct de scénario de conduite et démo reproductible, arrêt/reset, import/export de la définition ; voir [documentation](../simulator/README.md). Ni estimation réelle de rapport ni qualification matérielle.
