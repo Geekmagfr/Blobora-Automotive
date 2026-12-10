@@ -160,3 +160,7 @@ Fusion : [PR #24](https://github.com/Geekmagfr/Blobora-Automotive/pull/24), 10/1
 Contrôles locaux : 35 tests Python réussis (5 nouveaux), syntaxe JavaScript OK ; CI Chrome réussie. Inspection visuelle non effectuée.
 
 Fusion : [PR #25](https://github.com/Geekmagfr/Blobora-Automotive/pull/25), 10/12/2026, commit d3568085923d64f3680b9868637d5167ac13eb0d. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48600284258) réussie.
+
+## CORE-09 et CORE-11 — Diagnostic terrain et modernisation · ☑
+
+PR [#26](https://github.com/Geekmagfr/Blobora-Automotive/pull/26) et [#28](https://github.com/Geekmagfr/Blobora-Automotive/pull/28) fusionnées. Import, partage et export implémentés ; configuration privée exclue du JSON de diagnostic. Qualification CORE-09 sur API 28 [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48611989869). CORE-11 : cible API 36, minimum technique 19 inchangé ; [CI API 28 et 36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48615996942) réussie. APK 0.2 et 0.3 livrés. Vérification interactive des exports, mail, USB, Play Protect et autoradio toujours distincte et non revendiquée.

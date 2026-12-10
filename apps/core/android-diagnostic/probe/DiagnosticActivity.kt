@@ -157,6 +157,12 @@ class DiagnosticActivity : Activity() {
             for ((key,label) in names) {
                 val field = caps.getJSONObject(key)
                 append(label).append(" : ").append(if (field.isNull("value")) "indisponible" else field.get("value")).append('\n')
+                append("  Nature : ").append(when(field.optString("status")) {
+                    "reported" -> "déclarée par le système"
+                    "observed" -> "observée via API"
+                    else -> "inconnue"
+                }).append(" · ").append(field.optString("method"))
+                    .append(" · confiance : ").append(field.optString("confidence")).append('\n')
             }
             append("\nTests d'API (exécution réelle, sans action matérielle)\n")
             for (i in 0 until probes.length()) {
@@ -209,7 +215,7 @@ class DiagnosticActivity : Activity() {
             dir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 86400000L }?.forEach { it.delete() }
             val token = UUID.randomUUID().toString()
             File(dir, token + ".json").writeText(report?.toString(2) ?: error("No report"), Charsets.UTF_8)
-            val uri = Uri.parse("content://org.blobora.automotive.diagnostic.probe.reports/" + token)
+            val uri = Uri.parse("content://" + packageName + ".reports/" + token)
             base.apply {
                 putExtra(Intent.EXTRA_STREAM, uri)
                 putExtra(Intent.EXTRA_SUBJECT, "Blobora Diagnostic — rapport Android")
