@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.widget.*
 import org.json.JSONArray
 import org.json.JSONObject
@@ -40,6 +41,15 @@ class DiagnosticActivity : Activity() {
         }
         scroll.addView(layout)
         setContentView(scroll)
+        // Android 15+ enforces edge-to-edge for this target; keep controls clear of bars and cutouts.
+        if (Build.VERSION.SDK_INT >= 35) {
+            scroll.setOnApplyWindowInsetsListener { view, insets ->
+                val safe = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
+                view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
+                insets
+            }
+            scroll.requestApplyInsets()
+        }
         fun text(value: String, size: Float = 16f) = TextView(this).apply {
             text = value; textSize = size; layout.addView(this)
         }
@@ -56,7 +66,7 @@ class DiagnosticActivity : Activity() {
             return Pair(cell(first, firstAction), cell(second, secondAction))
         }
         text("Blobora Diagnostic", 26f)
-        text("Qualification de l'autoradio — aucune connexion véhicule.")
+        text("Qualification Android — autoradio, smartphone ou Blobbox ; aucune connexion véhicule.")
         text("1. Consultez la version Android dans les paramètres, puis saisissez exactement la valeur affichée (facultatif).")
         button("Ouvrir les paramètres Android") {
             try { startActivity(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)) }
