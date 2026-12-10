@@ -273,3 +273,18 @@ PR [#27](https://github.com/Geekmagfr/Blobora-Automotive/pull/27) fusionnée (04
 - [x] Les limites sont documentées : tests émulateur seulement, aucun autoradio réel vérifié ; build local non exécuté faute d'Android SDK dans cet environnement.
 
 Fusion : [PR #37](https://github.com/Geekmagfr/Blobora-Automotive/pull/37), 10/12/2026, commit de fusion `acbd22e6f7b9ca0a04b92e26d7250ebca7fd4af2`. [CI Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48661427757) réussie ; [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48662936105) réussi. Aucun essai autoradio ou validation matérielle.
+
+
+## CLD-01 — Accès privé, identité et rôles · ☑
+
+**Branche :** `docs/cld-01-cloud-access-model`  
+**Dépend de :** aucune.
+
+**Fini quand**
+- [x] Portal reste l'autorité d'identité ; aucun compte ou mot de passe Cloud parallèle n'est défini.
+- [x] L'accès privé exige une permission globale et une appartenance explicite à chaque véhicule ; les rôles Portal seuls ne donnent pas accès aux données.
+- [x] Les rôles propriétaire, éditeur et lecteur définissent consultation, édition, import, export, suppression et gestion des membres.
+- [x] Le refus par défaut, la révocation, la séparation entre véhicules, les journaux sûrs et les limites techniques sont documentés.
+- [x] Les tests d'isolation sont recensés pour les futures routes ; aucune implémentation d'authentification ou de stockage n'est revendiquée par CLD-01.
+
+Fusion : [PR #39](https://github.com/Geekmagfr/Blobora-Automotive/pull/39), 10/12/2026, commit de fusion `c955d75c8b77f655d1e4d6fe1ba24027966318cb`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48665416513) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48665998627) réussies. Le modèle est spécifié ; l'authentification, les contrôles par route et les tests d'isolation restent à implémenter dans les tâches suivantes.

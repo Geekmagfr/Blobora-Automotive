@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — CLD-01 Cloud
+# CURRENT_SPRINT.md — Aucune tâche active
 
 **Ouverture :** 2026-12-07  
-**État :** CLD-01 en cours depuis le 10/12/2026.
+**État :** CLD-01 fusionné le 10/12/2026 ; aucun nouveau chantier actif.
 
 ## Règles du sprint
 
@@ -17,18 +17,11 @@
 
 ## État
 
-Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts.
+Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts.
 
 ---
 
 ## Prochaine planification
 
-### CLD-01 — Accès privé, identité et rôles
-
-- **Branche :** `docs/cld-01-cloud-access-model`
-- **Dépend de :** aucune ; suit les règles d'identité du Blobora Portal et les frontières Core existantes.
-- **Fichiers prévus :** `docs/components/cloud/ACCESS_CONTROL.md`, `docs/components/cloud/README.md`, `docs/components/cloud/ROADMAP.md`, `CURRENT_SPRINT.md`
-- **Fini quand :** identité et session Portal sans compte parallèle ; accès privé ; rôles et permissions par véhicule définis ; séparation des données et révocation décrites ; limites d'implémentation et vérifications ultérieures documentées.
-
-Aucune intégration véhicule réelle ni commande de bus n'est autorisée par ce sprint.
+Les tâches restantes des roadmaps composants sont hors sprint et nécessitent une sélection explicite avant démarrage. Aucun travail sur le véhicule réel, la lecture VAN/OBD ou une commande de bus n'est autorisé par ce sprint.
 
