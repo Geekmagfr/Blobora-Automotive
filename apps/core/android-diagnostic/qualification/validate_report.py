@@ -22,4 +22,6 @@ for report, expected in zip(reports, ["consistent", "inconsistent", "unknown"]):
         assert report["capabilities"][key]["value"] is not None, key
     if int(sys.argv[2]) < 26:
         assert report["capabilities"]["webViewVersion"]["status"] == "unknown"
+assert re.search(r"^INSTRUMENTATION_RESULT: personalConfig=passed\s*$", output, re.M), "Personal config tests missing"
+print("PASS: native personal configuration parser: valid, malformed, invalid email, injection, version and size.")
 print("PASS: three native Android reports conform to v1; declared/reported/unknown states verified.")

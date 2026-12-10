@@ -42,3 +42,8 @@ Archive déclarative, aucun script, firmware, commande brute ou installation aut
 5. Catalogue communautaire : recherche, versionnement, validation, modération et contributions ; fonctionnement local sans Cloud conservé.
 
 Recherche des standards et formats (modèles 3D, packaging, catalogues et profils signal) à effectuer avant spécification. Cette fiche archive une idée, sans adoption de dépendance ni changement de contrat public ni ajout de tâche au sprint.
+
+
+## Personnalisation privée (ID-15, acceptée le 10/12/2026)
+
+Un fichier facultatif info-perso.json peut compléter une archive privée avant remise au propriétaire ; import explicite, stockage séparé du profil et exclusion automatique des exports communautaires. Voir [ID-15/16](personal-config-diagnostic.md). Aucun VIN ni e-mail dans le dépôt ou les fixtures réelles.

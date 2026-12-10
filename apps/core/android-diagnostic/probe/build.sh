@@ -10,7 +10,7 @@ tools="$sdk/build-tools/36.0.0"
 test -f "$platform"
 kotlinc -version
 java -version
-kotlinc "$root/AndroidDiagnostic.kt" "$root/probe/DiagnosticActivity.kt" "$root/probe/ApiProbes.kt" -classpath "$platform" -jvm-target 1.8 -include-runtime -d "$out/probe.jar"
+kotlinc "$root/AndroidDiagnostic.kt" "$root/probe/DiagnosticActivity.kt" "$root/probe/ApiProbes.kt" "$root/probe/PersonalConfig.kt" "$root/probe/ReportProvider.kt" -classpath "$platform" -jvm-target 1.8 -include-runtime -d "$out/probe.jar"
 "$tools/d8" --min-api 19 --lib "$platform" --output "$out/dex" "$out/probe.jar"
 "$tools/aapt2" link -I "$platform" --manifest "$root/probe/AndroidManifest.xml" -o "$out/unsigned.apk"
 (cd "$out/dex" && zip -q "$out/unsigned.apk" classes*.dex)

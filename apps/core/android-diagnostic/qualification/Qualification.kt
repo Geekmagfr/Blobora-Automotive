@@ -16,6 +16,14 @@ class Qualification : Instrumentation() {
     override fun onStart() {
         val result = Bundle()
         try {
+            val example = """{"schemaVersion":1,"contact":{"email":"test@example.com"},"vehicle":{"vin":"EXAMPLE"}}"""
+            check(PersonalConfig.readEmail(example.byteInputStream()) == "test@example.com")
+            for (bad in listOf("{}", example.replace("test@example.com", "not-email"),
+                example.replace("test@example.com", "a@example.com\\nBcc:x@example.com"),
+                example.replace("schemaVersion\":1", "schemaVersion\":2"), " ".repeat(16385))) {
+                check(runCatching { PersonalConfig.readEmail(bad.byteInputStream()) }.isFailure)
+            }
+            result.putString("personalConfig", "passed")
             val coherent = AndroidDiagnostic.collect(targetContext, Build.VERSION.RELEASE)
             val inconsistent = AndroidDiagnostic.collect(targetContext, "synthetic-mismatch")
             val unknown = AndroidDiagnostic.collect(targetContext)

@@ -141,3 +141,22 @@ Fusion : [PR #23](https://github.com/Geekmagfr/Blobora-Automotive/pull/23), 10/1
 Contrôles locaux : 30 tests Python réussis (6 nouveaux), syntaxe JavaScript OK ; CI Chrome réussie, inspection visuelle non effectuée.
 
 Fusion : [PR #24](https://github.com/Geekmagfr/Blobora-Automotive/pull/24), 10/12/2026, commit d14e2db114e09d96ae214266a8e787520700eac7. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48598351508) réussie.
+
+## SIM-10 — Scénarios de conduite et indicateur de rapport · ☑
+
+**Branche :** `sim-10-conseil-rapport`  
+**Dépend de :** SIM-02 ☑, SIM-09 ☑. Activé à la demande d'Eric le 10/12/2026.
+
+**Fichiers prévus**
+- Moteur de conseil et scénarios de conduite, serveur et interface.
+- Tests unitaires, HTTP et navigateur, documentation.
+
+**Fini quand**
+- [x] Conseil adjacent consultatif paramétrable, temporisation, hystérésis, absence de conseil en cas d'incertitude et transitions.
+- [x] Scénario de conduite reproductible avec montée et descente, import/export intégral, arrêt/reset et validation atomique.
+- [x] Compatibilité des scénarios existants ; aucune écriture véhicule ni validation terrain revendiquée.
+- [x] Tests unitaires, HTTP et navigateur exécutés et consignés.
+
+Contrôles locaux : 35 tests Python réussis (5 nouveaux), syntaxe JavaScript OK ; CI Chrome réussie. Inspection visuelle non effectuée.
+
+Fusion : [PR #25](https://github.com/Geekmagfr/Blobora-Automotive/pull/25), 10/12/2026, commit d3568085923d64f3680b9868637d5167ac13eb0d. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48600284258) réussie.

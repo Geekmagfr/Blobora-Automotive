@@ -1,6 +1,12 @@
 package org.blobora.automotive.diagnostic
 
 import android.app.Activity
+import android.app.AlertDialog
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.net.Uri
+import java.io.File
+import java.util.UUID
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -19,6 +25,10 @@ class DiagnosticActivity : Activity() {
     private lateinit var result: TextView
     private var report: JSONObject? = null
     private var pendingExport: String? = null
+    private var pendingCapture: String? = null
+    private var email: String? = null
+    private lateinit var contact: TextView
+    private lateinit var mailButton: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,8 +43,17 @@ class DiagnosticActivity : Activity() {
         fun text(value: String, size: Float = 16f) = TextView(this).apply {
             text = value; textSize = size; layout.addView(this)
         }
-        fun button(label: String, action: () -> Unit) {
-            layout.addView(Button(this).apply { text = label; setOnClickListener { action() } })
+        fun button(label: String, action: () -> Unit): Button = Button(this).apply {
+            text = label; setOnClickListener { action() }; layout.addView(this)
+        }
+        fun pair(first: String, firstAction: () -> Unit, second: String, secondAction: () -> Unit): Pair<Button, Button> {
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            layout.addView(row)
+            fun cell(label: String, action: () -> Unit) = Button(this).apply {
+                text = label; setOnClickListener { action() }
+                row.addView(this, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            }
+            return Pair(cell(first, firstAction), cell(second, secondAction))
         }
         text("Blobora Diagnostic", 26f)
         text("Qualification de l'autoradio — aucune connexion véhicule.")
@@ -53,7 +72,14 @@ class DiagnosticActivity : Activity() {
             layout.addView(this, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         }
         button("Lancer le diagnostic") { refresh() }
-        button("Exporter JSON") { refresh(); exportReport() }
+        text("Configuration privée", 20f)
+        contact = text("")
+        email = savedInstanceState?.getString("email")
+        pair("Importer info-perso.json", { importPersonal() }, "Effacer", { email = null; showContact() })
+        text("Rapport et partage", 20f)
+        mailButton = pair("Exporter JSON", { refresh(); exportReport() }, "Envoyer par mail", { sendMail() }).second
+        pair("Capturer écran", { captureScreen() }, "Partager JSON", { refresh(); shareReport(null) })
+        showContact()
         button("Copier le rapport JSON") {
             refresh()
             (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(
@@ -63,6 +89,7 @@ class DiagnosticActivity : Activity() {
         text("2. Résultats", 20f)
         result = text("")
         pendingExport = savedInstanceState?.getString("pendingExport")
+        pendingCapture = savedInstanceState?.getString("pendingCapture")
         refresh()
     }
 
@@ -70,6 +97,8 @@ class DiagnosticActivity : Activity() {
         super.onSaveInstanceState(outState)
         outState.putString("declared", declared.text.toString())
         outState.putString("pendingExport", pendingExport)
+        outState.putString("pendingCapture", pendingCapture)
+        outState.putString("email", email)
     }
 
     private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
@@ -130,6 +159,85 @@ class DiagnosticActivity : Activity() {
         }
     }
 
+    private fun showContact() {
+        contact.text = email?.let { "Destinataire : " + it } ?: "Aucun destinataire importé"
+        mailButton.isEnabled = email != null
+    }
+
+    private fun importPersonal() {
+        try {
+            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "*/*"
+            }, 102)
+        } catch (_: RuntimeException) { toast("Sélecteur de fichiers indisponible") }
+    }
+
+    private fun sendMail() {
+        val recipient = email ?: return
+        refresh()
+        AlertDialog.Builder(this).setTitle("Préparer un e-mail")
+            .setMessage("Destinataire : " + recipient + "\nPièce jointe : rapport JSON de diagnostic. Vérifiez le rapport avant partage. Aucun envoi automatique.")
+            .setNegativeButton("Annuler", null)
+            .setPositiveButton("Choisir la messagerie") { _, _ -> shareReport(recipient) }.show()
+    }
+
+    private fun shareReport(recipient: String?) {
+        try {
+            val mailPackages = if (recipient == null) emptySet<String>() else
+                packageManager.queryIntentActivities(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")), 0)
+                    .map { it.activityInfo.packageName }.toSet()
+            val base = Intent(Intent.ACTION_SEND).apply { type = "application/json" }
+            val candidates = if (recipient == null) emptyList() else
+                packageManager.queryIntentActivities(base, 0).map { it.activityInfo.packageName }
+                    .filter { it in mailPackages }.distinct()
+            if (recipient != null && candidates.isEmpty()) {
+                toast("Aucune messagerie compatible avec une pièce jointe. Export JSON ou Partager JSON disponible.")
+                return
+            }
+            val dir = File(cacheDir, "shared-reports").apply { mkdirs() }
+            dir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 86400000L }?.forEach { it.delete() }
+            val token = UUID.randomUUID().toString()
+            File(dir, token + ".json").writeText(report?.toString(2) ?: error("No report"), Charsets.UTF_8)
+            val uri = Uri.parse("content://org.blobora.automotive.diagnostic.probe.reports/" + token)
+            base.apply {
+                putExtra(Intent.EXTRA_STREAM, uri)
+                putExtra(Intent.EXTRA_SUBJECT, "Blobora Diagnostic — rapport Android")
+                if (recipient != null) putExtra(Intent.EXTRA_EMAIL, arrayOf(recipient))
+                clipData = ClipData.newRawUri("Rapport JSON", uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            val chooser = if (recipient == null) Intent.createChooser(base, "Partager le rapport") else
+                Intent.createChooser(Intent(base).setPackage(candidates.first()), "Choisir la messagerie").apply {
+                    putExtra(Intent.EXTRA_INITIAL_INTENTS, candidates.drop(1).map { Intent(base).setPackage(it) }.toTypedArray())
+                }
+            chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            startActivity(chooser)
+        } catch (_: Exception) { toast("Partage indisponible : utilisez Exporter JSON.") }
+    }
+
+    private fun captureScreen() {
+        var bitmap: Bitmap? = null
+        try {
+            val view = window.decorView
+            if (view.width <= 0 || view.height <= 0 || view.width.toLong() * view.height > 8_000_000L)
+                error("Capture incompatible")
+            val image = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            bitmap = image
+            view.draw(Canvas(image))
+            val file = File(cacheDir, "diagnostic-capture.png")
+            file.outputStream().use { if (!image.compress(Bitmap.CompressFormat.PNG, 100, it)) error("PNG") }
+            pendingCapture = file.name
+            startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "image/png"
+                putExtra(Intent.EXTRA_TITLE, "blobora-diagnostic.png")
+            }, 103)
+        } catch (_: Exception) { pendingCapture = null; toast("Capture indisponible") }
+        catch (_: OutOfMemoryError) { pendingCapture = null; toast("Mémoire insuffisante pour capturer") }
+        finally { bitmap?.recycle() }
+    }
+
     private fun exportReport() {
         pendingExport = report?.toString(2)
         try {
@@ -143,6 +251,33 @@ class DiagnosticActivity : Activity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
+        if (requestCode == 102) {
+            if (resultCode != RESULT_OK) return
+            try {
+                val uri = data?.data ?: error("No file")
+                val value = contentResolver.openInputStream(uri)?.use { PersonalConfig.readEmail(it) }
+                    ?: error("No stream")
+                email = value
+                showContact()
+                toast("Destinataire importé")
+            } catch (_: Exception) { toast("Fichier info-perso.json invalide ; configuration conservée") }
+            return
+        }
+        if (requestCode == 103) {
+            val name = pendingCapture
+            pendingCapture = null
+            val file = File(cacheDir, "diagnostic-capture.png")
+            try {
+                if (resultCode == RESULT_OK && name == file.name) {
+                    val uri = data?.data ?: error("No destination")
+                    val stream = contentResolver.openOutputStream(uri) ?: error("No stream")
+                    stream.use { out -> file.inputStream().use { it.copyTo(out) } }
+                    toast("Capture PNG enregistrée")
+                }
+            } catch (_: Exception) { toast("Échec de l'export PNG") }
+            finally { file.delete() }
+            return
+        }
         if (requestCode != 101) return
         val content = pendingExport
         pendingExport = null

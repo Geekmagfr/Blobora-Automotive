@@ -33,3 +33,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - SIM-09 : PR #24 fusionnée après CI verte.
 - SIM-10 : conseil de rapport synthétique et scénario de conduite reproductible proposés.
+
+- SIM-10 : PR #25 fusionnée après CI verte.
+- CORE-09 : import de contact privé et exports/partage du diagnostic, cible Launcher adaptative documentée.

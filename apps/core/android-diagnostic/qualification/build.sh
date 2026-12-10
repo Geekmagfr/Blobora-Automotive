@@ -10,7 +10,7 @@ tools="$sdk/build-tools/36.0.0"
 test -f "$platform"
 kotlinc -version
 java -version
-kotlinc "$root/AndroidDiagnostic.kt" "$root/qualification/Qualification.kt" -classpath "$platform" -jvm-target 1.8 -include-runtime -d "$out/qualification.jar"
+kotlinc "$root/AndroidDiagnostic.kt" "$root/qualification/Qualification.kt" "$root/probe/PersonalConfig.kt" -classpath "$platform" -jvm-target 1.8 -include-runtime -d "$out/qualification.jar"
 "$tools/d8" --min-api 23 --lib "$platform" --output "$out/dex" "$out/qualification.jar"
 "$tools/aapt2" link -I "$platform" --manifest "$root/qualification/AndroidManifest.xml" -o "$out/unsigned.apk"
 (cd "$out/dex" && zip -q "$out/unsigned.apk" classes*.dex)
