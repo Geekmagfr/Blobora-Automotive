@@ -12,3 +12,5 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - CORE-01 : PR #15 fusionnée après CI verte sous Node.js 24.
 - SIM-01 : banc local manuel proposé, compteurs analogiques/numériques, observations synthétiques et scénario minimal import/export.
+
+- SIM-01 : PR #17 fusionnée ; ajout proposé d’un test navigateur headless des compteurs et commandes, sans dépendance npm.
