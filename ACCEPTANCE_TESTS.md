@@ -258,3 +258,18 @@ PR [#29](https://github.com/Geekmagfr/Blobora-Automotive/pull/29) fusionnée. [C
 ## CORE-10 — Contrat et inspection de packs véhicule · ☑
 
 PR [#27](https://github.com/Geekmagfr/Blobora-Automotive/pull/27) fusionnée (04492d357cfcb1185144c857155afa0021e3ed1c). Contrat strict, sections facultatives, lecture bornée, vérification intégrité, séparation privé/partageable, aucune extraction ni activation. [CI après résolution](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48620479105) verte (contrats et navigateur). Installation, signature et qualification sémantique restent hors lot.
+
+
+## LCH-02 — Socle Launcher et démarrage · ☑
+
+**Branche :** `feature/lch-02-launcher-foundation`  
+**Dépend de :** CORE-04 ☑, CORE-05 ☑.
+
+**Fini quand**
+- [x] L'application lance un accueil léger après collecte locale des capacités ; les inconnues gardent le profil léger dégradé et aucune fonction coûteuse n'est activée.
+- [x] L'accueil ouvre le diagnostic, les paramètres du Launcher et les paramètres Android ; une destination qui échoue affiche une erreur lisible.
+- [x] Aucun accès réseau ou véhicule n'est ajouté ; le remplacement de HOME Android reste désactivé.
+- [x] Build APK et parcours de navigation qualifiés par la CI sur Android API 28 et 36.
+- [x] Les limites sont documentées : tests émulateur seulement, aucun autoradio réel vérifié ; build local non exécuté faute d'Android SDK dans cet environnement.
+
+Fusion : [PR #37](https://github.com/Geekmagfr/Blobora-Automotive/pull/37), 10/12/2026, commit de fusion `acbd22e6f7b9ca0a04b92e26d7250ebca7fd4af2`. [CI Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48661427757) réussie ; [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48662936105) réussi. Aucun essai autoradio ou validation matérielle.

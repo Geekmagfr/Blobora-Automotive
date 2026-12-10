@@ -1,10 +1,10 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression initiale :** 1/9 · **En cours :** LCH-02
+**Préfixe :** LCH · **Progression initiale :** 2/9
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
-| LCH-J1 | Diagnostic et socle | LCH-01 à LCH-02 | 1/2 |
+| LCH-J1 | Diagnostic et socle | LCH-01 à LCH-02 | 2/2 |
 | LCH-J2 | Interface et navigation | LCH-03 à LCH-05 | 0/3 |
 | LCH-J3 | Données véhicule et validation | LCH-06 à LCH-07 | 0/2 |
 | LCH-J4 | Aide consultative au changement de rapport | LCH-08 à LCH-09 | 0/2 |
@@ -12,7 +12,7 @@
 ## Tâches
 
 - ☑ **LCH-01 — Écran de diagnostic Android** : interface de consultation du rapport produit par le service CORE-06, avec distinction entre valeurs déclarées, observées et inconnues ; accessible durablement dans les paramètres, export/partage et configuration privée ID-15/16. Dépend de : CORE-06, CORE-09.
-- ◐ **LCH-02 — Socle Launcher et démarrage** : application minimale, cycle de vie, démarrage, navigation de base et erreurs ; diagnostic au lancement avant activation des fonctionnalités coûteuses, profil léger conservateur et adaptation par CORE-05. Dépend de : CORE-04, CORE-05.
+- ☑ **LCH-02 — Socle Launcher et démarrage** : application minimale, cycle de vie, démarrage, navigation de base et erreurs ; diagnostic au lancement avant activation des fonctionnalités coûteuses, profil léger conservateur et adaptation par CORE-05. Dépend de : CORE-04, CORE-05.
 - ☐ **LCH-03 — UI commune et système de widgets** : composants partagés avec le Mode Autoradio Cloud et le Companion, sans implémentations divergentes. Dépend de : CLD-02, CORE-04.
 - ☐ **LCH-04 — Tableau de bord et widgets essentiels** : écran d'accueil, zones tactiles et informations réellement disponibles. Dépend de : LCH-03, CORE-01.
 - ☐ **LCH-05 — Navigation et raccourcis applications** : ordre, icônes et comportement selon les possibilités de l'autoradio. Dépend de : LCH-02, LCH-04.
@@ -22,4 +22,4 @@
 - ☐ **LCH-08 — Estimation du rapport et widget consultatif (ID-12)** : extension hors Core, moteur de conseil partagé avec le simulateur ; rapport direct seulement si prouvé, sinon estimation avec confiance et provenance, flèches montée/descente, aucun conseil en cas d'incertitude. Dépend de : LCH-03, CORE-03, SIM-10. Critères : tests du moteur, mode indisponible, temporisation, désactivation et absence d'écriture.
 - ☐ **LCH-09 — Calibration et validation véhicule (ID-12)** : analyse hors trajet de relevés autorisés et stables, validation du profil moteur/boîte et de la pertinence des conseils ; différencier mesures et estimations. Dépend de : LCH-08, J7. Critères : rapport de calibration, essais réels documentés et validation humaine avant activation sur véhicule ; aucune interaction exigée du conducteur roulant.
 
-Le prototype LCH-01 ajoute un écran Paramètres qui réutilise le diagnostic partagé. Le remplacement de l'accueil système et le socle complet restent hors lot.
+LCH-01 ajoute le diagnostic aux paramètres et LCH-02 l'accueil minimal. Le Launcher ne remplace pas l'accueil Android ; les widgets et l'intégration véhicule restent hors lot.
