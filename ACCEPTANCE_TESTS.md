@@ -91,6 +91,21 @@ Validation distante : [PR #32](https://github.com/Geekmagfr/Blobora-Automotive/p
 
 Validation distante : [PR #33](https://github.com/Geekmagfr/Blobora-Automotive/pull/33) fusionnée le 10/12/2026, commit de fusion `4a7199fb3707c49963ee840d7b46199c1127a5a7` ; workflows [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48648910730) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48651036452) réussis. Le manager n'effectue aucune détection matérielle.
 
+## CORE-07 — Extension Manager et cycle de vie · ☑
+
+**Branche :** `core-07-extension-manager`
+**Dépend de :** CORE-04 ☑, CORE-05 ☑.
+
+**Fini quand**
+- [x] Le manifeste strict valide identité, versions, licence, prérequis et permissions sans accepter d'identifiants inconnus.
+- [x] L'activation exige des prérequis compatibles et des permissions explicitement approuvées ; refus par défaut et écritures véhicule toujours désactivées.
+- [x] Les transitions enregistrée, activée, désactivée et supprimée sont explicites, cohérentes et testées, y compris les refus et révocations.
+- [x] Aucune extension n'est chargée ni exécutée sans adaptateur de runtime de confiance ; ce prototype ne prétend pas fournir une sandbox OS.
+- [x] Tests locaux dédiés (11) et documentation exécutés ; aucune intégration Android ni exécution d'extension réelle n'est revendiquée. Suite Python complète : 81 tests réussis.
+- [x] CI complète verte ; l'isolation OS et l'intégration Android restent hors lot.
+
+Validation distante : [PR #34](https://github.com/Geekmagfr/Blobora-Automotive/pull/34) fusionnée le 10/12/2026, commit de fusion `7bfb8eb702fe18a097d599c60c0e1795c986159c` ; workflows [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48652830950) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48653185979) réussis. Aucune exécution d'extension réelle, sandbox OS ou validation matérielle.
+
 
 ## SIM-01 — Socle du simulateur web · ☑
 

@@ -14,14 +14,14 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 
 | Composant | Roadmap détaillée | Préfixe | Périmètre | Progression |
 |---|---|---:|---|---:|
-| Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 8/11 |
+| Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 10/11 |
 | Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 1/9 |
 | Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 0/6 |
 | Blobora Auto Cloud | [docs/components/cloud/ROADMAP.md](docs/components/cloud/ROADMAP.md) | CLD | Application privée intégrée à Blobora Portal | 0/12 |
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 0/7 |
 | Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 5/10 |
 
-**État :** CORE-01 à CORE-06 et SIM-01 sont validés et fusionnés ; CORE-07 en cours sur référence hôte ; SIM-02 est validé et fusionné ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 est fusionnée et qualifiée sur émulateur ; CORE-10 est fusionnée.
+**État :** CORE-01 à CORE-07 et SIM-01 sont validés et fusionnés ; CORE-08 en cours sur référence hôte ; SIM-02 est validé et fusionné ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 est fusionnée et qualifiée sur émulateur ; CORE-10 est fusionnée.
 
 ## Jalons transversaux
 
