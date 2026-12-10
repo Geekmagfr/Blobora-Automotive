@@ -106,6 +106,21 @@ Validation distante : [PR #33](https://github.com/Geekmagfr/Blobora-Automotive/p
 
 Validation distante : [PR #34](https://github.com/Geekmagfr/Blobora-Automotive/pull/34) fusionnée le 10/12/2026, commit de fusion `7bfb8eb702fe18a097d599c60c0e1795c986159c` ; workflows [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48652830950) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48653185979) réussis. Aucune exécution d'extension réelle, sandbox OS ou validation matérielle.
 
+## CORE-08 — Mise à jour et récupération du Core · ☑
+
+**Branche :** `core-08-update-recovery`
+**Dépend de :** CORE-07 ☑.
+
+**Fini quand**
+- [x] Le manifeste de mise à jour est validé strictement : version, cible et empreinte attendue du paquet.
+- [x] L'empreinte est recalculée sur le contenu reçu et une mise à jour n'est acceptée que si un vérificateur de signature de confiance la valide ; aucun vérificateur permissif ni aucune clé embarquée ne sont fournis par cette référence.
+- [x] Compatibilité et politique de version sont contrôlées avant staging ; rollback uniquement selon une décision explicite et vérifiée.
+- [x] Les transitions de transaction (préparation, staging, activation, validation de santé, commit ou rollback) sont atomiques et testées avec fautes injectées ; l'échec préserve la version active.
+- [x] Tests locaux dédiés (13) et documentation exécutés ; aucun téléchargement réseau, remplacement de fichiers système ni déploiement Android réel n'est revendiqué. Suite Python complète : 94 tests réussis.
+- [x] CI complète verte ; gestion des clés et intégration de production hors lot.
+
+Validation distante : [PR #35](https://github.com/Geekmagfr/Blobora-Automotive/pull/35) fusionnée le 10/12/2026, commit de fusion `0973ae6cf630d801bd9ce00ede4e98e4d3b92499` ; workflows [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48654816880) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48655608700) réussis. Aucune gestion de clés, persistance de récupération ou mise à jour Android réelle.
+
 
 ## SIM-01 — Socle du simulateur web · ☑
 

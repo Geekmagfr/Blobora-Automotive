@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — Sprint actif
+# CURRENT_SPRINT.md — Aucune tâche active
 
 **Ouverture :** 2026-12-07  
-**Objectif :** poser le premier contrat Vehicle API exécutable, puis démarrer le simulateur et le diagnostic Android sur une base commune, sans engager prématurément l'intégration sur la Peugeot.
+**État :** lot initial Core clôturé le 10/12/2026 ; aucune tâche active.
 
 ## Règles du sprint
 
@@ -15,28 +15,16 @@
 
 ---
 
-## CORE-08 — Mise à jour et récupération du Core · ◐
+## État
 
-**Branche :** `core-08-update-recovery`
+Le lot initial Core est terminé : CORE-01 à CORE-11 sont fusionnées et leurs critères sont archivés dans `ACCEPTANCE_TESTS.md`. Le CI post-fusion de CORE-08 est vert (PR #35).
 
-**Dépend de :** CORE-07 ☑ (PR #34 fusionnée, CI verte). Démarrage autorisé par Eric après fusion de CORE-07 le 10/12/2026.
-
-**Fichiers prévus**
-- Référence hôte sous `apps/core/updates`, tests Python et documentation.
-- Mise à jour du sprint, des roadmaps, des critères d'acceptation et du changelog.
-
-**Fini quand**
-- [ ] Le manifeste de mise à jour est validé strictement : version, cible et empreinte attendue du paquet.
-- [ ] L'empreinte est recalculée sur le contenu reçu et une mise à jour n'est acceptée que si un vérificateur de signature de confiance la valide ; aucun vérificateur permissif ni aucune clé embarquée ne sont fournis par cette référence.
-- [ ] Compatibilité et politique de version sont contrôlées avant staging ; rollback uniquement selon une décision explicite et vérifiée.
-- [ ] Les transitions de transaction (préparation, staging, activation, validation de santé, commit ou rollback) sont atomiques et testées avec fautes injectées ; l'échec préserve la version active.
-- [x] Tests locaux dédiés (13) et documentation exécutés ; aucun téléchargement réseau, remplacement de fichiers système ni déploiement Android réel n'est revendiqué. Suite Python complète : 94 tests réussis.
-- [x] CI complète verte (PR #35, workflow Vehicle API contract) ; gestion des clés et intégration de production hors lot.
+Aucune tâche n'est active. Le prochain composant ou jalon doit être choisi et inscrit ici avant de démarrer. Aucune intégration véhicule réelle n'est autorisée par le sprint clos.
 
 ---
 
-## Ensuite — hors sprint
+## Prochaine planification
 
-- Les autres tâches des roadmaps composants restent planifiées ou à placer.
+- Les tâches restantes des roadmaps composants sont hors sprint et nécessitent une sélection explicite avant démarrage.
 - Aucun travail sur le véhicule réel, la lecture VAN/OBD ou une commande de bus n'est autorisé par ce sprint.
 
