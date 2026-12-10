@@ -31,7 +31,7 @@
 - [ ] Le résultat est déterministe : incompatible si un prérequis requis est absent ou inconnu, dégradé si seuls des prérequis facultatifs sont absents/inconnus, compatible si tous sont observés disponibles.
 - [ ] Chaque décision expose des raisons stables et lisibles, sans données véhicule sensibles.
 - [x] Tests locaux dédiés (8) et documentation exécutés ; aucune détection matérielle réelle n'est revendiquée. Suite Python complète : 70 tests réussis.
-- [ ] CI complète verte ; intégration Android et activation d'extension hors lot.
+- [x] CI complète verte (PR #33, workflow Vehicle API contract) ; intégration Android et activation d'extension hors lot.
 
 ---
 
