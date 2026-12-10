@@ -5,8 +5,8 @@
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
 | CORE-J1 | Contrats et fournisseurs | CORE-01 à CORE-02 | 2/2 |
-| CORE-J2 | Data Hub, sécurité et capacités | CORE-03 à CORE-05 | 2/3 |
-| CORE-J3 | Diagnostic et extensions | CORE-06, CORE-07, CORE-09, CORE-11 | 3/4 |
+| CORE-J2 | Data Hub, sécurité et capacités | CORE-03 à CORE-05 | 3/3 |
+| CORE-J3 | Diagnostic et extensions | CORE-06, CORE-07, CORE-09, CORE-11 | 4/4 |
 | CORE-J4 | Mise à jour et récupération | CORE-08 | 0/1 |
 | CORE-J5 | Packs véhicule | CORE-10 | 1/1 |
 
@@ -18,8 +18,8 @@
 - ☑ **CORE-04 — Permissions et frontière de sécurité** : référence hôte pour le refus par défaut, l'octroi explicite et l'accès sémantique médiatisé ; écritures véhicule désactivées. 7 tests dédiés, suite Python complète (62 tests) et CI verte ; PR #32 fusionnée. La sandbox OS reste hors lot. Dépend de : CORE-01.
 - ☑ **CORE-05 — Capability Manager** : référence hôte pour les prérequis matériels/logiciels et les états compatible, compatible dégradé ou incompatible ; seules les capacités observées satisfont les prérequis. 8 tests dédiés, suite Python complète (70 tests) et CI verte ; PR #33 fusionnée. Dépend de : CORE-04.
 - ☑ **CORE-06 — Service de diagnostic des capacités Android** : collecte non-UI des API/SDK réellement exposés, distinction déclarations/observations et modèle de rapport JSON. Dépend de : CORE-01 ; indépendant du Capability Manager. Contrat et collecteur candidat fusionnés (#20) ; qualification Android 9 réussie (#21) ; matériel réel restant.
-- ◐ **CORE-07 — Extension Manager et cycle de vie** : référence hôte en cours pour le manifeste, la version d'API, les permissions et le cycle de vie ; pas d'exécution sans runtime de confiance, aucune sandbox OS revendiquée. Dépend de : CORE-04, CORE-05.
-- ☐ **CORE-08 — Mise à jour et récupération du Core** : intégrité/signature, compatibilité, rollback et récupération. Dépend de : CORE-07.
+- ☑ **CORE-07 — Extension Manager et cycle de vie** : référence hôte pour le manifeste, la version d'API, les permissions et le cycle de vie ; pas d'exécution ni de sandbox OS revendiquée. 11 tests dédiés, suite Python complète (81 tests) et CI verte ; PR #34 fusionnée. Dépend de : CORE-04, CORE-05.
+- ◐ **CORE-08 — Mise à jour et récupération du Core** : référence hôte en cours pour l'intégrité, la compatibilité, la transaction et le rollback ; aucune clé ni opération de déploiement réel. Dépend de : CORE-07.
 
 - ☑ **CORE-09 — Diagnostic terrain enrichi et configuration privée (ID-15/16)** : import volontaire de contact, export PNG/JSON, partage et e-mail avec confirmation. Dépend de : CORE-06. APK autonome de qualification, non Launcher final. PR #26 fusionnée ; CI et APK 0.2 livrés, matériel restant.
 

@@ -15,23 +15,23 @@
 
 ---
 
-## CORE-07 — Extension Manager et cycle de vie · ◐
+## CORE-08 — Mise à jour et récupération du Core · ◐
 
-**Branche :** `core-07-extension-manager`
+**Branche :** `core-08-update-recovery`
 
-**Dépend de :** CORE-04 ☑, CORE-05 ☑ (PR #32 et #33 fusionnées, CI verte). Démarrage autorisé par Eric après fusion de CORE-05 le 10/12/2026.
+**Dépend de :** CORE-07 ☑ (PR #34 fusionnée, CI verte). Démarrage autorisé par Eric après fusion de CORE-07 le 10/12/2026.
 
 **Fichiers prévus**
-- Référence hôte sous `apps/core/extensions`, tests Python et documentation.
+- Référence hôte sous `apps/core/updates`, tests Python et documentation.
 - Mise à jour du sprint, des roadmaps, des critères d'acceptation et du changelog.
 
 **Fini quand**
-- [ ] Le manifeste strict valide identité, versions, licence, prérequis et permissions sans accepter d'identifiants inconnus.
-- [ ] L'activation exige des prérequis compatibles et des permissions explicitement approuvées ; refus par défaut et écritures véhicule toujours désactivées.
-- [ ] Les transitions enregistrée, activée, désactivée et supprimée sont explicites, cohérentes et testées, y compris les refus et révocations.
-- [ ] Aucune extension n'est chargée ni exécutée sans adaptateur de runtime de confiance ; ce prototype ne prétend pas fournir une sandbox OS.
-- [x] Tests locaux dédiés (11) et documentation exécutés ; aucune intégration Android ni exécution d'extension réelle n'est revendiquée. Suite Python complète : 81 tests réussis.
-- [x] CI complète verte (PR #34, workflow Vehicle API contract) ; l'isolation OS et l'intégration Android restent hors lot.
+- [ ] Le manifeste de mise à jour est validé strictement : version, cible et empreinte attendue du paquet.
+- [ ] L'empreinte est recalculée sur le contenu reçu et une mise à jour n'est acceptée que si un vérificateur de signature de confiance la valide ; aucun vérificateur permissif ni aucune clé embarquée ne sont fournis par cette référence.
+- [ ] Compatibilité et politique de version sont contrôlées avant staging ; rollback uniquement selon une décision explicite et vérifiée.
+- [ ] Les transitions de transaction (préparation, staging, activation, validation de santé, commit ou rollback) sont atomiques et testées avec fautes injectées ; l'échec préserve la version active.
+- [x] Tests locaux dédiés (13) et documentation exécutés ; aucun téléchargement réseau, remplacement de fichiers système ni déploiement Android réel n'est revendiqué. Suite Python complète : 94 tests réussis.
+- [ ] CI complète verte ; gestion des clés et intégration de production hors lot.
 
 ---
 
