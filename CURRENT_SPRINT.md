@@ -30,7 +30,7 @@
 - [x] Les extensions ne peuvent recevoir que les permissions qu'elles ont demandées et qui leur ont été explicitement accordées.
 - [x] `vehicle.write`, `obd.write` et `can.write` restent refusées ; l'accès véhicule exposé est sémantique et médiatisé, sans bus brut.
 - [x] Tests locaux dédiés (7) et documentation des limites ; le contrôle de permission ne prétend pas isoler le processus d'une extension. Suite Python complète : 62 tests réussis.
-- [ ] CI complète verte ; sandbox OS et intégration Android hors lot.
+- [x] CI complète verte (PR #32, workflow Vehicle API contract) ; sandbox OS et intégration Android hors lot.
 
 ---
 
