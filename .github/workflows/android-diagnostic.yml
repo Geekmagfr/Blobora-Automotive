@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'apps/core/android-diagnostic/**'
+      - 'apps/launcher/**'
       - 'contracts/android-diagnostic/**'
       - '.github/workflows/android-diagnostic.yml'
       - 'requirements-contracts.txt'
@@ -32,6 +33,10 @@ jobs:
         run: |
           bash apps/core/android-diagnostic/probe/build.sh "$RUNNER_TEMP/probe"
           (cd "$RUNNER_TEMP/probe" && sha256sum blobora-diagnostic.apk > SHA256SUMS)
+      - name: Build Launcher qualification APK
+        run: |
+          bash apps/core/android-diagnostic/probe/build.sh "$RUNNER_TEMP/launcher" launcher
+          (cd "$RUNNER_TEMP/launcher" && sha256sum blobora-launcher.apk > SHA256SUMS)
       - name: Install emulator image (API ${{ matrix.api }})
         run: |
           export ANDROID_AVD_HOME="$RUNNER_TEMP/blobora-avd"
@@ -77,6 +82,30 @@ jobs:
           grep -q 'Exporter JSON' "$RUNNER_TEMP/probe-ui.xml"
           grep -q 'Importer info-perso.json' "$RUNNER_TEMP/probe-ui.xml"
           grep -q 'Envoyer par mail' "$RUNNER_TEMP/probe-ui.xml"
+          adb install "$RUNNER_TEMP/launcher/blobora-launcher.apk"
+          adb shell am start -W -n org.blobora.automotive.launcher/org.blobora.automotive.launcher.SettingsActivity
+          adb shell uiautomator dump /sdcard/blobora-settings.xml
+          adb pull /sdcard/blobora-settings.xml "$RUNNER_TEMP/settings.xml"
+          read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings.xml")
+          adb shell input tap "$x" "$y"
+          adb shell uiautomator dump /sdcard/blobora-launcher-ui.xml
+          adb pull /sdcard/blobora-launcher-ui.xml "$RUNNER_TEMP/launcher-ui.xml"
+          grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/launcher-ui.xml"
+          grep -q 'Exporter JSON' "$RUNNER_TEMP/launcher-ui.xml"
+          adb shell input keyevent KEYCODE_BACK
+          adb shell uiautomator dump /sdcard/blobora-back.xml
+          adb pull /sdcard/blobora-back.xml "$RUNNER_TEMP/back.xml"
+          grep -q 'Diagnostic Android' "$RUNNER_TEMP/back.xml"
+      - name: Upload Launcher qualification APK
+        if: matrix.api == 36
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: blobora-launcher-test
+          path: |
+            ${{ runner.temp }}/launcher/blobora-launcher.apk
+            ${{ runner.temp }}/launcher/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload qualified diagnostic APK
         if: matrix.api == 36
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

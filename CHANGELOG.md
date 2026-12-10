@@ -38,3 +38,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - CORE-09 : import de contact privé et exports/partage du diagnostic, cible Launcher adaptative documentée.
 
 - CORE-11 : correctif de cible Android moderne (API 36), minSdk technique conservé, gestion des marges système et visibilité mail ; CI API 28/36 proposée. Exploitation des capacités avancées et Blobbox documentée.
+
+- CORE-09 et CORE-11 : PR #26/#28 fusionnées, qualification émulateur et APK de test remis ; matériel restant.
+- LCH-01 : prototype Paramètres Launcher, réutilisation du diagnostic natif, provenance des champs affichée et CI navigation API 28/36 proposée.

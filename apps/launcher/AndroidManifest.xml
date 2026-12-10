@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.blobora.automotive.launcher" android:versionCode="1" android:versionName="0.1-test">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="36"/>
+    <queries>
+        <intent><action android:name="android.intent.action.SENDTO"/><data android:scheme="mailto"/></intent>
+        <intent><action android:name="android.intent.action.SEND"/><data android:mimeType="application/json"/></intent>
+    </queries>
+    <application android:label="Blobora Launcher" android:allowBackup="false" android:theme="@android:style/Theme.Holo.NoActionBar">
+        <provider android:name="org.blobora.automotive.diagnostic.ReportProvider" android:authorities="org.blobora.automotive.launcher.reports" android:exported="false" android:grantUriPermissions="true"/>
+        <activity android:name="org.blobora.automotive.diagnostic.DiagnosticActivity" android:exported="false"/>
+        <activity android:name="org.blobora.automotive.launcher.SettingsActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+    </application>
+</manifest>
