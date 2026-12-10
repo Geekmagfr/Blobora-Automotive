@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **CLD-02 en cours** : branches `cld-02-cloud-portal` (Automotive) et `cld-02-portal-integration` (Portal) créées après CLD-01 ; maquette Portal protégée par `cloud.acceder`, avec Hello World et Mode Autoradio plein écran. Aucun accès aux données véhicule n'est ajouté par cette tâche.
+
 - Mise en place du pilotage par roadmaps de composants et d'une roadmap maître.
 - Ajout du sprint courant, de la boîte à idées et des instructions communes pour les assistants IA.
 - Aucune fonctionnalité applicative n'est déclarée livrée par cette réorganisation.
