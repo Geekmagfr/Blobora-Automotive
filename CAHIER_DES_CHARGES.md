@@ -26,7 +26,7 @@ Le logiciel cible des autoradios Android chinois :
 - firmware propriétaire ;
 - version Android parfois annoncée supérieure à celle réellement exposée.
 
-La légèreté est une exigence fonctionnelle. Les fonctions essentielles doivent fonctionner hors ligne ; les fonctions lourdes sont désactivables.
+La légèreté est une exigence fonctionnelle, pas une limitation des plateformes modernes. Android récent, smartphones, tablettes et Blobbox plus puissantes doivent pouvoir exploiter leurs capacités réellement qualifiées. Le socle léger reste utilisable indépendamment des extensions avancées. Les fonctions essentielles doivent fonctionner hors ligne ; les fonctions lourdes sont désactivables.
 
 ## 3. Diagnostic Android Alpha
 
@@ -136,7 +136,7 @@ Le prototype initial est en lecture seule côté Blobora. Une extension web ne r
 
 Extension facultative consommant exclusivement les états sémantiques. États possibles : portes, coffre, capot, verrouillage, feux, clignotants, warnings, frein, recul, moteur, température, carburant et alertes.
 
-Prévoir des niveaux désactivé, low, standard et high. La 3D n'est jamais obligatoire pour utiliser le Core.
+Prévoir des niveaux désactivé, low, standard et high, sans plafonner les appareils performants ; qualification séparée du rendu local et du calcul déporté Blobbox. La 3D n'est jamais obligatoire pour utiliser le Core.
 
 ## 11. Interface
 

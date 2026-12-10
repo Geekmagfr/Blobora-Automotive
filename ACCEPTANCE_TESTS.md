@@ -161,19 +161,10 @@ Contrôles locaux : 35 tests Python réussis (5 nouveaux), syntaxe JavaScript OK
 
 Fusion : [PR #25](https://github.com/Geekmagfr/Blobora-Automotive/pull/25), 10/12/2026, commit d3568085923d64f3680b9868637d5167ac13eb0d. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48600284258) réussie.
 
-## CORE-09 — Diagnostic terrain enrichi et configuration privée · ☑
+## CORE-09 et CORE-11 — Diagnostic terrain et modernisation · ☑
 
-**Branche :** `core-09-diagnostic-partage`  
-**Dépend de :** CORE-06 ☑. Activé à la demande d'Eric le 10/12/2026 ; prototype autonome, pas le Launcher final.
+PR [#26](https://github.com/Geekmagfr/Blobora-Automotive/pull/26) et [#28](https://github.com/Geekmagfr/Blobora-Automotive/pull/28) fusionnées. Import, partage et export implémentés ; configuration privée exclue du JSON de diagnostic. Qualification CORE-09 sur API 28 [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48611989869). CORE-11 : cible API 36, minimum technique 19 inchangé ; [CI API 28 et 36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48615996942) réussie. APK 0.2 et 0.3 livrés. Vérification interactive des exports, mail, USB, Play Protect et autoradio toujours distincte et non revendiquée.
 
-**Fichiers prévus**
-- APK de diagnostic, configuration privée, partage par URI, qualification Android.
-- Documentation ID-15, ID-16, roadmaps et exemple fictif.
+## LCH-01 — Écran de diagnostic permanent · ☑
 
-**Fini quand**
-- [x] Import local volontaire d'un fichier JSON v1 borné et validé, seul le destinataire est utilisé ; adresse visible et effaçable.
-- [x] Export JSON, capture PNG de l'écran applicatif visible, partage et préremplissage d'un e-mail avec pièce jointe et confirmation ; aucune émission automatique ni permission réseau.
-- [x] Données personnelles séparées du rapport et packs communautaires, diagnostic permanent Launcher et adaptation progressive documentés.
-- [x] Compilation, tests natifs et démarrage sur émulateur ; APK signé de qualification remis. Test interactif sur autoradio restant.
-
-Fusion : [PR #26](https://github.com/Geekmagfr/Blobora-Automotive/pull/26), 10/12/2026, commit 925f3517135427ef632aa445d48c1f6040b8b02d. [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48611989869) réussie, APK signé remis ; 35 tests Python et navigateur [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48611989794) réussis. Import USB, capture PNG, partage/e-mail et autoradio réels non vérifiés.
+PR [#29](https://github.com/Geekmagfr/Blobora-Automotive/pull/29) fusionnée. [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48618950504) : compilation/signature, diagnostic partagé, navigation aller-retour sur API 28/36 et présence des actions ; [non-régression](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48618950490) réussie. Export interactif, partage et matériel réel restent à qualifier. Aucun rôle HOME.

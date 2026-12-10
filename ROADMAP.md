@@ -14,14 +14,14 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 
 | Composant | Roadmap détaillée | Préfixe | Périmètre | Progression initiale |
 |---|---|---:|---|---:|
-| Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 3/10 |
-| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 0/9 |
+| Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 4/11 |
+| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 1/9 |
 | Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 0/6 |
 | Blobora Auto Cloud | [docs/components/cloud/ROADMAP.md](docs/components/cloud/ROADMAP.md) | CLD | Application privée intégrée à Blobora Portal | 0/12 |
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 0/7 |
 | Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 5/10 |
 
-**État :** CORE-01 et SIM-01 sont validés et fusionnés ; CORE-06 est validé sur émulateur et fusionné ; SIM-02 est validé et fusionné ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 est validé sur émulateur et fusionné ; CORE-10 est en cours. Les progressions ci-dessus suivent les tâches de réalisation, pas le volume de documentation déjà écrit. Aucune tâche de réalisation n'est donc déclarée terminée à l'ouverture de ce pilotage.
+**État :** CORE-01 et SIM-01 sont validés et fusionnés ; CORE-06 est validé sur émulateur et fusionné ; SIM-02 est validé et fusionné ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 est fusionnée et qualifiée sur émulateur ; CORE-10 est en revue. Les progressions ci-dessus suivent les tâches de réalisation, pas le volume de documentation déjà écrit. Aucune tâche de réalisation n'est donc déclarée terminée à l'ouverture de ce pilotage.
 
 ## Jalons transversaux
 

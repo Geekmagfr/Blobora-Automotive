@@ -32,24 +32,6 @@
 
 Contrôles locaux : 41 tests Python (6 nouveaux) ; CI à confirmer.
 
-## LCH-01 — Écran de diagnostic Android · ☐
-
-**Branche :** `lch-01-ecran-diagnostic-android`  
-**Dépend de :** CORE-06 ☑.
-
-**Fichiers prévus**
-- `apps/launcher/` : écran de consultation du rapport de diagnostic.
-- `docs/ANDROID_COMPATIBILITY.md`
-- Tests d'interface ou tests de présentation adaptés à la pile retenue.
-
-**Fini quand**
-- [ ] L'écran présente les informations du rapport sans confondre valeurs déclarées, observées et inconnues.
-- [ ] Les informations sont regroupées de façon lisible et adaptées à l'écran embarqué.
-- [ ] Les capacités non disponibles sont présentées explicitement sans valeur inventée.
-- [ ] L'utilisateur peut exporter le rapport JSON produit par le service Core.
-- [ ] Les tests disponibles sont exécutés et leurs résultats consignés.
-- [ ] L'écran est vérifié sur émulateur/BlueStacks ou appareil ; le niveau de validation est indiqué.
-
 ---
 
 ## Ensuite — hors sprint

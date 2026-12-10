@@ -37,5 +37,10 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - SIM-10 : PR #25 fusionnée après CI verte.
 - CORE-09 : import de contact privé et exports/partage du diagnostic, cible Launcher adaptative documentée.
 
-- CORE-09 : PR #26 fusionnée et APK qualifié sur Android 9.
+- CORE-11 : correctif de cible Android moderne (API 36), minSdk technique conservé, gestion des marges système et visibilité mail ; CI API 28/36 proposée. Exploitation des capacités avancées et Blobbox documentée.
+
+- CORE-09 et CORE-11 : PR #26/#28 fusionnées, qualification émulateur et APK de test remis ; matériel restant.
+- LCH-01 : prototype Paramètres Launcher, réutilisation du diagnostic natif, provenance des champs affichée et CI navigation API 28/36 proposée.
+
+- LCH-01 : PR #29 fusionnée, CI API 28/36 verte.
 - CORE-10 : manifeste v1 et inspection hors ligne de packs véhicules, sans extraction ni activation.

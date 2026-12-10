@@ -11,3 +11,7 @@ GitHub Actions construit et joint l'APK et SHA-256 à l'artefact blobora-diagnos
 ## 0.2-test — Configuration et partage
 
 Placer un fichier info-perso.json (voir l'exemple) sur la clé USB ou stockage accessible, choisir Importer info-perso.json, sélectionner le fichier. Le diagnostic utilise uniquement contact.email, visible et effaçable, jamais ajouté au rapport exporté. Exporter JSON reste accessible. Capturer écran enregistre la vue applicative actuellement visible en PNG via le sélecteur ; elle peut inclure l'adresse affichée. Partager JSON ouvre le choix d'application. Envoyer par mail confirme le destinataire et propose les clients capables de joindre JSON : aucun envoi automatique ni permission réseau. En absence de client compatible, exporter ou partager autrement. Le certificat de qualification change entre CI ; si Android refuse la mise à jour, désinstaller l'ancienne version (après exporter ses rapports), puis installer la nouvelle. Pas de garantie USB, mail ou capture sur l'autoradio avant test interactif.
+
+## 0.3-test — Compatibilité moderne
+
+minSdk technique inchangé (19), targetSdk et compileSdk 36. Gestion des marges système Android 15+, visibilité limitée aux clients de partage et messagerie. CI sur API 28 et 36 ; les deux jobs compilent et signent indépendamment, seul l'APK qualifié API 36 est publié. Installation, partage, USB et fluidité restent à vérifier sur matériel ; Play Protect peut toujours signaler un APK de test sideloadé.
