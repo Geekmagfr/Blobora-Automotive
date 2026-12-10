@@ -155,3 +155,7 @@ Les extensions ne reçoivent pas les bus bruts. Les commandes de diagnostic, de 
 ## 10. DataProvider (CORE-02)
 
 [Référence exécutable hors véhicule](../apps/core/dataprovider/README.md) : connexion, capacités, lot borné et validé atomiquement, déconnexion, états et erreurs explicites. Le Data Hub CORE-03 appliquera la fraîcheur et l'arbitrage. Aucun bus ni écriture, aucun runtime Android ajouté.
+
+## 11. Vehicle Data Hub (CORE-03)
+
+[Référence exécutable hors véhicule](../apps/core/datahub/README.md) : dernières observations retenues indépendamment par profil, signal et fournisseur ; fraîcheur calculée à la lecture ; sélection configurée par profil et signal ; candidats et conflits traçables. Un lot invalide n'est jamais appliqué partiellement. Sans priorité explicite, qualité puis fraîcheur déterminent le rang ; une égalité contradictoire ne produit pas de valeur. Une observation reçue dans le futur produit un état inconnu. Cette référence n'apporte ni historique durable, ni intégration matérielle, ni contrôle de permissions CORE-04.

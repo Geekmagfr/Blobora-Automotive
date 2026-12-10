@@ -15,19 +15,22 @@
 
 ---
 
-## CORE-02 — Interfaces DataProvider et cycle de vie · ◐
+## CORE-03 — Vehicle Data Hub et arbitrage multi-sources · ◐
 
-**Branche :** `core-02-dataprovider`  
-**Dépend de :** CORE-01 ☑. Reprise autorisée par Eric le 10/12/2026 après fusion #27.
+**Branche :** `core-03-vehicle-data-hub`
+
+**Dépend de :** CORE-01 ☑, CORE-02 ☑ (PR #30 fusionnée, CI verte). Reprise CORE-03 explicitement demandée par Eric le 10/12/2026.
 
 **Fichiers prévus**
-- Référence hors véhicule sous apps/core/dataprovider, tests de cycle de vie, documentation Vehicle API.
+- Référence hors véhicule sous `apps/core/datahub`, documentation Vehicle API et tests dédiés.
+- Mise à jour du sprint, des roadmaps et du changelog.
 
 **Fini quand**
-- [x] Connexion, découverte, lecture sémantique bornée et déconnexion avec état explicite.
-- [x] Validation atomique, erreurs sans données brutes, nettoyage et reconnexion.
-- [x] Tests locaux de référence exécutés (7 réussis).
-- [ ] CI complète verte ; portage natif et matériel hors lot.
+- [x] Conservation indépendante de la dernière observation par profil, signal et fournisseur ; lot strictement validé de manière atomique.
+- [x] Fraîcheur recalculée à la lecture selon `observedAt`/`receivedAt` et `ttlMs`, avec états courant, périmé, indisponible et inconnu.
+- [x] Arbitrage configurable par profil et signal, conflits traçables, aucune moyenne ni valeur périmée présentée comme courante.
+- [x] Tests locaux dédiés exécutés (7 réussis) et documentation des limites ; aucune intégration matérielle.
+- [ ] CI complète verte ; portage natif hors lot.
 
 ---
 
