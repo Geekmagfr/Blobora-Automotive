@@ -49,4 +49,5 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - CORE-02 : interface et cycle de vie du DataProvider, référence Python hors véhicule et sept tests locaux réussis.
 - CORE-03 : référence Vehicle Data Hub hors véhicule, conservation multi-fournisseurs, fraîcheur à la lecture, arbitrage configurable et conflits visibles ; 7 tests ciblés et suite Python complète (55 tests) réussis localement, CI de la PR #31 verte.
 - CORE-04 : référence hôte de permissions fusionnée (PR #32) ; refus par défaut, octroi explicite et lecteur sémantique médiatisé, sans sandbox OS ni écriture véhicule ; 7 tests ciblés, suite Python complète (62 tests) et CI réussis.
-- CORE-05 : référence hôte du Capability Manager ; 8 tests ciblés et suite Python complète (70 tests) réussis localement, CI de la PR #33 verte.
+- CORE-05 : référence hôte du Capability Manager fusionnée (PR #33) ; 8 tests ciblés, suite Python complète (70 tests) et CI réussis.
+- CORE-07 : référence hôte de l'Extension Manager ; états explicites, manifestes validés, grants révocables, sans exécution de code ; 11 tests ciblés et suite Python complète (81 tests) réussis localement. CI PR en attente.
