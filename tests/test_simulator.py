@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import threading
+import time
 import unittest
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
@@ -86,6 +87,69 @@ class SimulatorTests(unittest.TestCase):
             with self.assertRaises(HTTPError) as err:
                 self.call("/api/v1/change", data)
             self.assertEqual(err.exception.code, 400)
+
+    def timed_scenario(self, delay=500):
+        return {"scenarioVersion": 2, "origin": "SIMULATED", "name": "timed test",
+                "steps": [{"afterMs": 0, "signal": "vehicle.rpm", "value": 900},
+                          {"afterMs": delay, "signal": "vehicle.rpm", "value": None},
+                          {"afterMs": delay, "signal": "vehicle.lights.hazard", "value": True}]}
+
+    def await_status(self, expected, timeout=3):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            state = self.call("/api/v1/state")
+            if state["playback"]["status"] == expected:
+                return state
+            time.sleep(.025)
+        self.fail("Playback did not reach " + expected)
+
+    def test_timed_playback_and_export(self):
+        scenario = self.timed_scenario()
+        state = self.call("/api/v1/scenario", scenario)
+        self.assertEqual(state["playback"]["status"], "running")
+        self.assertEqual(state["playback"]["applied"], 1)
+        self.assertEqual(self.call("/api/v1/scenario"), scenario)
+        with self.assertRaises(HTTPError):
+            self.call("/api/v1/change", {"signal": "vehicle.rpm", "value": 1000})
+        state = self.await_status("completed")
+        self.verify(state)
+        self.assertEqual([o["value"] for o in state["events"]], [900, None, True])
+        self.assertEqual(state["playback"]["applied"], 3)
+        self.assertEqual(self.call("/api/v1/scenario"), scenario)
+
+    def test_stop_and_reset_cancel_worker(self):
+        self.call("/api/v1/scenario", self.timed_scenario(500))
+        state = self.call("/api/v1/stop", {})
+        self.assertEqual(state["playback"]["status"], "cancelled")
+        time.sleep(.6)
+        self.assertEqual(len(self.call("/api/v1/state")["events"]), 1)
+        self.call("/api/v1/scenario", self.timed_scenario(500))
+        self.call("/api/v1/reset", {})
+        time.sleep(.6)
+        state = self.call("/api/v1/state")
+        self.assertEqual(state["playback"]["status"], "manual")
+        self.assertEqual(state["events"], [])
+        self.call("/api/v1/change", {"signal": "vehicle.rpm", "value": 1000})
+
+    def test_invalid_timed_import_preserves_state(self):
+        valid = self.timed_scenario(1500)
+        self.call("/api/v1/scenario", valid)
+        for offsets in ([0, 100, 50], [0, -1, 0], [0, 600001, 600001], [0, True, 2]):
+            bad = self.timed_scenario()
+            for step, offset in zip(bad["steps"], offsets):
+                step["afterMs"] = offset
+            with self.assertRaises(HTTPError):
+                self.call("/api/v1/scenario", bad)
+            self.assertEqual(self.call("/api/v1/scenario"), valid)
+        self.call("/api/v1/stop", {})
+
+    def test_preset_is_synthetic_and_valid(self):
+        scenario = self.call("/examples/sapin-noel.json")
+        self.assertEqual(scenario["origin"], "SIMULATED")
+        state = self.call("/api/v1/scenario", scenario)
+        self.assertEqual(state["playback"]["status"], "running")
+        self.assertEqual(state["playback"]["total"], 11)
+        self.call("/api/v1/stop", {})
 
 if __name__ == "__main__":
     unittest.main()

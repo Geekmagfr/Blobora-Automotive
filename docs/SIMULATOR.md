@@ -50,3 +50,8 @@ Voir [cadrage simulation dynamique et indicateur de changement de rapport](ideas
 ## Socle SIM-01 proposé
 
 Voir [démarrage, limites et tests](../simulator/README.md). HTTP loopback uniquement, interface manuelle en SVG/HTML, observations conformes au contrat v1, scénario local séquentiel. Le diagramme cible ci-dessus ne signifie pas que WebSocket, replay temporisé ou bus logiques sont implémentés.
+
+
+## SIM-02 — Scénarios temporisés
+
+Le format v2 (voir [documentation](../simulator/README.md)) utilise des offsets absolus afterMs, des changements de signaux sémantiques et une validation atomique. La démonstration Sapin de Noël utilise exclusivement les signaux actuels ; défauts DTC/huile/ABS/ESP restent à spécifier. Le modèle dynamique et les réseaux logiques restent hors de ce lot.

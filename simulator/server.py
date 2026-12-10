@@ -4,7 +4,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import argparse
 import json
 from pathlib import Path
-from threading import RLock
+from threading import Event, RLock, Thread
+from time import monotonic
 
 STATIC = Path(__file__).with_name("static")
 SIGNALS = {
@@ -23,6 +24,7 @@ SIGNALS = {
 }
 MAX_BODY = 128 * 1024
 MAX_STEPS = 200
+MAX_DURATION_MS = 600_000
 
 def timestamp():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
@@ -49,49 +51,129 @@ def observation(signal, value):
                 provider="SIMULATOR", origin="SIMULATED", vehicleProfile="generic-demo",
                 observedAt=now, receivedAt=now, ttlMs=3000)
 
+def validate_scenario(scenario):
+    if not isinstance(scenario, dict) or type(scenario.get("scenarioVersion")) is not int:
+        raise ValueError("Scénario incompatible")
+    version = scenario["scenarioVersion"]
+    keys = {"scenarioVersion", "origin", "steps"}
+    if version == 2:
+        keys.add("name")
+        name = scenario.get("name")
+        if not isinstance(name, str) or not 1 <= len(name.strip()) <= 100:
+            raise ValueError("Nom invalide")
+    if (version not in (1, 2) or set(scenario) != keys or scenario["origin"] != "SIMULATED"
+            or not isinstance(scenario["steps"], list) or len(scenario["steps"]) > MAX_STEPS
+            or (version == 2 and not scenario["steps"])):
+        raise ValueError("Scénario incompatible")
+    steps = []
+    previous = 0
+    for step in scenario["steps"]:
+        if version == 2:
+            if not isinstance(step, dict) or set(step) != {"afterMs", "signal", "value"}:
+                raise ValueError("Étape temporisée invalide")
+            offset = step["afterMs"]
+            if type(offset) is not int or not previous <= offset <= MAX_DURATION_MS:
+                raise ValueError("Temporisation invalide")
+            previous = offset
+            signal, value = validate_change({k: step[k] for k in ("signal", "value")})
+            steps.append({"afterMs": offset, "signal": signal, "value": value})
+        else:
+            signal, value = validate_change(step)
+            steps.append({"signal": signal, "value": value})
+    result = {"scenarioVersion": version, "origin": "SIMULATED", "steps": steps}
+    if version == 2:
+        result["name"] = name.strip()
+    return result
+
+
 class Bench:
     def __init__(self):
         self.lock = RLock()
+        self.cancel = Event()
         self.reset()
 
     def reset(self):
         with self.lock:
+            self.cancel.set()
+            self.cancel = Event()
             self.values = {s: p[3] for s, p in SIGNALS.items()}
             self.steps = []
             self.events = []
+            self.scenario = None
+            self.playback = "manual"
+
+    def _apply(self, signal, value):
+        self.values[signal] = value
+        item = observation(signal, value)
+        self.events.append(item)
+        return item
 
     def change(self, change):
         signal, value = validate_change(change)
         with self.lock:
+            if self.playback != "manual":
+                raise ValueError("Réinitialiser avant une modification manuelle")
             if len(self.steps) >= MAX_STEPS:
                 raise ValueError("Journal plein : exporter puis réinitialiser")
-            self.values[signal] = value
             self.steps.append({"signal": signal, "value": value})
-            item = observation(signal, value)
-            self.events.append(item)
-            return item
+            return self._apply(signal, value)
 
     def snapshot(self):
         with self.lock:
             return {"observations": [observation(s, v) for s, v in self.values.items()],
-                    "events": list(self.events)}
+                    "events": list(self.events),
+                    "playback": {"status": self.playback,
+                                 "name": self.scenario["name"] if self.scenario else None,
+                                 "applied": len(self.events),
+                                 "total": len(self.scenario["steps"]) if self.scenario else None}}
 
     def export(self):
         with self.lock:
+            if self.scenario is not None:
+                return {**self.scenario, "steps": [dict(s) for s in self.scenario["steps"]]}
             return {"scenarioVersion": 1, "origin": "SIMULATED", "steps": list(self.steps)}
 
+    def stop(self):
+        with self.lock:
+            if self.playback == "running":
+                self.cancel.set()
+                self.playback = "cancelled"
+
+    def _play(self, scenario, cancel, start, index):
+        for step in scenario["steps"][index:]:
+            if cancel.wait(max(0, start + step["afterMs"] / 1000 - monotonic())):
+                return
+            with self.lock:
+                if cancel is not self.cancel or cancel.is_set():
+                    return
+                self._apply(step["signal"], step["value"])
+        with self.lock:
+            if cancel is self.cancel and not cancel.is_set():
+                self.playback = "completed"
+
     def load(self, scenario):
-        if (not isinstance(scenario, dict) or set(scenario) != {"scenarioVersion", "origin", "steps"}
-                or type(scenario["scenarioVersion"]) is not int or scenario["scenarioVersion"] != 1
-                or scenario["origin"] != "SIMULATED" or not isinstance(scenario["steps"], list)
-                or len(scenario["steps"]) > MAX_STEPS):
-            raise ValueError("Scénario incompatible")
-        # Validate entire sequence before changing the bench; no partial import.
-        changes = [dict(zip(("signal", "value"), validate_change(s))) for s in scenario["steps"]]
+        # Validate before cancelling a running scenario or touching its state.
+        scenario = validate_scenario(scenario)
         with self.lock:
             self.reset()
-            for change in changes:
-                self.change(change)
+            if scenario["scenarioVersion"] == 1:
+                for step in scenario["steps"]:
+                    self.change(step)
+                return
+            self.scenario = scenario
+            self.playback = "running"
+            start = monotonic()
+            index = 0
+            for step in scenario["steps"]:
+                if step["afterMs"] != 0:
+                    break
+                self._apply(step["signal"], step["value"])
+                index += 1
+            if index == len(scenario["steps"]):
+                self.playback = "completed"
+            else:
+                Thread(target=self._play, args=(scenario, self.cancel, start, index),
+                       daemon=True, name="blobora-scenario").start()
 
 class Handler(BaseHTTPRequestHandler):
     def send_data(self, status, data, mime="application/json; charset=utf-8"):
@@ -122,6 +204,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_data(200, self.server.bench.snapshot())
         elif self.path == "/api/v1/scenario":
             self.send_data(200, self.server.bench.export())
+        elif self.path == "/examples/sapin-noel.json":
+            self.send_data(200, json.loads((STATIC.parent / "examples/sapin-noel.json").read_text()))
         elif self.path in {"/", "/app.js", "/style.css"}:
             name, mime = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                           "/style.css": ("style.css", "text/css")}[self.path]
@@ -132,7 +216,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized():
             return
-        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset"}:
+        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop"}:
             self.send_data(404, {"error": "Introuvable"})
             return
         try:
@@ -146,7 +230,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.bench.change(data)
             elif self.path == "/api/v1/scenario":
                 self.server.bench.load(data)
-            elif data == {}:
+            elif self.path == "/api/v1/stop" and data == {}:
+                self.server.bench.stop()
+            elif self.path == "/api/v1/reset" and data == {}:
                 self.server.bench.reset()
             else:
                 raise ValueError("Réinitialisation invalide")

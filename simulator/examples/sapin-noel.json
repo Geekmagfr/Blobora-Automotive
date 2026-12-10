@@ -1,0 +1,18 @@
+{
+  "scenarioVersion": 2,
+  "origin": "SIMULATED",
+  "name": "Sapin de Noël — démo générique",
+  "steps": [
+    {"afterMs": 0, "signal": "vehicle.rpm", "value": 850},
+    {"afterMs": 1000, "signal": "vehicle.doors.driver", "value": true},
+    {"afterMs": 2000, "signal": "vehicle.lights.hazard", "value": true},
+    {"afterMs": 4000, "signal": "vehicle.engine.temperature", "value": 115},
+    {"afterMs": 5000, "signal": "vehicle.rpm", "value": null},
+    {"afterMs": 6500, "signal": "vehicle.lights.leftIndicator", "value": true},
+    {"afterMs": 8000, "signal": "vehicle.rpm", "value": 850},
+    {"afterMs": 10000, "signal": "vehicle.doors.driver", "value": false},
+    {"afterMs": 11000, "signal": "vehicle.lights.leftIndicator", "value": false},
+    {"afterMs": 12000, "signal": "vehicle.lights.hazard", "value": false},
+    {"afterMs": 12000, "signal": "vehicle.engine.temperature", "value": 88}
+  ]
+}
