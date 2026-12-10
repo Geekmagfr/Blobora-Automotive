@@ -4,7 +4,7 @@
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
-| CORE-J1 | Contrats et fournisseurs | CORE-01 à CORE-02 | 1/2 |
+| CORE-J1 | Contrats et fournisseurs | CORE-01 à CORE-02 | 2/2 |
 | CORE-J2 | Data Hub, sécurité et capacités | CORE-03 à CORE-05 | 0/3 |
 | CORE-J3 | Diagnostic et extensions | CORE-06, CORE-07, CORE-09, CORE-11 | 3/4 |
 | CORE-J4 | Mise à jour et récupération | CORE-08 | 0/1 |
@@ -13,8 +13,8 @@
 ## Tâches
 
 - ☑ **CORE-01 — Contrat machine-readable Vehicle API v1** : schéma, enveloppe d'observation, unités, qualité, validité, provenance, origine, horodatages et TTL. Exemples et tests de validation ; contrat validé et PR #15 fusionnée. Dépend de : cadrage dans `docs/VEHICLE_API.md`.
-- ◐ **CORE-02 — Interfaces DataProvider et cycle de vie** : connexion, déconnexion, découverte des capacités, publication des observations, erreurs et gestion des ressources. Dépend de : CORE-01.
-- ☐ **CORE-03 — Vehicle Data Hub et arbitrage multi-sources** : observations par fournisseur, fraîcheur/TTL, qualité, conflits et priorités par signal/profil. Dépend de : CORE-01, CORE-02.
+- ☑ **CORE-02 — Interfaces DataProvider et cycle de vie** : connexion, déconnexion, découverte des capacités, lecture sémantique bornée, erreurs explicites et gestion des ressources. Référence hors véhicule, 7 tests locaux et CI verte ; PR #30 fusionnée. Dépend de : CORE-01.
+- ◐ **CORE-03 — Vehicle Data Hub et arbitrage multi-sources** : référence Python hors véhicule en cours ; observations par fournisseur, fraîcheur/TTL, qualité, conflits et priorités par signal/profil. Dépend de : CORE-01, CORE-02.
 - ☐ **CORE-04 — Permissions et frontière de sécurité** : permissions, contrôle d'accès et isolation des extensions ; écritures véhicule désactivées. Dépend de : CORE-01.
 - ☐ **CORE-05 — Capability Manager** : prérequis matériels/logiciels et états compatible, compatible dégradé ou incompatible. Dépend de : CORE-04.
 - ☑ **CORE-06 — Service de diagnostic des capacités Android** : collecte non-UI des API/SDK réellement exposés, distinction déclarations/observations et modèle de rapport JSON. Dépend de : CORE-01 ; indépendant du Capability Manager. Contrat et collecteur candidat fusionnés (#20) ; qualification Android 9 réussie (#21) ; matériel réel restant.

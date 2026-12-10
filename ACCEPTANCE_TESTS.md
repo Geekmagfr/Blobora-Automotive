@@ -35,6 +35,19 @@ Ce fichier archive les critères d'acceptation réellement satisfaits par tâche
 
 Fusion : [PR #15](https://github.com/Geekmagfr/Blobora-Automotive/pull/15), 2026-12-10, commit 2f94fa349065fedadee45187d8d2a8e9d29f4078. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48552314074) : 7 tests réussis, aucune validation véhicule applicable.
 
+## CORE-02 — Interfaces DataProvider et cycle de vie · ☑
+
+**Branche :** `core-02-dataprovider`
+**Dépend de :** CORE-01 ☑.
+
+**Fini quand**
+- [x] Connexion, découverte, lecture sémantique bornée et déconnexion avec état explicite.
+- [x] Validation atomique, erreurs sans données brutes, nettoyage et reconnexion.
+- [x] Tests locaux de référence exécutés (7 réussis).
+- [x] CI complète verte ; portage natif et matériel hors lot.
+
+Validation locale : 7 tests DataProvider réussis avant fusion. Validation distante : [PR #30](https://github.com/Geekmagfr/Blobora-Automotive/pull/30) fusionnée le 10/12/2026 ; workflow [Vehicle API contract](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48624455112) réussi sur le commit de fusion `54f216bc7a0e5b24737230ba805521f09fa2d852`. Aucun portage natif, test matériel ou validation véhicule dans le périmètre.
+
 
 ## SIM-01 — Socle du simulateur web · ☑
 

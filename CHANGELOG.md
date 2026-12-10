@@ -47,3 +47,4 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - CORE-10 : PR #27 fusionnée après réconciliation et CI verte.
 - CORE-02 : interface et cycle de vie du DataProvider, référence Python hors véhicule et sept tests locaux réussis.
+- CORE-03 : référence Vehicle Data Hub hors véhicule, conservation multi-fournisseurs, fraîcheur à la lecture, arbitrage configurable et conflits visibles ; 7 tests ciblés et suite Python complète (55 tests) réussis localement, CI de la PR #31 verte.
