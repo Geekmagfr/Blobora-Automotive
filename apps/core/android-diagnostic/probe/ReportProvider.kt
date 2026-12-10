@@ -35,7 +35,7 @@ class ReportProvider : ContentProvider() {
                 OpenableColumns.DISPLAY_NAME -> "blobora-android-diagnostic.json"
                 OpenableColumns.SIZE -> f.length()
                 else -> null
-            } }.toTypedArray())
+            } }.toTypedArray<Any?>())
         }
     }
     override fun insert(uri: Uri, values: ContentValues?): Uri? = throw UnsupportedOperationException()
