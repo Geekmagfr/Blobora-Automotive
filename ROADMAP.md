@@ -1,7 +1,7 @@
 # ROADMAP.md — Roadmap maître de Blobora Automotive
 
 **Version :** 0.x — projet en phase de cadrage et de structuration  
-**Mise à jour :** 2026-12-07  
+**Mise à jour :** 2026-12-10  
 **Rôle :** vue d'ensemble des composants, de leur progression et des jalons transversaux. Le détail des tâches appartient aux roadmaps de composants ; le travail actif est exclusivement dans `CURRENT_SPRINT.md` ; les idées non engagées sont dans `IDEES.md`.
 
 ## Règles de lecture
@@ -15,11 +15,11 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 | Composant | Roadmap détaillée | Préfixe | Périmètre | Progression initiale |
 |---|---|---:|---|---:|
 | Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 0/8 |
-| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 0/7 |
+| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 0/9 |
 | Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 0/6 |
 | Blobora Auto Cloud | [docs/components/cloud/ROADMAP.md](docs/components/cloud/ROADMAP.md) | CLD | Application privée intégrée à Blobora Portal | 0/12 |
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 0/7 |
-| Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 0/8 |
+| Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 0/10 |
 
 **Lecture de l'état initial :** le dépôt contient des cahiers des charges et documents d'architecture, mais pas encore d'implémentations fonctionnelles des composants. Les progressions ci-dessus suivent les tâches de réalisation, pas le volume de documentation déjà écrit. Aucune tâche de réalisation n'est donc déclarée terminée à l'ouverture de ce pilotage.
 

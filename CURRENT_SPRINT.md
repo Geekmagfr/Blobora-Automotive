@@ -47,7 +47,7 @@
 
 **Fini quand**
 - [ ] Le simulateur démarre localement selon une procédure documentée.
-- [ ] L'interface permet de visualiser et modifier les états synthétiques prévus.
+- [ ] L'interface permet de visualiser et modifier les états synthétiques prévus ; vitesse et régime sont affichés simultanément sous forme de compteurs à aiguille et de valeurs numériques, avec un état visuel distinct pour donnée indisponible.
 - [ ] Les événements sont transmis selon le contrat Vehicle API versionné.
 - [ ] Les données simulées sont toujours identifiées comme telles.
 - [ ] Export/import JSON d'un scénario minimal fonctionne.
