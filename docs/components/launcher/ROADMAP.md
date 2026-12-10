@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression initiale :** 1/9
+**Préfixe :** LCH · **Progression initiale :** 1/9 · **En cours :** LCH-02
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
@@ -12,7 +12,7 @@
 ## Tâches
 
 - ☑ **LCH-01 — Écran de diagnostic Android** : interface de consultation du rapport produit par le service CORE-06, avec distinction entre valeurs déclarées, observées et inconnues ; accessible durablement dans les paramètres, export/partage et configuration privée ID-15/16. Dépend de : CORE-06, CORE-09.
-- ☐ **LCH-02 — Socle Launcher et démarrage** : application minimale, cycle de vie, démarrage, navigation de base et erreurs ; diagnostic au lancement avant activation des fonctionnalités coûteuses, profil léger conservateur et adaptation par CORE-05. Dépend de : CORE-04, CORE-05.
+- ◐ **LCH-02 — Socle Launcher et démarrage** : application minimale, cycle de vie, démarrage, navigation de base et erreurs ; diagnostic au lancement avant activation des fonctionnalités coûteuses, profil léger conservateur et adaptation par CORE-05. Dépend de : CORE-04, CORE-05.
 - ☐ **LCH-03 — UI commune et système de widgets** : composants partagés avec le Mode Autoradio Cloud et le Companion, sans implémentations divergentes. Dépend de : CLD-02, CORE-04.
 - ☐ **LCH-04 — Tableau de bord et widgets essentiels** : écran d'accueil, zones tactiles et informations réellement disponibles. Dépend de : LCH-03, CORE-01.
 - ☐ **LCH-05 — Navigation et raccourcis applications** : ordre, icônes et comportement selon les possibilités de l'autoradio. Dépend de : LCH-02, LCH-04.

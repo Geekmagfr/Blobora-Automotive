@@ -16,7 +16,7 @@ if [[ "$variant" == launcher ]]; then
   launcher="$(cd "$root/../../launcher" && pwd)"
   manifest="$launcher/AndroidManifest.xml"
   apk="blobora-launcher.apk"
-  extra+=("$launcher/SettingsActivity.kt")
+  extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/HomeActivity.kt")
 elif [[ "$variant" != probe ]]; then
   echo "Unknown variant: $variant" >&2; exit 1
 fi

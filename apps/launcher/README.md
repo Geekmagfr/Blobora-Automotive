@@ -13,3 +13,9 @@ La cible prioritaire est un autoradio sous Android. À terme, le Launcher pourra
 ## LCH-01 — Prototype de paramètres
 
 Le Launcher de qualification ouvre une page Paramètres, puis le même écran diagnostic et le même collecteur que l'APK autonome. Aucun code de collecte dupliqué. Le fournisseur de rapports utilise une autorité propre à chaque application ; aucune permission réseau, véhicule ou stockage étendue. Ne remplace pas l'accueil Android. Build : `bash apps/core/android-diagnostic/probe/build.sh /tmp/blobora-launcher launcher`. CI API 28/36 : installation, navigation aller-retour et présence des actions ; export et matériel à vérifier manuellement. Aucun minSdk produit définitif.
+
+## LCH-02 — Socle et démarrage
+
+`HomeActivity` fournit l'accueil minimal ; `LauncherApplication` collecte les capacités locales avec CORE-06 avant l'affichage. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau, véhicule ou remplacement de HOME Android n'est activé.
+
+Qualification : le workflow Android construit l'APK et vérifie sur API 28 et 36 le démarrage de l'accueil, l'état du profil léger, l'ouverture du diagnostic et le retour à l'accueil. Les tests émulateur ne valident pas un autoradio réel ni la performance de tous les appareils.
