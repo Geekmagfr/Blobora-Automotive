@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blobora Automotive | Simulateur</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
-<body><main><header><div><p class="eyebrow">BLOBORA AUTOMOTIVE / SIM-02</p><h1>Banc véhicule virtuel</h1></div><span class="badge" id="mode">SIMULATION · MANUEL</span></header>
-<p>Profil générique · aucune connexion véhicule. Les signaux sont indépendants pour provoquer des anomalies.</p>
+<body><main><header><div><p class="eyebrow">BLOBORA AUTOMOTIVE / SIM-04</p><h1>Banc véhicule virtuel</h1></div><span class="badge" id="mode">SIMULATION · MANUEL</span></header>
+<section class="panel"><h2>Profil de simulation</h2><label>Véhicule <select id="profile" disabled></select></label> <button id="apply-profile" disabled>Appliquer et réinitialiser</button><p id="profile-info">Chargement…</p><p>Sources logiques hypothétiques, aucune connexion véhicule. Les signaux restent indépendants.</p></section>
 <section class="gauges"><article><h2>Vitesse</h2><svg id="speed-gauge" viewBox="0 0 220 170" role="img" aria-label="Compteur de vitesse"></svg><output id="speed-value">—</output><span>km/h</span></article>
 <article><h2>Régime moteur</h2><svg id="rpm-gauge" viewBox="0 0 220 170" role="img" aria-label="Compte-tours"></svg><output id="rpm-value">—</output><span>tr/min</span></article></section>
 <p id="status" role="status">Connexion au banc…</p>

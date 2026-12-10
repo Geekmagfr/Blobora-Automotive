@@ -83,3 +83,23 @@ Fusion : PR #17, commit 17cf36022cbc8ef8852740450e452d9d77fc0035 ; PR #18, commi
 Contrôles CORE-06 : PR #20 et #21 fusionnées ; CI de qualification Android 9/API 28 réussie (48583944728 puis 48585163413), trois rapports natifs conformes au schéma v1 ; APK terrain démarré, export interactif et validation autoradio réelle non exécutés. minSdk produit non décidé.
 
 Fusion : PR #20 et #21, commit b395d75541c4f9d684aaae02c2de1765ef0d6f67, 10/12/2026. [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48585163413).
+
+## SIM-02 — Événements et scénarios temporisés · ☑
+
+**Branche :** `sim-02-scenarios-temporises`  
+**Dépend de :** CORE-01 ☑, SIM-01 ☑. Activé à la suite de la demande d'Eric du 10/12/2026 de poursuivre un chantier indépendant en attendant son diagnostic terrain.
+
+**Fichiers prévus**
+- `simulator/server.py`, interface et fixture synthétique.
+- Tests HTTP et navigateur, documentation de format.
+
+**Fini quand**
+- [x] Format v2 avec offsets temporels absolus, validation intégrale avant modification et compatibilité v1.
+- [x] Séquence non bloquante, ordre stable à offset égal, arrêt et réinitialisation sans événement résiduel.
+- [x] Export du scénario v2 complet ; aucune confusion entre scénario et journal exécuté.
+- [x] Démonstration synthétique « Sapin de Noël » avec les signaux déjà disponibles ; aucune nouvelle donnée véhicule.
+- [x] Vérification navigateur de démarrage, arrêt et retour au mode manuel (CI réussie).
+
+Contrôles : 22 tests Python locaux réussis (4 nouveaux), syntaxe JavaScript OK. CI Chrome headless réussie. Inspection visuelle ergonomique non effectuée.
+
+Fusion : [PR #22](https://github.com/Geekmagfr/Blobora-Automotive/pull/22), 10/12/2026, commit 364f2f58c351ee951155424c295bb0254c93ed81. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48591556321) réussie.

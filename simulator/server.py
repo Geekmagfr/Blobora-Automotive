@@ -7,6 +7,8 @@ from pathlib import Path
 from threading import Event, RLock, Thread
 from time import monotonic
 
+from simulator.profiles import catalog
+
 STATIC = Path(__file__).with_name("static")
 SIGNALS = {
     "vehicle.speed": ("km/h", 0, 220, 0),
@@ -22,6 +24,7 @@ SIGNALS = {
         "vehicle.lights.highBeam", "vehicle.lights.brake", "vehicle.lights.reverse",
         "vehicle.gear.reverse")},
 }
+PROFILES = catalog(SIGNALS)
 MAX_BODY = 128 * 1024
 MAX_STEPS = 200
 MAX_DURATION_MS = 600_000
@@ -44,11 +47,11 @@ def validate_change(change):
             raise ValueError("Valeur hors limites de simulation")
     return signal, value
 
-def observation(signal, value):
+def observation(signal, value, profile="generic-demo"):
     now = timestamp()
     return dict(schemaVersion=1, signal=signal, value=value, unit=SIGNALS[signal][0],
                 valid=value is not None, quality="simulated" if value is not None else "unavailable",
-                provider="SIMULATOR", origin="SIMULATED", vehicleProfile="generic-demo",
+                provider="SIMULATOR", origin="SIMULATED", vehicleProfile=profile,
                 observedAt=now, receivedAt=now, ttlMs=3000)
 
 def validate_scenario(scenario):
@@ -90,6 +93,7 @@ class Bench:
     def __init__(self):
         self.lock = RLock()
         self.cancel = Event()
+        self.profile = "generic-demo"
         self.reset()
 
     def reset(self):
@@ -102,9 +106,17 @@ class Bench:
             self.scenario = None
             self.playback = "manual"
 
+    def select_profile(self, data):
+        if (not isinstance(data, dict) or set(data) != {"id"}
+                or not isinstance(data["id"], str) or data["id"] not in PROFILES):
+            raise ValueError("Profil inconnu")
+        with self.lock:
+            self.profile = data["id"]
+            self.reset()
+
     def _apply(self, signal, value):
         self.values[signal] = value
-        item = observation(signal, value)
+        item = observation(signal, value, self.profile)
         self.events.append(item)
         return item
 
@@ -120,7 +132,8 @@ class Bench:
 
     def snapshot(self):
         with self.lock:
-            return {"observations": [observation(s, v) for s, v in self.values.items()],
+            return {"profile": PROFILES[self.profile],
+                    "observations": [observation(s, v, self.profile) for s, v in self.values.items()],
                     "events": list(self.events),
                     "playback": {"status": self.playback,
                                  "name": self.scenario["name"] if self.scenario else None,
@@ -202,6 +215,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path == "/api/v1/state":
             self.send_data(200, self.server.bench.snapshot())
+        elif self.path == "/api/v1/profiles":
+            self.send_data(200, list(PROFILES.values()))
         elif self.path == "/api/v1/scenario":
             self.send_data(200, self.server.bench.export())
         elif self.path == "/examples/sapin-noel.json":
@@ -216,7 +231,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized():
             return
-        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop"}:
+        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile"}:
             self.send_data(404, {"error": "Introuvable"})
             return
         try:
@@ -230,6 +245,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.bench.change(data)
             elif self.path == "/api/v1/scenario":
                 self.server.bench.load(data)
+            elif self.path == "/api/v1/profile":
+                self.server.bench.select_profile(data)
             elif self.path == "/api/v1/stop" and data == {}:
                 self.server.bench.stop()
             elif self.path == "/api/v1/reset" and data == {}:

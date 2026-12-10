@@ -19,9 +19,9 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 | Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 0/6 |
 | Blobora Auto Cloud | [docs/components/cloud/ROADMAP.md](docs/components/cloud/ROADMAP.md) | CLD | Application privée intégrée à Blobora Portal | 0/12 |
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 0/7 |
-| Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 1/10 |
+| Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 2/10 |
 
-**État :** CORE-01 et SIM-01 sont validés et fusionnés ; CORE-06 est validé sur émulateur et fusionné ; SIM-02 est en cours. Les progressions ci-dessus suivent les tâches de réalisation, pas le volume de documentation déjà écrit. Aucune tâche de réalisation n'est donc déclarée terminée à l'ouverture de ce pilotage.
+**État :** CORE-01 et SIM-01 sont validés et fusionnés ; CORE-06 est validé sur émulateur et fusionné ; SIM-02 est validé et fusionné ; SIM-04 est en cours. Les progressions ci-dessus suivent les tâches de réalisation, pas le volume de documentation déjà écrit. Aucune tâche de réalisation n'est donc déclarée terminée à l'ouverture de ce pilotage.
 
 ## Jalons transversaux
 

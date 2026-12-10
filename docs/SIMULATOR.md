@@ -55,3 +55,7 @@ Voir [démarrage, limites et tests](../simulator/README.md). HTTP loopback uniqu
 ## SIM-02 — Scénarios temporisés
 
 Le format v2 (voir [documentation](../simulator/README.md)) utilise des offsets absolus afterMs, des changements de signaux sémantiques et une validation atomique. La démonstration Sapin de Noël utilise exclusivement les signaux actuels ; défauts DTC/huile/ABS/ESP restent à spécifier. Le modèle dynamique et les réseaux logiques restent hors de ce lot.
+
+## SIM-04 — Profils et réseaux logiques
+
+Catalogue de profils synthétiques sélectionnable dans le banc ; générique, Peugeot (hypothèse de travail VAN-first/OBD complémentaire) et générique CAN. Les sources logiques sont affichées à côté des signaux sans changer la provenance SIMULATOR. Voir [documentation HTTP et limites](../simulator/README.md). Aucun décodage de trame ni moteur mécanique ; le profil Peugeot ne constitue pas une qualification terrain.
