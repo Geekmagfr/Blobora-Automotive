@@ -30,7 +30,7 @@
 - [x] Fraîcheur recalculée à la lecture selon `observedAt`/`receivedAt` et `ttlMs`, avec états courant, périmé, indisponible et inconnu.
 - [x] Arbitrage configurable par profil et signal, conflits traçables, aucune moyenne ni valeur périmée présentée comme courante.
 - [x] Tests locaux dédiés exécutés (7 réussis) et documentation des limites ; aucune intégration matérielle.
-- [ ] CI complète verte ; portage natif hors lot.
+- [x] CI complète verte (workflow Vehicle API contract sur la PR #31) ; portage natif hors lot.
 
 ---
 
