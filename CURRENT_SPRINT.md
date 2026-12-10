@@ -15,22 +15,23 @@
 
 ---
 
-## CORE-04 — Permissions et frontière de sécurité · ◐
+## CORE-05 — Capability Manager · ◐
 
-**Branche :** `core-04-permissions-security`
+**Branche :** `core-05-capability-manager`
 
-**Dépend de :** CORE-01 ☑, CORE-03 ☑ (PR #31 fusionnée, CI verte). Démarrage autorisé par Eric le 10/12/2026.
+**Dépend de :** CORE-01 ☑, CORE-04 ☑ (PR #32 fusionnée, CI verte). Démarrage autorisé par Eric après fusion de CORE-04 le 10/12/2026.
 
 **Fichiers prévus**
-- Référence hôte sous `apps/core/security`, documentation Vehicle API et critères d'acceptation.
-- Mise à jour du sprint, des roadmaps et du changelog.
+- Référence hôte sous `apps/core/capabilities`, tests Python et documentation.
+- Mise à jour du sprint, des roadmaps, des critères d'acceptation et du changelog.
 
 **Fini quand**
-- [x] Catalogue fermé de permissions et refus par défaut pour chaque extension.
-- [x] Les extensions ne peuvent recevoir que les permissions qu'elles ont demandées et qui leur ont été explicitement accordées.
-- [x] `vehicle.write`, `obd.write` et `can.write` restent refusées ; l'accès véhicule exposé est sémantique et médiatisé, sans bus brut.
-- [x] Tests locaux dédiés (7) et documentation des limites ; le contrôle de permission ne prétend pas isoler le processus d'une extension. Suite Python complète : 62 tests réussis.
-- [x] CI complète verte (PR #32, workflow Vehicle API contract) ; sandbox OS et intégration Android hors lot.
+- [ ] Le manifeste exprime des prérequis matériels et logiciels requis ou facultatifs avec validation stricte.
+- [ ] Seules des capacités explicitement observées satisfont un prérequis ; une déclaration firmware seule reste une information non vérifiée.
+- [ ] Le résultat est déterministe : incompatible si un prérequis requis est absent ou inconnu, dégradé si seuls des prérequis facultatifs sont absents/inconnus, compatible si tous sont observés disponibles.
+- [ ] Chaque décision expose des raisons stables et lisibles, sans données véhicule sensibles.
+- [x] Tests locaux dédiés (8) et documentation exécutés ; aucune détection matérielle réelle n'est revendiquée. Suite Python complète : 70 tests réussis.
+- [ ] CI complète verte ; intégration Android et activation d'extension hors lot.
 
 ---
 

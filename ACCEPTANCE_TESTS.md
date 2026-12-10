@@ -62,6 +62,20 @@ Validation locale : 7 tests DataProvider réussis avant fusion. Validation dista
 
 Validation locale : 7 tests CORE-03 ciblés et suite Python complète (55 tests) réussis. Validation distante : [PR #31](https://github.com/Geekmagfr/Blobora-Automotive/pull/31) fusionnée le 10/12/2026, commit de fusion `fff596e02f338de7ffd95702418f34a786b3f757` ; workflow [Vehicle API contract](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48641452353) réussi. Aucune validation matérielle.
 
+## CORE-04 — Permissions et frontière de sécurité · ☑
+
+**Branche :** `core-04-permissions-security`
+**Dépend de :** CORE-01 ☑, CORE-03 ☑.
+
+**Fini quand**
+- [x] Catalogue fermé de permissions et refus par défaut pour chaque extension.
+- [x] Les extensions ne peuvent recevoir que les permissions qu'elles ont demandées et qui leur ont été explicitement accordées.
+- [x] `vehicle.write`, `obd.write` et `can.write` restent refusées ; l'accès véhicule exposé est sémantique et médiatisé, sans bus brut.
+- [x] Tests locaux dédiés (7) et documentation des limites ; le contrôle de permission ne prétend pas isoler le processus d'une extension. Suite Python complète : 62 tests réussis.
+- [x] CI complète verte ; sandbox OS et intégration Android hors lot.
+
+Validation distante : [PR #32](https://github.com/Geekmagfr/Blobora-Automotive/pull/32) fusionnée le 10/12/2026, commit de fusion `13c44f0b7c6d4b920eaa96d3e52f9689689eb57e` ; workflows [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48645475999) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48647486797) réussis. Aucune validation Android, sandbox OS ou matérielle revendiquée.
+
 
 ## SIM-01 — Socle du simulateur web · ☑
 
