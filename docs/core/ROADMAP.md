@@ -11,7 +11,7 @@
 
 ## Tâches
 
-- ☐ **CORE-01 — Contrat machine-readable Vehicle API v1** : schéma, enveloppe d'observation, unités, qualité, validité, provenance, origine, horodatages et TTL. Exemples et tests de validation. Dépend de : cadrage dans `docs/VEHICLE_API.md`.
+- ◐ **CORE-01 — Contrat machine-readable Vehicle API v1** : schéma, enveloppe d'observation, unités, qualité, validité, provenance, origine, horodatages et TTL. Exemples et tests de validation ; contrat proposé en revue, progression inchangée avant fusion. Dépend de : cadrage dans `docs/VEHICLE_API.md`.
 - ☐ **CORE-02 — Interfaces DataProvider et cycle de vie** : connexion, déconnexion, découverte des capacités, publication des observations, erreurs et gestion des ressources. Dépend de : CORE-01.
 - ☐ **CORE-03 — Vehicle Data Hub et arbitrage multi-sources** : observations par fournisseur, fraîcheur/TTL, qualité, conflits et priorités par signal/profil. Dépend de : CORE-01, CORE-02.
 - ☐ **CORE-04 — Permissions et frontière de sécurité** : permissions, contrôle d'accès et isolation des extensions ; écritures véhicule désactivées. Dépend de : CORE-01.

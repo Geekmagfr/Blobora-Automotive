@@ -77,7 +77,7 @@ Règles :
 - les valeurs synthétiques portent toujours l'origine SIMULATED ;
 - la Vehicle API expose un état métier, pas une trame brute.
 
-Les noms exacts des champs et le schéma machine-readable seront figés dans contracts/ au jalon de contractualisation. L'exemple est un contrat logique de référence, pas encore un schéma validé.
+Le [contrat v1 proposé](../contracts/vehicle-api/v1/README.md) fixe les champs et unités. L'exemple ci-dessus illustre uniquement le cadrage historique, pas une mesure ni une fixture conforme.
 
 ## 5. Fraîcheur et arbitrage multi-sources
 

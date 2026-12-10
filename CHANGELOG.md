@@ -7,3 +7,5 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - Mise en place du pilotage par roadmaps de composants et d'une roadmap maître.
 - Ajout du sprint courant, de la boîte à idées et des instructions communes pour les assistants IA.
 - Aucune fonctionnalité applicative n'est déclarée livrée par cette réorganisation.
+
+- CORE-01 : premier contrat d'observation Vehicle API v1 proposé avec schéma, fixtures synthétiques et tests ciblés ; aucune intégration matérielle.

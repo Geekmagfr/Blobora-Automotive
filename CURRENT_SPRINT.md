@@ -15,7 +15,7 @@
 
 ---
 
-## CORE-01 — Contrat machine-readable Vehicle API v1 · ☐
+## CORE-01 — Contrat machine-readable Vehicle API v1 · ◐
 
 **Branche :** `core-01-vehicle-api-contract-v1`  
 **Dépend de :** cadrage existant dans `docs/VEHICLE_API.md`, `docs/VEHICLE_NETWORKS.md` et `contracts/README.md`.
@@ -24,16 +24,16 @@
 - `contracts/README.md`
 - `contracts/vehicle-api/v1/` (schéma, exemples et documentation de version)
 - `docs/VEHICLE_API.md`
-- Tests de validation du schéma et exemples synthétiques.
+- Tests de validation du schéma et exemples synthétiques ; workflow CI dédié et dépendances de test.
 
 **Fini quand**
-- [ ] Les champs obligatoires et facultatifs sont définis et validés par un schéma versionné.
-- [ ] Validité, qualité, unité, fournisseur, origine, profil, horodatage et TTL sont explicitement définis.
-- [ ] Une donnée absente, invalide ou périmée ne peut pas être confondue avec zéro.
-- [ ] Les exemples couvrent au moins régime moteur, porte, coffre et valeur indisponible.
-- [ ] Les exemples sont identifiés comme synthétiques ; aucune donnée véhicule n'est inventée.
-- [ ] Les tests de validation du schéma passent et leur commande/résultat figurent dans la PR.
-- [ ] La documentation décrit la compatibilité et la règle de versionnement.
+- [x] Les champs obligatoires et facultatifs sont définis et validés par un schéma versionné.
+- [x] Validité, qualité, unité, fournisseur, origine, profil, horodatage et TTL sont explicitement définis.
+- [x] Une donnée absente, invalide ou périmée ne peut pas être confondue avec zéro.
+- [x] Les exemples couvrent au moins régime moteur, porte, coffre et valeur indisponible.
+- [x] Les exemples sont identifiés comme synthétiques ; aucune donnée véhicule n'est inventée.
+- [x] Les tests de validation du schéma passent en environnement distant Python 3.12.16 (7 tests), commande dans la PR ; CI Python 3.11 et revue humaine à confirmer.
+- [x] La documentation décrit la compatibilité et la règle de versionnement.
 
 ## SIM-01 — Socle du simulateur web · ☐
 

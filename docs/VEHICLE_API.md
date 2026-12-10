@@ -47,7 +47,8 @@ Le vocabulaire peut s'étendre après validation d'un besoin réel. Un profil v�
 
 ## 3. Enveloppe d'observation
 
-Chaque observation doit fournir, lorsque applicable :
+Le [contrat v1 proposé](../contracts/vehicle-api/v1/README.md) fixe le format machine-readable. Chaque observation doit fournir, lorsque applicable :
+- schemaVersion ;
 - signal ;
 - value ;
 - unit ;
@@ -63,20 +64,21 @@ Chaque observation doit fournir, lorsque applicable :
 Exemple indicatif :
 
     {
+      "schemaVersion": 1,
       "signal": "vehicle.rpm",
       "value": 812,
       "unit": "rpm",
       "valid": true,
-      "quality": "measured",
-      "provider": "OBD2",
-      "origin": "STANDARD",
-      "vehicleProfile": "peugeot-307-sw-2004-aee2001",
+      "quality": "simulated",
+      "provider": "SIMULATOR",
+      "origin": "SIMULATED",
+      "vehicleProfile": "generic-demo",
       "observedAt": "2026-12-06T12:00:00Z",
       "receivedAt": "2026-12-06T12:00:00Z",
       "ttlMs": 2500
     }
 
-Cet exemple définit l'intention, pas encore le schéma final machine-readable. Celui-ci sera versionné dans contracts/.
+Exemple synthétique ; le schéma, les unités, les règles de compatibilité et les tests se trouvent dans le contrat v1. Aucune mesure véhicule réelle.
 
 ## 4. Provenance et fournisseur
 
