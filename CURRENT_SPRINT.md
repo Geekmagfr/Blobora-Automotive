@@ -15,27 +15,23 @@
 
 ---
 
-## CORE-06 — Service de diagnostic des capacités Android · ◐
+## SIM-02 — Événements et scénarios temporisés · ◐
 
-**Branche :** `core-06-diagnostic-capacites-android`  
-**Dépend de :** CORE-01 ☑ pour le format de rapport partagé. Cette tâche est indépendante du Capability Manager : elle collecte et qualifie les informations système.
+**Branche :** `sim-02-scenarios-temporises`  
+**Dépend de :** CORE-01 ☑, SIM-01 ☑. Activé à la suite de la demande d'Eric du 10/12/2026 de poursuivre un chantier indépendant en attendant son diagnostic terrain.
 
 **Fichiers prévus**
-- `apps/core/android-diagnostic/` : source Kotlin candidate ; futur module natif à intégrer.
-- `contracts/android-diagnostic/v1/` : rapport JSON, schéma et fixtures.
-- `docs/ANDROID_COMPATIBILITY.md`
-- Tests unitaires et fixtures de profils Android simulés.
+- `simulator/server.py`, interface et fixture synthétique.
+- Tests HTTP et navigateur, documentation de format.
 
 **Fini quand**
-- [ ] Le diagnostic distingue les valeurs déclarées par le firmware des valeurs réellement exposées par les API Android.
-- [ ] SDK/API, version RELEASE, fabricant/modèle et ABI sont collectés avec la méthode de lecture.
-- [ ] RAM, stockage, résolution/densité, WebView et capacités graphiques sont collectés lorsque l'API le permet.
-- [ ] Une capacité inconnue ou inaccessible est indiquée comme inconnue, jamais devinée.
-- [ ] Un rapport JSON conforme au format défini est produit.
-- [x] Les fixtures de contrat couvrent un profil cohérent, un profil incohérent et une capacité indisponible ; tests de collecteur natif à réaliser.
-- [ ] Les résultats sont vérifiés sur émulateur/BlueStacks ou appareil ; le niveau de validation est consigné dans la PR.
+- [x] Format v2 avec offsets temporels absolus, validation intégrale avant modification et compatibilité v1.
+- [x] Séquence non bloquante, ordre stable à offset égal, arrêt et réinitialisation sans événement résiduel.
+- [x] Export du scénario v2 complet ; aucune confusion entre scénario et journal exécuté.
+- [x] Démonstration synthétique « Sapin de Noël » avec les signaux déjà disponibles ; aucune nouvelle donnée véhicule.
+- [ ] Vérification navigateur de démarrage, arrêt et retour au mode manuel (CI à confirmer).
 
-Contrôles CORE-06 : 18 tests Python locaux (dont 5 du contrat Android). PR #20 fusionnée. Banc de compilation et qualification native Android 9 proposé ; résultats CI à confirmer. minSdk produit reste à décider, validation autoradio réelle distincte. Ne pas clôturer CORE-06 avant confirmation et fusion.
+Contrôles : 22 tests Python locaux réussis (4 nouveaux), syntaxe JavaScript OK. Inspection visuelle ergonomique non effectuée.
 
 ## LCH-01 — Écran de diagnostic Android · ☐
 

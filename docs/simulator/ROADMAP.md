@@ -12,7 +12,7 @@
 ## Tâches
 
 - ☑ **SIM-01 — Socle du simulateur web** : application locale, interface et démarrage reproductible ; états synthétiques éditables ; compteurs de vitesse et régime à aiguille avec valeur numérique simultanée, états indisponibles distincts de zéro. PR #17 et #18 fusionnées, CI navigateur réussie.
-- ☐ **SIM-02 — Événements et scénarios** : format de scénario, séquences temporisées, import/export JSON et validation. Dépend de : CORE-01.
+- ◐ **SIM-02 — Événements et scénarios** : format de scénario v2, séquences temporisées, arrêt, import/export JSON et validation ; démo synthétique Sapin de Noël. Dépend de : CORE-01.
 - ☐ **SIM-03 — Compatibilité Vehicle API** : observations et événements conformes au contrat versionné, origine SIMULATED. Dépend de : CORE-01, CORE-02.
 - ☐ **SIM-04 — Profils véhicule et réseaux logiques** : profils génériques et Peugeot, sources logiques VAN/OBD/CAN sans prétendre reproduire des trames physiques non validées.
 - ☐ **SIM-05 — Profils Android et diagnostic** : SDK, ABI, RAM, WebView, OpenGL ES et incohérences déclarées/observées.

@@ -80,8 +80,15 @@ try {
   await evaluate(`document.getElementById("reset").click()`);
   await ready("0","850");
   assert.deepEqual(await needle("speed"),initial);
+  await evaluate(`document.getElementById("preset").click()`);
+  await until(()=>evaluate(`document.getElementById("playback").textContent.includes("En cours")`),"preset starts");
+  assert.equal(await evaluate(`document.querySelector("#controls input[type=range]").disabled`),true);
+  await evaluate(`document.getElementById("stop").click()`);
+  await until(()=>evaluate(`document.getElementById("playback").textContent.includes("Arrêté")`),"preset stops");
+  await evaluate(`document.getElementById("reset").click()`);
+  await until(()=>evaluate(`!document.querySelector("#controls input[type=range]").disabled`),"manual mode restored");
   assert.deepEqual(errors,[]);
-  console.log("PASS: browser startup, analog/digital gauges, input changes, unavailable, reset.");
+  console.log("PASS: browser startup, analog/digital gauges, input changes, unavailable, reset, timed preset, stop, manual mode.");
 } finally {
   ws?.close();
   for(const child of [browser,server]){

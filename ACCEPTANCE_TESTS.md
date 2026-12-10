@@ -58,3 +58,28 @@ Fusion : [PR #15](https://github.com/Geekmagfr/Blobora-Automotive/pull/15), 2026
 Contrôles SIM-01 : PR #17 et #18 fusionnées. CI Chrome headless : démarrage, valeurs numériques, déplacement de l'aiguille de vitesse, commandes, perte de signal et reset ; 13 tests Python réussis. Inspection visuelle ergonomique sur écran embarqué non effectuée (distincte du critère fonctionnel).
 
 Fusion : PR #17, commit 17cf36022cbc8ef8852740450e452d9d77fc0035 ; PR #18, commit 4892f5a1dcb7acdf7152947e463fff380b63d71f, 10/12/2026. [CI navigateur](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48564823429).
+
+
+## CORE-06 — Service de diagnostic des capacités Android · ☑
+
+**Branche :** `core-06-diagnostic-capacites-android`  
+**Dépend de :** CORE-01 ☑ pour le format de rapport partagé. Cette tâche est indépendante du Capability Manager : elle collecte et qualifie les informations système.
+
+**Fichiers prévus**
+- `apps/core/android-diagnostic/` : source Kotlin candidate ; futur module natif à intégrer.
+- `contracts/android-diagnostic/v1/` : rapport JSON, schéma et fixtures.
+- `docs/ANDROID_COMPATIBILITY.md`
+- Tests unitaires et fixtures de profils Android simulés.
+
+**Fini quand**
+- [x] Le diagnostic distingue les valeurs déclarées par le firmware des valeurs réellement exposées par les API Android.
+- [x] SDK/API, version RELEASE, fabricant/modèle et ABI sont collectés avec la méthode de lecture.
+- [x] RAM, stockage, résolution/densité, WebView et capacités graphiques sont collectés lorsque l'API le permet.
+- [x] Une capacité inconnue ou inaccessible est indiquée comme inconnue, jamais devinée.
+- [x] Un rapport JSON conforme au format défini est produit.
+- [x] Les fixtures de contrat couvrent un profil cohérent, un profil incohérent et une capacité indisponible ; trois rapports natifs validés sur Android 9.
+- [x] Les résultats sont vérifiés sur émulateur/BlueStacks ou appareil ; le niveau de validation est consigné dans la PR.
+
+Contrôles CORE-06 : PR #20 et #21 fusionnées ; CI de qualification Android 9/API 28 réussie (48583944728 puis 48585163413), trois rapports natifs conformes au schéma v1 ; APK terrain démarré, export interactif et validation autoradio réelle non exécutés. minSdk produit non décidé.
+
+Fusion : PR #20 et #21, commit b395d75541c4f9d684aaae02c2de1765ef0d6f67, 10/12/2026. [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48585163413).
