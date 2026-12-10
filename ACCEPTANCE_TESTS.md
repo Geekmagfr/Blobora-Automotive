@@ -168,3 +168,7 @@ PR [#26](https://github.com/Geekmagfr/Blobora-Automotive/pull/26) et [#28](https
 ## LCH-01 — Écran de diagnostic permanent · ☑
 
 PR [#29](https://github.com/Geekmagfr/Blobora-Automotive/pull/29) fusionnée. [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48618950504) : compilation/signature, diagnostic partagé, navigation aller-retour sur API 28/36 et présence des actions ; [non-régression](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48618950490) réussie. Export interactif, partage et matériel réel restent à qualifier. Aucun rôle HOME.
+
+## CORE-10 — Contrat et inspection de packs véhicule · ☑
+
+PR [#27](https://github.com/Geekmagfr/Blobora-Automotive/pull/27) fusionnée (04492d357cfcb1185144c857155afa0021e3ed1c). Contrat strict, sections facultatives, lecture bornée, vérification intégrité, séparation privé/partageable, aucune extraction ni activation. [CI après résolution](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48620479105) verte (contrats et navigateur). Installation, signature et qualification sémantique restent hors lot.

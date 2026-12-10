@@ -15,22 +15,19 @@
 
 ---
 
-## CORE-10 — Contrat et inspection de packs véhicule · ◐
+## CORE-02 — Interfaces DataProvider et cycle de vie · ◐
 
-**Branche :** `core-10-contrat-packs`  
-**Dépend de :** CORE-01 ☑, SIM-04 ☑. Activé à la demande d'Eric le 10/12/2026, reprise ID-13/15.
+**Branche :** `core-02-dataprovider`  
+**Dépend de :** CORE-01 ☑. Reprise autorisée par Eric le 10/12/2026 après fusion #27.
 
 **Fichiers prévus**
-- Contrat JSON v1, exemple minimal, inspecteur hors ligne sans extraction et tests.
-- Documentation et roadmaps.
+- Référence hors véhicule sous apps/core/dataprovider, tests de cycle de vie, documentation Vehicle API.
 
 **Fini quand**
-- [x] Manifeste versionné, sections facultatives, identité minimale, taille, digest, licence et provenance.
-- [x] Inspection non destructive avec limites, chemins exacts, refus des entrées inconnues, liens et doublons ; pas d'activation.
-- [x] Fichier privé facultatif uniquement sur option explicite ; jamais affiché, export communautaire à implémenter séparément.
-- [ ] Tests de contrat et sécurité exécutés et consignés.
-
-Contrôles locaux : 41 tests Python (6 nouveaux) ; CI à confirmer.
+- [x] Connexion, découverte, lecture sémantique bornée et déconnexion avec état explicite.
+- [x] Validation atomique, erreurs sans données brutes, nettoyage et reconnexion.
+- [x] Tests locaux de référence exécutés (7 réussis).
+- [ ] CI complète verte ; portage natif et matériel hors lot.
 
 ---
 

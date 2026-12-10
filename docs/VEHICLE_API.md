@@ -151,3 +151,7 @@ Les extensions ne reçoivent pas les bus bruts. Les commandes de diagnostic, de 
 - [Réseaux véhicule](VEHICLE_NETWORKS.md)
 - [Profil Peugeot 307 SW 2004](vehicles/peugeot-307-2004-aee2001.md)
 - [Adaptateur PSAVanCanBridge](adapters/psa-vancanbridge.md)
+
+## 10. DataProvider (CORE-02)
+
+[Référence exécutable hors véhicule](../apps/core/dataprovider/README.md) : connexion, capacités, lot borné et validé atomiquement, déconnexion, états et erreurs explicites. Le Data Hub CORE-03 appliquera la fraîcheur et l'arbitrage. Aucun bus ni écriture, aucun runtime Android ajouté.
