@@ -15,23 +15,23 @@
 
 ---
 
-## CORE-05 — Capability Manager · ◐
+## CORE-07 — Extension Manager et cycle de vie · ◐
 
-**Branche :** `core-05-capability-manager`
+**Branche :** `core-07-extension-manager`
 
-**Dépend de :** CORE-01 ☑, CORE-04 ☑ (PR #32 fusionnée, CI verte). Démarrage autorisé par Eric après fusion de CORE-04 le 10/12/2026.
+**Dépend de :** CORE-04 ☑, CORE-05 ☑ (PR #32 et #33 fusionnées, CI verte). Démarrage autorisé par Eric après fusion de CORE-05 le 10/12/2026.
 
 **Fichiers prévus**
-- Référence hôte sous `apps/core/capabilities`, tests Python et documentation.
+- Référence hôte sous `apps/core/extensions`, tests Python et documentation.
 - Mise à jour du sprint, des roadmaps, des critères d'acceptation et du changelog.
 
 **Fini quand**
-- [ ] Le manifeste exprime des prérequis matériels et logiciels requis ou facultatifs avec validation stricte.
-- [ ] Seules des capacités explicitement observées satisfont un prérequis ; une déclaration firmware seule reste une information non vérifiée.
-- [ ] Le résultat est déterministe : incompatible si un prérequis requis est absent ou inconnu, dégradé si seuls des prérequis facultatifs sont absents/inconnus, compatible si tous sont observés disponibles.
-- [ ] Chaque décision expose des raisons stables et lisibles, sans données véhicule sensibles.
-- [x] Tests locaux dédiés (8) et documentation exécutés ; aucune détection matérielle réelle n'est revendiquée. Suite Python complète : 70 tests réussis.
-- [x] CI complète verte (PR #33, workflow Vehicle API contract) ; intégration Android et activation d'extension hors lot.
+- [ ] Le manifeste strict valide identité, versions, licence, prérequis et permissions sans accepter d'identifiants inconnus.
+- [ ] L'activation exige des prérequis compatibles et des permissions explicitement approuvées ; refus par défaut et écritures véhicule toujours désactivées.
+- [ ] Les transitions enregistrée, activée, désactivée et supprimée sont explicites, cohérentes et testées, y compris les refus et révocations.
+- [ ] Aucune extension n'est chargée ni exécutée sans adaptateur de runtime de confiance ; ce prototype ne prétend pas fournir une sandbox OS.
+- [x] Tests locaux dédiés (11) et documentation exécutés ; aucune intégration Android ni exécution d'extension réelle n'est revendiquée. Suite Python complète : 81 tests réussis.
+- [x] CI complète verte (PR #34, workflow Vehicle API contract) ; l'isolation OS et l'intégration Android restent hors lot.
 
 ---
 

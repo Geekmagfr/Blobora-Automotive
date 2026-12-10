@@ -76,6 +76,21 @@ Validation locale : 7 tests CORE-03 ciblés et suite Python complète (55 tests)
 
 Validation distante : [PR #32](https://github.com/Geekmagfr/Blobora-Automotive/pull/32) fusionnée le 10/12/2026, commit de fusion `13c44f0b7c6d4b920eaa96d3e52f9689689eb57e` ; workflows [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48645475999) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48647486797) réussis. Aucune validation Android, sandbox OS ou matérielle revendiquée.
 
+## CORE-05 — Capability Manager · ☑
+
+**Branche :** `core-05-capability-manager`
+**Dépend de :** CORE-04 ☑.
+
+**Fini quand**
+- [x] Le manifeste exprime des prérequis matériels et logiciels requis ou facultatifs avec validation stricte.
+- [x] Seules des capacités explicitement observées satisfont un prérequis ; une déclaration firmware seule reste une information non vérifiée.
+- [x] Le résultat est déterministe : incompatible si un prérequis requis est absent ou inconnu, dégradé si seuls des prérequis facultatifs sont absents/inconnus, compatible si tous sont observés disponibles.
+- [x] Chaque décision expose des raisons stables et lisibles, sans données véhicule sensibles.
+- [x] Tests locaux dédiés (8) et documentation exécutés ; aucune détection matérielle réelle n'est revendiquée. Suite Python complète : 70 tests réussis.
+- [x] CI complète verte ; aucune intégration Android ni qualification matérielle revendiquée.
+
+Validation distante : [PR #33](https://github.com/Geekmagfr/Blobora-Automotive/pull/33) fusionnée le 10/12/2026, commit de fusion `4a7199fb3707c49963ee840d7b46199c1127a5a7` ; workflows [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48648910730) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48651036452) réussis. Le manager n'effectue aucune détection matérielle.
+
 
 ## SIM-01 — Socle du simulateur web · ☑
 
