@@ -15,22 +15,22 @@
 
 ---
 
-## CORE-03 — Vehicle Data Hub et arbitrage multi-sources · ◐
+## CORE-04 — Permissions et frontière de sécurité · ◐
 
-**Branche :** `core-03-vehicle-data-hub`
+**Branche :** `core-04-permissions-security`
 
-**Dépend de :** CORE-01 ☑, CORE-02 ☑ (PR #30 fusionnée, CI verte). Reprise CORE-03 explicitement demandée par Eric le 10/12/2026.
+**Dépend de :** CORE-01 ☑, CORE-03 ☑ (PR #31 fusionnée, CI verte). Démarrage autorisé par Eric le 10/12/2026.
 
 **Fichiers prévus**
-- Référence hors véhicule sous `apps/core/datahub`, documentation Vehicle API et tests dédiés.
+- Référence hôte sous `apps/core/security`, documentation Vehicle API et critères d'acceptation.
 - Mise à jour du sprint, des roadmaps et du changelog.
 
 **Fini quand**
-- [x] Conservation indépendante de la dernière observation par profil, signal et fournisseur ; lot strictement validé de manière atomique.
-- [x] Fraîcheur recalculée à la lecture selon `observedAt`/`receivedAt` et `ttlMs`, avec états courant, périmé, indisponible et inconnu.
-- [x] Arbitrage configurable par profil et signal, conflits traçables, aucune moyenne ni valeur périmée présentée comme courante.
-- [x] Tests locaux dédiés exécutés (7 réussis) et documentation des limites ; aucune intégration matérielle.
-- [x] CI complète verte (workflow Vehicle API contract sur la PR #31) ; portage natif hors lot.
+- [x] Catalogue fermé de permissions et refus par défaut pour chaque extension.
+- [x] Les extensions ne peuvent recevoir que les permissions qu'elles ont demandées et qui leur ont été explicitement accordées.
+- [x] `vehicle.write`, `obd.write` et `can.write` restent refusées ; l'accès véhicule exposé est sémantique et médiatisé, sans bus brut.
+- [x] Tests locaux dédiés (7) et documentation des limites ; le contrôle de permission ne prétend pas isoler le processus d'une extension. Suite Python complète : 62 tests réussis.
+- [x] CI complète verte (PR #32, workflow Vehicle API contract) ; sandbox OS et intégration Android hors lot.
 
 ---
 

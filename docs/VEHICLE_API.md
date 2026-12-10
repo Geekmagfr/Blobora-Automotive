@@ -146,6 +146,8 @@ Permissions par défaut :
 
 Les extensions ne reçoivent pas les bus bruts. Les commandes de diagnostic, de codage et d'actionneur sont hors périmètre initial.
 
+La référence hôte CORE-04 sous [`apps/core/security`](../apps/core/security/README.md) refuse les accès par défaut et médiatise la lecture sémantique du Data Hub. Elle ne constitue pas un bac à sable de processus ; l'isolation du runtime d'extensions devra être conçue et validée avec CORE-07 avant tout chargement de code non fiable.
+
 ## 9. Sources d'implémentation
 
 - [Réseaux véhicule](VEHICLE_NETWORKS.md)

@@ -29,7 +29,7 @@ Ces priorités sont de la configuration fournie par le profil appelant. Aucune p
 
 ## Limites
 
-Appels synchrones, propriétaire unique, sans stockage durable ni historique au-delà de la dernière observation par source. Les règles ne constituent pas une validation sur véhicule ou matériel. Le Data Hub ne remplace pas le contrôle de permissions CORE-04.
+Appels synchrones, propriétaire unique, sans stockage durable ni historique au-delà de la dernière observation par source. Les règles ne constituent pas une validation sur véhicule ou matériel. Le Data Hub n'applique pas lui-même les contrôles de permissions définis séparément par CORE-04.
 
 ## Validation locale
 
