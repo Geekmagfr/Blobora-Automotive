@@ -42,6 +42,8 @@
 - ☑ **ID-11 — Simulation cohérente moteur/transmission et instrumentation** — Proposition d'Eric du 10/12/2026, enrichie en collaboration avec l'assistant : mode manuel indépendant pour les anomalies et mode dynamique corrélant vitesse, régime, rapport et charge ; compteurs à aiguille doublés d'une valeur numérique. Orientation acceptée le 10/12/2026, réalisation planifiée dans [SIM-01, SIM-09 et SIM-10](docs/simulator/ROADMAP.md). Voir [cadrage](docs/ideas/dynamic-simulator-gear-advisor.md).
 - ☑ **ID-12 — Indicateur de changement de rapport et calibration** — Proposition d'Eric du 10/12/2026 : reproduire un indicateur de changement de rapport moderne dans le simulateur, puis en faire une fonctionnalité de rétrofit consultative. Complément de l'assistant approuvé : estimation par vitesse/régime si aucun signal direct fiable, calibration et suppression des conseils en cas d'incertitude. Voir [LCH-08 et LCH-09](docs/components/launcher/ROADMAP.md) et [cadrage](docs/ideas/dynamic-simulator-gear-advisor.md). Aucun accès véhicule validé.
 
+- ☐ **ID-14 — Inventaire fonctionnel complet du simulateur et réseaux logiques** — Proposition d'Eric du 10/12/2026 : instrumentation, ODB, EMF, confort, audio, carrosserie, sécurité, stationnement, CAN motopropulseur, diagnostic et ligne K, alertes huile et température. Hypothèses réseau à vérifier ; simulation synthétique indépendante du véhicule réel. Voir [fiche ID-14](docs/ideas/simulator-functional-inventory.md). Liens : ID-03, ID-11, ID-12, ID-13.
+
 ## Plateforme et extensions
 
 - ☐ **ID-08 — Thèmes et forks de l'interface**  
