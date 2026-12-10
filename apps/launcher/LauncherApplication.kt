@@ -1,7 +1,6 @@
 package org.blobora.automotive.launcher
 
 import android.app.Application
-import android.os.Build
 import org.blobora.automotive.diagnostic.AndroidDiagnostic
 import org.json.JSONObject
 
@@ -22,19 +21,10 @@ class LauncherApplication : Application() {
     }
 }
 
-/** Conservative CORE-05-style decision: unknown required evidence fails closed. */
+/** CORE-05-style decision: unknown optional evidence keeps the launcher degraded. */
 data class LauncherStartup(val profile: String, val status: String, val detail: String) {
     companion object {
         fun from(report: JSONObject): LauncherStartup {
-            val sdk = report.optJSONObject("capabilities")
-                ?.optJSONObject("sdk")
-            val sdkValue = if (sdk != null && sdk.optString("status") == "observed") {
-                sdk.optInt("value", -1)
-            } else -1
-            if (sdkValue < 19 || sdkValue > Build.VERSION.SDK_INT) {
-                return LauncherStartup("léger", "dégradé", "Version Android non confirmée pour le profil courant")
-            }
-
             val ram = report.optJSONObject("capabilities")
                 ?.optJSONObject("ramBytes")
             val ramObserved = ram != null && ram.optString("status") == "observed" &&
@@ -42,7 +32,7 @@ data class LauncherStartup(val profile: String, val status: String, val detail: 
             return if (ramObserved) {
                 LauncherStartup("léger", "compatible", "Capacités locales observées ; fonctions coûteuses inactives")
             } else {
-                LauncherStartup("léger", "compatible dégradé", "Mémoire inconnue ; profil léger conservé")
+                LauncherStartup("léger", "compatible dégradé", "Mémoire non observée ; profil léger conservé")
             }
         }
 
