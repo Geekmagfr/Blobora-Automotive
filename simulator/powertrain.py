@@ -1,5 +1,6 @@
 """Deterministic, deliberately simplified synthetic longitudinal model."""
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
+from simulator.gear_advisor import GearAdvisor, AdvicePolicy
 
 @dataclass(frozen=True)
 class MechanicalProfile:
@@ -14,6 +15,7 @@ class MechanicalProfile:
     acceleration: float = 10.0  # km/h/s, synthetic
     braking: float = 25.0
     drag: float = 1.0
+    advice: AdvicePolicy = field(default_factory=AdvicePolicy)
 
 PROFILES = {
     p.id: p for p in (
@@ -40,11 +42,16 @@ class Powertrain:
     brake: int = 0
     status: str = "neutral"
     elapsed_ms: int = 0
+    advisor: GearAdvisor = field(init=False, repr=False)
+
+    def __post_init__(self):
+        self.advisor = GearAdvisor(self.profile.advice)
 
     def snapshot(self):
         return dict(profile=self.profile.id, gear=self.gear, engagement=self.engagement,
                     throttle=self.throttle, brake=self.brake, running=self.running,
-                    status=self.status, elapsedMs=self.elapsed_ms, origin="SIMULATED")
+                    status=self.status, elapsedMs=self.elapsed_ms, origin="SIMULATED",
+                    advice=self.advisor.result())
 
     def step(self, data):
         # Validate all inputs before changing state.
@@ -60,6 +67,10 @@ class Powertrain:
             data[k] for k in ("gear", "engagement", "throttle", "brake"))
         for _ in range(data["ms"] // 100):
             self._tick()
+            self.advisor.update(speed=self.speed, rpm=self.rpm, gear=self.gear,
+                                engagement=self.engagement, throttle=self.throttle,
+                                brake=self.brake, running=self.running, status=self.status,
+                                ratios=self.profile.ratios, elapsed_ms=100)
         self.elapsed_ms += data["ms"]
 
     def _tick(self):
@@ -95,5 +106,6 @@ class Powertrain:
     def restart(self):
         if self.gear and self.engagement:
             raise ValueError("Sélectionner le point mort ou ouvrir l'embrayage")
+        self.advisor.clear()
         self.running, self.rpm = True, self.profile.idle
         self.status = "neutral" if not self.gear else "clutch_open"

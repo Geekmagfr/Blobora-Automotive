@@ -9,6 +9,7 @@ from time import monotonic
 
 from simulator.profiles import catalog
 from simulator.powertrain import Powertrain, PROFILES as MECHANICAL, catalog as mechanical_catalog
+from simulator.drive_scenarios import validate as validate_drive
 
 STATIC = Path(__file__).with_name("static")
 SIGNALS = {
@@ -107,6 +108,9 @@ class Bench:
             self.scenario = None
             self.playback = "manual"
             self.powertrain = None
+            self.drive_scenario = None
+            self.drive_index = 0
+            self.drive_status = None
 
     def select_profile(self, data):
         if (not isinstance(data, dict) or set(data) != {"id"}
@@ -135,17 +139,39 @@ class Bench:
 
     def drive(self, data):
         with self.lock:
-            if self.powertrain is None:
-                raise ValueError("Mode dynamique requis")
+            if self.powertrain is None or self.drive_scenario is not None:
+                raise ValueError("Mode dynamique manuel requis")
             self.powertrain.step(data)
             self._sync_drive()
 
     def restart_drive(self, data):
         with self.lock:
-            if data != {} or self.powertrain is None:
+            if data != {} or self.powertrain is None or self.drive_scenario is not None:
                 raise ValueError("Mode dynamique requis")
             self.powertrain.restart()
             self._sync_drive()
+
+    def load_drive(self, data):
+        scenario = validate_drive(data)
+        with self.lock:
+            self.select_drive({"id": scenario["profile"]})
+            self.drive_scenario = scenario
+            self.drive_status = "running"
+            Thread(target=self._play_drive, args=(scenario, self.cancel),
+                   daemon=True, name="blobora-drive-scenario").start()
+
+    def _play_drive(self, scenario, cancel):
+        for step in scenario["steps"]:
+            if cancel.wait(step["ms"] / 1000):
+                return
+            with self.lock:
+                if cancel is not self.cancel or cancel.is_set():
+                    return
+                self.powertrain.step(step)
+                self._sync_drive()
+                self.drive_index += 1
+                if self.drive_index == len(scenario["steps"]):
+                    self.drive_status = "completed"
 
     def _apply(self, signal, value):
         self.values[signal] = value
@@ -167,6 +193,9 @@ class Bench:
         with self.lock:
             return {"profile": PROFILES[self.profile],
                     "powertrain": self.powertrain.snapshot() if self.powertrain else None,
+                    "driveScenario": ({"name": self.drive_scenario["name"], "status": self.drive_status,
+                                       "applied": self.drive_index, "total": len(self.drive_scenario["steps"])}
+                                      if self.drive_scenario else None),
                     "observations": [observation(s, v, self.profile) for s, v in self.values.items()],
                     "events": list(self.events),
                     "playback": {"status": self.playback,
@@ -176,14 +205,20 @@ class Bench:
 
     def export(self):
         with self.lock:
+            if self.drive_scenario is not None:
+                return {**self.drive_scenario, "steps": [dict(s) for s in self.drive_scenario["steps"]]}
             if self.powertrain is not None:
-                raise ValueError("Le replay dynamique relève de SIM-10")
+                raise ValueError("Enregistrement dynamique libre non disponible")
             if self.scenario is not None:
                 return {**self.scenario, "steps": [dict(s) for s in self.scenario["steps"]]}
             return {"scenarioVersion": 1, "origin": "SIMULATED", "steps": list(self.steps)}
 
     def stop(self):
         with self.lock:
+            if self.drive_status == "running":
+                self.cancel.set()
+                self.drive_status = "cancelled"
+                self.powertrain.advisor.clear()
             if self.playback == "running":
                 self.cancel.set()
                 self.playback = "cancelled"
@@ -260,8 +295,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_data(200, self.server.bench.export())
             except ValueError:
                 self.send_data(409, {"error": "Export dynamique non disponible"})
-        elif self.path == "/examples/sapin-noel.json":
-            self.send_data(200, json.loads((STATIC.parent / "examples/sapin-noel.json").read_text()))
+        elif self.path in {"/examples/sapin-noel.json", "/examples/drive-demo.json"}:
+            self.send_data(200, json.loads((STATIC.parent / self.path.lstrip("/")).read_text()))
         elif self.path in {"/", "/app.js", "/style.css"}:
             name, mime = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
                           "/style.css": ("style.css", "text/css")}[self.path]
@@ -272,7 +307,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized():
             return
-        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile", "/api/v1/drive-mode", "/api/v1/drive", "/api/v1/drive-restart"}:
+        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile", "/api/v1/drive-mode", "/api/v1/drive", "/api/v1/drive-restart", "/api/v1/drive-scenario"}:
             self.send_data(404, {"error": "Introuvable"})
             return
         try:
@@ -292,6 +327,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.bench.select_drive(data)
             elif self.path == "/api/v1/drive":
                 self.server.bench.drive(data)
+            elif self.path == "/api/v1/drive-scenario":
+                self.server.bench.load_drive(data)
             elif self.path == "/api/v1/drive-restart":
                 self.server.bench.restart_drive(data)
             elif self.path == "/api/v1/stop" and data == {}:

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blobora Automotive | Simulateur</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
-<body><main><header><div><p class="eyebrow">BLOBORA AUTOMOTIVE / SIM-09</p><h1>Banc véhicule virtuel</h1></div><span class="badge" id="mode">SIMULATION · MANUEL</span></header>
+<body><main><header><div><p class="eyebrow">BLOBORA AUTOMOTIVE / SIM-10</p><h1>Banc véhicule virtuel</h1></div><span class="badge" id="mode">SIMULATION · MANUEL</span></header>
 <section class="panel"><h2>Profil de simulation</h2><label>Véhicule <select id="profile" disabled></select></label> <button id="apply-profile" disabled>Appliquer et réinitialiser</button><p id="profile-info">Chargement…</p><p>Sources logiques hypothétiques, aucune connexion véhicule. Le mode manuel conserve les signaux indépendants.</p></section>
 <section class="gauges"><article><h2>Vitesse</h2><svg id="speed-gauge" viewBox="0 0 220 170" role="img" aria-label="Compteur de vitesse"></svg><output id="speed-value">—</output><span>km/h</span></article>
 <article><h2>Régime moteur</h2><svg id="rpm-gauge" viewBox="0 0 220 170" role="img" aria-label="Compte-tours"></svg><output id="rpm-value">—</output><span>tr/min</span></article></section>
@@ -10,7 +10,7 @@
 <p>Modèle simplifié synthétique, distinct du profil électronique.</p>
 <label>Profil mécanique <select id="mechanical-profile" disabled></select></label>
 <button id="drive-mode" disabled>Démarrer le mode dynamique</button>
-<p id="drive-info" role="status">Mode manuel</p>
+<p id="gear-advice" role="status">Conseil de rapport indisponible</p><p id="drive-info" role="status">Mode manuel</p>
 <fieldset id="drive-controls" disabled><legend>Commandes de conduite</legend>
 <label>Rapport <select id="gear"><option value="0">N</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
 <label>Embrayage couplé (%) <input id="engagement" type="range" min="0" max="100" value="0" step="10"><output id="engagement-readout">0</output></label>
@@ -19,4 +19,4 @@
 <div class="actions"><button id="drive-step">Avancer 1 s</button><button id="drive-run">Lecture continue</button><button id="drive-restart">Redémarrer le moteur</button></div>
 </fieldset><p>0 % = embrayage ouvert ; 100 % = couplé. Pour démarrer : rapport 1, accélérateur et embrayage partiellement couplé. Réinitialiser pour quitter.</p></section>
 <section class="panel"><h2>Commandes synthétiques</h2><div id="controls" class="controls"></div></section>
-<section class="panel"><h2>Scénario et journal</h2><div class="actions"><button id="export">Exporter JSON</button><label class="file">Importer JSON <input id="import" type="file" accept=".json,application/json"></label><button id="preset">Sapin de Noël (démo)</button><button id="stop" disabled>Arrêter le scénario</button><button id="reset">Réinitialiser</button></div><p>Import : v1 immédiat, v2 temporisé. Réinitialiser pour revenir au mode manuel.</p><p id="playback" role="status"></p><pre id="journal" aria-label="Journal des observations"></pre></section></main></body></html>
+<section class="panel"><h2>Scénario et journal</h2><div class="actions"><button id="export">Exporter JSON</button><label class="file">Importer JSON <input id="import" type="file" accept=".json,application/json"></label><button id="drive-preset">Promenade (démo conduite)</button><button id="preset">Sapin de Noël (démo)</button><button id="stop" disabled>Arrêter le scénario</button><button id="reset">Réinitialiser</button></div><p>Import : v1 immédiat, v2 temporisé ou scénario de conduite v1. Réinitialiser pour revenir au mode manuel.</p><p id="playback" role="status"></p><pre id="journal" aria-label="Journal des observations"></pre></section></main></body></html>

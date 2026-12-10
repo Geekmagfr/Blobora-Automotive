@@ -1,0 +1,323 @@
+{
+  "driveScenarioVersion": 1,
+  "origin": "SIMULATED",
+  "name": "Promenade et ralentissement",
+  "profile": "generic-diesel",
+  "steps": [
+    {
+      "gear": 1,
+      "engagement": 50,
+      "throttle": 100,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 1,
+      "engagement": 50,
+      "throttle": 100,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 1,
+      "engagement": 50,
+      "throttle": 100,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 1,
+      "engagement": 50,
+      "throttle": 100,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 1,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 1,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 1,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 1,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 1,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 2,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 2,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 2,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 2,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 2,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 2,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 2,
+      "engagement": 100,
+      "throttle": 55,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 3,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 3,
+      "engagement": 100,
+      "throttle": 40,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 3,
+      "engagement": 100,
+      "throttle": 40,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 3,
+      "engagement": 100,
+      "throttle": 40,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 3,
+      "engagement": 100,
+      "throttle": 40,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 35,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 0,
+      "brake": 35,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 0,
+      "brake": 35,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 0,
+      "brake": 35,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 30,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 30,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 5,
+      "engagement": 100,
+      "throttle": 30,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 100,
+      "throttle": 30,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 4,
+      "engagement": 100,
+      "throttle": 30,
+      "brake": 0,
+      "ms": 1000
+    },
+    {
+      "gear": 0,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 100,
+      "ms": 1000
+    },
+    {
+      "gear": 0,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 100,
+      "ms": 1000
+    },
+    {
+      "gear": 0,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 100,
+      "ms": 1000
+    },
+    {
+      "gear": 0,
+      "engagement": 0,
+      "throttle": 0,
+      "brake": 100,
+      "ms": 1000
+    }
+  ]
+}

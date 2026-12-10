@@ -103,6 +103,17 @@ try {
   await evaluate('document.getElementById("drive-run").click()');
   await evaluate('document.getElementById("reset").click()');
   await ready("0","850");
+  await evaluate('document.getElementById("drive-preset").click()');
+  await until(()=>evaluate('document.getElementById("playback").textContent.includes("En cours")'),"drive scenario starts");
+  assert.equal(await evaluate('document.getElementById("drive-controls").disabled'),true);
+  assert.equal(await evaluate('document.getElementById("export").disabled'),false);
+  await until(()=>evaluate('Number(document.getElementById("speed-value").textContent)>0'),"scenario launch");
+  await until(()=>evaluate('document.getElementById("gear-advice").textContent.includes("↑ 2")'),"upshift indicator");
+  await evaluate('document.getElementById("stop").click()');
+  await until(()=>evaluate('document.getElementById("playback").textContent.includes("Arrêté")'),"drive scenario stops");
+  assert.equal(await evaluate('document.getElementById("gear-advice").textContent.includes("Aucun conseil")'),true);
+  await evaluate('document.getElementById("reset").click()');
+  await ready("0","850");
   assert.deepEqual(errors,[]);
   console.log("PASS: browser startup, analog/digital gauges, input changes, unavailable, reset, timed preset, stop, manual mode.");
 } finally {

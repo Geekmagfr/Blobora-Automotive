@@ -121,3 +121,23 @@ Fusion : [PR #22](https://github.com/Geekmagfr/Blobora-Automotive/pull/22), 10/1
 - [x] Tests HTTP, contrat et navigateur exécutés et consignés.
 
 Fusion : [PR #23](https://github.com/Geekmagfr/Blobora-Automotive/pull/23), 10/12/2026, commit 6193a18cd27e7b590b6301ed235642dcd4afc59f. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48597382200) : 24 tests et Chrome réussis. Pas de qualification matérielle ni inspection visuelle.
+
+## SIM-09 — Simulation dynamique moteur/transmission · ☑
+
+**Branche :** `sim-09-modele-mecanique`  
+**Dépend de :** SIM-01 ☑, SIM-04 ☑. Activé à la demande d'Eric le 10/12/2026.
+
+**Fichiers prévus**
+- `simulator/powertrain.py`, serveur et interface.
+- Tests unitaires, HTTP et navigateur, documentation.
+
+**Fini quand**
+- [x] Profils mécaniques séparés et provenance explicite ; modèle générique sans dépendance Peugeot.
+- [x] Corrélation reproductible vitesse/régime/rapport, embrayage ouvert/point mort indépendants, patinage, accélération/freinage.
+- [x] Calage, redémarrage et régime hors plage traités explicitement ; observations synthétiques conformes.
+- [x] Mode manuel préservé ; export dynamique non disponible explicitement, scénarios dynamiques et conseil hors lot.
+- [x] Tests unitaires, HTTP et navigateur exécutés et consignés.
+
+Contrôles locaux : 30 tests Python réussis (6 nouveaux), syntaxe JavaScript OK ; CI Chrome réussie, inspection visuelle non effectuée.
+
+Fusion : [PR #24](https://github.com/Geekmagfr/Blobora-Automotive/pull/24), 10/12/2026, commit d14e2db114e09d96ae214266a8e787520700eac7. [CI](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48598351508) réussie.
