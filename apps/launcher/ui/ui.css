@@ -1,19 +1,43 @@
 :root {
   color-scheme: dark;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #0a1612;
-  color: #f3f7f4;
+  --page: #0a1612;
+  --topbar: #0e1d17;
+  --surface: #11221c;
+  --widget: #172d25;
+  --widget-hover: #1d392d;
+  --border: #2b493b;
+  --text: #f3f7f4;
+  --muted: #a7b9ae;
+  --accent: #a7db51;
+  --accent-ink: #102017;
+  background: var(--page);
+  color: var(--text);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --page: #f2f5f2;
+  --topbar: #ffffff;
+  --surface: #ffffff;
+  --widget: #e6eee8;
+  --widget-hover: #dce9df;
+  --border: #c5d5c9;
+  --text: #17251d;
+  --muted: #52665a;
+  --accent: #49751e;
+  --accent-ink: #ffffff;
 }
 
 * { box-sizing: border-box; }
 html { min-width: 280px; min-height: 100%; }
-body { margin: 0; min-height: 100vh; background: #0a1612; }
+body { margin: 0; min-height: 100vh; background: var(--page); color: var(--text); }
 a { color: inherit; }
 .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
 .topbar {
   min-height: 68px; display: flex; align-items: center; justify-content: space-between;
-  padding: 12px 18px; border-bottom: 1px solid #2b493b;
-  background: #0e1d17;
+  padding: 12px 18px; border-bottom: 1px solid var(--border);
+  background: var(--topbar);
 }
 @supports (padding: clamp(18px, 4vw, 56px)) {
   .topbar { padding-right: clamp(18px, 4vw, 56px); padding-left: clamp(18px, 4vw, 56px); }
@@ -21,56 +45,56 @@ a { color: inherit; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
 .brand__mark {
   width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-right: 12px; border-radius: 13px;
-  background: #a7db51; color: #102017; font-size: 24px; font-weight: 850;
+  background: var(--accent); color: var(--accent-ink); font-size: 24px; font-weight: 850;
 }
-.brand__name { color: #f3f7f4; font-size: 14px; font-weight: 800; letter-spacing: .03em; }
-.topbar__label { margin-left: auto; color: #a7db51; font-size: 11px; font-weight: 750; letter-spacing: .18em; }
+.brand__name { color: var(--text); font-size: 14px; font-weight: 800; letter-spacing: .03em; }
+.topbar__label { margin-left: auto; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .18em; }
 .content { width: 100%; max-width: 1120px; margin: 0 auto; padding: 38px 18px 36px; }
 @supports (padding: clamp(32px, 6vh, 68px)) {
   .content { padding-top: clamp(32px, 6vh, 68px); padding-right: clamp(18px, 4vw, 56px); padding-left: clamp(18px, 4vw, 56px); }
 }
-.eyebrow { margin: 0 0 12px; color: #a7db51; font-size: 11px; font-weight: 750; letter-spacing: .2em; }
+.eyebrow { margin: 0 0 12px; color: var(--accent); font-size: 11px; font-weight: 750; letter-spacing: .2em; }
 h1 { margin: 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.05; letter-spacing: -.04em; }
-.intro { margin: 14px 0 30px; color: #a7b9ae; font-size: 16px; }
+.intro { margin: 14px 0 30px; color: var(--muted); font-size: 16px; }
 @supports (font-size: clamp(15px, 2vw, 18px)) { .intro { font-size: clamp(15px, 2vw, 18px); } }
 .status-card {
   display: flex; align-items: flex-start;
-  padding: 20px; border: 1px solid #2b493b; border-radius: 18px; background: #11221c;
+  padding: 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface);
 }
-.status-card__icon { width: 48px; height: 48px; flex: 0 0 48px; display: flex; align-items: center; justify-content: center; border-radius: 15px; background: #254537; color: #a7db51; font-size: 24px; }
+.status-card__icon { width: 48px; height: 48px; flex: 0 0 48px; display: flex; align-items: center; justify-content: center; border-radius: 15px; background: var(--widget-hover); color: var(--accent); font-size: 24px; }
 .status-card__copy { flex: 1 1 auto; min-width: 0; margin-left: 16px; }
 .status-card__label, .status-card__value, .status-card__state, .status-card__detail { margin: 0; }
-.status-card__label { color: #a7b9ae; font-size: 13px; }
+.status-card__label { color: var(--muted); font-size: 13px; }
 .status-card__value { margin-top: 5px; font-size: 19px; font-weight: 750; }
-.status-card__state { margin-top: 3px; color: #a7db51; font-size: 13px; font-weight: 700; }
-.status-card__detail { margin-top: 8px; color: #a7b9ae; font-size: 13px; line-height: 1.45; }
-.status-card__badge { flex: 0 0 auto; margin-left: 16px; padding: 6px 9px; border: 1px solid #456a4d; border-radius: 99px; color: #a7db51; font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.status-card__state { margin-top: 3px; color: var(--accent); font-size: 13px; font-weight: 700; }
+.status-card__detail { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.status-card__badge { flex: 0 0 auto; margin-left: 16px; padding: 6px 9px; border: 1px solid var(--border); border-radius: 99px; color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .13em; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-top: 30px; }
 .section-heading h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
-.section-heading p { margin: 0; color: #a7b9ae; font-size: 12px; }
+.section-heading p { margin: 0; color: var(--muted); font-size: 12px; }
 .vehicle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 13px; }
-.data-widget { min-width: 0; min-height: 132px; padding: 16px; border: 1px solid #2b493b; border-radius: 16px; background: #11221c; }
-.data-widget__icon { color: #a7db51; font-size: 20px; }
-.data-widget h3 { margin: 8px 0 0; color: #a7b9ae; font-size: 12px; font-weight: 650; }
+.data-widget { min-width: 0; min-height: 132px; padding: 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.data-widget__icon { color: var(--accent); font-size: 20px; }
+.data-widget h3 { margin: 8px 0 0; color: var(--muted); font-size: 12px; font-weight: 650; }
 .data-widget__value { margin: 5px 0 0; font-size: 17px; font-weight: 750; }
-.data-widget__detail { margin: 4px 0 0; color: #a7b9ae; font-size: 11px; line-height: 1.4; }
+.data-widget__detail { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
 .widgets { display: flex; flex-wrap: wrap; margin: 13px -7px 0; }
 .widget {
   min-height: 190px; flex: 1 1 220px; display: flex; flex-direction: column; align-items: flex-start; margin: 7px; padding: 18px;
-  border: 1px solid #2b493b; border-radius: 18px; background: #172d25;
+  border: 1px solid var(--border); border-radius: 18px; background: var(--widget);
   text-decoration: none; transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
 }
-.widget:hover, .widget:focus { background: #1d392d; border-color: #a7db51; transform: translateY(-2px); }
+.widget:hover, .widget:focus { background: var(--widget-hover); border-color: var(--accent); transform: translateY(-2px); }
 .widget:focus, .brand:focus { outline: 3px solid #f1c84b; outline-offset: 3px; }
 @supports selector(:focus-visible) {
   .widget:focus:not(:focus-visible), .brand:focus:not(:focus-visible) { outline: none; }
 }
-.widget__icon { color: #a7db51; font-size: 25px; line-height: 1; }
+.widget__icon { color: var(--accent); font-size: 25px; line-height: 1; }
 .widget__title { margin-top: 16px; font-size: 17px; font-weight: 750; }
-.widget__detail { margin-top: 7px; color: #a7b9ae; font-size: 13px; line-height: 1.4; }
-.widget__action { display: flex; justify-content: space-between; width: 100%; margin-top: auto; padding-top: 16px; color: #a7db51; font-size: 13px; font-weight: 750; }
-.local-note { margin: 25px 0 0; color: #a7b9ae; font-size: 12px; }
-.local-note span { margin-right: 7px; color: #a7db51; font-size: 9px; }
+.widget__detail { margin-top: 7px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.widget__action { display: flex; justify-content: space-between; width: 100%; margin-top: auto; padding-top: 16px; color: var(--accent); font-size: 13px; font-weight: 750; }
+.local-note { margin: 25px 0 0; color: var(--muted); font-size: 12px; }
+.local-note span { margin-right: 7px; color: var(--accent); font-size: 9px; }
 
 @supports (display: grid) {
   .brand__mark, .status-card__icon { display: grid; place-items: center; }
