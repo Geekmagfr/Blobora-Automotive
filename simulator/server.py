@@ -8,6 +8,7 @@ from threading import Event, RLock, Thread
 from time import monotonic
 
 from simulator.profiles import catalog
+from simulator.android_profiles import catalog as android_profile_catalog, get_profile as get_android_profile
 from simulator.powertrain import Powertrain, PROFILES as MECHANICAL, catalog as mechanical_catalog
 from simulator.drive_scenarios import validate as validate_drive
 
@@ -27,6 +28,7 @@ SIGNALS = {
         "vehicle.gear.reverse")},
 }
 PROFILES = catalog(SIGNALS)
+ANDROID_PROFILES = {profile["id"]: profile for profile in android_profile_catalog()}
 MAX_BODY = 128 * 1024
 MAX_STEPS = 200
 MAX_DURATION_MS = 600_000
@@ -100,6 +102,7 @@ class Bench:
         self.lock = RLock()
         self.cancel = Event()
         self.profile = "generic-demo"
+        self.android_profile = "autoradio-api28-anonymized-demo"
         self.reset()
 
     def reset(self):
@@ -124,6 +127,13 @@ class Bench:
         with self.lock:
             self.profile = data["id"]
             self.reset()
+
+    def select_android_profile(self, data):
+        if (not isinstance(data, dict) or set(data) != {"id"}
+                or not isinstance(data["id"], str) or data["id"] not in ANDROID_PROFILES):
+            raise ValueError("Profil Android inconnu")
+        with self.lock:
+            self.android_profile = data["id"]
 
     def select_drive(self, data):
         if (not isinstance(data, dict) or set(data) != {"id"}
@@ -198,6 +208,7 @@ class Bench:
     def snapshot(self):
         with self.lock:
             return {"profile": PROFILES[self.profile],
+                    "androidProfile": get_android_profile(self.android_profile),
                     "powertrain": self.powertrain.snapshot() if self.powertrain else None,
                     "driveScenario": ({"name": self.drive_scenario["name"], "status": self.drive_status,
                                        "applied": self.drive_index, "total": len(self.drive_scenario["steps"])}
@@ -295,6 +306,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_data(200, self.server.bench.snapshot())
         elif self.path == "/api/v1/profiles":
             self.send_data(200, list(PROFILES.values()))
+        elif self.path == "/api/v1/android-profiles":
+            self.send_data(200, android_profile_catalog())
         elif self.path == "/api/v1/mechanical-profiles":
             self.send_data(200, mechanical_catalog())
         elif self.path == "/api/v1/scenario":
@@ -314,7 +327,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized():
             return
-        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile", "/api/v1/drive-mode", "/api/v1/drive", "/api/v1/drive-restart", "/api/v1/drive-scenario"}:
+        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile", "/api/v1/android-profile", "/api/v1/drive-mode", "/api/v1/drive", "/api/v1/drive-restart", "/api/v1/drive-scenario"}:
             self.send_data(404, {"error": "Introuvable"})
             return
         try:
@@ -330,6 +343,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.bench.load(data)
             elif self.path == "/api/v1/profile":
                 self.server.bench.select_profile(data)
+            elif self.path == "/api/v1/android-profile":
+                self.server.bench.select_android_profile(data)
             elif self.path == "/api/v1/drive-mode":
                 self.server.bench.select_drive(data)
             elif self.path == "/api/v1/drive":
