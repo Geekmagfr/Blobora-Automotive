@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — J2-05 en cours, CLD-04 bloqué par J2
+# CURRENT_SPRINT.md — J2-06 bloqué, CLD-04 attend J2, CLD-04 bloqué par J2
 
 **Ouverture :** 2026-12-11
-**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 démarre pour l'upload opt-in des traces GPX Launcher → Cloud. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
+**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. J2-06 est bloqué sur la sécurité du candidat de passerelle locale. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
 
 ## Règles du sprint
 
@@ -23,13 +23,14 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ## Tâche active
 
-### J2-05 — Upload opt-in des traces GPX Launcher → Cloud · ◐
+### J2-06 — Contrat de transport Launcher ↔ passerelle locale · [!]
 
-- **Dépôt/branche prévue :** Automotive · `j2-05-trip-gpx-upload`
-- **Dépend de :** J2-01 ☑, J2-03 ☑, CLD-01 ☑.
-- **Périmètre :** définir l'envoi d'un GPX 1.1 par HTTPS après trajet, avec scope `trip.gpx.upload` séparé, rôle Cloud courant, consentement, digest, idempotence et file hors ligne bornée. Exclure télémétrie live, données de véhicule réelles en CI et commandes véhicule.
-- **Fichiers prévus :** contrat versionné `contracts/trip-gpx-upload/v1/`, fixtures GPX/résultat synthétiques et tests ; ADR-0015 ; mise à jour Device Pairing J2-03, politique d'accès Cloud et cahier Cloud ; `docs/ROADMAP.md`, `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`.
-- **Fini quand :** format/route/authentification, limites XML, taille et cadence, consentement/confidentialité, résultat, idempotence et retry hors ligne sont définis ; digest et retry exact sont testés ; DTD/entités et contenu inconnu sont refusés ; CI verte ; aucun endpoint, token ou trajet réel n'est revendiqué ; PR fusionnée.
+- **Dépôt/branche prévue :** Automotive · `j2-06-local-vehicle-bridge`
+- **Dépend de :** CORE-01 ☑ à CORE-04 ☑, J2-05 ☑ ; sélection et audit matériel BBX-01/BBX-03 ☐.
+- **Périmètre envisagé :** définir une interface de lecture sémantique entre le Launcher/Core et une passerelle locale retenue, comparer HTTPS/JSON, USB série et Bluetooth, fixer découverte, authentification, chiffrement, limites, timeouts, fraîcheur et erreurs. Aucune trame brute ni commande véhicule.
+- **Fichiers prévus :** décision et contrat sous `contracts/local-vehicle-bridge/`, audit dans `docs/adapters/psa-vancanbridge.md`, `docs/VEHICLE_NETWORKS.md`, tests synthétiques et documents de pilotage.
+- **Fini quand :** un matériel/firmware précis a passé l'audit d'émission et dispose d'un transport local authentifié/chiffré ; le contrat est versionné et couvert par fixtures/tests ; un banc démontre le comportement de lecture seule ; CI verte. Aucun essai routier ni émission par Blobora.
+- **Blocage :** la documentation amont PSAVanCanBridge v3, relue le 2026-12-11, indique une interface de configuration HTTP sans TLS, un mot de passe de point d'accès publié et des builds/fonctions capables d'émettre sur VAN (écriture ULP, télécodage). Le dépôt Blobora ne possède pas encore de firmware passif audité, de matériel retenu ni de banc de validation. Une API GET ne prouve pas l'absence d'émission par le firmware.
 
 ---
 ## Prochaine tâche (bloquée)
