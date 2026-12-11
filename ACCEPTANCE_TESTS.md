@@ -501,3 +501,18 @@ Fusion : [Automotive PR #63](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Aucun test de performance ou de compatibilité physique de l'autoradio n'est revendiqué.
 
 Fusion : [Automotive PR #67](https://github.com/Geekmagfr/Blobora-Automotive/pull/67), commit `f45b28b5bae2140c87970a9d46eef1653f736d99`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48848216457) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48848439425) réussies. Le rapport réel brut n'est pas publié. Aucun essai sur autoradio ou véhicule réel.
+
+
+## BBX-01 — Cadrage matériel et choix de plateforme · ☑
+
+**Dépend de :** CORE-01 à CORE-05 ☑, stratégie véhicule/Vehicle API ☑.
+
+**Fini quand**
+- [x] L’adaptateur OBD-II/EOBD commercial en lecture seule est comparé aux voies USB/Bluetooth et à une conception OBD propre ; OBDLink MX+ reste un candidat, pas une sélection ferme.
+- [x] Deux offres françaises et leurs prix/déclarations de livraison/stock sont datés du 11/12/2026, avec l’incertitude fournisseur, les frais au panier et les garanties explicités ; aucune commande n’est effectuée.
+- [x] Le calculateur Blobbox est distingué de la passerelle : CM5, Jetson Orin Nano Super Developer Kit et carrier conçu par Blobora sont comparés sur fonctions, prix publiés, puissance, cycle de vie, approvisionnement, coûts et risques.
+- [x] La sélection ferme est conditionnée aux exigences caméra/IA, puissance, thermique, budget complet et disponibilité régionale ; la conception propre est conditionnée à des besoins mesurés et au chiffrage NRE/validation.
+- [x] CI PR #69 et #70 réussies : validation schémas/fixtures, syntaxe JavaScript et smoke Chrome ; CI post-fusion des deux PR réussies.
+- [x] Aucun matériel acheté, benchmark, test autoradio ou test véhicule revendiqué ; aucune conception électrique détaillée n’est réalisée.
+
+Fusion : [Automotive PR #69](https://github.com/Geekmagfr/Blobora-Automotive/pull/69), commit `9af6db0fc4e46cebbd98cbc630bf7a9c32013fe3`, puis [PR #70](https://github.com/Geekmagfr/Blobora-Automotive/pull/70), commit `40cf4d24f7bc7f841e88b59dcec7b6d8464a58ca`. [CI PR #69](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48849961850), [CI post-fusion #69](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48850190916), [CI PR #70](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48850973014) et [CI post-fusion #70](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48851179153) réussies.
