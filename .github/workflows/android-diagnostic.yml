@@ -127,9 +127,21 @@ jobs:
           grep -q 'Paramètres du Launcher' "$RUNNER_TEMP/back.xml"
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Paramètres du Launcher"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/back.xml")
           adb shell input tap "$x" "$y"
-          adb shell uiautomator dump /sdcard/blobora-settings.xml
-          adb pull /sdcard/blobora-settings.xml "$RUNNER_TEMP/settings.xml"
-          grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings.xml"
+          settings_diagnostic_ready=0
+          for attempt in {1..8}; do
+            adb shell uiautomator dump /sdcard/blobora-settings.xml
+            adb pull /sdcard/blobora-settings.xml "$RUNNER_TEMP/settings.xml"
+            if grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings.xml"; then
+              settings_diagnostic_ready=1
+              break
+            fi
+            adb shell input swipe 160 560 160 150 300
+            sleep 1
+          done
+          if [[ "$settings_diagnostic_ready" != 1 ]]; then
+            cat "$RUNNER_TEMP/settings.xml"
+            exit 1
+          fi
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings.xml")
           adb shell input tap "$x" "$y"
           adb shell uiautomator dump /sdcard/blobora-settings-diagnostic.xml
@@ -139,9 +151,23 @@ jobs:
           adb shell uiautomator dump /sdcard/blobora-settings-back.xml
           adb pull /sdcard/blobora-settings-back.xml "$RUNNER_TEMP/settings-back.xml"
           grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings-back.xml"
-          grep -q 'Thème de l’interface' "$RUNNER_TEMP/settings-back.xml"
-          grep -q 'Clair · manuel' "$RUNNER_TEMP/settings-back.xml"
-          grep -q 'Sombre · manuel' "$RUNNER_TEMP/settings-back.xml"
+          settings_theme_ready=0
+          for attempt in {1..8}; do
+            if grep -q 'Thème de l’interface' "$RUNNER_TEMP/settings-back.xml" \
+              && grep -q 'Clair · manuel' "$RUNNER_TEMP/settings-back.xml" \
+              && grep -q 'Sombre · manuel' "$RUNNER_TEMP/settings-back.xml"; then
+              settings_theme_ready=1
+              break
+            fi
+            adb shell input swipe 160 150 160 580 300
+            sleep 1
+            adb shell uiautomator dump /sdcard/blobora-settings-back.xml
+            adb pull /sdcard/blobora-settings-back.xml "$RUNNER_TEMP/settings-back.xml"
+          done
+          if [[ "$settings_theme_ready" != 1 ]]; then
+            cat "$RUNNER_TEMP/settings-back.xml"
+            exit 1
+          fi
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Automatique"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings-back.xml")
           adb shell input tap "$x" "$y"
           adb shell uiautomator dump /sdcard/blobora-theme-auto.xml
