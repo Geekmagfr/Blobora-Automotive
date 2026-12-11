@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 7/12
+**Préfixe :** LCH · **Progression :** 8/12
 
 La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
@@ -12,7 +12,7 @@ La liste des attentes IHM, leur état d'intégration et les validations restante
 | LCH-J4 | Aide consultative au changement de rapport | LCH-08 à LCH-09 | 0/2 |
 | LCH-J5 | Préférences d'apparence | LCH-10 | 1/1 |
 | LCH-J6 | Exploration de l'accueil | LCH-11 | 1/1 |
-| LCH-J7 | Accueil et bibliothèque intégrés | LCH-12 | 0/1 |
+| LCH-J7 | Accueil et bibliothèque intégrés | LCH-12 | 1/1 |
 
 ## Tâches
 
@@ -28,6 +28,6 @@ La liste des attentes IHM, leur état d'intégration et les validations restante
 - ☐ **LCH-09 — Calibration et validation véhicule (ID-12)** : analyse hors trajet de relevés autorisés et stables, validation du profil moteur/boîte et de la pertinence des conseils ; différencier mesures et estimations. Dépend de : LCH-08, J7. Critères : rapport de calibration, essais réels documentés et validation humaine avant activation sur véhicule ; aucune interaction exigée du conducteur roulant.
 - ☑ **LCH-10 — Préférences de thème clair/sombre** : choix manuel clair/sombre ou automatisation selon les horaires locaux de lever/coucher du soleil ou le signal de phares disponible. Le calcul solaire fonctionne hors ligne avec une position approximative conservée localement et un repli par fuseau horaire ; le mode phares suit le signal véhicule lorsqu'il sera fourni et utilise le calcul solaire en attendant. Dépend de : LCH-03, LCH-05. Critères : préférence persistante, bascule aux transitions solaires, explication des replis et qualification Android API 28/36. Fusionnée PR #76 (990862e) ; CI PR API 28/36 et contract verte, contract post-fusion verte. Le signal de phares véhicule reste à fournir ; aucun matériel réel testé.
 - ☑ **LCH-11 — Maquette navigable de l’accueil et bibliothèque d’applications** : prototype local [apps/launcher/prototype/](../../../../apps/launcher/prototype/) pour comparer trois dispositions, volets dynamiques et nombre de lignes réglable. PR #78 fusionnée (`53ae667`) ; validate-contract et qualifications Android API 28/36 vertes, revue visuelle navigateur 16:9 et 800×480. Dépend de : LCH-03, LCH-05, LCH-10. Les entrées sont fictives ; aucune intégration Android, découverte d’apps installées ou validation matérielle.
-- ◐ **LCH-12 — Dispositions d’accueil et bibliothèque d’applications** : intégrer les trois dispositions et une bibliothèque réelle fondée sur les activités Android `MAIN`/`LAUNCHER`, avec réglage persistant de 2 à 5 lignes et volets locaux sans JavaScript. Android 9 conserve son écran natif accessible. Dépend de : LCH-03, LCH-05, LCH-11.
+- ☑ **LCH-12 — Dispositions d’accueil et bibliothèque d’applications** : trois dispositions et réglage de 2 à 5 lignes intégrés au Launcher ; bibliothèque basée sur les activités Android `MAIN`/`LAUNCHER`, avec lancement d’application. API 28 conserve sa liste native accessible ; le volet Bibliothèque CSS a été ouvert/fermé par la CI sur API 36. Les préférences sont locales et le WebView reste sans JavaScript. Dépend de : LCH-03, LCH-05, LCH-11. Fusionnée par [PR #80](https://github.com/Geekmagfr/Blobora-Automotive/pull/80) et [PR #81](https://github.com/Geekmagfr/Blobora-Automotive/pull/81) ; CI Android API 28/36 et contrat PR vertes, contrat post-fusion vert. Le panneau Véhicule n’a pas été vérifié séparément par interaction CI. Aucun test matériel.
 
-LCH-01 ajoute le diagnostic aux paramètres et LCH-02 l'accueil minimal. LCH-03 apporte l'UI commune locale, avec un écran natif accessible conservé pour API 28. LCH-04 ajoute le tableau de bord sans fabriquer de valeurs véhicule. LCH-05 permet de réordonner les destinations intégrées. LCH-10 a ajouté des préférences locales d'apparence ; aucune donnée météo en ligne n'est nécessaire. LCH-11 a livré la maquette de référence navigateur. LCH-12 intègre progressivement les dispositions et la bibliothèque d’applications au Launcher Android ; les autres attentes restent suivies dans la checklist. Le Launcher ne remplace pas l'accueil Android ; l'intégration véhicule reste hors lot jusqu'aux tâches correspondantes.
+LCH-01 ajoute le diagnostic aux paramètres et LCH-02 l'accueil minimal. LCH-03 apporte l'UI commune locale, avec un écran natif accessible conservé pour API 28. LCH-04 ajoute le tableau de bord sans fabriquer de valeurs véhicule. LCH-05 permet de réordonner les destinations intégrées. LCH-10 a ajouté des préférences locales d'apparence ; aucune donnée météo en ligne n'est nécessaire. LCH-11 a livré la maquette de référence navigateur. LCH-12 a intégré les dispositions et la bibliothèque d’applications au Launcher Android ; les autres attentes restent suivies dans la checklist. Le Launcher ne remplace pas l'accueil Android ; l'intégration véhicule reste hors lot jusqu'aux tâches correspondantes.
