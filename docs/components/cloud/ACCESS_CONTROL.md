@@ -18,6 +18,10 @@ J2-03 définit le futur appairage par un flux OAuth d'autorisation d'appareil, a
 
 Cette association est une autorisation applicative, pas une preuve d'installation du matériel dans le véhicule. La preuve réelle attend J7.1 ; jusque-là aucun accès Launcher à des données véhicule réelles n'est autorisé par cette proposition.
 
+## Upload GPX depuis le Launcher
+
+Le scope `trip.gpx.upload` est distinct de `vehicle.read` et doit faire l'objet d'une approbation explicite. Il autorise uniquement l'envoi d'un fichier GPX pour le véhicule lié au grant, si le rôle Cloud actuel permet `cloud.trajet.importer`. Il ne donne aucun droit de lire des données véhicule, de lire les trajets Cloud, d'exporter des données ou de commander le véhicule. Voir [contrat GPX Upload v1](../../../contracts/trip-gpx-upload/v1/README.md). Le Portal ne fournit pas encore ces grants ou routes.
+
 ## Deux niveaux d'autorisation
 
 Chaque accès doit satisfaire les deux contrôles suivants :
