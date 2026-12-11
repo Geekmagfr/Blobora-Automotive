@@ -12,6 +12,9 @@ CORE-01 / J1-01 : contrats sémantiques proposés à la revue. [Schéma d'observ
 - ttlMs : entier positif, borné à 2147483647, durée de validité.
 - Les champs inconnus sont refusés ; aucune trame ou commande brute.
 
+## Télémétrie sémantique
+Une mesure télémétrique est une observation Vehicle API v1. Une suite de ces observations constitue une série sémantique ; chaque échantillon porte son propre signal, sa provenance, son origine et ses horodatages. J1 ne définit ni enveloppe de flux, ni ordre de livraison, ni format de transport. Les lots, le cadrage temporel sur le réseau et la reprise relèvent de J2.
+
 ## Fraîcheur et horloges
 À l'instant de consommation, calculer l'âge depuis observedAt si disponible, sinon receivedAt ; à âge >= ttlMs, traiter comme périmé. Ne jamais présenter comme courant si valid est faux, si l'observation est postérieure à la réception ou la réception dans le futur ; les horloges doivent être comparables, sinon état inconnu. Le test fournit une illustration déterministe, pas le Data Hub de production. Une ancienne valeur peut être conservée pour diagnostic sans la présenter comme actuelle.
 
