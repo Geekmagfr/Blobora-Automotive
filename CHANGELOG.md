@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **SIM-05 en cours** : profils Android synthétiques cohérent, incohérent et inconnu ; usage prévu du diagnostic d'autoradio anonymisé comme profil, aucune qualification matérielle.
+
 - **BBX-01 en cours** : cadrage matériel priorisant l’OBD-II/EOBD en lecture seule avec adaptateur commercial traçable ; comparaison initiale des options USB/Bluetooth et de la conception propre, sans choix définitif, achat ni validation matérielle.
 
 - **J1 clôturé** : contrats sémantiques Vehicle API et erreurs partagées, identité/permissions et flux logiques documentés, parcours simulé conforme simulateur → Data Hub validé en mémoire. CI PR et post-fusion vertes.
