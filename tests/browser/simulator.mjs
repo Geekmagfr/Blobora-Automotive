@@ -118,6 +118,19 @@ try {
   assert.equal(await evaluate('document.getElementById("gear-advice").textContent.includes("Aucun conseil")'),true);
   await evaluate('document.getElementById("reset").click()');
   await ready("0","850");
+
+  await evaluate('document.getElementById("record-start").click()');
+  await until(()=>evaluate('document.getElementById("recording-status").textContent.includes("Enregistrement en cours")'),"recording starts");
+  await change(1,1800);
+  await ready("0","1800");
+  await change(0,25);
+  await ready("25","1800");
+  await evaluate('document.getElementById("record-stop").click()');
+  await until(()=>evaluate('document.getElementById("recording-status").textContent.includes("2 entrée(s)")'),"recording stops with two records");
+  assert.equal(await evaluate('document.getElementById("replay-recording").disabled'),false);
+  await evaluate('(()=>{document.getElementById("replay-speed").value="2";document.getElementById("replay-recording").click();})()');
+  await until(()=>evaluate('document.getElementById("playback").textContent.includes("Terminé · 2/2")'),"recording replay completes");
+  await ready("25","1800");
   assert.deepEqual(errors,[]);
   console.log("PASS: browser startup, analog/digital gauges, input changes, unavailable, reset, timed preset, stop, manual mode.");
 } finally {
