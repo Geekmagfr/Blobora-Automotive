@@ -405,3 +405,19 @@ Fusion : [PR #37](https://github.com/Geekmagfr/Blobora-Automotive/pull/37), 10/1
 - [x] Les tests d'isolation sont recensés pour les futures routes ; aucune implémentation d'authentification ou de stockage n'est revendiquée par CLD-01.
 
 Fusion : [PR #39](https://github.com/Geekmagfr/Blobora-Automotive/pull/39), 10/12/2026, commit de fusion `c955d75c8b77f655d1e4d6fe1ba24027966318cb`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48665416513) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48665998627) réussies. Le modèle est spécifié ; l'authentification, les contrôles par route et les tests d'isolation restent à implémenter dans les tâches suivantes.
+
+
+## J2-01 — Contrat de communication Cloud–Companion · ☑
+
+**Branche :** `j2-01-cloud-companion-transport`, `j2-01-cloud-companion-contract-test`  
+**Dépend de :** J1 ☑, CLD-01 ☑, CLD-02 ☑.
+
+**Fini quand**
+- [x] Options de transport comparées ; HTTPS/JSON de même origine retenu pour le Companion PWA servi par Portal.
+- [x] Session Portal réutilisée ; contrôles CSRF, permission par requête, statut HTTP et erreur sémantique J1 documentés.
+- [x] Enveloppe versionnée stricte et exemple synthétique validés.
+- [x] Test de conformité producteur Cloud synthétique → consommateur Companion synthétique réussi ; CI PR et post-fusion vertes.
+- [x] OIDC séparé, WebSocket/SSE et transfert de fichier explicitement différés pour ce parcours.
+- [x] Aucune API de production, commande véhicule ou validation matérielle n'est revendiquée.
+
+Fusion : [Automotive PR #54](https://github.com/Geekmagfr/Blobora-Automotive/pull/54), commit `81c9cc94296383b7a294e3dea89ade6740c9e479`, puis [PR #55](https://github.com/Geekmagfr/Blobora-Automotive/pull/55), commit `1b33612b338dce737ad2294cfd585b850f802f6d`. CI PR [#54](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48796411608), post-fusion [#54](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48796711591), CI PR [#55](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48796994496) et post-fusion [#55](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48797238999) réussies. Aucun test sur appareils réels.
