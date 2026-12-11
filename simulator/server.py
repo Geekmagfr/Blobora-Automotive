@@ -109,6 +109,7 @@ def validate_recording(recording):
             or type(recording["recordingVersion"]) is not int
             or recording["recordingVersion"] != 1
             or recording["origin"] != "SIMULATED"
+            or not isinstance(recording["profileId"], str)
             or recording["profileId"] not in PROFILES
             or not isinstance(recording["records"], list)
             or len(recording["records"]) > MAX_STEPS):
@@ -290,6 +291,9 @@ class Bench:
                 raise ValueError("Mode manuel requis")
             self.recording_records = []
             self.loaded_recording = None
+            self.steps = []
+            self.events = []
+            self.semantic_events = []
             self.recording_started = monotonic()
             self.recording_status = "recording"
             return self.snapshot()
@@ -307,8 +311,11 @@ class Bench:
     def import_recording(self, recording):
         normalized = validate_recording(recording)
         with self.lock:
-            if self.recording_status == "recording" or self.playback == "running":
+            if (self.recording_status == "recording" or self.playback == "running"
+                    or self.powertrain is not None):
                 raise ValueError("Arrêter la lecture ou l'enregistrement avant l'import")
+            self.reset()
+            self.profile = normalized["profileId"]
             self.loaded_recording = normalized
             self.recording_records = [dict(record) for record in normalized["records"]]
             self.recording_status = "loaded"
