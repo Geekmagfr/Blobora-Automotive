@@ -33,7 +33,7 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 - définir authentification, autorisation, chiffrement, intégrité, reprise, idempotence, limites de taille et versionnement ;
 - produire contrats, exemples synthétiques et tests d'interopérabilité.
 
-**Suivi :** J2-01 est en cours : le parcours Cloud–Companion PWA choisit HTTPS/JSON de même origine avec session Portal. Les transports multi-appareils du simulateur, les transferts Launcher/Blobbox et la reprise hors ligne restent à décider.
+**Suivi :** J2-01 (contrat Cloud–Companion HTTPS/JSON de même origine avec session Portal) est terminé (PR #54/#55). J2-02 spécifie le canal de télécommande du simulateur entre deux appareils ; les transferts Launcher/Blobbox et la reprise hors ligne restent à décider.
 
 **Gate :** choix motivés et échanges simulés, sécurisés et testables.
 
