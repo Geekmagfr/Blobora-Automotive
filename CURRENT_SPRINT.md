@@ -34,15 +34,16 @@ LCH-10 est fusionné dans Automotive par la [PR #76](https://github.com/Geekmagf
 
 LCH-11 est fusionné par la [PR #78](https://github.com/Geekmagfr/Blobora-Automotive/pull/78), commit `53ae6678f1a68c3737cfbb3600f6adebd18df0bc`. La maquette navigateur locale explore trois dispositions, les volets, les lignes de bibliothèque, l’échelle, l’effet verre, la barre système simulée et les palettes claire/sombre. La revue Safari couvre le grand format et le viewport exact 800×480. Les applications et le véhicule sont des illustrations ; aucune intégration Android, découverte/lancement d’applications réelles ou validation matérielle n’est revendiquée.
 
-## Tâche active
+## Résultat LCH-12
 
-### LCH-12 — Dispositions d’accueil et bibliothèque d’applications · ◐
+LCH-12 est livré et fusionné. L’implémentation est dans la [PR #80](https://github.com/Geekmagfr/Blobora-Automotive/pull/80), commit `70c970772cc1d6b3c772fa8473684b14024c44db` ; la qualification d’accessibilité et l’extension CI sont dans la [PR #81](https://github.com/Geekmagfr/Blobora-Automotive/pull/81), commit `10656ca2fc05dd8a74db22baaea2c02c95c0920d`.
 
-- **Dépôt/branche prévue :** Automotive · lch-12-home-app-library
-- **Dépend de :** LCH-03 ☑, LCH-05 ☑, LCH-11 ☑
-- **Périmètre :** intégrer au Launcher Android trois dispositions locales persistantes (« véhicule au centre », « applications prioritaires », « compacte »), une bibliothèque d’applications lançables avec choix persistant de 2 à 5 lignes et des volets locaux pour la bibliothèque et l’état véhicule. La découverte s’appuie uniquement sur les activités Android MAIN/LAUNCHER visibles ; lancement par intent explicite vérifié. Aucun inventaire global, pont JavaScript ou accès réseau.
-- **Compatibilité :** préserver l’écran natif accessible sur Android 9/API 28 ; le rendu WebView reste sans JavaScript.
-- **Fichiers prévus :** apps/launcher/HomeActivity.kt, SettingsActivity.kt, LauncherHomePreferences.kt, AndroidManifest.xml, ui/index.html, ui/ui.css, README.md, script de build Launcher, checklist, roadmap composant et roadmap maître.
-- **Fini quand :** les dispositions/lignes persistent et sont reflétées à l’accueil ; les panneaux s’ouvrent et se ferment ; seules les applications déclarant une activité de lancement sont affichées et chacune lance son propre paquet ; API 28 conserve une liste native accessible et les préférences s’appliquent aussi ; CI contract et Android API 28/36 vertes. Aucun essai autoradio ou véhicule réel n’est revendiqué.
+- Les dispositions « véhicule au centre », « applications prioritaires » et « compacte » ainsi que le choix de 2 à 5 lignes sont intégrés au Launcher Android.
+- La bibliothèque découvre les applications exposant une activité `MAIN`/`LAUNCHER` et peut en lancer une ; aucun inventaire global ni pont JavaScript n’est utilisé.
+- Le panneau Bibliothèque CSS s’ouvre et se ferme sur API 36 ; API 28 conserve une liste native accessible. Le panneau Véhicule est présent, mais son ouverture/fermeture n’a pas été vérifiée séparément par la CI.
+- CI PR #80 : [contrat véhicule](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48893657743) et [Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48893657750) vertes. CI PR #81 : [contrat véhicule](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48900062819) et [Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48900062851) vertes. Le [contrôle contrat post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48901429493) est vert ; aucun run Android post-fusion distinct n’est revendiqué.
+- Aucun appareil Android physique, autoradio ou véhicule n’a été testé. La validation matérielle reste à planifier.
+
+Aucune tâche active n’est inscrite. Toute suite doit être ajoutée à `CURRENT_SPRINT.md` avant son démarrage, conformément aux règles du sprint.
 
 ---
