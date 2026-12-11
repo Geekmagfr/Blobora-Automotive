@@ -79,7 +79,11 @@ class VehicleConfigurationPackageTests(unittest.TestCase):
             payload_bytes = json.dumps(PAYLOAD, separators=(",", ":"), sort_keys=True).encode()
             jws = compact_jws(payload_bytes, private_key)
             self.assertTrue(verify_compact_jws(jws, public_key, directory))
-            tampered = jws.replace(b"launcher-settings", b"android-settings", 1)
+            protected, encoded_payload, signature = jws.split(b".")
+            decoded_payload = base64.urlsafe_b64decode(encoded_payload + b"=" * (-len(encoded_payload) % 4))
+            tampered_payload = decoded_payload.replace(b"launcher-settings", b"android-settings", 1)
+            self.assertNotEqual(decoded_payload, tampered_payload)
+            tampered = b".".join((protected, b64url(tampered_payload), signature))
             self.assertFalse(verify_compact_jws(tampered, public_key, directory))
 
     def test_vehicle_commands_private_fields_and_unknown_versions_are_rejected(self):
