@@ -2,6 +2,7 @@ package org.blobora.automotive.launcher
 
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.ResolveInfo
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -15,15 +16,20 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.GridLayout
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import org.blobora.automotive.diagnostic.DiagnosticActivity
+import java.util.Locale
 
 /** Local, offline host for the shared Launcher/Cloud UI. No JavaScript bridge or network access. */
 class HomeActivity : Activity() {
     private var renderedShortcutOrder: List<String> = emptyList()
     private var renderedTheme = ""
+    private var renderedHomeSettings = ""
+    private var renderedAppsSignature = ""
     private val themeHandler = Handler(Looper.getMainLooper())
     private val themeTransition = Runnable { recreate() }
 
@@ -32,6 +38,9 @@ class HomeActivity : Activity() {
         val startup = (application as LauncherApplication).startup
         renderedShortcutOrder = LauncherShortcuts.ordered(this)
         renderedTheme = themeSignature()
+        renderedHomeSettings = homeSettingsSignature()
+        val apps = launcherApps()
+        renderedAppsSignature = appsSignature(apps)
         // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
             showNativeFallback(startup, "Compatibilité Android 9")
@@ -93,7 +102,12 @@ class HomeActivity : Activity() {
             }
 
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
+            val rows = LauncherHomePreferences.appRows(this)
             val html = reorderShortcutMarkup(template)
+                .replace("data-layout=\"showcase\"", "data-layout=\"${LauncherHomePreferences.layout(this)}\"")
+                .replace("style=\"--app-rows:3\"", "style=\"--app-rows:$rows\"")
+                .replace("<!-- launcher-home-apps:inject -->", renderAppTiles(apps.take(8)))
+                .replace("<!-- launcher-library-apps:inject -->", renderAppTiles(apps))
                 .replace("{{theme}}", if (LauncherTheme.isLight(this)) "light" else "dark")
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
@@ -124,7 +138,10 @@ class HomeActivity : Activity() {
             LauncherTheme.rememberLastLocation(this)
         }
         val shortcutsChanged = renderedShortcutOrder.isNotEmpty() && renderedShortcutOrder != LauncherShortcuts.ordered(this)
-        if (shortcutsChanged || renderedTheme != themeSignature()) {
+        val apps = launcherApps()
+        val appsChanged = renderedAppsSignature.isNotEmpty() && renderedAppsSignature != appsSignature(apps)
+        if (shortcutsChanged || renderedTheme != themeSignature() ||
+            renderedHomeSettings != homeSettingsSignature() || appsChanged) {
             recreate()
         } else {
             scheduleThemeTransition()
@@ -143,6 +160,12 @@ class HomeActivity : Activity() {
 
     private fun themeSignature(): String = "${LauncherTheme.mode(this)}:${LauncherTheme.trigger(this)}:${LauncherTheme.isLight(this)}"
 
+    private fun homeSettingsSignature(): String = "${LauncherHomePreferences.layout(this)}:${LauncherHomePreferences.appRows(this)}"
+
+    private fun appsSignature(apps: List<ResolveInfo>): String = apps.joinToString("|") {
+        "${it.activityInfo?.packageName}:${it.activityInfo?.name}:${it.loadLabel(packageManager)}"
+    }
+
     private fun scheduleThemeTransition() {
         themeHandler.removeCallbacks(themeTransition)
         if (LauncherTheme.mode(this) != LauncherTheme.AUTOMATIC) return
@@ -155,7 +178,8 @@ class HomeActivity : Activity() {
     }
 
     private fun createNativeFallback(startup: LauncherStartup, message: String): View {
-        val padding = (24 * resources.displayMetrics.density).toInt()
+        val compact = LauncherHomePreferences.layout(this) == LauncherHomePreferences.COMPACT
+        val padding = dp(if (compact) 14 else 24)
         val light = LauncherTheme.isLight(this)
         val foreground = if (light) android.graphics.Color.rgb(23, 37, 29) else android.graphics.Color.WHITE
         val secondary = if (light) android.graphics.Color.rgb(82, 102, 90) else android.graphics.Color.rgb(167, 185, 174)
@@ -164,6 +188,10 @@ class HomeActivity : Activity() {
             setPadding(padding, padding, padding, padding)
             setBackgroundColor(if (light) android.graphics.Color.rgb(242, 245, 242) else android.graphics.Color.rgb(10, 22, 18))
         }
+        val scroll = ScrollView(this).apply {
+            fillViewport = true
+            addView(content)
+        }
         content.addView(TextView(this).apply {
             text = "Blobora Launcher"
             textSize = 28f
@@ -171,12 +199,13 @@ class HomeActivity : Activity() {
         })
         content.addView(TextView(this).apply {
             text = "$message · Profil ${startup.profile} · ${startup.status}"
-            textSize = 16f
+            textSize = if (compact) 14f else 16f
             setTextColor(secondary)
         })
+        if (LauncherHomePreferences.layout(this) == LauncherHomePreferences.APPS) addNativeAppLibrary(content, foreground, secondary)
         content.addView(TextView(this).apply {
             text = "Véhicule · Indisponible · Aucune source connectée"
-            textSize = 14f
+            textSize = if (compact) 12f else 14f
             setTextColor(foreground)
         })
         LauncherShortcuts.ordered(this).forEach { id ->
@@ -186,8 +215,88 @@ class HomeActivity : Activity() {
                 setOnClickListener { openShortcut(id) }
             })
         }
-        return content
+        if (LauncherHomePreferences.layout(this) != LauncherHomePreferences.APPS) addNativeAppLibrary(content, foreground, secondary)
+        return scroll
     }
+
+    private fun addNativeAppLibrary(content: LinearLayout, foreground: Int, secondary: Int) {
+        content.addView(TextView(this).apply {
+            text = "Applications · ${LauncherHomePreferences.appRows(this@HomeActivity)} lignes"
+            textSize = 20f
+            setTextColor(foreground)
+            setPadding(0, dp(18), 0, dp(6))
+        })
+        val apps = launcherApps()
+        if (apps.isEmpty()) {
+            content.addView(TextView(this).apply {
+                text = "Aucune application lançable n’a été détectée."
+                setTextColor(secondary)
+            })
+            return
+        }
+        val rows = LauncherHomePreferences.appRows(this)
+        val columns = ((apps.size + rows - 1) / rows).coerceAtLeast(1)
+        val grid = GridLayout(this).apply {
+            columnCount = columns
+            rowCount = rows
+            useDefaultMargins = true
+        }
+        apps.forEachIndexed { index, app ->
+            val packageName = app.activityInfo?.packageName ?: return@forEachIndexed
+            val label = app.loadLabel(packageManager).toString()
+            val row = index % rows
+            val column = index / rows
+            grid.addView(Button(this).apply {
+                text = label
+                contentDescription = "Ouvrir $label"
+                isAllCaps = false
+                minHeight = dp(56)
+                setTextColor(foreground)
+                setOnClickListener { launchPackage(packageName) }
+            }, GridLayout.LayoutParams(GridLayout.spec(row), GridLayout.spec(column, 1f)).apply {
+                width = 0
+                height = ViewGroup.LayoutParams.WRAP_CONTENT
+            })
+        }
+        content.addView(grid, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ))
+    }
+
+    private fun launcherApps(): List<ResolveInfo> {
+        return try {
+            val launchIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            packageManager.queryIntentActivities(launchIntent, 0)
+                .filter { it.activityInfo?.packageName != packageName }
+                .distinctBy { it.activityInfo?.packageName }
+                .sortedBy { it.loadLabel(packageManager).toString().lowercase(Locale.getDefault()) }
+        } catch (_: RuntimeException) {
+            emptyList()
+        }
+    }
+
+    private fun renderAppTiles(apps: List<ResolveInfo>): String {
+        if (apps.isEmpty()) return "<p class=\"app-grid__empty\">Aucune application lançable n’a été détectée.</p>"
+        return apps.joinToString("\n") { app ->
+            val packageName = app.activityInfo?.packageName ?: return@joinToString ""
+            val label = app.loadLabel(packageManager).toString()
+            val initial = label.trim().firstOrNull()?.toString()?.uppercase(Locale.getDefault()) ?: "•"
+            "<a class=\"app-tile\" href=\"blobora://open/app/${escapeHtml(packageName)}\"><span class=\"app-tile__icon\" aria-hidden=\"true\">${escapeHtml(initial)}</span><span class=\"app-tile__name\">${escapeHtml(label)}</span></a>"
+        }
+    }
+
+    private fun launchPackage(packageName: String?) {
+        if (packageName.isNullOrBlank() || launcherApps().none { it.activityInfo?.packageName == packageName }) return
+        val intent = packageManager.getLaunchIntentForPackage(packageName)
+        if (intent == null) {
+            Toast.makeText(this, "Application indisponible", Toast.LENGTH_LONG).show()
+            return
+        }
+        startSafely(intent)
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     private fun shortcutLabel(id: String): String = when (id) {
         LauncherShortcuts.DIAGNOSTIC -> "Diagnostic Android"
@@ -218,7 +327,8 @@ class HomeActivity : Activity() {
 
     private fun handleUiAction(url: String): Boolean {
         val uri = Uri.parse(url)
-        if (uri.scheme == "file" && uri.path == "/android_asset/launcher-ui/" && uri.fragment == "contenu") {
+        if (uri.scheme == "file" && uri.path == "/android_asset/launcher-ui/" &&
+            uri.fragment in setOf("contenu", "app-library", "vehicle-panel")) {
             return false
         }
         if (uri.scheme != "blobora" || uri.host != "open") return true
@@ -226,6 +336,7 @@ class HomeActivity : Activity() {
             "/diagnostic" -> startSafely(Intent(this, DiagnosticActivity::class.java))
             "/launcher-settings" -> startSafely(Intent(this, SettingsActivity::class.java))
             "/android-settings" -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
+            "/app/${uri.pathSegments.getOrNull(1)}" -> launchPackage(uri.pathSegments.getOrNull(1))
         }
         return true
     }
