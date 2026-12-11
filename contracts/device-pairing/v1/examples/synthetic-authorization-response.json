@@ -1,0 +1,8 @@
+{
+  "protocolVersion": 1,
+  "device_code": "SYNTHETIC_DEVICE_CODE_0123456789ABCDEF",
+  "user_code": "ABCD-EFGH",
+  "verification_uri": "https://portal.example.test/device",
+  "expires_in": 600,
+  "interval": 5
+}
