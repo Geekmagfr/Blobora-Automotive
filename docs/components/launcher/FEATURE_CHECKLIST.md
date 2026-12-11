@@ -2,7 +2,7 @@
 
 **État de référence :** 11/12/2026  
 **Périmètre :** exigences exprimées dans le cahier des charges, la maquette Launcher fournie et les demandes de personnalisation de l’IHM.  
-**Dernière mise à jour :** LCH-12 en cours ; les états distinguent les fonctions explorées en navigateur de celles en intégration Android.
+**Dernière mise à jour :** LCH-12 fusionné par les PR #80/#81 ; les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
 
 Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’implémentation, la qualification logicielle et la validation matérielle. Une case « implémenté » ne signifie pas que la fonction est validée sur autoradio. Les demandes ci-dessous sont celles connues à cette date ; les choix marqués « à préciser » devront être décidés avec le propriétaire du projet avant leur réalisation.
 
@@ -19,10 +19,10 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 | ID | Fonction attendue | État branche | Preuve / critère de validation |
 |---|---|---:|---|
 | HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | Le prototype navigateur a été revu en 16:9 et 800×480 ; revue ergonomique sur écran tactile, tailles/densités Android et autoradio encore à faire. |
-| HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ◐ | Trois dispositions sont comparables dans le prototype LCH-11 ; LCH-12 ajoute leur persistance et leur rendu Android. Qualification API 28/36 en attente. |
-| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ◐ | Volets locaux CSS `:target` et liens de fermeture en cours d’intégration dans LCH-12 ; sans JavaScript ni pont natif. CI/accessibilité en attente. |
-| HOME-04 | Bibliothèque/lanceur d’applications | ◐ | LCH-12 découvre les activités `MAIN`/`LAUNCHER` visibles, trie les noms et lance le paquet sélectionné ; validation CI en cours. Aucun inventaire global. |
-| HOME-05 | Nombre de lignes configurable dans la bibliothèque d’applications | ◐ | LCH-12 propose 2 à 5 lignes conservées localement et rendues dans la grille ; qualification Android en attente. |
+| HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ☑ | Trois dispositions sont intégrées et conservées localement. CI PR #80/#81 sur API 28/36 ; le parcours CI a exercé « applications prioritaires » et quatre lignes, pas chaque permutation de disposition. Pas de validation matérielle. |
+| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ◐ | Le volet Bibliothèque CSS `:target` s’ouvre et se ferme dans la CI API 36, sans JavaScript ni pont natif. Le panneau Véhicule est présent dans l’interface, mais son interaction n’a pas été vérifiée séparément par la CI. |
+| HOME-04 | Bibliothèque/lanceur d’applications | ☑ | La bibliothèque découvre les activités `MAIN`/`LAUNCHER` visibles ; la CI lance Blobora Diagnostic depuis la grille. Aucun inventaire global. CI Android API 28/36 (PR #80/#81). |
+| HOME-05 | Nombre de lignes configurable dans la bibliothèque d’applications | ☑ | Réglage persistant de 2 à 5 lignes ; le parcours CI règle quatre lignes et vérifie leur rendu au retour à l’accueil sur API 28/36 (PR #80/#81). |
 | HOME-06 | Raccourcis et ordre des destinations intégrées | ☑ | LCH-05 permet de réordonner les destinations intégrées ; CI Android API 28/36 documentée dans [ACCEPTANCE_TESTS.md](../../../ACCEPTANCE_TESTS.md). |
 | HOME-07 | Barre latérale/zone permanente d’accès rapide comme sur la maquette | ◐ | Une barre latérale est visible dans le prototype LCH-11 ; contenu, état de sélection et intégration Android restent à valider. |
 | HOME-08 | Heure, connectivité et informations d’état utiles sur l’accueil | ◐ | Heure et connectivité sont illustratives dans le prototype LCH-11 ; aucun état réel d’appareil n’y est branché. |
@@ -87,7 +87,7 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 | QUAL-01 | Accueil et fonctions essentielles utilisables hors ligne | ◐ | Bundle HTML/CSS local et calcul solaire hors ligne ; vérifier aussi les parcours bibliothèque, fonds, packs et médias lorsqu’ils seront construits. |
 | QUAL-02 | Ne jamais inventer une donnée véhicule ou une capacité | ☑ | Les valeurs véhicule sans source sont marquées indisponibles ; conserver cette règle dans chaque widget. |
 | QUAL-03 | Pas d’accès réseau gratuit/non documenté dans l’accueil | ☑ | L’UI embarquée actuelle bloque les chargements réseau ; toute future intégration Cloud doit être explicitement autorisée et documentée. |
-| QUAL-04 | Qualification automatique Android et contrôles de contrat | ◐ | PR #76 : `validate-contract` et qualifications Android API 28/36 vertes ; cette preuve couvre la branche, pas le matériel. |
+| QUAL-04 | Qualification automatique Android et contrôles de contrat | ☑ | PR #80/#81 : `validate-contract` et Android API 28/36 vertes ; contrat post-fusion #81 vert (run 48901429493). Cette preuve couvre l’émulation, pas le matériel. |
 | QUAL-05 | Revue visuelle navigateur aux tailles cibles | ☐ | Utiliser le navigateur pour les premières itérations, à plusieurs rapports d’aspect et échelles ; consigner captures et anomalies. |
 | QUAL-06 | Validation sur autoradio représentatif et véhicule | ☐ | Aucun matériel actuellement disponible : l’essai réel reste à planifier ; ne pas le déduire d’une CI ou d’un navigateur. |
 | QUAL-07 | Audit des logos, icônes, fonds et autres assets | ☐ | Vérifier les droits de chaque asset indépendamment du droit d’accès au code d’un launcher de référence. |
