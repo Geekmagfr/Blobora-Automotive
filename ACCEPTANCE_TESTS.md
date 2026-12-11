@@ -468,3 +468,19 @@ Fusion : [Automotive PR #59](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Aucun transfert réel, endpoint Portal, gestion de clé, import Android, package réel ou essai matériel n'est revendiqué.
 
 Fusion : [Automotive PR #61](https://github.com/Geekmagfr/Blobora-Automotive/pull/61), commit `da3ff880f25a1936b4acf3343cdde341248d8d8b`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48803382365) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48803638351) réussies.
+
+
+## J2-05 — Upload opt-in des traces GPX Launcher → Cloud · ☑
+
+**Branche :** `j2-05-trip-gpx-upload`  
+**Dépend de :** J2-01 ☑, J2-03 ☑, CLD-01 ☑.
+
+**Fini quand**
+- [x] L'upload d'un GPX 1.1 sélectionné après trajet utilise HTTPS et un grant Portal séparé `trip.gpx.upload`, approuvé explicitement et lié à un seul appareil/véhicule ; le rôle actuel `cloud.trajet.importer` est contrôlé à chaque appel.
+- [x] Le corps XML, la limite 5 MiB, le maximum d'un track / 100 000 points, les éléments acceptés et le refus DTD/entités/références externes sont définis.
+- [x] `Content-Digest` SHA-256 (RFC 9530), UUID d'upload stable, déduplication sur contenu identique et conflit sur contenu modifié sont définis et testés.
+- [x] La file hors ligne avec opt-in, bornes et délai, les retries transitoires avec mêmes octets/UUID et les réponses HTTP/erreurs sont définis.
+- [x] Les schémas/fixtures synthétiques passent ; la suite CI de PR a exécuté 117 tests, syntaxe JavaScript et smoke test Chrome avec succès. Une assertion de format du digest détectée par revue a été corrigée avant fusion.
+- [x] Aucun endpoint Portal, grant/token, parser de production, upload Launcher, trace ou validation véhicule réelle n'est revendiqué.
+
+Fusion : [Automotive PR #63](https://github.com/Geekmagfr/Blobora-Automotive/pull/63), commit `aa812e52ffd5db9940b71dc540f6b7955e093543`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48806575492) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48806835567) réussies.
