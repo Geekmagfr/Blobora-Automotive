@@ -2,16 +2,15 @@
 
 ## 1. Décision d'intégration
 
-PSAVanCanBridge est retenu comme **candidat de passerelle externe** pour le premier profil Peugeot 307 SW 2004.
+PSAVanCanBridge est conservé comme **candidat d'étude différé** pour le premier profil Peugeot 307 SW 2004. Il n'est ni sélectionné ni accepté comme transport.
 
-La première intégration Blobora consomme l'API réseau existante de la passerelle. Elle n'embarque pas son firmware, ne réimplémente pas son décodage VAN et n'accède pas directement au bus depuis l'application Android.
+La priorité est l'accès OBD-II/EOBD en lecture seule au moyen d'un adaptateur commercial dont la compatibilité véhicule, les PIDs, le firmware et l'interface d'intégration restent à vérifier. Les signaux VAN de carrosserie ne sont pas couverts par cette priorité.
 
-Décision :
-- intégrer d'abord comme fournisseur externe HTTP/JSON ;
-- isoler la communication dans un module PsaVanCanBridgeProvider ;
-- convertir les champs en signaux Vehicle API ;
-- garder l'application Android et les extensions en lecture seule ;
-- auditer firmware, matériel et licence avant toute modification ou redistribution.
+Décision de séquencement :
+- ne pas commencer de fournisseur PSAVanCanBridge ni brancher cette passerelle au véhicule avant les critères d'audit et de banc ;
+- garder l'application Android et les extensions Blobora en lecture seule ;
+- évaluer séparément disponibilité/révision/BOM et possibilité d'un matériel conçu en interne ;
+- suivre les exigences dans le [plan passerelle véhicule](../hardware/vehicle-gateway-plan.md).
 
 ## 2. Projet amont
 
