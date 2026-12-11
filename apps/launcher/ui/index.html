@@ -7,13 +7,18 @@
   <title>Blobora Launcher</title>
   <link rel="stylesheet" href="ui.css">
 </head>
-<body>
+<body data-layout="showcase">
   <div class="app-shell">
     <header class="topbar" aria-label="Blobora Automotive">
       <a class="brand" href="{{home_url}}" aria-label="{{home_label}}">
         <span class="brand__mark" aria-hidden="true">B</span>
         <span class="brand__name">Blobora Launcher</span>
       </a>
+      <nav class="topbar-actions" aria-label="Raccourcis de l’accueil">
+        <a href="#app-library">Applications</a>
+        <a href="{{launcher_settings_url}}">Personnaliser</a>
+        <a href="#vehicle-panel">Véhicule</a>
+      </nav>
       <span class="topbar__label">{{mode_label}}</span>
     </header>
 
@@ -31,6 +36,14 @@
           <p class="status-card__detail">{{detail}}</p>
         </div>
         <span class="status-card__badge">LOCAL</span>
+      </section>
+
+      <section class="home-apps" aria-labelledby="home-apps-title">
+        <div class="section-heading">
+          <h2 id="home-apps-title">Applications</h2>
+          <a href="#app-library">Voir tout</a>
+        </div>
+        <div class="app-grid app-grid--home" style="--app-rows:3"><!-- launcher-home-apps:inject --></div>
       </section>
 
       <section class="widgets" aria-label="Actions rapides du Launcher">
@@ -86,5 +99,23 @@
       <p class="local-note"><span aria-hidden="true">●</span> Mode local. Aucune connexion au véhicule ou au réseau.</p>
     </main>
   </div>
+
+  <section class="drawer" id="app-library" role="dialog" aria-modal="true" aria-labelledby="app-library-title" tabindex="-1">
+    <header class="drawer__header">
+      <div><p class="eyebrow">BIBLIOTHÈQUE</p><h2 id="app-library-title">Applications</h2></div>
+      <a class="drawer__close" href="#contenu" aria-label="Fermer la bibliothèque">Fermer</a>
+    </header>
+    <p class="drawer__intro">Applications de cet appareil qui déclarent un écran de lancement. La liste est locale et aucun accès réseau n’est utilisé.</p>
+    <div class="app-grid app-grid--library" style="--app-rows:3"><!-- launcher-library-apps:inject --></div>
+    <p class="drawer__footer"><a href="{{launcher_settings_url}}">Régler le nombre de lignes</a></p>
+  </section>
+
+  <section class="drawer" id="vehicle-panel" role="dialog" aria-modal="true" aria-labelledby="vehicle-panel-title" tabindex="-1">
+    <header class="drawer__header">
+      <div><p class="eyebrow">VÉHICULE</p><h2 id="vehicle-panel-title">Données indisponibles</h2></div>
+      <a class="drawer__close" href="#contenu" aria-label="Fermer le panneau véhicule">Fermer</a>
+    </header>
+    <p class="drawer__intro">Aucun pack véhicule ni aucune source de données n’est actif. Les valeurs ne sont pas estimées ni simulées.</p>
+  </section>
 </body>
 </html>
