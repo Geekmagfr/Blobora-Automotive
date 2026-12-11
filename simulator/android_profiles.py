@@ -33,8 +33,9 @@ def catalog():
     """Return fresh profile records; callers cannot mutate the built-in catalog."""
     result = []
     for definition in _DEFINITIONS:
-        diagnostic = json.loads(definition["path"].read_text(encoding="utf-8"))
+        document = json.loads(definition["path"].read_text(encoding="utf-8"))
         if definition["id"] == "autoradio-api28-anonymized-demo":
+            diagnostic = document["diagnostic"]
             extra = {
                 "sdkExpectedRelease": "9",
                 "sdkReleaseConsistency": "inconsistent",
@@ -53,6 +54,7 @@ def catalog():
                 ),
             }
         else:
+            diagnostic = document
             extra = {
                 "sdkExpectedRelease": None,
                 "sdkReleaseConsistency": "unknown",
