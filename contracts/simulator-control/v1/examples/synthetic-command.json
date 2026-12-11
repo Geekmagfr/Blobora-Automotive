@@ -1,0 +1,8 @@
+{
+  "protocolVersion": 1,
+  "sessionId": "sim_synthetic_session_2026",
+  "commandId": "71d82191-87d7-46cd-a683-d1dc7474e520",
+  "baseRevision": 0,
+  "type": "setSpeed",
+  "value": 42
+}
