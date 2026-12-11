@@ -60,7 +60,21 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx blobora-ci
           "$ANDROID_HOME/emulator/emulator" -avd blobora-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
-          trap 'status=$?; if [[ $status != 0 ]]; then tail -50 "$RUNNER_TEMP/emulator.log"; fi; kill "$pid" 2>/dev/null || true' EXIT
+          trap 'status=$?; printf "line=%s\\ncommand=%s\\nstatus=%s\\n" "$LINENO" "$BASH_COMMAND" "$status" > "$RUNNER_TEMP/qualification-diagnostics/failure.txt"; exit "$status"' ERR
+          collect_failure_diagnostics() {
+            status=$?
+            if [[ $status != 0 ]]; then
+              mkdir -p "$RUNNER_TEMP/qualification-diagnostics"
+              adb logcat -d -t 3000 > "$RUNNER_TEMP/qualification-diagnostics/logcat.txt" 2>&1 || true
+              adb shell dumpsys activity activities > "$RUNNER_TEMP/qualification-diagnostics/activities.txt" 2>&1 || true
+              adb shell uiautomator dump /sdcard/blobora-failure.xml > /dev/null 2>&1 || true
+              adb pull /sdcard/blobora-failure.xml "$RUNNER_TEMP/qualification-diagnostics/ui.xml" > /dev/null 2>&1 || true
+              tail -50 "$RUNNER_TEMP/emulator.log" > "$RUNNER_TEMP/qualification-diagnostics/emulator-tail.txt" 2>&1 || true
+            fi
+            kill "$pid" 2>/dev/null || true
+          }
+          mkdir -p "$RUNNER_TEMP/qualification-diagnostics"
+          trap collect_failure_diagnostics EXIT
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           command -v adb
           export ANDROID_SERIAL=emulator-5554
@@ -136,6 +150,14 @@ jobs:
           grep -q 'Selon l’allumage des phares' "$RUNNER_TEMP/theme-auto.xml"
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Sombre · manuel"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/theme-auto.xml")
           adb shell input tap "$x" "$y"
+      - name: Upload qualification failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qualification-diagnostics-api-${{ matrix.api }}
+          path: ${{ runner.temp }}/qualification-diagnostics
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload Launcher qualification APK
         if: matrix.api == 36
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
