@@ -25,10 +25,10 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ### BBX-01 — Cadrage matériel et choix de plateforme · ◐
 
-- **Dépôt/branche prévue :** Automotive · `bbx-01-hardware-cadrage`
+- **Dépôt/branche prévue :** Automotive · `bbx-01-platform-review`
 - **Dépend de :** CORE-01 à CORE-05 ☑, stratégie véhicule/Vehicle API ☑, plan de passerelle documenté. La sélection du véhicule exact, l'achat d'un adaptateur et tout test sur véhicule ne sont pas des prérequis à la comparaison documentaire.
 - **Périmètre :** comparer une première intégration OBD-II/EOBD en lecture seule avec adaptateur commercial traçable, les options filaires/sans fil et la conception d'un adaptateur propre ; distinguer cet adaptateur du calculateur Blobbox et différer VAN/CAN tant que la révision, l'émission firmware et le banc ne sont pas établis. Décrire le circuit d'approvisionnement et les critères de choix sans engager d'achat.
-- **Fichiers prévus :** `docs/hardware/vehicle-gateway-plan.md`, `docs/components/blobbox/ROADMAP.md`, `CURRENT_SPRINT.md`.
+- **Fichiers prévus :** `docs/hardware/vehicle-gateway-plan.md`, `docs/components/blobbox/hardware-platform-review.md`, `docs/components/blobbox/README.md`, `docs/components/blobbox/ROADMAP.md`, `CURRENT_SPRINT.md`.
 - **Fini quand :** une matrice compare fonctions, protocoles/compatibilité à confirmer, interface Android, consommation revendiquée, sécurité, support/firmware, prix/stock avec date et incertitude, alternatives d'approvisionnement et coût/risque d'une conception maison ; la recommandation OBD-II est explicite et réversible ; critères de sélection ferme et de conception interne sont définis ; limites et sources sont tracées ; aucun matériel ou test réel n'est revendiqué.
 - **Limites :** pas d'achat, pas de connexion sur véhicule, pas de capture de données réelles ni de conception électrique détaillée dans cette tâche.
 
