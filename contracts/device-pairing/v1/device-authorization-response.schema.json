@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blobora:device-pairing:v1:authorization-response",
+  "title": "Blobora Launcher device authorization response v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocolVersion", "device_code", "user_code", "verification_uri", "expires_in", "interval"],
+  "properties": {
+    "protocolVersion": { "const": 1 },
+    "device_code": {
+      "type": "string",
+      "minLength": 32,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9._~-]+$"
+    },
+    "user_code": {
+      "type": "string",
+      "pattern": "^[A-Z2-7]{4}-[A-Z2-7]{4}$"
+    },
+    "verification_uri": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "expires_in": { "const": 600 },
+    "interval": { "const": 5 }
+  }
+}
