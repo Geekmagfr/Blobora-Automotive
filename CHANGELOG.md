@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **J1-01 en cours** : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub.
+
 - **SIM-03 livré** (Automotive PR #48) : conformité Vehicle API v1 des observations et événements du simulateur documentée ; CI PR et post-fusion vertes. Aucun schéma événementiel autonome ni transport ajouté.
 - **CLD-02 livré** : module Auto Cloud fusionné dans Portal et première maquette vérifiée visuellement ; aucun accès aux données véhicule n'est ajouté.
 - **LCH-03 livré** (PR #43) : UI HTML/CSS locale commune intégrée au Launcher, liens natifs contrôlés et écran de compatibilité accessible sur Android 9 ; CI API 28/36 et contract verte.

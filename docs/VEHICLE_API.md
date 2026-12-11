@@ -125,7 +125,9 @@ La politique tient compte de validité, fraîcheur, qualité et cohérence. Les 
 
 ## 7. Événements
 
-Événements sémantiques possibles :
+Le [contrat d'événement Vehicle API v1](../contracts/vehicle-api/v1/event.schema.json) définit actuellement `vehicle.observation.updated`, qui transporte une observation v1 complète sans perdre sa provenance ou ses horodatages. Il n'impose aucun transport, ordre global, mécanisme de reprise ou idempotence. L'interopérabilité réseau relève de J2.
+
+Événements sémantiques futurs possibles :
 - DOOR_DRIVER_OPEN / DOOR_DRIVER_CLOSED
 - HAZARD_ON / HAZARD_OFF
 - ENGINE_STARTED / ENGINE_STOPPED
@@ -134,7 +136,7 @@ La politique tient compte de validité, fraîcheur, qualité et cohérence. Les 
 - BRAKE_ON
 - REVERSE_ON
 
-Les événements dérivés doivent préciser leur règle de déclenchement et leur hystérésis si nécessaire.
+Ces événements dérivés ne sont pas produits par le contrat initial. Leur implémentation devra préciser les règles de déclenchement et l'hystérésis éventuelle.
 
 ## 8. Sécurité
 

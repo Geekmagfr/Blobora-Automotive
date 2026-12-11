@@ -7,9 +7,16 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 from simulator.server import make_server
 
-SCHEMA = json.loads((Path(__file__).parents[1] / "contracts/vehicle-api/v1/observation.schema.json").read_text())
+CONTRACTS = Path(__file__).parents[1] / "contracts/vehicle-api/v1"
+SCHEMA = json.loads((CONTRACTS / "observation.schema.json").read_text())
+EVENT_SCHEMA = json.loads((CONTRACTS / "event.schema.json").read_text())
+EVENT_VALIDATOR = Draft202012Validator(
+    EVENT_SCHEMA,
+    registry=Registry().with_resource(
+        SCHEMA["$id"], Resource.from_contents(SCHEMA)))
 
 class SimulatorTests(unittest.TestCase):
     def setUp(self):
@@ -30,7 +37,17 @@ class SimulatorTests(unittest.TestCase):
             return json.load(response)
 
     def verify(self, state):
-        for item in state["observations"] + state["events"]:
+        for item in state["observations"]:
+            Draft202012Validator(SCHEMA).validate(item)
+            self.assertEqual(item["origin"], "SIMULATED")
+            self.assertEqual(item["provider"], "SIMULATOR")
+        for item in state["events"]:
+            Draft202012Validator(SCHEMA).validate(item)
+            self.assertEqual(item["origin"], "SIMULATED")
+            self.assertEqual(item["provider"], "SIMULATOR")
+        for event in state["semanticEvents"]:
+            EVENT_VALIDATOR.validate(event)
+            item = event["observation"]
             Draft202012Validator(SCHEMA).validate(item)
             self.assertEqual(item["origin"], "SIMULATED")
             self.assertEqual(item["provider"], "SIMULATOR")
@@ -158,6 +175,8 @@ class SimulatorTests(unittest.TestCase):
             self.verify(state)
             self.assertTrue(all(o["vehicleProfile"] == p["id"]
                                 for o in state["observations"] + state["events"]))
+            self.assertTrue(all(event["observation"]["vehicleProfile"] == p["id"]
+                                for event in state["semanticEvents"]))
         psa = profiles[1]
         self.assertEqual(psa["sources"]["vehicle.rpm"], "OBD")
         self.assertEqual(psa["sources"]["vehicle.doors.driver"], "VAN")

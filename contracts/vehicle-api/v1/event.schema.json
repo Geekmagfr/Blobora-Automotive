@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blobora:vehicle-api:v1:event",
+  "title": "Blobora Vehicle API v1 — Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventSchemaVersion", "eventType", "observation"],
+  "properties": {
+    "eventSchemaVersion": {"const": 1},
+    "eventType": {"const": "vehicle.observation.updated"},
+    "observation": {"$ref": "urn:blobora:vehicle-api:v1:observation"}
+  }
+}

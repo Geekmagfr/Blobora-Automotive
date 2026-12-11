@@ -7,10 +7,17 @@ from pathlib import Path
 import unittest
 
 from jsonschema import Draft202012Validator, ValidationError
+from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1] / "contracts/vehicle-api/v1"
 SCHEMA = json.loads((ROOT / "observation.schema.json").read_text())
+EVENT_SCHEMA = json.loads((ROOT / "event.schema.json").read_text())
 FIXTURES = json.loads((ROOT / "examples/synthetic-observations.json").read_text())
+EVENT_FIXTURES = json.loads((ROOT / "examples/synthetic-events.json").read_text())
+EVENT_VALIDATOR = Draft202012Validator(
+    EVENT_SCHEMA,
+    registry=Registry().with_resource(
+        SCHEMA["$id"], Resource.from_contents(SCHEMA)))
 
 def utc_timestamp(value):
     if not value.endswith("Z"):
@@ -41,6 +48,7 @@ def is_fresh(observation, now):
 class ContractTests(unittest.TestCase):
     def test_metaschema(self):
         Draft202012Validator.check_schema(SCHEMA)
+        Draft202012Validator.check_schema(EVENT_SCHEMA)
 
     def test_synthetic_examples(self):
         self.assertEqual(len(FIXTURES), 6)
@@ -48,6 +56,14 @@ class ContractTests(unittest.TestCase):
             with self.subTest(signal=observation["signal"], quality=observation["quality"]):
                 check_observation(observation)
                 self.assertEqual(observation["origin"], "SIMULATED")
+
+    def test_synthetic_event_examples(self):
+        self.assertEqual(len(EVENT_FIXTURES), 2)
+        for event in EVENT_FIXTURES:
+            with self.subTest(eventType=event["eventType"]):
+                EVENT_VALIDATOR.validate(event)
+                check_observation(event["observation"])
+                self.assertEqual(event["observation"]["origin"], "SIMULATED")
 
     def test_zero_and_false_distinct_from_unavailable(self):
         self.assertEqual(FIXTURES[1]["value"], 0)
