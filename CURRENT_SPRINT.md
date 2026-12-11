@@ -28,7 +28,7 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 - **Dépôt/branche prévue :** Automotive · `j2-03-launcher-cloud-pairing`
 - **Dépend de :** J2-01 ☑, CLD-01 ☑, CORE-04 ☑, CORE-06 ☑.
 - **Périmètre :** définir comment un Launcher Android est associé à un compte Portal et à un véhicule avant tout échange Cloud. Comparer les possibilités OIDC Portal actuelles et un parcours d'appairage contrôlé par l'utilisateur ; choisir le modèle d'identité, d'autorisation, de révocation et de renouvellement. Ne pas embarquer de secret dans l'APK ni contourner les permissions de véhicule existantes.
-- **Fichiers prévus :** décision dans `docs/DECISIONS.md`, exigences et contrat si pertinent dans `contracts/`, tests de schéma/fixtures, `docs/components/cloud/ACCESS_CONTROL.md`, `docs/ROADMAP.md`, `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`.
+- **Fichiers prévus :** décision dans `docs/DECISIONS.md`, contrat synthétique dans `contracts/device-pairing/v1/`, tests de schéma/fixtures, `docs/components/cloud/ACCESS_CONTROL.md`, `docs/ROADMAP.md`, `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`.
 - **Fini quand :** options comparées avec les capacités OIDC réellement disponibles ; le modèle retenu définit appairage explicite, preuve de possession, portée véhicule, durée/renouvellement, révocation et messages d'erreur ; aucun compte parallèle, secret APK ou accès implicite d'administrateur ; exemples/tests synthétiques de l'échange ; CI verte ; aucune association réelle de véhicule ou validation matérielle ; PR fusionnée.
 
 ---
