@@ -44,3 +44,18 @@ Servir le Companion PWA depuis la même origine Portal que le module Auto Cloud.
 **Sécurité et limites :** aucune donnée véhicule n'est modifiable par ce contrat. Les erreurs privées masquent l'existence des ressources. Les écritures ne sont pas relancées automatiquement après une réponse réseau ambiguë ; la politique d'idempotence/reprise relève d'un travail J2 distinct.
 
 Références : exigences sécurité et API du Portal, RFC 10017 §1 (architecture same-origin sans OAuth client séparé), RFC 9110 §9.2.2 (prudence sur les reprises non-idempotentes).
+
+
+## ADR-0012 — Télécommande du simulateur en ligne v1
+
+**Statut :** accepté par J2-02, 2026-12-11.
+
+Utiliser des routes HTTPS/JSON de même origine avec une session Portal pour la démonstration deux appareils. Le Companion envoie des commandes d'état synthétique ; le Mode Autoradio lit un snapshot versionné par requêtes courtes toutes les secondes lorsqu'il est visible. Les mutations ont un UUID de commande, une révision attendue, un contrôle de session/CSRF et une déduplication pendant la durée de vie de la session.
+
+**Raison :** le Portal est déployé en PHP/MySQL sur hébergement mutualisé et le besoin actuel est une démonstration à petite échelle, avec une latence maximale visée d'un intervalle de lecture. WebSocket et SSE nécessitent un flux persistant ; aucun support serveur/passerelle pour ces connexions n'est cadré. SSE ne transporte pas les commandes client. Le polling se sert des routes Portal existantes et reste testable sans service permanent supplémentaire.
+
+**Bornes v1 :** session inactive 15 minutes, durée maximale 4 heures ; commandes limitées à 4 KiB, 10/s par session (l'interface coalesce à 5/s) ; lecture à 1 s quand visible ; aucune mise en cache des états privés ; les commandes portent uniquement `setSpeed`, `setRpm` et `reset`. `commandId` rejoué renvoie le résultat initial ; révision périmée renvoie `CONFLICT` et le client recharge l'état avant une nouvelle commande. Ces valeurs sont des paramètres du protocole de démonstration, à mesurer dans l'implémentation.
+
+**Sécurité et limites :** le `sessionId` n'est pas un secret d'accès ; propriétaire Portal et permission `cloud.acceder` vérifiés à chaque requête. Aucune commande n'atteint Vehicle API ni un véhicule. Le contrat ne prouve pas l'implémentation du stockage, de la limitation de débit ou de l'authentification.
+
+Voir [contrat v1](../contracts/simulator-control/v1/README.md), [RFC 6455](https://datatracker.ietf.org/doc/html/rfc6455) et [SSE (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).
