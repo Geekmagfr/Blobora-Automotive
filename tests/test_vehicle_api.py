@@ -65,6 +65,20 @@ class ContractTests(unittest.TestCase):
                 check_observation(event["observation"])
                 self.assertEqual(event["observation"]["origin"], "SIMULATED")
 
+    def test_invalid_event_envelopes(self):
+        invalid = [
+            {"eventSchemaVersion": 2},
+            {"eventType": "vehicle.observation.deleted"},
+            {"transportId": "not-part-of-semantic-contract"},
+            {"observation": {**EVENT_FIXTURES[0]["observation"], "rawFrame": "00"}},
+        ]
+        for mutation in invalid:
+            with self.subTest(mutation=mutation):
+                candidate = copy.deepcopy(EVENT_FIXTURES[0])
+                candidate.update(mutation)
+                with self.assertRaises(ValidationError):
+                    EVENT_VALIDATOR.validate(candidate)
+
     def test_zero_and_false_distinct_from_unavailable(self):
         self.assertEqual(FIXTURES[1]["value"], 0)
         self.assertIs(FIXTURES[3]["value"], False)
