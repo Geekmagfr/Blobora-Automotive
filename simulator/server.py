@@ -369,6 +369,8 @@ class Bench:
 
     def export(self):
         with self.lock:
+            if self.recording_status != "idle":
+                raise ValueError("Exporter le journal temporel séparément")
             if self.drive_scenario is not None:
                 return {**self.drive_scenario, "steps": [dict(s) for s in self.drive_scenario["steps"]]}
             if self.powertrain is not None:
@@ -462,7 +464,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 self.send_data(200, self.server.bench.export())
             except ValueError:
-                self.send_data(409, {"error": "Export dynamique non disponible"})
+                self.send_data(409, {"error": "Export du scénario indisponible"})
         elif self.path == "/api/v1/recording":
             self.send_data(200, self.server.bench.export_recording())
         elif self.path in {"/examples/sapin-noel.json", "/examples/drive-demo.json"}:
