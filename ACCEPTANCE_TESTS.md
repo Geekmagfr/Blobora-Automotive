@@ -544,3 +544,17 @@ Fusion : [Automotive PR #72](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Aucune intégration BlueStacks n'est revendiquée : le parcours vérifié repose sur l'Android Emulator configuré par Android SDK dans GitHub Actions.
 
 Fusion : [Automotive PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pull/45). [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48763125492), API 28 et API 36, réussie. Cette preuve préexistante a été auditée pour SIM-07, sans relancer la qualification Android dans la PR de clôture.
+
+
+## SIM-08 — Simulateur en ligne et télécommande Cloud · ☑
+
+**Branche :** `sim-08-cloud-simulator-conformance` (clôture Automotive)  
+**Dépend de :** CLD-04 ☑, J2 périmètre Cloud/Launcher ☑, SIM-06 ☑.
+
+**Fini quand**
+- [x] Le simulateur Portal prend en charge des sessions synthétiques privées et pilotables depuis plusieurs clients ; Mode Autoradio et télécommande partagent les snapshots de session.
+- [x] Authentification/autorisation, CSRF, réponses privées, validation stricte, TTL, taille, cadence, révisions et déduplication sont couverts par l'implémentation et les tests d'intégration.
+- [x] Les PR Portal #147 et #148 ainsi que leurs CI de PR et post-fusion réussissent.
+- [x] Les valeurs restent synthétiques ; aucune connexion OBD-II, CAN/VAN, publication réelle, installation sur téléphone/autoradio ou validation véhicule n'est revendiquée.
+
+Livraison fonctionnelle : [Portal PR #147](https://github.com/Geekmagfr/Blobora-Portal/pull/147), commit `8bf01bb2091ab7be9cd228f7b345786699b88d99` ; limites et critères : [Portal PR #148](https://github.com/Geekmagfr/Blobora-Portal/pull/148), commit `78be753c62b7a08dce782ee9717b550d28f83e65`. [CI PR #147](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48826531543), [CI post-fusion #147](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48826531543), [CI PR #148](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48830418686) et [CI post-fusion #148](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48830418686) réussies. Les runs post-fusion cités correspondent aux commits fusionnés sur `main` ; les tests multi-clients sont automatisés, aucun second appareil physique n'a été testé.
