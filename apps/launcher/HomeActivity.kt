@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.view.WindowInsets
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -39,6 +40,7 @@ class HomeActivity : Activity() {
                 }
             }
             webView.setBackgroundColor(android.graphics.Color.rgb(10, 22, 18))
+            webView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             webView.webViewClient = object : WebViewClient() {
                 @Suppress("DEPRECATION")
                 override fun shouldOverrideUrlLoading(view: WebView?, url: String): Boolean = handleUiAction(url)
@@ -52,8 +54,9 @@ class HomeActivity : Activity() {
                     view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
                     insets
                 }
-                webView.requestApplyInsets()
             }
+            setContentView(webView)
+            if (Build.VERSION.SDK_INT >= 35) webView.requestApplyInsets()
             webView.isFocusable = true
             webView.isFocusableInTouchMode = true
             webView.requestFocus()
@@ -76,7 +79,6 @@ class HomeActivity : Activity() {
                 "UTF-8",
                 null
             )
-            setContentView(webView)
         } catch (_: Exception) {
             showNativeFallback(startup)
         } catch (_: LinkageError) {
