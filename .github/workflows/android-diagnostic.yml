@@ -158,8 +158,8 @@ jobs:
             grep -q 'Véhicule' "$RUNNER_TEMP/home.xml"
             dump_ui "/sdcard/blobora-home-with-vehicle-panel.xml" "$RUNNER_TEMP/home.xml"
           fi
-          read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/home.xml")
-          adb shell input tap "$x" "$y"
+          sleep 1
+          tap_accessible "Diagnostic Android" "$RUNNER_TEMP/home.xml"
           dump_ui "/sdcard/blobora-launcher-ui.xml" "$RUNNER_TEMP/launcher-ui.xml"
           grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/launcher-ui.xml"
           grep -q 'Exporter JSON' "$RUNNER_TEMP/launcher-ui.xml"
