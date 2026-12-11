@@ -87,6 +87,10 @@ try {
   await until(()=>evaluate(`document.getElementById("playback").textContent.includes("Arrêté")`),"preset stops");
   await evaluate(`document.getElementById("reset").click()`);
   await until(()=>evaluate(`!document.querySelector("#controls input[type=range]").disabled`),"manual mode restored");
+  await until(()=>evaluate('document.querySelector("#android-profile").options.length === 3'),"Android profile catalog");
+  await evaluate(`(()=>{const n=document.getElementById("android-profile");n.value="autoradio-api28-anonymized-demo";n.dispatchEvent(new Event("change"));document.getElementById("apply-android-profile").click();})()`);
+  await until(()=>evaluate('document.getElementById("android-profile-info").textContent.includes("versions incohérentes")'),"Android version conflict");
+  assert.equal(await evaluate('document.getElementById("android-profile-details").textContent.includes("API 30 SdkExtensions.getExtensionVersion: absente")'),true);
   await until(()=>evaluate('document.querySelector("#profile").options.length === 3'),"profile catalog");
   await evaluate(`(()=>{const n=document.getElementById("profile");n.value="peugeot-307-2004-aee2001-demo";n.dispatchEvent(new Event("change"));document.getElementById("apply-profile").click();})()`);
   await until(()=>evaluate('document.getElementById("profile-info").textContent.includes("Peugeot 307")'),"profile selection");
