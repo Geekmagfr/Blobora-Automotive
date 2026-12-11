@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — Aucune tâche active
+# CURRENT_SPRINT.md — CLD-02 en cours
 
 **Ouverture :** 2026-12-07  
-**État :** CLD-01 fusionné le 10/12/2026 ; aucun nouveau chantier actif.
+**État :** CLD-01 fusionné le 10/12/2026 ; CLD-02 démarré le 11/12/2026.
 
 ## Règles du sprint
 
@@ -17,11 +17,19 @@
 
 ## État
 
-Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts.
+Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts. CLD-02 est autorisé par Eric et démarre sur une branche dédiée dans Automotive et Portal.
 
 ---
 
 ## Prochaine planification
 
-Les tâches restantes des roadmaps composants sont hors sprint et nécessitent une sélection explicite avant démarrage. Aucun travail sur le véhicule réel, la lecture VAN/OBD ou une commande de bus n'est autorisé par ce sprint.
+### CLD-02 — Intégration à Blobora Portal et première maquette · ◐
+
+- **Branche Automotive :** `cld-02-cloud-portal`
+- **Branche Portal :** `cld-02-portal-integration`
+- **Dépend de :** CLD-01 ☑ (modèle d'accès documenté ; aucune implémentation d'accès véhicule)
+- **Fichiers prévus :** module Portal `src/Modules/Cloud/`, documentation Portal `modules/cloud/`, `docs/components/cloud/`, `CURRENT_SPRINT.md`, `ROADMAP.md`, `CHANGELOG.md`, tests d'accès et de parcours.
+- **Fini quand :** module Portal privé intégré ; icône autoradio et page Hello World ; ouverture/retour du Mode Autoradio ; accès protégé côté serveur ; aide en ligne ; tests Portal passés ; aucune donnée véhicule ou intégration réelle exposée.
+
+Les autres tâches des roadmaps composants restent hors sprint. Aucun travail sur le véhicule réel, la lecture VAN/OBD ou une commande de bus n'est autorisé.
 
