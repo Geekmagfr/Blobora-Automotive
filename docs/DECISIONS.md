@@ -28,4 +28,4 @@ Les extensions consomment des états génériques.
 Kotlin/Android pour le socle et l'accès système ; technologies web pour les extensions adaptées, sous réserve de benchmark.
 
 ## ADR-0010 — Décisions différées
-`minSdk`, framework UI définitif, moteur 3D et transport simulateur définitifs doivent être validés à J0/J1.
+`minSdk`, framework UI définitif, moteur 3D et transports/formats d'échange restent à valider dans les jalons qui couvrent leur usage. Les transports réseau et formats filaires relèvent de J2, à partir des contrats sémantiques de J1.

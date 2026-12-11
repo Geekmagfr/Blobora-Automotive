@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — J1-02 en cours, CLD-04 bloqué par J2
+# CURRENT_SPRINT.md — J2-01 en cours, CLD-04 bloqué par J2
 
 **Ouverture :** 2026-12-11
-**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. Le jalon J1 reste en cours. J1-02 démarre pour fixer le vocabulaire commun d'erreurs sans choisir le transport. CLD-04 reste bloqué par J2.
+**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 démarre pour décider l'échange Cloud–Companion. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
 
 ## Règles du sprint
 
@@ -23,13 +23,13 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ## Tâche active
 
-### J1-02 — Vocabulaire partagé d'erreurs · ◐
+### J2-01 — Contrat de communication Cloud–Companion · ◐
 
-- **Dépôt/branche prévue :** Automotive · `j1-02-error-contract`
-- **Dépend de :** J1-01 ☑
-- **Périmètre :** définir et tester l'enveloppe sémantique fermée des erreurs partagées. Référencer les règles d'identité et d'autorisation déjà cadrées par CLD-01 et CORE ; ne pas créer de comptes, jetons ou mécanismes d'accès.
-- **Fichiers prévus :** `contracts/errors/v1/`, `contracts/README.md`, `contracts/vehicle-api/v1/README.md`, `docs/components/cloud/ACCESS_CONTROL.md`, tests de schéma/fixtures, `CURRENT_SPRINT.md`, `docs/ROADMAP.md`, `ROADMAP.md`, `CHANGELOG.md`.
-- **Fini quand :** schéma strict et exemples synthétiques validés ; codes d'erreur documentés sans détail sensible ; politique d'accès privée référence le code de refus sans fuite d'existence ; télémétrie sémantique clarifiée comme une suite d'observations v1 ; CI verte ; aucun statut HTTP, transport ou reprise décidé ; PR fusionnée.
+- **Dépôt/branche prévue :** Automotive · `j2-01-cloud-companion-transport`
+- **Dépend de :** J1 ☑, CLD-01 ☑, CLD-02 ☑.
+- **Périmètre :** comparer et décider le modèle de transport et le format filaire de l'échange Cloud–Companion, en s'appuyant sur l'identité Portal, les rôles Cloud et le vocabulaire d'erreurs J1. Le choix reste limité à ce parcours ; les transferts Blobbox/Launcher et les garanties de reprise plus larges restent à traiter séparément dans J2.
+- **Fichiers prévus :** décision dans `docs/DECISIONS.md`, contrat versionné dans `contracts/`, exemples synthétiques et tests d'interopérabilité, `docs/ROADMAP.md`, `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`.
+- **Fini quand :** options pertinentes comparées avec critères et contraintes Portal/Companion ; transport et format choisis avec raisons ; authentification liée à l'identité Portal existante et autorisation aux règles Cloud existantes ; erreurs mappées aux codes J1 sans détail sensible ; limites, versions et comportements réseau documentés ; tests synthétiques du producteur/consommateur réussis ; CI verte ; PR fusionnée.
 
 ---
 

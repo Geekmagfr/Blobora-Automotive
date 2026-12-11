@@ -81,6 +81,20 @@ Fusion : [PR #44](https://github.com/Geekmagfr/Blobora-Automotive/pull/44), 11/1
 
 Fusion : [PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pull/45), 11/12/2026, commit de fusion `ac7678f44e1694b08f01a0be90eea17a7d6f5704`. [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48763125492) API 28/36 et [validate-contract](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48763125553) réussis. Aucun lancement d'application tierce ni essai sur autoradio réel.
 
+## J1-02 — Vocabulaire partagé d'erreurs · ☑
+
+**Branche :** `j1-02-error-contract`  
+**Dépend de :** J1-01 ☑.
+
+**Fini quand**
+- [x] Schéma strict et exemples synthétiques du vocabulaire d'erreurs v1 validés.
+- [x] Codes documentés sans détail sensible ; `ACCESS_DENIED` référencé par la politique Cloud sans fuite d'existence.
+- [x] Télémétrie sémantique clarifiée comme une suite d'observations Vehicle API v1.
+- [x] CI PR et post-fusion réussies ; validation ciblée locale : 2 tests.
+- [x] Aucun statut HTTP, transport, identifiant de corrélation ni règle de reprise n'est défini.
+
+Fusion : [Automotive PR #52](https://github.com/Geekmagfr/Blobora-Automotive/pull/52), commit `f2aabe5dd9e82202fa68140209061c4c25870ec8`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48794603336) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48794775321) réussies. Aucun test matériel ou véhicule réel.
+
 ## Historique
 
 ## J1-01 — Contrat d'événement sémantique et parcours simulé · ☑
