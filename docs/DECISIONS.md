@@ -59,3 +59,16 @@ Utiliser des routes HTTPS/JSON de même origine avec une session Portal pour la 
 **Sécurité et limites :** le `sessionId` n'est pas un secret d'accès ; propriétaire Portal et permission `cloud.acceder` vérifiés à chaque requête. Aucune commande n'atteint Vehicle API ni un véhicule. Le contrat ne prouve pas l'implémentation du stockage, de la limitation de débit ou de l'authentification.
 
 Voir [contrat v1](../contracts/simulator-control/v1/README.md), [RFC 6455](https://datatracker.ietf.org/doc/html/rfc6455) et [SSE (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events).
+
+
+## ADR-0013 — Appairage Launcher–Cloud
+
+**Statut :** accepté par J2-03, 2026-12-11 ; nécessite une évolution Portal avant implémentation.
+
+Le Launcher Android est un client OAuth public et ne reçoit aucun secret client. Utiliser le flux d'autorisation d'appareil RFC 8628 : le Launcher affiche un code de courte durée ; un utilisateur connecté approuve depuis le Portal sur un navigateur/Companion, choisit un véhicule autorisé et accorde seulement `vehicle.read`. L'octroi est limité à un compte, un appareil et un véhicule. Le Launcher reçoit un jeton d'accès de 10 minutes et un jeton de renouvellement rotatif stocké dans Android Keystore ; révocation possible depuis Portal et suppression des renouvellements en cas de réutilisation.
+
+**Raison :** l'OIDC Portal actuel impose un secret client à l'échange du code, ne fournit pas de jeton de renouvellement et n'expose pas d'API Cloud authentifiée. Un secret embarqué dans l'APK ne serait pas confidentiel. Le flux device-code permet à l'utilisateur d'approuver sur un autre appareil. RFC 8252 reste la référence si un parcours de connexion natif avec navigateur externe est utilisé plus tard ; aucune connexion dans un WebView intégré.
+
+**Limites :** la sélection d'un véhicule dans Portal n'est pas preuve que le Launcher est physiquement installé dans ce véhicule. Aucun accès aux données d'un véhicule réel avant que le processus d'association J7.1 et le matériel soient validés. Aucun droit d'écriture véhicule.
+
+Voir [contrat Device Authorization v1](../contracts/device-pairing/v1/README.md), [RFC 8628](https://www.rfc-editor.org/rfc/rfc8628.html), [RFC 8252](https://www.rfc-editor.org/rfc/rfc8252.html) et [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html).
