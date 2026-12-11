@@ -436,3 +436,18 @@ Fusion : [Automotive PR #54](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Aucune intégration véhicule, commande réelle ou validation matérielle n'est revendiquée.
 
 Fusion : [Automotive PR #57](https://github.com/Geekmagfr/Blobora-Automotive/pull/57), commit `62e8c8360774ba6082ffa10ae55def34e65e7dad`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48798960867) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48799242147) réussies.
+
+
+## J2-03 — Identité et appairage Launcher–Cloud · ☑
+
+**Branche :** `j2-03-launcher-cloud-pairing`  
+**Dépend de :** J2-01 ☑, CLD-01 ☑, CORE-04 ☑, CORE-06 ☑.
+
+**Fini quand**
+- [x] Capacités OIDC Portal actuelles comparées au parcours d'autorisation d'appareil RFC 8628 ; la nécessité d'une évolution Portal est explicitée.
+- [x] Le modèle choisit un compte, un appareil et un véhicule par consentement explicite ; portée lecture seule, durée de code, renouvellement rotatif et révocation définis.
+- [x] Aucun secret APK, compte concurrent, droit d'écriture véhicule ou accès implicite d'administrateur n'est ajouté.
+- [x] Schéma strict et fixture synthétique validés ; CI PR et post-fusion vertes.
+- [x] La sélection du véhicule n'est pas revendiquée comme preuve d'installation matérielle ; tout accès réel attend J7.1.
+
+Fusion : [Automotive PR #59](https://github.com/Geekmagfr/Blobora-Automotive/pull/59), commit `4429a8666e55ae210aa5356c089ee425245aad5d`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48800708842) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48801054024) réussies.
