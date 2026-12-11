@@ -78,6 +78,21 @@ jobs:
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           command -v adb
           export ANDROID_SERIAL=emulator-5554
+          dump_ui() {
+            local device_path="$1" host_path="$2"
+            local attempt
+            for attempt in {1..5}; do
+              if adb shell uiautomator dump "$device_path" >/dev/null 2>&1 \
+                && adb pull "$device_path" "$host_path" >/dev/null 2>&1; then
+                return 0
+              fi
+              sleep 1
+            done
+            adb shell uiautomator dump "$device_path" > "$RUNNER_TEMP/qualification-diagnostics/uiautomator-final.txt" 2>&1 || true
+            adb pull "$device_path" "$host_path" > "$RUNNER_TEMP/qualification-diagnostics/adb-pull-final.txt" 2>&1 || true
+            echo "Unable to collect UI hierarchy from $device_path" >&2
+            return 1
+          }
           for attempt in {1..48}; do
             kill -0 "$pid" || exit 1
             if adb get-state 2>/dev/null | grep -Fxq device; then break; fi
@@ -90,8 +105,7 @@ jobs:
           python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" ${{ matrix.api }}
           adb install "$RUNNER_TEMP/probe/blobora-diagnostic.apk"
           adb shell am start -W -n org.blobora.automotive.diagnostic.probe/org.blobora.automotive.diagnostic.DiagnosticActivity
-          adb shell uiautomator dump /sdcard/blobora-probe.xml
-          adb pull /sdcard/blobora-probe.xml "$RUNNER_TEMP/probe-ui.xml"
+          dump_ui "/sdcard/blobora-probe.xml" "$RUNNER_TEMP/probe-ui.xml"
           grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/probe-ui.xml"
           grep -q 'Exporter JSON' "$RUNNER_TEMP/probe-ui.xml"
           grep -q 'Importer info-perso.json' "$RUNNER_TEMP/probe-ui.xml"
@@ -117,13 +131,11 @@ jobs:
           fi
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/home.xml")
           adb shell input tap "$x" "$y"
-          adb shell uiautomator dump /sdcard/blobora-launcher-ui.xml
-          adb pull /sdcard/blobora-launcher-ui.xml "$RUNNER_TEMP/launcher-ui.xml"
+          dump_ui "/sdcard/blobora-launcher-ui.xml" "$RUNNER_TEMP/launcher-ui.xml"
           grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/launcher-ui.xml"
           grep -q 'Exporter JSON' "$RUNNER_TEMP/launcher-ui.xml"
           adb shell input keyevent KEYCODE_BACK
-          adb shell uiautomator dump /sdcard/blobora-back.xml
-          adb pull /sdcard/blobora-back.xml "$RUNNER_TEMP/back.xml"
+          dump_ui "/sdcard/blobora-back.xml" "$RUNNER_TEMP/back.xml"
           grep -q 'Paramètres du Launcher' "$RUNNER_TEMP/back.xml"
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Paramètres du Launcher"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/back.xml")
           adb shell input tap "$x" "$y"
@@ -144,12 +156,10 @@ jobs:
           fi
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings.xml")
           adb shell input tap "$x" "$y"
-          adb shell uiautomator dump /sdcard/blobora-settings-diagnostic.xml
-          adb pull /sdcard/blobora-settings-diagnostic.xml "$RUNNER_TEMP/settings-diagnostic.xml"
+          dump_ui "/sdcard/blobora-settings-diagnostic.xml" "$RUNNER_TEMP/settings-diagnostic.xml"
           grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/settings-diagnostic.xml"
           adb shell input keyevent KEYCODE_BACK
-          adb shell uiautomator dump /sdcard/blobora-settings-back.xml
-          adb pull /sdcard/blobora-settings-back.xml "$RUNNER_TEMP/settings-back.xml"
+          dump_ui "/sdcard/blobora-settings-back.xml" "$RUNNER_TEMP/settings-back.xml"
           grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings-back.xml"
           settings_theme_ready=0
           for attempt in {1..8}; do
@@ -170,8 +180,7 @@ jobs:
           fi
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Automatique"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings-back.xml")
           adb shell input tap "$x" "$y"
-          adb shell uiautomator dump /sdcard/blobora-theme-auto.xml
-          adb pull /sdcard/blobora-theme-auto.xml "$RUNNER_TEMP/theme-auto.xml"
+          dump_ui "/sdcard/blobora-theme-auto.xml" "$RUNNER_TEMP/theme-auto.xml"
           grep -q 'Selon le lever et le coucher du soleil' "$RUNNER_TEMP/theme-auto.xml"
           grep -q 'Selon l’allumage des phares' "$RUNNER_TEMP/theme-auto.xml"
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Sombre · manuel"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/theme-auto.xml")
