@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression initiale :** 2/9
+**Préfixe :** LCH · **Progression :** 1/9
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|

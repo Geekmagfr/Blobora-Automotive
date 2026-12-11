@@ -10,6 +10,20 @@ Ce fichier archive les critères d'acceptation réellement satisfaits par tâche
 - Distinguer test automatisé, test simulateur, test émulateur, test autoradio et validation véhicule.
 - Si une vérification n'a pas été faite, l'indiquer explicitement.
 
+## CLD-02 — Intégration à Blobora Portal et première maquette · ☑
+
+**Branche :** `cld-02-cloud-portal` (Automotive), `cld-02-portal-integration` (Portal)
+**Dépend de :** CLD-01 ☑.
+
+**Fini quand**
+- [x] Le module Portal privé est intégré ; la page `/cloud` exige `cloud.acceder` côté serveur.
+- [x] Hello World s'affiche dans Portal ; le Mode Autoradio s'ouvre en plein écran et son bouton ramène au portail (revue visuelle Safari, Portal local, 11/12/2026).
+- [x] L'icône, les traductions françaises, le manifeste et l'aide en ligne respectent les contrats Portal.
+- [x] Aucune donnée véhicule, API, stockage ou connexion Cloud indépendante n'est ajoutée.
+- [x] Les contrôles Portal de la PR #139 réussissent ; tests ciblés rapportés dans la PR : 26 tests / 257 assertions avant intégration de CORE-44, puis CI verte sur le commit final.
+
+Fusion : [Automotive PR #41](https://github.com/Geekmagfr/Blobora-Automotive/pull/41), commit `00918c1c723cfb44c6aac92e367c7fcb70d0700a` ; contrôle `validate-contract` réussi. [Portal PR #139](https://github.com/Geekmagfr/Blobora-Portal/pull/139), commit `909da1c7ed3554e09d600bec52e52d1f99b2bed7` ; CI PHP 8.2/8.4, qualification des changements, contrôles documentaires, stack locale et recette OIDC réussis. Vérification navigateur locale réussie le 11/12/2026. Aucun essai autoradio ou véhicule réel.
+
 ## Historique
 
 ## CORE-01 — Contrat machine-readable Vehicle API v1 · ☑

@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — CLD-02 en cours
+# CURRENT_SPRINT.md — CLD-02 clôturé
 
-**Ouverture :** 2026-12-07  
-**État :** CLD-01 fusionné le 10/12/2026 ; CLD-02 démarré le 11/12/2026.
+**Ouverture :** 2026-12-07
+**État :** CLD-01 et CLD-02 fusionnés ; prochaine tâche à inscrire sur sa branche dédiée.
 
 ## Règles du sprint
 
@@ -17,19 +17,13 @@
 
 ## État
 
-Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts. CLD-02 est autorisé par Eric et démarre sur une branche dédiée dans Automotive et Portal.
+Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts. CLD-02 est fusionné dans Portal (PR #139) et Automotive (PR #41), CI verte et parcours vérifié dans Safari sur le Portal local le 11/12/2026. Aucune validation sur autoradio réel n'est revendiquée.
 
 ---
 
 ## Prochaine planification
 
-### CLD-02 — Intégration à Blobora Portal et première maquette · ◐
+### Prochaine tâche
 
-- **Branche Automotive :** `cld-02-cloud-portal`
-- **Branche Portal :** `cld-02-portal-integration`
-- **Dépend de :** CLD-01 ☑ (modèle d'accès documenté ; aucune implémentation d'accès véhicule)
-- **Fichiers prévus :** module Portal `src/Modules/Cloud/`, documentation Portal `modules/cloud/`, `docs/components/cloud/`, `CURRENT_SPRINT.md`, `ROADMAP.md`, `CHANGELOG.md`, tests d'accès et de parcours.
-- **Fini quand :** module Portal privé intégré ; icône autoradio et page Hello World ; ouverture/retour du Mode Autoradio ; accès protégé côté serveur ; aide en ligne ; tests Portal passés ; aucune donnée véhicule ou intégration réelle exposée.
-
-Les autres tâches des roadmaps composants restent hors sprint. Aucun travail sur le véhicule réel, la lecture VAN/OBD ou une commande de bus n'est autorisé.
+LCH-03 — UI commune et système de widgets est le prochain candidat après CLD-02. Elle sera inscrite au sprint au démarrage sur `lch-03-ui-commune-widgets`. CLD-03 devra consommer cette UI commune dans le Mode Autoradio Portal.
 

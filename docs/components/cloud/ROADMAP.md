@@ -1,19 +1,19 @@
 # Roadmap — Blobora Auto Cloud
 
-**Préfixe :** CLD · **Progression initiale :** 1/12
+**Préfixe :** CLD · **Progression :** 2/12
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
-| CLD-J1 | Accès et première maquette | CLD-01 à CLD-02 | 1/2 |
+| CLD-J1 | Accès et première maquette | CLD-01 à CLD-02 | 2/2 |
 | CLD-J2 | UI autoradio et simulateur en ligne | CLD-03 à CLD-04 | 0/2 |
 | CLD-J3 | Configuration et transfert | CLD-05 à CLD-07 | 0/3 |
 | CLD-J4 | Trajets, énergie et statistiques | CLD-08 à CLD-12 | 0/5 |
 
 ## Tâches
 
-- ☑ **CLD-01 — Accès privé, identité et rôles** : utilisateurs, véhicules, rôles, autorisations, sessions et séparation des données.
-- ◐ **CLD-02 — Intégration à Blobora Portal et première maquette** : cadre visuel, parcours, icône et maquette Hello World.
-- ☐ **CLD-03 — UI commune et Mode Autoradio** : interface commune du Launcher en plein écran, retour portail et navigation tactile/clavier/manette. Aucun accès direct au véhicule.
+- ☑ **CLD-01 — Accès privé, identité et rôles** : modèle d'accès documenté ; aucune implémentation d'accès véhicule.
+- ☑ **CLD-02 — Intégration à Blobora Portal et première maquette** : module Portal privé, cadre visuel, icône et maquette Hello World ; Mode Autoradio et retour vérifiés visuellement.
+- ☐ **CLD-03 — UI commune et Mode Autoradio** : intégration de l'UI commune livrée par LCH-03 dans Portal, plein écran, retour portail et navigation tactile/clavier/manette. Aucun accès direct au véhicule. Dépend de : LCH-03.
 - ☐ **CLD-04 — Simulateur en ligne et télécommande** : simulateur hébergé et pilotable depuis un second appareil ; données SIMULATED. Dépend de : SIM-01, J2.
 - ☐ **CLD-05 — Configuration du Launcher depuis Cloud** : widgets, raccourcis, icônes, disposition, véhicule et prévisualisation. Dépend de : LCH-03.
 - ☐ **CLD-06 — Package de configuration et transfert** : package versionné/authentifié, envoi à l'autoradio, accusé de réception et erreurs. Dépend de : J2, CLD-05.
