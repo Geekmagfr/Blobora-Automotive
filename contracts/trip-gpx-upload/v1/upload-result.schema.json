@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blobora:trip-gpx-upload:v1:result",
+  "title": "Blobora GPX upload result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["resultVersion", "uploadId", "status", "receivedAt"],
+  "properties": {
+    "resultVersion": { "const": 1 },
+    "uploadId": { "type": "string", "format": "uuid" },
+    "status": { "enum": ["accepted", "duplicate"] },
+    "receivedAt": { "type": "string", "format": "date-time" }
+  }
+}
