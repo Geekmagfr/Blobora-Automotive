@@ -65,7 +65,7 @@ class TripGpxUploadContractTests(unittest.TestCase):
     def test_synthetic_gpx_and_content_digest_are_deterministic(self):
         self.assertEqual(validate_gpx_subset(GPX), 2)
         digest = content_digest(GPX)
-        self.assertRegex(digest, r"^sha-256=:[A-Za-z0-9+/]{43}=$")
+        self.assertRegex(digest, r"^sha-256=:[A-Za-z0-9+/]{43}=:$")
         self.assertEqual(digest, content_digest(GPX))
 
     def test_xml_features_and_unsupported_gpx_versions_are_rejected(self):
