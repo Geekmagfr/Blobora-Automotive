@@ -4,6 +4,9 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **SIM-08 et CLD-04 clôturés** : simulateur Cloud Portal multi-appareils, authentifié et limité, vérifié par tests d'intégration. CI PR/post-fusion Portal #147/#148 vertes. Données exclusivement synthétiques ; aucun matériel ou déploiement public qualifié.
+
+
 - **SIM-07 clôturé** : CI Android Emulator API 28/36 existante (PR #45) archivée comme preuve d'émulation. BlueStacks et autoradio physique non testés.
 
 
