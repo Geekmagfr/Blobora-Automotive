@@ -21,9 +21,9 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 - produire simulateur ou fixtures rejouables ;
 - démontrer un parcours de données sans véhicule réel.
 
-**Suivi :** J1 est en cours ; J1-01 (contrat d'événement et échange simulateur → Data Hub) est réalisé. J1-02 formalise l'enveloppe d'erreur commune ; l'identité et les permissions restent référencées dans les politiques Cloud/Core déjà cadrées.
+**Suivi :** J1 est terminé : J1-01 fournit l'échange simulé en mémoire du simulateur vers le Data Hub selon le contrat d'événement v1 ; J1-02 définit le vocabulaire d'erreurs versionné. Identité, permissions et flux logiques Launcher/Blobbox/Cloud/Companion sont documentés dans les politiques Cloud/Core et l'architecture. PR Automotive #50 et #52 fusionnées ; CI PR et post-fusion vertes.
 
-**Gate :** producteurs et consommateurs échangent des données simulées conformes aux contrats.
+**Gate ☑ :** un producteur simulé et le Data Hub échangent des observations conformes aux contrats sémantiques. La validation est en mémoire ; aucun transport réseau ni échange matériel n'est revendiqué.
 
 ## J2 — Communications, formats et transfert
 
