@@ -8,7 +8,7 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 
 - **J2-01 livré** (Automotive PR #54/#55) : contrat Cloud–Companion v1 en HTTPS/JSON de même origine, avec session Portal, tests de schéma et échange synthétique producteur–consommateur ; CI PR et post-fusion vertes.
-- **J2-02 en cours** : décision du transport et du contrat de télécommande du simulateur en ligne entre Companion et Mode Autoradio ; aucune commande véhicule.
+- **J2-02 en cours** : contrat de télécommande du simulateur en ligne en HTTPS/JSON avec polling d'état, révisions et déduplication ; seules les valeurs synthétiques sont concernées, aucune commande véhicule.
 
 - **J1-01 livré** (Automotive PR #50) : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub ; 97 tests locaux, CI PR et post-fusion vertes.
 
