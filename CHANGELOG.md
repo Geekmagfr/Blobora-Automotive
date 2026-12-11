@@ -11,7 +11,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - **J2-02 livré** (Automotive PR #57) : canal HTTPS/JSON de télécommande du simulateur, snapshots SIMULATED, révisions et déduplication ; tests deux clients et CI PR/post-fusion vertes. Aucune commande véhicule.
 - **J2-03 livré** (Automotive PR #59) : appairage Launcher–Cloud défini par OAuth Device Authorization, consentement Portal, lecture seule et révocation ; CI PR/post-fusion vertes. Évolution Portal et preuve véhicule J7.1 nécessaires avant données réelles.
 - **J2-04 livré** (Automotive PR #61, commit `da3ff88`) : contrat du package Launcher v1 en JWS Compact RS256, limité aux raccourcis supportés ; CI PR et post-fusion vertes. Les transferts Portal/Android restent à implémenter.
-- **J2-05 en cours** : contrat d'upload HTTPS opt-in de traces GPX Launcher → Cloud, avec grant séparé, Content-Digest et idempotence. L'audit récent de PSAVanCanBridge a relevé HTTP sans TLS et des fonctions bus actives possibles ; le transport local reste différé jusqu'à audit matériel/sécurité.
+- **J2-05 livré** (Automotive PR #63, commit `aa812e5`) : upload opt-in de GPX Launcher → Cloud, grant distinct, Content-Digest SHA-256, bornes XML, file hors ligne et idempotence. CI PR/post-fusion vertes (117 tests, syntaxe JS, smoke Chrome).
+- **J2-06 bloqué** : l'intégration locale de PSAVanCanBridge attend une passerelle et un firmware audités, lecture seule et transport authentifié/chiffré.
 
 - **J1-01 livré** (Automotive PR #50) : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub ; 97 tests locaux, CI PR et post-fusion vertes.
 
