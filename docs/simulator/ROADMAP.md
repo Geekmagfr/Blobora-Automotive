@@ -15,7 +15,7 @@
 - ☑ **SIM-02 — Événements et scénarios** : format de scénario v2, séquences temporisées, arrêt, import/export JSON et validation ; démo synthétique Sapin de Noël. Dépend de : CORE-01.
 - ☑ **SIM-03 — Compatibilité Vehicle API** : clôture de suivi de la conformité déjà implémentée avec SIM-01 ; observations et événements au format d'observation v1, origine SIMULATED. La CI valide les deux collections contre le schéma strict. À la clôture SIM-03, aucun schéma d'événement autonome n'était défini ; J1-01 ajoute maintenant ce contrat, sans fixer de transport. Dépend de : CORE-01, CORE-02.
 - ☑ **SIM-04 — Profils véhicule et réseaux logiques** : profils génériques et Peugeot, sources logiques VAN/OBD/CAN sans prétendre reproduire des trames physiques non validées.
-- ☐ **SIM-05 — Profils Android et diagnostic** : SDK, ABI, RAM, WebView, OpenGL ES et incohérences déclarées/observées.
+- ◐ **SIM-05 — Profils Android et diagnostic** : profils synthétiques cohérent, incohérent et inconnu ; diagnostic SDK/API, ABI, RAM, WebView, OpenGL ES et capacités observées. Un profil anonymisé dérivé du diagnostic d'autoradio est en cours d'intégration dans le simulateur. Aucune mesure de performance matérielle n'est revendiquée. Le travail de SIM-05 est actif. SDK, ABI, RAM, WebView, OpenGL ES et incohérences déclarées/observées.
 - ☐ **SIM-06 — Enregistrement et replay** : capture, rejeu à vitesse contrôlée et export d'un journal reproductible.
 - ☐ **SIM-07 — Intégration Emulator / BlueStacks** : tests APK automatisables lorsque possible ; distinguer émulation et matériel réel.
 - ☐ **SIM-08 — Simulateur en ligne et télécommande Cloud** : fonctions du Mode Autoradio Cloud et scénario multi-appareils, avec authentification. Dépend de : CLD-04, J2.
