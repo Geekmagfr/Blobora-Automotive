@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-11 livré** (Automotive PR #78, commit `53ae667`) : prototype navigateur de l’accueil et de la bibliothèque, avec trois dispositions, volets, lignes réglables et options d’apparence en aperçu. CI contract et Android API 28/36, puis contract post-fusion vertes ; revue visuelle 16:9 et 800×480. Aucune intégration Android ou qualification matérielle.
+
 - **LCH-10 livré** (Automotive PR #76) : thèmes clair/sombre manuels et automatiques selon le soleil, checklist fonctionnelle complète des attentes connues du Launcher. CI PR Android API 28/36 et contract vertes, contrôle post-fusion contract vert ; aucun test sur autoradio réel. Le mode phares reste en repli solaire tant que la source Vehicle API n’est pas branchée.
 
 - **SIM-08 et CLD-04 clôturés** : simulateur Cloud Portal multi-appareils, authentifié et limité, vérifié par tests d'intégration. CI PR/post-fusion Portal #147/#148 vertes. Données exclusivement synthétiques ; aucun matériel ou déploiement public qualifié.
@@ -34,7 +36,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - **J1-01 livré** (Automotive PR #50) : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub ; 97 tests locaux, CI PR et post-fusion vertes.
 
 - **SIM-03 livré** (Automotive PR #48) : conformité Vehicle API v1 des observations et événements du simulateur documentée ; CI PR et post-fusion vertes. Aucun schéma événementiel autonome ni transport ajouté.
-- **LCH-10 en cours** : réglages du thème clair/sombre manuel ou automatique selon le soleil ou les phares ; horaires solaires calculés hors ligne, avec position approximative locale facultative et repli explicite.
 - **CLD-02 livré** : module Auto Cloud fusionné dans Portal et première maquette vérifiée visuellement ; aucun accès aux données véhicule n'est ajouté.
 - **LCH-03 livré** (PR #43) : UI HTML/CSS locale commune intégrée au Launcher, liens natifs contrôlés et écran de compatibilité accessible sur Android 9 ; CI API 28/36 et contract verte.
 - **LCH-04 livré** (PR #44) : tableau de bord, états véhicule explicitement indisponibles et actions rapides visibles sur écran compact ; CI API 28/36 et contract verte.
