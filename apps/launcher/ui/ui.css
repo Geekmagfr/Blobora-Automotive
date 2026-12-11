@@ -23,8 +23,7 @@ a { color: inherit; }
   width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-right: 12px; border-radius: 13px;
   background: #a7db51; color: #102017; font-size: 24px; font-weight: 850;
 }
-.brand__name { font-size: 13px; font-weight: 800; letter-spacing: .12em; }
-.brand__name span { color: #a7b9ae; font-size: 10px; letter-spacing: .16em; }
+.brand__name { color: #f3f7f4; font-size: 14px; font-weight: 800; letter-spacing: .03em; }
 .topbar__label { margin-left: auto; color: #a7db51; font-size: 11px; font-weight: 750; letter-spacing: .18em; }
 .content { width: 100%; max-width: 1120px; margin: 0 auto; padding: 38px 18px 36px; }
 @supports (padding: clamp(32px, 6vh, 68px)) {
