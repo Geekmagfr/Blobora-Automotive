@@ -64,7 +64,7 @@ Le Mode Autoradio Cloud et son simulateur en ligne sont hébergés sur le même 
 2. Sur un smartphone ou une tablette, il ouvre dans un autre navigateur l'interface du simulateur en ligne.
 3. Le téléphone ou la tablette sert de télécommande : les commandes, états et événements du simulateur sont transmis au Mode Autoradio affiché sur l'ordinateur, afin de tester l'interaction.
 
-L'utilisateur peut ainsi tester l'interface et ses fonctions sans autoradio.
+L'utilisateur peut ainsi tester l'interface et ses fonctions sans autoradio. Le canal choisi par J2-02 est documenté dans [Simulator control v1](../../../contracts/simulator-control/v1/README.md) : le Companion poste des commandes de simulation via HTTPS/JSON ; le Mode Autoradio lit le snapshot toutes les secondes pendant que la page est visible. Les commandes changent uniquement l'état synthétique, jamais un signal ou une fonction véhicule.
 
 #### Configuration du Launcher depuis Cloud
 
