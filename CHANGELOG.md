@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-10 livré** (Automotive PR #76) : thèmes clair/sombre manuels et automatiques selon le soleil, checklist fonctionnelle complète des attentes connues du Launcher. CI PR Android API 28/36 et contract vertes, contrôle post-fusion contract vert ; aucun test sur autoradio réel. Le mode phares reste en repli solaire tant que la source Vehicle API n’est pas branchée.
+
 - **SIM-08 et CLD-04 clôturés** : simulateur Cloud Portal multi-appareils, authentifié et limité, vérifié par tests d'intégration. CI PR/post-fusion Portal #147/#148 vertes. Données exclusivement synthétiques ; aucun matériel ou déploiement public qualifié.
 
 
