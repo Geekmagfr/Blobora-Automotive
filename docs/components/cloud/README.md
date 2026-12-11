@@ -86,6 +86,8 @@ Le contrat J2-04 définit le premier package signable [Vehicle Configuration Pac
 
 **Scénario hors ligne :** le simulateur fonctionne localement et communique directement avec l'autoradio. L'interaction et son résultat sont visibles sur l'écran de l'autoradio. Ce mode complète le scénario en ligne et permet de tester l'interface embarquée sans serveur Cloud.
 
+Le transfert d'un trajet depuis Launcher vers Cloud suit le [contrat GPX Upload v1](../../../contracts/trip-gpx-upload/v1/README.md) : l'envoi est opt-in, lié à un grant distinct `trip.gpx.upload`, et la file hors ligne est bornée. Aucun import depuis Launcher n'est implémenté par ce cahier des charges.
+
 #### Historique des trajets
 
 Le Launcher enregistre un déplacement dans un fichier GPX. Cloud lit le fichier et crée une ligne par trajet dans un tableau avec les colonnes suivantes :
