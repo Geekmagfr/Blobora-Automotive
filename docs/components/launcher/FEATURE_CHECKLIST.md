@@ -2,7 +2,7 @@
 
 **État de référence :** 11/12/2026  
 **Périmètre :** exigences exprimées dans le cahier des charges, la maquette Launcher fournie et les demandes de personnalisation de l’IHM.  
-**Dernière mise à jour :** PR #78 fusionnée ; LCH-11 ajoute une preuve de prototype pour les parcours explorés, sans assimiler la maquette à une intégration dans le Launcher Android.
+**Dernière mise à jour :** LCH-12 en cours ; les états distinguent les fonctions explorées en navigateur de celles en intégration Android.
 
 Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’implémentation, la qualification logicielle et la validation matérielle. Une case « implémenté » ne signifie pas que la fonction est validée sur autoradio. Les demandes ci-dessous sont celles connues à cette date ; les choix marqués « à préciser » devront être décidés avec le propriétaire du projet avant leur réalisation.
 
@@ -19,10 +19,10 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 | ID | Fonction attendue | État branche | Preuve / critère de validation |
 |---|---|---:|---|
 | HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | Le prototype navigateur a été revu en 16:9 et 800×480 ; revue ergonomique sur écran tactile, tailles/densités Android et autoradio encore à faire. |
-| HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ◐ | Trois dispositions sont comparables dans le prototype LCH-11 ; choix définitif, personnalisation persistante et intégration Android restent à spécifier. |
-| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ◐ | Ouverture/fermeture dans le prototype LCH-11 ; gestes, focus clavier, comportement compact et intégration Android restent à valider. |
-| HOME-04 | Bibliothèque/lanceur d’applications | ◐ | Le prototype LCH-11 montre des tuiles fictives seulement ; découverte sécurisée, lancement réel et intégration Android restent à concevoir. |
-| HOME-05 | Nombre de lignes configurable dans la bibliothèque d’applications | ◐ | Réglage exploratoire de 2 à 5 lignes dans le prototype LCH-11 ; limites produit, persistance et intégration Android restent à spécifier. |
+| HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ◐ | Trois dispositions sont comparables dans le prototype LCH-11 ; LCH-12 ajoute leur persistance et leur rendu Android. Qualification API 28/36 en attente. |
+| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ◐ | Volets locaux CSS `:target` et liens de fermeture en cours d’intégration dans LCH-12 ; sans JavaScript ni pont natif. CI/accessibilité en attente. |
+| HOME-04 | Bibliothèque/lanceur d’applications | ◐ | LCH-12 découvre les activités `MAIN`/`LAUNCHER` visibles, trie les noms et lance le paquet sélectionné ; validation CI en cours. Aucun inventaire global. |
+| HOME-05 | Nombre de lignes configurable dans la bibliothèque d’applications | ◐ | LCH-12 propose 2 à 5 lignes conservées localement et rendues dans la grille ; qualification Android en attente. |
 | HOME-06 | Raccourcis et ordre des destinations intégrées | ☑ | LCH-05 permet de réordonner les destinations intégrées ; CI Android API 28/36 documentée dans [ACCEPTANCE_TESTS.md](../../../ACCEPTANCE_TESTS.md). |
 | HOME-07 | Barre latérale/zone permanente d’accès rapide comme sur la maquette | ◐ | Une barre latérale est visible dans le prototype LCH-11 ; contenu, état de sélection et intégration Android restent à valider. |
 | HOME-08 | Heure, connectivité et informations d’état utiles sur l’accueil | ◐ | Heure et connectivité sont illustratives dans le prototype LCH-11 ; aucun état réel d’appareil n’y est branché. |
