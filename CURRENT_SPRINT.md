@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — CLD-03 en cours
+# CURRENT_SPRINT.md — CLD-04 bloqué par J2
 
 **Ouverture :** 2026-12-11
-**État :** CLD-01, CLD-02, LCH-03, LCH-04 et LCH-05 fusionnés ; CLD-03 démarre dans le dépôt Portal.
+**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite ; CLD-04 est identifié mais bloqué par le jalon transversal J2.
 
 ## Règles du sprint
 
@@ -17,18 +17,19 @@
 
 ## État
 
-Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts. CLD-02 est fusionné dans Portal (PR #139) et Automotive (PR #41), CI verte et parcours vérifié dans Safari sur le Portal local le 11/12/2026. LCH-03 est fusionné (PR #43, commit `653d6d7`) ; CI contract et Android API 28/36 verts. LCH-04 est fusionné (PR #44, commit `fcdbd93`) ; CI contract et Android API 28/36 verts, états véhicule marqués indisponibles sans données simulées. LCH-05 est fusionné (PR #45, commit `ac7678f`) ; ordre local des raccourcis, navigation clavier et CI Android API 28/36 validés. L'API 28 utilise l'écran natif de compatibilité car son WebView n'expose pas les libellés HTML à l'accessibilité. Aucune validation sur autoradio réel n'est revendiquée.
+Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts. CLD-02 est fusionné dans Portal (PR #139) et Automotive (PR #41), CI verte et parcours vérifié dans Safari sur le Portal local le 11/12/2026. LCH-03 est fusionné (PR #43, commit `653d6d7`) ; CI contract et Android API 28/36 verts. LCH-04 est fusionné (PR #44, commit `fcdbd93`) ; CI contract et Android API 28/36 verts, états véhicule marqués indisponibles sans données simulées. LCH-05 est fusionné (PR #45, commit `ac7678f`) ; ordre local des raccourcis, navigation clavier et CI Android API 28/36 validés. L'API 28 utilise l'écran natif de compatibilité car son WebView n'expose pas les libellés HTML à l'accessibilité. CLD-03 est fusionné dans Portal (PR #144, commit `a845c0f`) ; CI PHP 8.2/8.4 verte et tableau de bord revu dans Safari local le 11/12/2026. Dans Safari, la boîte remplit la zone de contenu tandis que les commandes du navigateur restent visibles ; retour souris et clavier vérifiés. Aucune validation tactile sur téléphone ni validation sur autoradio réel n'est revendiquée.
 
 ---
 
-## Tâche active
+## Prochaine tâche (bloquée)
 
-### CLD-03 — UI commune et Mode Autoradio · ◐
+### CLD-04 — Simulateur en ligne et télécommande · [!]
 
-- **Dépôt/branche :** Portal · `cld-03-cloud-ui`
-- **Dépend de :** CLD-02 ☑, LCH-03 ☑
-- **Fichiers prévus :** `src/Modules/Cloud/`, templates et assets UI communs, tests Cloud/Portal, README et roadmap Cloud dans Automotive.
-- **Fini quand :** le Mode Autoradio Portal réutilise la même UI et les mêmes libellés que le Launcher ; le plein écran et le retour au portail fonctionnent ; les contrôles sont accessibles au tactile et au clavier ; aucune donnée véhicule n'est lue ou inventée ; tests Portal verts et parcours visuel local vérifié.
+- **Dépôt/branche prévue :** Portal · `cld-04-cloud-simulator` (à créer après déblocage)
+- **Dépend de :** CLD-03 ☑, SIM-01 ☑, jalon transversal J2 ☐
+- **Fichiers prévus :** simulateur et échange de session dans `src/Modules/Cloud/`, vues Mode Autoradio et télécommande, tests d'intégration Portal, documentation et contrats J2.
+- **Fini quand :** un second appareil pilote le simulateur hébergé ; les valeurs et leur provenance sont explicitement `SIMULATED` ; l'accès et les échanges respectent les contrats J2 ; aucune donnée de véhicule réel n'est lue ni commandée ; tests Portal et parcours multi-appareils réussis.
+- **Blocage :** J2 n'a pas encore défini et validé les contrats de transport, d'authentification, d'intégrité, de reprise et de versionnement. Le transport du simulateur ne doit pas être choisi ni implémenté avant cette sortie de jalon.
 
-Le Companion et la télécommande SIMULATED restent hors périmètre de CLD-03.
+Ne pas démarrer l'implémentation CLD-04 avant la levée de ce blocage.
 

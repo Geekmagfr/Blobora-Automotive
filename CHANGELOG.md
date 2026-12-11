@@ -8,7 +8,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - **LCH-03 livré** (PR #43) : UI HTML/CSS locale commune intégrée au Launcher, liens natifs contrôlés et écran de compatibilité accessible sur Android 9 ; CI API 28/36 et contract verte.
 - **LCH-04 livré** (PR #44) : tableau de bord, états véhicule explicitement indisponibles et actions rapides visibles sur écran compact ; CI API 28/36 et contract verte.
 - **LCH-05 livré** (PR #45) : ordre local des raccourcis intégrés personnalisable, tabulation alignée sur l’ordre affiché et lancement protégé ; CI API 28/36 et contract verte.
-- **CLD-03 en cours** : intégration de l’UI commune LCH-03 dans le Mode Autoradio de Portal, sans accès direct au véhicule.
+- **CLD-03 livré** (Portal PR #144) : UI commune LCH-03 dans le Mode Autoradio, retour portail et valeurs véhicule indisponibles ; CI Portal et revue visuelle locale Safari réussies. Les commandes du navigateur restent visibles dans Safari.
+- **CLD-04 planifié, bloqué par J2** : la télécommande multi-appareils attend les contrats de communication sécurisée.
 
 - Mise en place du pilotage par roadmaps de composants et d'une roadmap maître.
 - Ajout du sprint courant, de la boîte à idées et des instructions communes pour les assistants IA.
