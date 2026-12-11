@@ -2,6 +2,8 @@
 
 **Préfixe :** LCH · **Progression :** 5/10
 
+La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
+
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
 | LCH-J1 | Diagnostic et socle | LCH-01 à LCH-02 | 2/2 |

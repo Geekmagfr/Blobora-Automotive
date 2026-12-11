@@ -3,6 +3,8 @@
 ## Rôle
 Gérer l'écran d'accueil de l'équipement Android embarqué, afficher les widgets, permettre la navigation entre les applications et présenter les informations véhicule accessibles.
 
+La checklist fonctionnelle vivante et les points à préciser sont suivis dans [FEATURE_CHECKLIST.md](FEATURE_CHECKLIST.md).
+
 ## Fonctions décrites à ce stade
 - écran d'accueil et widgets ;
 - navigation entre applications ;
