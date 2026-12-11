@@ -31,7 +31,8 @@ The semantic code remains the stable application contract; HTTP status is the tr
 
 | HTTP | Error code | Use |
 |---:|---|---|
-| 400 | `INVALID_INPUT` | Invalid request data or unsupported API version. |
+| 400 | `INVALID_INPUT` | Request data does not match the endpoint contract. |
+| 400 | `UNSUPPORTED_VERSION` | Requested API version is not supported. |
 | 401 | `UNAUTHENTICATED` | Missing, expired, or invalid Portal session. |
 | 403 | `ACCESS_DENIED` | Application-level refusal that does not disclose a private resource. |
 | 404 | `ACCESS_DENIED` | Missing or inaccessible private vehicle/object; use the same status and body for both. |
@@ -46,7 +47,7 @@ A client must not automatically repeat a state-changing request after an ambiguo
 
 ## Versioning
 
-The path version is `v1`. Breaking changes require a new version and coordinated producer/consumer tests. Unknown versions fail closed with `UNSUPPORTED_VERSION` or `INVALID_INPUT` as defined by the route, without accepting partial payloads.
+The path version is `v1`. Breaking changes require a new version and coordinated producer/consumer tests. Unknown versions fail closed with `UNSUPPORTED_VERSION`, without accepting partial payloads.
 
 ## Sources
 
