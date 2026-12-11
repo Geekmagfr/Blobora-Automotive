@@ -1,0 +1,12 @@
+{
+  "protocolVersion": 1,
+  "sessionId": "sim_synthetic_session_2026",
+  "revision": 1,
+  "expiresAt": "2026-12-11T15:00:00Z",
+  "state": {
+    "origin": "SIMULATED",
+    "speedKph": 42,
+    "rpm": 1800,
+    "fuelPercent": 70
+  }
+}
