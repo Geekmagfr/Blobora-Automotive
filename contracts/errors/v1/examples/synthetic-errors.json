@@ -1,0 +1,10 @@
+[
+  {"errorSchemaVersion": 1, "code": "INVALID_INPUT"},
+  {"errorSchemaVersion": 1, "code": "UNAUTHENTICATED"},
+  {"errorSchemaVersion": 1, "code": "ACCESS_DENIED"},
+  {"errorSchemaVersion": 1, "code": "NOT_FOUND"},
+  {"errorSchemaVersion": 1, "code": "CONFLICT"},
+  {"errorSchemaVersion": 1, "code": "UNAVAILABLE"},
+  {"errorSchemaVersion": 1, "code": "UNSUPPORTED_VERSION"},
+  {"errorSchemaVersion": 1, "code": "INTERNAL"}
+]

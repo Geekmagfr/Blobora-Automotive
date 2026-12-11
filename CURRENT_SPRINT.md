@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — J1 en cours, CLD-04 bloqué par J2
+# CURRENT_SPRINT.md — J1-02 en cours, CLD-04 bloqué par J2
 
 **Ouverture :** 2026-12-11
-**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. Le jalon J1 reste en cours. CLD-04 reste bloqué par J2.
+**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. Le jalon J1 reste en cours. J1-02 démarre pour fixer le vocabulaire commun d'erreurs sans choisir le transport. CLD-04 reste bloqué par J2.
 
 ## Règles du sprint
 
@@ -18,6 +18,18 @@
 ## État
 
 Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts. CLD-02 est fusionné dans Portal (PR #139) et Automotive (PR #41), CI verte et parcours vérifié dans Safari sur le Portal local le 11/12/2026. LCH-03 est fusionné (PR #43, commit `653d6d7`) ; CI contract et Android API 28/36 verts. LCH-04 est fusionné (PR #44, commit `fcdbd93`) ; CI contract et Android API 28/36 verts, états véhicule marqués indisponibles sans données simulées. LCH-05 est fusionné (PR #45, commit `ac7678f`) ; ordre local des raccourcis, navigation clavier et CI Android API 28/36 validés. L'API 28 utilise l'écran natif de compatibilité car son WebView n'expose pas les libellés HTML à l'accessibilité. CLD-03 est fusionné dans Portal (PR #144, commit `a845c0f`) ; CI PHP 8.2/8.4 verte et tableau de bord revu dans Safari local le 11/12/2026. Dans Safari, la boîte remplit la zone de contenu tandis que les commandes du navigateur restent visibles ; retour souris et clavier vérifiés. Aucune validation tactile sur téléphone ni validation sur autoradio réel n'est revendiquée.
+
+---
+
+## Tâche active
+
+### J1-02 — Vocabulaire partagé d'erreurs · ◐
+
+- **Dépôt/branche prévue :** Automotive · `j1-02-error-contract`
+- **Dépend de :** J1-01 ☑
+- **Périmètre :** définir et tester l'enveloppe sémantique fermée des erreurs partagées. Référencer les règles d'identité et d'autorisation déjà cadrées par CLD-01 et CORE ; ne pas créer de comptes, jetons ou mécanismes d'accès.
+- **Fichiers prévus :** `contracts/errors/v1/`, `contracts/README.md`, `contracts/vehicle-api/v1/README.md`, `docs/components/cloud/ACCESS_CONTROL.md`, tests de schéma/fixtures, `CURRENT_SPRINT.md`, `docs/ROADMAP.md`, `ROADMAP.md`, `CHANGELOG.md`.
+- **Fini quand :** schéma strict et exemples synthétiques validés ; codes d'erreur documentés sans détail sensible ; politique d'accès privée référence le code de refus sans fuite d'existence ; télémétrie sémantique clarifiée comme une suite d'observations v1 ; CI verte ; aucun statut HTTP, transport ou reprise décidé ; PR fusionnée.
 
 ---
 

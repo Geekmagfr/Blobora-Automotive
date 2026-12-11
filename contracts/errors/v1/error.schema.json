@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blobora:errors:v1:error",
+  "title": "Blobora shared error v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["errorSchemaVersion", "code"],
+  "properties": {
+    "errorSchemaVersion": {"const": 1},
+    "code": {
+      "enum": [
+        "INVALID_INPUT",
+        "UNAUTHENTICATED",
+        "ACCESS_DENIED",
+        "NOT_FOUND",
+        "CONFLICT",
+        "UNAVAILABLE",
+        "UNSUPPORTED_VERSION",
+        "INTERNAL"
+      ]
+    }
+  }
+}

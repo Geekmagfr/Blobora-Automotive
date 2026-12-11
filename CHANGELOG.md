@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **J1-02 en cours** : schéma sémantique d'erreurs partagé, avec les règles d'accès Cloud existantes référencées sans nouveau mécanisme d'authentification.
+
 - **J1-01 livré** (Automotive PR #50) : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub ; 97 tests locaux, CI PR et post-fusion vertes.
 
 - **SIM-03 livré** (Automotive PR #48) : conformité Vehicle API v1 des observations et événements du simulateur documentée ; CI PR et post-fusion vertes. Aucun schéma événementiel autonome ni transport ajouté.
