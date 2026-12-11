@@ -118,6 +118,10 @@ Le mapping exact doit être écrit dans un fichier de configuration versionné e
 
 **Attention : PSAVanCanBridge n'est pas à considérer comme un sniffer passif sans audit.** Le projet est une passerelle de conversion et peut émettre des messages sur les réseaux du véhicule pour assurer certaines fonctions. La consommation de son API en lecture seule ne prouve donc pas que le firmware et le montage sont passifs.
 
+**Audit documentaire amont (2026-12-11) :** le README de la branche v3 décrit un point d'accès Wi-Fi temporaire avec mot de passe publié `123456789`, une interface de configuration en HTTP (pas HTTPS), et un environnement de compilation par défaut annoté `esp32c6_v16` avec écriture VAN ULP. Le firmware inclut aussi des fonctions de télécodage et de surveillance réseau. Ces éléments confirment qu'une requête GET en lecture seule ne suffit pas à démontrer que l'appareil est passif, et que son interface réseau ne fournit pas de confidentialité TLS. Ne pas connecter cette passerelle à un véhicule ni lui confier des données sensibles avant audit du commit/firmware, désactivation des fonctions d'émission non nécessaires, authentification/chiffrement adaptés, validation sur banc et accord explicite d'intégration.
+
+Sources : [README amont v3, sections VAN-CAN, Setup et Building](https://github.com/morcibacsi/PSAVanCanBridge/blob/v3/readme.md) ; l'état peut évoluer, revalider la révision exacte avant tout usage.
+
 Avant utilisation sur route :
 - examiner le code et les fonctions d'émission ;
 - identifier les messages émis et leur nécessité ;

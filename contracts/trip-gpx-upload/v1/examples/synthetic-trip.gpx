@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Blobora synthetic fixture"
+     xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Synthetic test trip</name>
+    <trkseg>
+      <trkpt lat="0.000000" lon="0.000000">
+        <ele>0.0</ele>
+        <time>2026-12-11T14:00:00Z</time>
+      </trkpt>
+      <trkpt lat="0.000100" lon="0.000100">
+        <ele>0.0</ele>
+        <time>2026-12-11T14:00:01Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

@@ -87,3 +87,18 @@ Le même fichier `.bconfig` est transférable par HTTPS authentifié ou par impo
 **Limites :** le dépôt ne fournit pas de clé privée, endpoint Portal, distribution de clés, vérificateur Kotlin ou écran Android d'import. Le contenu actuel ne prouve pas l'association physique avec un véhicule ; il ne déverrouille aucun accès véhicule. Le contrat n'est donc pas une preuve d'implémentation ou de transfert réel.
 
 Voir [Vehicle Configuration Package v1](../contracts/vehicle-configuration/v1/README.md), [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html) et [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html).
+
+
+## ADR-0015 — Upload Launcher → Cloud des traces GPX v1
+
+**Statut :** accepté pour le contrat J2-05, 2026-12-11 ; endpoint Portal et client Launcher différés.
+
+Après la fin d'un trajet, le Launcher peut envoyer un fichier GPX 1.1 sélectionné explicitement par l'utilisateur via HTTPS vers Auto Cloud. Le corps est le fichier XML brut, avec un identifiant UUID de transfert réutilisé à l'identique lors des retries et un `Content-Digest` SHA-256 selon RFC 9530. Un upload distinct nécessite le scope OAuth `trip.gpx.upload`, approuvé dans Portal pour un seul appareil et un seul véhicule ; ce scope n'est pas accordé par `vehicle.read` et n'autorise aucune lecture de données ou commande véhicule.
+
+Le serveur vérifie token, révocation, rôle actuel `cloud.trajet.importer`, taille, digest et sous-ensemble GPX accepté à chaque demande. Il lie le véhicule au grant, jamais à un identifiant fourni par le client. Les envois sont opt-in ; une file hors ligne bornée ne conserve que des copies app-privées et rejoue les octets exacts avec le même UUID. Le registre d'idempotence conserve les résultats 90 jours, le client cesse les retries automatiques après 30 jours. L'original local est conservé.
+
+**Raison :** le fichier GPX est le format du trajet déjà prévu dans le cahier Cloud ; HTTP Content-Digest protège les octets transférés, et l'identifiant stable rend les retries après panne réseau idempotents. Le GPX contient des coordonnées sensibles ; l'envoi ne se fait pas sans consentement et aucune coordonnée ne figure dans les logs/erreurs. Le contrat refuse l'archive et le XML externe pour borner l'analyse.
+
+**Limites :** la spécification est synthétique. Le Portal n'expose actuellement ni API resource authentifiée, ni grant device, ni import GPX Launcher. Aucun upload n'a été testé avec un compte, un appareil ou un trajet réel. Les observations continues et la télémétrie live restent hors de ce contrat.
+
+Voir [Launcher–Cloud GPX Upload v1](../contracts/trip-gpx-upload/v1/README.md), [RFC 9530](https://www.rfc-editor.org/rfc/rfc9530.html), [GPX 1.1](https://www.topografix.com/GPX/1/1/) et [J2-03 device pairing](../contracts/device-pairing/v1/README.md).

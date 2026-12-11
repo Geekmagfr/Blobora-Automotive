@@ -18,7 +18,7 @@
 - ☐ **CLD-05 — Configuration du Launcher depuis Cloud** : widgets, raccourcis, icônes, disposition, véhicule et prévisualisation. Dépend de : LCH-03.
 - ☐ **CLD-06 — Package de configuration et transfert** : package versionné/authentifié, envoi à l'autoradio, accusé de réception et erreurs. Dépend de : J2, CLD-05.
 - ☐ **CLD-07 — Import local hors ligne** : import depuis stockage local/clé USB, intégrité et compatibilité. Dépend de : CLD-06.
-- ☐ **CLD-08 — Import GPX et historique des trajets** : distinguer valeurs GPX, télémétrie, calculs et saisies ; ne pas inventer les données absentes.
+- ☐ **CLD-08 — Import GPX et historique des trajets** : distinguer valeurs GPX, télémétrie, calculs et saisies ; ne pas inventer les données absentes. Dépend de : J2-05.
 - ☐ **CLD-09 — Visualisation des traces** : une ou plusieurs traces, légende/couleurs, sans fond cartographique initialement, plein écran. Dépend de : CLD-08.
 - ☐ **CLD-10 — Historique des pleins et recharges** : date, énergie, quantité, prix, coût, véhicule et odomètre si disponible ; filtres et corrections.
 - ☐ **CLD-11 — Calculs de coûts et statistiques** : coût par trajet/km, moyennes et graphiques avec hypothèses, sources et facteurs d'émission.
