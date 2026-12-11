@@ -21,7 +21,7 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 0/7 |
 | Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 6/10 |
 
-**État :** CORE-01 à CORE-11 et SIM-01 sont validés et fusionnés ; SIM-02 est validé et fusionné ; SIM-03 est validé et fusionné (PR #48) ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 à LCH-05 sont fusionnées et qualifiées sur émulateurs ; CORE-10 est fusionnée ; CLD-03 est fusionnée dans Portal (PR #144) et revue visuellement en local. J1-01 est fusionné (PR #50) ; le jalon J1 reste en cours en attendant les autres contrats et parcours ; CLD-04 attend J2.
+**État :** CORE-01 à CORE-11 et SIM-01 sont validés et fusionnés ; SIM-02 est validé et fusionné ; SIM-03 est validé et fusionné (PR #48) ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 à LCH-05 sont fusionnées et qualifiées sur émulateurs ; CORE-10 est fusionnée ; CLD-03 est fusionnée dans Portal (PR #144) et revue visuellement en local. J1-01 est fusionné (PR #50) ; J1-02 (vocabulaire commun d'erreurs) est en cours ; CLD-04 attend J2.
 
 ## Jalons transversaux
 
