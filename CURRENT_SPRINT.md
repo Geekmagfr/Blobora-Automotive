@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — CLD-04 bloqué par J2
+# CURRENT_SPRINT.md — SIM-03, puis CLD-04 bloqué par J2
 
 **Ouverture :** 2026-12-11
-**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite ; CLD-04 est identifié mais bloqué par le jalon transversal J2.
+**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est en clôture de suivi, son implémentation étant déjà fusionnée dans le simulateur. CLD-04 reste bloqué par le jalon transversal J2.
 
 ## Règles du sprint
 
@@ -21,7 +21,19 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ---
 
-## Prochaine tâche (bloquée)
+## Tâche active
+
+### SIM-03 — Compatibilité Vehicle API · ◐
+
+- **Dépôt/branche prévue :** Automotive · `sim-03-vehicle-api-compat`
+- **Dépend de :** CORE-01 ☑, CORE-02 ☑
+- **Périmètre :** vérifier et documenter la conformité des observations et événements du simulateur au schéma Vehicle API v1. Le code est déjà fusionné avec SIM-01 ; cette tâche clôture le suivi et n'ajoute pas de nouveau schéma événementiel ni de transport.
+- **Fichiers prévus :** `docs/simulator/ROADMAP.md`, `CURRENT_SPRINT.md`, `CHANGELOG.md`, `ACCEPTANCE_TESTS.md`.
+- **Fini quand :** les tests CI valident observations et événements contre le schéma versionné et vérifient leur origine synthétique ; limites et référence CI sont archivées ; PR fusionnée.
+
+---
+
+## Tâche suivante (bloquée)
 
 ### CLD-04 — Simulateur en ligne et télécommande · [!]
 
