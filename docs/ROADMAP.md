@@ -21,7 +21,7 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 - produire simulateur ou fixtures rejouables ;
 - démontrer un parcours de données sans véhicule réel.
 
-**Suivi :** J1 est en cours ; J1-01 ajoute le contrat sémantique d'événement et vérifie l'ingestion simulée par le Data Hub, sans choisir de transport.
+**Suivi :** J1 est en cours ; J1-01 (contrat sémantique d'événement et ingestion simulée par le Data Hub) est réalisé. Les contrats d'identité, d'erreur et les autres parcours inter-composants restent à valider.
 
 **Gate :** producteurs et consommateurs échangent des données simulées conformes aux contrats.
 
