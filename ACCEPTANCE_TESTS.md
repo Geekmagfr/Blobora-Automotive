@@ -531,3 +531,16 @@ Fusion : [Automotive PR #69](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Aucun enregistrement matériel ni validation autoradio/véhicule réel n'est revendiqué.
 
 Fusion : [Automotive PR #72](https://github.com/Geekmagfr/Blobora-Automotive/pull/72), commit `73f13867570797ade442e2a9a77712820faac239`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48854018424) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48854233472) réussies (122 tests Python, syntaxe JS, smoke Chrome).
+
+
+## SIM-07 — Intégration Android Emulator / BlueStacks · ☑
+
+**Branche :** `sim-07-emulator-integration`  
+**Dépend de :** SIM-05 ☑, LCH-05 ☑.
+
+**Fini quand**
+- [x] La CI construit et installe les APK Diagnostic et Launcher sur Android Emulator API 28 et 36, puis vérifie instrumentation, navigation et export.
+- [x] Les résultats sont explicitement qualifiés d'émulation ; ils ne prouvent pas le fonctionnement sur autoradio physique.
+- [x] Aucune intégration BlueStacks n'est revendiquée : le parcours vérifié repose sur l'Android Emulator configuré par Android SDK dans GitHub Actions.
+
+Fusion : [Automotive PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pull/45). [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48763125492), API 28 et API 36, réussie. Cette preuve préexistante a été auditée pour SIM-07, sans relancer la qualification Android dans la PR de clôture.
