@@ -95,6 +95,20 @@ Fusion : [PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pull/45), 11/1
 
 Fusion : [Automotive PR #52](https://github.com/Geekmagfr/Blobora-Automotive/pull/52), commit `f2aabe5dd9e82202fa68140209061c4c25870ec8`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48794603336) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48794775321) réussies. Aucun test matériel ou véhicule réel.
 
+## LCH-11 — Maquette navigable : accueil et bibliothèque d’applications · ☑
+
+**Branche :** lch-11-home-ui-prototype  
+**Dépend de :** LCH-03 ☑, LCH-05 ☑, LCH-10 ☑.
+
+**Fini quand**
+- [x] Les parcours de disposition, ouverture/fermeture des volets et réglage des lignes fonctionnent dans la maquette navigateur locale ; les applications affichées sont explicitement fictives.
+- [x] Les formats paysage 16:9 et compact 800×480 ont été revus visuellement dans Safari, y compris l’ouverture et le défilement du volet bibliothèque.
+- [x] Les limites et décisions restant à prendre sont inscrites dans [la checklist fonctionnelle](docs/components/launcher/FEATURE_CHECKLIST.md). Le prototype n’est pas intégré à l’APK et ne découvre ni ne lance les applications Android installées.
+- [x] CI PR #78 sur le commit 997d66b9eba548e182952952f809658eb58cb247 : validate-contract et qualifications Android API 28/36 réussies. CI post-fusion : validate-contract réussi.
+- [x] Aucune intégration Android ni validation sur autoradio ou véhicule réel n’est revendiquée.
+
+Fusion : [Automotive PR #78](https://github.com/Geekmagfr/Blobora-Automotive/pull/78), commit de fusion 53ae6678f1a68c3737cfbb3600f6adebd18df0bc. [CI PR validate-contract](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48884520579), [qualifications Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48884520596) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48885171110) vertes. Revue visuelle Safari le 11/12/2026, écran large et viewport 800×480. Aucun test matériel.
+
 ## Historique
 
 ## J1-01 — Contrat d'événement sémantique et parcours simulé · ☑
