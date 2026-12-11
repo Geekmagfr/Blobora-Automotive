@@ -72,3 +72,18 @@ Le Launcher Android est un client OAuth public et ne reçoit aucun secret client
 **Limites :** la sélection d'un véhicule dans Portal n'est pas preuve que le Launcher est physiquement installé dans ce véhicule. Aucun accès aux données d'un véhicule réel avant que le processus d'association J7.1 et le matériel soient validés. Aucun droit d'écriture véhicule.
 
 Voir [contrat Device Authorization v1](../contracts/device-pairing/v1/README.md), [RFC 8628](https://www.rfc-editor.org/rfc/rfc8628.html), [RFC 8252](https://www.rfc-editor.org/rfc/rfc8252.html) et [RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html).
+
+
+## ADR-0014 — Transfert des packages de configuration Launcher v1
+
+**Statut :** accepté pour le contrat J2-04, 2026-12-11 ; implémentation Portal/Android différée.
+
+Le package est un document JSON unique transporté en JWS Compact Serialization avec RS256. L'enveloppe compacte signe les octets UTF-8 exacts du payload ; le consommateur vérifie le JWS avec une clé publique épinglée dans une version de confiance du Launcher avant de parser ou d'appliquer les réglages. Le package v1 ne transporte que l'ordre des raccourcis actuellement reconnus (`diagnostic`, `launcher-settings`, `android-settings`). Sa taille maximale est de 64 KiB.
+
+Le même fichier `.bconfig` est transférable par HTTPS authentifié ou par import local hors ligne. Le canal en ligne exige un droit `launcher.config.read` distinct du droit `vehicle.read`, et contrôle le compte, l'appareil, l'association déclarée du véhicule et le rôle Cloud à chaque requête. Le parcours hors ligne exige une confirmation de l'utilisateur et valide la signature, le schéma et le catalogue fermé avant une écriture atomique. Une révision identique déjà appliquée est idempotente ; une révision antérieure est refusée sauf confirmation explicite d'un retour arrière local.
+
+**Raison :** un document borné sans archive ne requiert ni extraction ni gestion de chemins. La signature JWS protège l'origine et l'intégrité, alors que le transport HTTPS protège le transfert en ligne. L'absence d'expiration autorise l'import hors ligne ; les révisions et la confirmation évitent une réapplication silencieuse d'une configuration ancienne. Le contenu ne contient ni secret, VIN, télémétrie, URL, script ou commande véhicule.
+
+**Limites :** le dépôt ne fournit pas de clé privée, endpoint Portal, distribution de clés, vérificateur Kotlin ou écran Android d'import. Le contenu actuel ne prouve pas l'association physique avec un véhicule ; il ne déverrouille aucun accès véhicule. Le contrat n'est donc pas une preuve d'implémentation ou de transfert réel.
+
+Voir [Vehicle Configuration Package v1](../contracts/vehicle-configuration/v1/README.md), [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515.html) et [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html).
