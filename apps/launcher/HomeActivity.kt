@@ -23,9 +23,10 @@ class HomeActivity : Activity() {
         val startup = (application as LauncherApplication).startup
         // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
-            showNativeFallback(startup)
+            showNativeFallback(startup, "Compatibilité Android 9")
             return
         }
+        showNativeFallback(startup, "Chargement de l’interface")
         try {
             val webView = WebView(this)
             webView.settings.apply {
@@ -47,6 +48,19 @@ class HomeActivity : Activity() {
 
                 override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean =
                     handleUiAction(request.url.toString())
+
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    if (view == null) return
+                    view.postVisualStateCallback(1L, object : WebView.VisualStateCallback() {
+                        override fun onComplete(requestId: Long) {
+                            setContentView(view)
+                            view.isFocusable = true
+                            view.isFocusableInTouchMode = true
+                            view.requestFocus()
+                            if (Build.VERSION.SDK_INT >= 35) view.requestApplyInsets()
+                        }
+                    })
+                }
             }
             if (Build.VERSION.SDK_INT >= 35) {
                 webView.setOnApplyWindowInsetsListener { view, insets ->
@@ -55,11 +69,6 @@ class HomeActivity : Activity() {
                     insets
                 }
             }
-            setContentView(webView)
-            if (Build.VERSION.SDK_INT >= 35) webView.requestApplyInsets()
-            webView.isFocusable = true
-            webView.isFocusableInTouchMode = true
-            webView.requestFocus()
 
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
             val html = template
@@ -80,13 +89,13 @@ class HomeActivity : Activity() {
                 null
             )
         } catch (_: Exception) {
-            showNativeFallback(startup)
+            showNativeFallback(startup, "Interface indisponible")
         } catch (_: LinkageError) {
-            showNativeFallback(startup)
+            showNativeFallback(startup, "Interface indisponible")
         }
     }
 
-    private fun showNativeFallback(startup: LauncherStartup) {
+    private fun showNativeFallback(startup: LauncherStartup, message: String) {
         val padding = (24 * resources.displayMetrics.density).toInt()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -97,7 +106,7 @@ class HomeActivity : Activity() {
             textSize = 28f
         })
         content.addView(TextView(this).apply {
-            text = "Interface indisponible · Profil ${startup.profile} · ${startup.status}"
+            text = "$message · Profil ${startup.profile} · ${startup.status}"
             textSize = 16f
         })
         content.addView(TextView(this).apply {
