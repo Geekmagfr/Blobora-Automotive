@@ -1,4 +1,4 @@
-# CURRENT_SPRINT.md — SIM-06 enregistrement et replay en cours
+# CURRENT_SPRINT.md — SIM-08 conformité simulateur Cloud en cours
 
 **Ouverture :** 2026-12-11
 **État :** BBX-01 est livré (Automotive PR #69, commit `9af6db0`, et PR #70, commit `40cf4d2`) ; CI PR et post-fusion vertes. Les prix fournisseurs et fabricants sont des affichages datés, pas des achats ni une preuve de stock local ; aucun benchmark, test matériel ou test véhicule. La sélection du calculateur reste ouverte jusqu’à la définition du besoin caméra/IA, de la puissance et du budget complet. SIM-06 est fusionné (Automotive PR #72, commit `73f1386`), CI PR et post-fusion vertes ; le prochain travail sans matériel est SIM-07. SIM-05 est livré (Automotive PR #67, commit `f45b28b`) ; CI PR et post-fusion vertes. Le profil Android anonymisé est synthétique et ne constitue pas une qualification matérielle. Aucun achat ni test véhicule n’est revendiqué. CLD-04 est terminé dans Portal (PR #147/#148), CI PR et post-fusion vertes. Aucun accès véhicule réel n’est impliqué. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. Le périmètre de contrats J2 requis par Cloud/Launcher est terminé ; J2-06, transport véhicule local, est différé vers BBX-03/04. CLD-04 est terminé dans Portal (PR #147/#148) sur le simulateur synthétique uniquement ; CI PR et post-fusion vertes. Le transport véhicule J2-06 reste différé vers BBX-03/04.
@@ -23,13 +23,13 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ## Tâche active
 
-### SIM-07 — Intégration Android Emulator / BlueStacks · ◐
+### SIM-08 — Simulateur en ligne et télécommande Cloud · ◐
 
-- **Dépôt/branche prévue :** Automotive · `sim-07-emulator-integration`
-- **Dépend de :** SIM-05 ☑, LCH-05 ☑.
-- **Périmètre :** documenter et vérifier l'automatisation APK réellement disponible sur Android Emulator API 28/36 ; différencier ces résultats des essais sur BlueStacks et autoradio physique.
+- **Dépôt/branche prévue :** Automotive · `sim-08-cloud-simulator-conformance`
+- **Dépend de :** CLD-04 ☑ (Portal PR #147/#148), J2 périmètre Cloud/Launcher ☑, SIM-06 ☑.
+- **Périmètre :** clôturer la qualification côté simulateur Automotive en s'appuyant sur le simulateur Cloud multi-appareils déjà livré dans Portal ; vérifier les contrats J2 et consigner la validation synthétique authentifiée et ses limites.
 - **Fichiers prévus :** `docs/simulator/ROADMAP.md`, `ROADMAP.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`, `CURRENT_SPRINT.md`.
-- **Fini quand :** les runs CI Android API 28/36 existants sont consignés comme preuves d'émulation, le périmètre et les limites sont exacts, puis cette mise à jour documentaire passe la CI et est fusionnée.
-- **Limites :** pas de run BlueStacks, d'installation locale de SDK ni de test autoradio réel dans cette tâche.
+- **Fini quand :** les tests d'intégration multi-clients et leurs cas de sécurité/limites des PR Portal #147/#148 sont vérifiés dans la CI ; la correspondance avec CLD-04 est documentée et l'état synthétique (sans véhicule réel) est explicite.
+- **Limites :** aucune validation sur déploiement Cloud public, second appareil physique, autoradio, adaptateur ou véhicule réel.
 
 ---
