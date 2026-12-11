@@ -61,6 +61,13 @@ Le format v2 (voir [documentation](../simulator/README.md)) utilise des offsets 
 Catalogue de profils synthétiques sélectionnable dans le banc ; générique, Peugeot (hypothèse de travail VAN-first/OBD complémentaire) et générique CAN. Les sources logiques sont affichées à côté des signaux sans changer la provenance SIMULATOR. Voir [documentation HTTP et limites](../simulator/README.md). Aucun décodage de trame ni moteur mécanique ; le profil Peugeot ne constitue pas une qualification terrain.
 
 
+## SIM-05 — Profils Android et diagnostic
+
+Le simulateur fournit un catalogue Android séparé du profil véhicule : un profil d'autoradio anonymisé dérivé du diagnostic remis, un profil cohérent et un profil à capacités inconnues. Le profil de l'autoradio est marqué `SIMULATED` et retire fabricant, modèle et carte. Il conserve les valeurs nécessaires aux scénarios : API 28, versions 15/12 avec version attendue 9, ABI ARM64/ARM32, RAM, volume de stockage de l'application, écran, WebView, OpenGL ES et sondes ciblées.
+
+Les routes locales `GET /api/v1/android-profiles` et `POST /api/v1/android-profile` permettent de lister et sélectionner le profil. Le snapshot expose `androidProfile`; ce choix n'altère pas les observations de véhicule. La simulation vérifie les branches d'affichage et les capacités inconnues, mais ne mesure pas CPU/GPU, fluidité, thermique ou stabilité réelle du WebView.
+
+
 ## SIM-09 — Modèle mécanique dynamique
 
 Deux profils mécaniques indépendants du catalogue électronique, pas déterministes de 100 ms, transmission manuelle N/1–5, embrayage, accélérateur, frein, calage et régime hors plage explicite. Voir [utilisation et limites](../simulator/README.md). SIM-10 apportera les scénarios et le moteur de conseil ; aucune validation matérielle ni nouvelle API de rapport réel.
