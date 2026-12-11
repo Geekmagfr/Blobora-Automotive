@@ -6,7 +6,7 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - **SIM-05 livré** (Automotive PR #67) : profils Android cohérent, incohérent et inconnu dans le simulateur, avec diagnostic d'autoradio anonymisé ; tests API/contrat, JavaScript et smoke Chrome réussis. CI PR et post-fusion vertes. Aucune qualification matérielle.
 
-- **BBX-01 en cours** : cadrage matériel priorisant l’OBD-II/EOBD en lecture seule avec adaptateur commercial traçable ; comparaison initiale des options USB/Bluetooth et de la conception propre, sans choix définitif, achat ni validation matérielle.
+- **BBX-01 en cours** : comparaison OBD-II/EOBD prioritaire avec deux offres françaises datées, alternatives USB/Bluetooth et conception propre ; comparaison documentaire CM5 / Jetson Orin Nano Super / carrier Blobora pour le calculateur, distinct de la passerelle. Les exigences de charge caméra/IA restent à définir ; aucun choix ferme, achat ni test matériel. Voir `docs/hardware/vehicle-gateway-plan.md` et `docs/components/blobbox/hardware-platform-review.md`.
 
 - **J1 clôturé** : contrats sémantiques Vehicle API et erreurs partagées, identité/permissions et flux logiques documentés, parcours simulé conforme simulateur → Data Hub validé en mémoire. CI PR et post-fusion vertes.
 
