@@ -4,7 +4,7 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
-- **SIM-05 en cours** : profils Android synthétiques cohérent, incohérent et inconnu ; usage prévu du diagnostic d'autoradio anonymisé comme profil, aucune qualification matérielle.
+- **SIM-05 livré** (Automotive PR #67) : profils Android cohérent, incohérent et inconnu dans le simulateur, avec diagnostic d'autoradio anonymisé ; tests API/contrat, JavaScript et smoke Chrome réussis. CI PR et post-fusion vertes. Aucune qualification matérielle.
 
 - **BBX-01 en cours** : cadrage matériel priorisant l’OBD-II/EOBD en lecture seule avec adaptateur commercial traçable ; comparaison initiale des options USB/Bluetooth et de la conception propre, sans choix définitif, achat ni validation matérielle.
 

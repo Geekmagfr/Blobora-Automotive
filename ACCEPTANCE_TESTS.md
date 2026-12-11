@@ -484,3 +484,20 @@ Fusion : [Automotive PR #61](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Aucun endpoint Portal, grant/token, parser de production, upload Launcher, trace ou validation véhicule réelle n'est revendiqué.
 
 Fusion : [Automotive PR #63](https://github.com/Geekmagfr/Blobora-Automotive/pull/63), commit `aa812e52ffd5db9940b71dc540f6b7955e093543`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48806575492) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48806835567) réussies.
+
+
+## SIM-05 — Profils Android et diagnostic · ☑
+
+**Branche :** `sim-05-android-device-profiles`  
+**Dépend de :** SIM-01 ☑, CORE-06 ☑, contrat Android Diagnostic v1 ☑.
+
+**Fini quand**
+- [x] Les profils Android cohérent, incohérent et inconnu sont sélectionnables dans le simulateur.
+- [x] Le profil dérivé anonymisé affiche SDK/API, version déclarée/rapportée/attendue, ABI, RAM, volume total du stockage applicatif, résolution/densité, WebView, OpenGL ES et sondes API.
+- [x] L'incohérence de version est signalée sans conclure à une falsification ; les valeurs inconnues restent inconnues.
+- [x] Les profils et le rapport imbriqué portent `SIMULATED`; fabricant, modèle et carte sont retirés du profil dérivé.
+- [x] Les tests API valident le diagnostic contre Android Diagnostic v1, les sondes d'API et l'indépendance du profil Android vis-à-vis des observations véhicule.
+- [x] La CI de PR a validé schémas/fixtures, syntaxe JavaScript et smoke test Chrome ; la CI post-fusion est verte.
+- [x] Aucun test de performance ou de compatibilité physique de l'autoradio n'est revendiqué.
+
+Fusion : [Automotive PR #67](https://github.com/Geekmagfr/Blobora-Automotive/pull/67), commit `f45b28b5bae2140c87970a9d46eef1653f736d99`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48848216457) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48848439425) réussies. Le rapport réel brut n'est pas publié. Aucun essai sur autoradio ou véhicule réel.
