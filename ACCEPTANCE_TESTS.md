@@ -83,6 +83,22 @@ Fusion : [PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pull/45), 11/1
 
 ## Historique
 
+## SIM-03 — Compatibilité Vehicle API · ☑
+
+**Branche :** `sim-03-vehicle-api-compat`  
+**Dépend de :** CORE-01 ☑, CORE-02 ☑.
+
+**Fini quand**
+- [x] Les observations du simulateur sont validées contre le schéma versionné Vehicle API v1.
+- [x] Les événements du journal réutilisent cette enveloppe d'observation et sont validés contre le même schéma strict.
+- [x] Les observations et événements indiquent `origin=SIMULATED` et `provider=SIMULATOR`.
+- [x] Le code correspondant était déjà fusionné avec SIM-01 ; cette tâche clôt le suivi et n'ajoute pas de nouveau schéma ni de transport.
+- [x] La CI de PR et la CI post-fusion réussissent, tests Python, vérification syntaxique JS et smoke test Chrome inclus.
+- [x] Aucun essai matériel ou véhicule réel n'est revendiqué.
+
+Fusion : [Automotive PR #48](https://github.com/Geekmagfr/Blobora-Automotive/pull/48), commit `7e3c1ff1274db10d4554c0f83bc6bd8771506a24`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48788513695) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48788813631) réussies. Pas de schéma événementiel autonome, de transport, ni de validation matérielle.
+
+
 ## CORE-01 — Contrat machine-readable Vehicle API v1 · ☑
 
 **Branche :** `core-01-vehicle-api-contract-v1`  
