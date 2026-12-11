@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — LCH-04 en cours
+# CURRENT_SPRINT.md — LCH-05 en cours
 
 **Ouverture :** 2026-12-11
-**État :** CLD-01, CLD-02 et LCH-03 fusionnés ; LCH-04 démarre sur une branche dédiée.
+**État :** CLD-01, CLD-02, LCH-03 et LCH-04 fusionnés ; LCH-05 démarre sur une branche dédiée.
 
 ## Règles du sprint
 
@@ -17,18 +17,18 @@
 
 ## État
 
-Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts. CLD-02 est fusionné dans Portal (PR #139) et Automotive (PR #41), CI verte et parcours vérifié dans Safari sur le Portal local le 11/12/2026. LCH-03 est fusionné (PR #43, commit `653d6d7`) ; CI contract et Android API 28/36 verts. L'API 28 utilise l'écran natif de compatibilité car son WebView n'expose pas les libellés HTML à l'accessibilité. Aucune validation sur autoradio réel n'est revendiquée.
+Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR #37) et ses critères sont archivés ; CI Android API 28/36 et CI post-fusion verts. CLD-01 est fusionné (PR #39) et ses critères sont archivés ; CI PR et CI post-fusion verts. CLD-02 est fusionné dans Portal (PR #139) et Automotive (PR #41), CI verte et parcours vérifié dans Safari sur le Portal local le 11/12/2026. LCH-03 est fusionné (PR #43, commit `653d6d7`) ; CI contract et Android API 28/36 verts. LCH-04 est fusionné (PR #44, commit `fcdbd93`) ; CI contract et Android API 28/36 verts, états véhicule marqués indisponibles sans données simulées. L'API 28 utilise l'écran natif de compatibilité car son WebView n'expose pas les libellés HTML à l'accessibilité. Aucune validation sur autoradio réel n'est revendiquée.
 
 ---
 
 ## Tâche active
 
-### LCH-04 — Tableau de bord et widgets essentiels · ◐
+### LCH-05 — Navigation et raccourcis applications · ◐
 
-- **Branche :** `lch-04-dashboard-essential-widgets`
-- **Dépend de :** LCH-03 ☑, CORE-01 ☑
-- **Fichiers prévus :** `apps/launcher/ui/`, adaptation minimale dans `apps/launcher/`, README Launcher, roadmap, sprint, changelog et critères d'acceptation.
-- **Fini quand :** le tableau de bord organise les widgets essentiels dans l'UI commune et reste lisible sur les formats compact et large ; chaque action a une zone tactile et un libellé accessibles ; les états non disponibles sont explicites, sans valeur véhicule simulée ou inventée ; diagnostic, paramètres et mode local restent accessibles ; CI Android API 28/36 et contrôle contract réussissent.
+- **Branche :** `lch-05-navigation-app-shortcuts`
+- **Dépend de :** LCH-02 ☑, LCH-04 ☑
+- **Fichiers prévus :** `apps/launcher/` et `apps/launcher/ui/`, README Launcher, roadmap, sprint, changelog et critères d'acceptation.
+- **Fini quand :** l’ordre des raccourcis intégrés au Launcher peut être modifié et conservé localement ; chaque destination garde un libellé et une icône cohérents ; le retour Android ramène à l’écran précédent ; seules les destinations explicitement prises en charge sont lancées ; CI Android API 28/36 et contrôle contract réussissent.
 
-Les mesures véhicule et leur provenance relèvent de LCH-06 et restent hors périmètre. Aucun accès aux données véhicule ni commande de bus n'est ajouté dans LCH-04.
+Le premier catalogue est limité aux destinations Blobora déjà intégrées (Diagnostic, Paramètres du Launcher, Paramètres Android). La découverte et l'exécution d'applications tierces, ainsi que tout accès aux données véhicule, restent hors périmètre.
 

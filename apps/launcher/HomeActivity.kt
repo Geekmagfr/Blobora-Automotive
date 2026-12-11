@@ -20,9 +20,12 @@ import org.blobora.automotive.diagnostic.DiagnosticActivity
 
 /** Local, offline host for the shared Launcher/Cloud UI. No JavaScript bridge or network access. */
 class HomeActivity : Activity() {
+    private var renderedShortcutOrder: List<String> = emptyList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val startup = (application as LauncherApplication).startup
+        renderedShortcutOrder = LauncherShortcuts.ordered(this)
         // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
             showNativeFallback(startup, "Compatibilité Android 9")
@@ -84,7 +87,7 @@ class HomeActivity : Activity() {
             }
 
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
-            val html = template
+            val html = reorderShortcutMarkup(template)
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
                 .replace("{{detail}}", escapeHtml(startup.detail))
@@ -105,6 +108,13 @@ class HomeActivity : Activity() {
             showNativeFallback(startup, "Interface indisponible")
         } catch (_: LinkageError) {
             showNativeFallback(startup, "Interface indisponible")
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (renderedShortcutOrder.isNotEmpty() && renderedShortcutOrder != LauncherShortcuts.ordered(this)) {
+            recreate()
         }
     }
 
@@ -133,19 +143,40 @@ class HomeActivity : Activity() {
             text = "Véhicule · Indisponible · Aucune source connectée"
             textSize = 14f
         })
-        content.addView(Button(this).apply {
-            text = "Diagnostic Android"
-            setOnClickListener { startSafely(Intent(this@HomeActivity, DiagnosticActivity::class.java)) }
-        })
-        content.addView(Button(this).apply {
-            text = "Paramètres du Launcher"
-            setOnClickListener { startSafely(Intent(this@HomeActivity, SettingsActivity::class.java)) }
-        })
-        content.addView(Button(this).apply {
-            text = "Paramètres Android"
-            setOnClickListener { startSafely(Intent(android.provider.Settings.ACTION_SETTINGS)) }
-        })
+        LauncherShortcuts.ordered(this).forEach { id ->
+            content.addView(Button(this).apply {
+                text = shortcutLabel(id)
+                setOnClickListener { openShortcut(id) }
+            })
+        }
         return content
+    }
+
+    private fun shortcutLabel(id: String): String = when (id) {
+        LauncherShortcuts.DIAGNOSTIC -> "Diagnostic Android"
+        LauncherShortcuts.LAUNCHER_SETTINGS -> "Paramètres du Launcher"
+        else -> "Paramètres Android"
+    }
+
+    private fun openShortcut(id: String) {
+        when (id) {
+            LauncherShortcuts.DIAGNOSTIC -> startSafely(Intent(this, DiagnosticActivity::class.java))
+            LauncherShortcuts.LAUNCHER_SETTINGS -> startSafely(Intent(this, SettingsActivity::class.java))
+            LauncherShortcuts.ANDROID_SETTINGS -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
+        }
+    }
+
+    private fun reorderShortcutMarkup(template: String): String {
+        val sectionPattern = Regex("(?s)(<!-- launcher-shortcuts:start -->)(.*?)(<!-- launcher-shortcuts:end -->)")
+        val anchorPattern = Regex("(?s)<a\\b[^>]*data-shortcut=\"([^\"]+)\"[^>]*>.*?</a>")
+        return sectionPattern.replace(template) { section ->
+            val anchors = anchorPattern.findAll(section.groupValues[2])
+                .associate { it.groupValues[1] to it.value }
+            val ordered = LauncherShortcuts.ordered(this)
+                .mapNotNull { anchors[it] }
+                .joinToString("\n")
+            "${section.groupValues[1]}\n$ordered\n${section.groupValues[3]}"
+        }
     }
 
     private fun handleUiAction(url: String): Boolean {
