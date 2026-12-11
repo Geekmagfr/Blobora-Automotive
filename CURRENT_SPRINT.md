@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — J2-06 bloqué, CLD-04 attend J2, CLD-04 bloqué par J2
+# CURRENT_SPRINT.md — CLD-04 simulateur Cloud en cours
 
 **Ouverture :** 2026-12-11
-**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. J2-06 est bloqué sur la sécurité du candidat de passerelle locale. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
+**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. Le périmètre de contrats J2 requis par Cloud/Launcher est terminé ; J2-06, transport véhicule local, est différé vers BBX-01/03/04. CLD-04 est débloqué et actif sur le simulateur synthétique uniquement.
 
 ## Règles du sprint
 
@@ -23,25 +23,13 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ## Tâche active
 
-### J2-06 — Contrat de transport Launcher ↔ passerelle locale · [!]
+### CLD-04 — Simulateur en ligne et télécommande · ◐
 
-- **Dépôt/branche prévue :** Automotive · `j2-06-local-vehicle-bridge`
-- **Dépend de :** CORE-01 ☑ à CORE-04 ☑, J2-05 ☑ ; sélection et audit matériel BBX-01/BBX-03 ☐.
-- **Périmètre envisagé :** définir une interface de lecture sémantique entre le Launcher/Core et une passerelle locale retenue, comparer HTTPS/JSON, USB série et Bluetooth, fixer découverte, authentification, chiffrement, limites, timeouts, fraîcheur et erreurs. Aucune trame brute ni commande véhicule.
-- **Fichiers prévus :** décision et contrat sous `contracts/local-vehicle-bridge/`, audit dans `docs/adapters/psa-vancanbridge.md`, `docs/VEHICLE_NETWORKS.md`, tests synthétiques et documents de pilotage.
-- **Fini quand :** un matériel/firmware précis a passé l'audit d'émission et dispose d'un transport local authentifié/chiffré ; le contrat est versionné et couvert par fixtures/tests ; un banc démontre le comportement de lecture seule ; CI verte. Aucun essai routier ni émission par Blobora.
-- **Blocage :** la documentation amont PSAVanCanBridge v3, relue le 2026-12-11, indique une interface de configuration HTTP sans TLS, un mot de passe de point d'accès publié et des builds/fonctions capables d'émettre sur VAN (écriture ULP, télécodage). Le dépôt Blobora ne possède pas encore de firmware passif audité, de matériel retenu ni de banc de validation. Une API GET ne prouve pas l'absence d'émission par le firmware.
+- **Dépôt/branche prévue :** Portal · `cld-04-cloud-simulator`
+- **Dépend de :** CLD-03 ☑, SIM-01 ☑, contrats J2 Cloud/Launcher ☑ (J2-01/02). Le transport véhicule local J2-06 est différé et n'est pas une dépendance.
+- **Périmètre :** héberger une session de simulateur et permettre à un second appareil connecté au même compte/Portal de piloter les états synthétiques ; le Mode Autoradio affiche un snapshot versionné. Respecter les contrats d'authentification, permissions, CSRF, révision, idempotence/déduplication, limites, timeouts et réponses privées non cachées.
+- **Fichiers prévus :** `src/Modules/Cloud/`, vues Mode Autoradio et télécommande, tests d'intégration Portal, documentation/contrats si un écart est nécessaire.
+- **Fini quand :** deux clients distincts partagent une session contrôlée ; les valeurs et leur provenance portent explicitement `SIMULATED` ; tests couvrent permissions, CSRF, commandes dupliquées, conflit de révision, session absente et snapshots ; aucun accès ni commande véhicule ; CI Portal verte et parcours multi-appareils validé.
+- **Limites :** aucune donnée réelle, routeur OBD-II, passerelle VAN/CAN ou accès matériel n'est impliqué. Les exigences J2 sont des contrats de départ ; toute divergence constatée devra être documentée et traitée sans élargir le périmètre.
 
 ---
-## Prochaine tâche (bloquée)
-
-### CLD-04 — Simulateur en ligne et télécommande · [!]
-
-- **Dépôt/branche prévue :** Portal · `cld-04-cloud-simulator` (à créer après déblocage)
-- **Dépend de :** CLD-03 ☑, SIM-01 ☑, jalon transversal J2 ☐
-- **Fichiers prévus :** simulateur et échange de session dans `src/Modules/Cloud/`, vues Mode Autoradio et télécommande, tests d'intégration Portal, documentation et contrats J2.
-- **Fini quand :** un second appareil pilote le simulateur hébergé ; les valeurs et leur provenance sont explicitement `SIMULATED` ; l'accès et les échanges respectent les contrats J2 ; aucune donnée de véhicule réel n'est lue ni commandée ; tests Portal et parcours multi-appareils réussis.
-- **Blocage :** J2 n'a pas encore défini et validé les contrats de transport, d'authentification, d'intégrité, de reprise et de versionnement. Le transport du simulateur ne doit pas être choisi ni implémenté avant cette sortie de jalon.
-
-Ne pas démarrer l'implémentation CLD-04 avant la levée de ce blocage.
-
