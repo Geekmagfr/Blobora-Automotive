@@ -58,6 +58,7 @@ Le masquage d'un bouton n'est jamais un contrôle d'accès. Les permissions doiv
 
 - Chaque trajet, plein, package de configuration et fichier GPX appartient à un seul identifiant de véhicule ; les requêtes ne retournent que les objets pour lesquels la vérification d'appartenance a réussi.
 - Une erreur d'autorisation ne révèle pas l'existence, le nom ou le propriétaire d'un autre véhicule ; les détails de localisation et de contenu ne sont pas inclus dans les messages d'erreur.
+- Les composants partagent le code sémantique `ACCESS_DENIED` défini dans [Shared error envelope v1](../../../contracts/errors/v1/README.md). Le contrat ne définit pas le statut HTTP ; quel que soit le transport, le refus ne doit pas confirmer l'existence d'un véhicule auquel le principal n'a pas accès.
 - Aucun partage public, lien anonyme, export implicite ou import de GPX sans action explicite n'est activé par défaut.
 - Journaliser les changements d'accès, imports, exports et suppressions avec l'identité et le véhicule concernés, sans écrire jetons, secrets, coordonnées GPX ou télémétrie détaillée dans les journaux.
 - Révocation d'un membre : les requêtes suivantes et les sessions applicatives réévaluent les droits avant tout accès aux données de ce véhicule.
