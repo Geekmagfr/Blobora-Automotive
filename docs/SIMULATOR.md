@@ -76,3 +76,8 @@ Deux profils mécaniques indépendants du catalogue électronique, pas détermin
 ## SIM-10 — Conseil et scénarios de conduite
 
 Moteur de conseil indépendant du transport, règles paramétrables dans le profil mécanique, temporisation et hystérésis sur temps simulé. Format distinct de scénario de conduite et démo reproductible, arrêt/reset, import/export de la définition ; voir [documentation](../simulator/README.md). Ni estimation réelle de rapport ni qualification matérielle.
+
+
+## SIM-06 — Enregistrement et replay
+
+Le journal temporel v1 est distinct du format de scénario : il archive les modifications appliquées, avec offsets monotones, profil électronique sélectionné et provenance `SIMULATED`. L’import strict et le replay contrôlé sont documentés dans [le README du simulateur](../simulator/README.md). La capture est locale et synthétique ; aucun flux véhicule n’est enregistré.
