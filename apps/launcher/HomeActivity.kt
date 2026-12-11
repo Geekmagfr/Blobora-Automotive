@@ -20,6 +20,11 @@ class HomeActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val startup = (application as LauncherApplication).startup
+        // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+            showNativeFallback(startup)
+            return
+        }
         try {
             val webView = WebView(this)
             webView.settings.apply {
