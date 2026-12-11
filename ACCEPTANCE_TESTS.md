@@ -590,3 +590,17 @@ Livraison fonctionnelle : [Portal PR #147](https://github.com/Geekmagfr/Blobora-
 - [x] Aucun essai autoradio ou véhicule réel n’est revendiqué ; le signal de phares réel reste dépendant d’une future source Vehicle API.
 
 Fusion : [Automotive PR #76](https://github.com/Geekmagfr/Blobora-Automotive/pull/76), commit 990862e34717def2c4eaf3c0a27d4116e93258b7. [CI Android PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48875871937) : API 28/36 vertes ; [CI contract PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48875872108) et [CI contract post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48880166207) vertes. Aucun matériel testé.
+
+## LCH-12 — Dispositions d’accueil et bibliothèque d’applications · ☑
+
+**Dépend de :** LCH-03 ☑, LCH-05 ☑, LCH-11 ☑.
+
+**Fini quand**
+- [x] Les trois dispositions sont intégrées au Launcher Android et le réglage de 2 à 5 lignes est conservé localement.
+- [x] La bibliothèque repose sur les activités Android `MAIN`/`LAUNCHER` visibles ; la CI ouvre Blobora Diagnostic depuis la grille. Aucun inventaire global n’est demandé.
+- [x] Le volet Bibliothèque CSS s’ouvre et se ferme sur API 36, sans JavaScript ni réseau ; API 28 conserve une liste native accessible et le lancement est qualifié.
+- [x] La CI règle quatre lignes et vérifie leur rendu au retour à l’accueil sur API 28/36. Le nombre de lignes est accessible à l’écran.
+- [x] Le panneau Véhicule est présent ; son ouverture/fermeture n’a pas été vérifiée séparément par interaction automatisée.
+- [x] CI PR #80 : [contrat véhicule](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48893657743) et [Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48893657750) vertes. CI PR #81 : [contrat véhicule](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48900062819) et [Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48900062851) vertes.
+- [x] La [PR #80](https://github.com/Geekmagfr/Blobora-Automotive/pull/80) est fusionnée avec le commit `70c970772cc1d6b3c772fa8473684b14024c44db` ; la [PR #81](https://github.com/Geekmagfr/Blobora-Automotive/pull/81) avec le commit `10656ca2fc05dd8a74db22baaea2c02c95c0920d`. Le [contrôle contrat post-fusion #81](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48901429493) est vert ; aucun run Android post-fusion distinct n’est revendiqué.
+- [x] Aucun appareil Android physique, autoradio ou véhicule réel n’a été testé ; cette validation matérielle reste à planifier.
