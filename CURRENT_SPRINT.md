@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — CLD-02 clôturé
+# CURRENT_SPRINT.md — LCH-03 en cours
 
-**Ouverture :** 2026-12-07
-**État :** CLD-01 et CLD-02 fusionnés ; prochaine tâche à inscrire sur sa branche dédiée.
+**Ouverture :** 2026-12-11
+**État :** CLD-01 et CLD-02 fusionnés ; LCH-03 démarre sur une branche dédiée.
 
 ## Règles du sprint
 
@@ -21,9 +21,14 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ---
 
-## Prochaine planification
+## Tâche active
 
-### Prochaine tâche
+### LCH-03 — UI commune et système de widgets · ◐
 
-LCH-03 — UI commune et système de widgets est le prochain candidat après CLD-02. Elle sera inscrite au sprint au démarrage sur `lch-03-ui-commune-widgets`. CLD-03 devra consommer cette UI commune dans le Mode Autoradio Portal.
+- **Branche :** `lch-03-ui-commune-widgets`
+- **Dépend de :** CLD-02 ☑, CORE-04 ☑
+- **Fichiers prévus :** `apps/launcher/` et `apps/launcher/ui/`, APK build script, workflow Android, tests d'interface, README Launcher, roadmap, sprint, changelog, critères d'acceptation.
+- **Fini quand :** le Launcher affiche la UI commune embarquée localement ; les outils diagnostic/paramètres restent accessibles par des liens sémantiques ; le parcours tactile diagnostic/paramètres passe sur émulateur ; l'UI n'utilise ni JavaScript, ni pont natif, ni réseau ; CI Android API 28/36 réussie. La navigation clavier reste à confirmer sur émulateur.
+
+Le bundle HTML/CSS local est la source de rendu commune à reprendre dans Portal pour CLD-03. Les interactions natives restent une mince couche d'adaptation par liens `blobora://`; les données véhicule et commandes de bus sont hors périmètre.
 
