@@ -21,7 +21,9 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ---
 
-## Tâche active\n\n### SIM-06 — Enregistrement et replay · ◐
+## Tâche active
+
+### SIM-06 — Enregistrement et replay · ◐
 
 - **Dépôt/branche prévue :** Automotive · `sim-06-recording-replay`
 - **Dépend de :** SIM-01 ☑, SIM-02 ☑, SIM-03 ☑, SIM-04 ☑.
@@ -29,4 +31,5 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 - **Fichiers prévus :** `simulator/server.py`, `simulator/static/app.js`, tests Python/HTTP/navigateur et documentation du format.
 - **Fini quand :** l’enregistrement/replay est déterministe, l’ordre temporel est préservé, les vitesses de replay et commandes sont bornées, stop/reset/nettoyage fonctionnent sans événement résiduel, un export complet se recharge et les entrées invalides sont rejetées atomiquement ; tests API et navigateur exécutés et consignés.
 - **Limites :** aucune capture matérielle ni validation sur autoradio ou véhicule réel.
-\n---\n
+
+---
