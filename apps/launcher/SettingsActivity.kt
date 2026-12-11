@@ -58,6 +58,7 @@ class SettingsActivity : Activity() {
             text = "Choisissez l’apparence de l’accueil et l’ordre des destinations."
         })
         renderThemeSettings(content)
+        renderHomeSettings(content)
         content.addView(TextView(this).apply {
             text = "Raccourcis de l’accueil"
             textSize = 20f
@@ -183,6 +184,65 @@ class SettingsActivity : Activity() {
                 text = "La position approximative sert uniquement au calcul local des horaires. Elle est arrondie et conservée sur cet appareil. Aucun service météo ni appel Internet n’est utilisé."
                 setPadding(dp(16), 0, dp(16), dp(12))
             })
+        }
+    }
+
+    private fun renderHomeSettings(content: LinearLayout) {
+        content.addView(TextView(this).apply {
+            text = "Accueil et bibliothèque d’applications"
+            textSize = 20f
+            setPadding(0, dp(24), 0, dp(4))
+        })
+        content.addView(TextView(this).apply {
+            text = "Les dispositions et le nombre de lignes sont enregistrés sur cet appareil. La bibliothèque ne répertorie que les applications qui déclarent un écran de lancement."
+            setPadding(0, 0, 0, dp(8))
+        })
+
+        content.addView(TextView(this).apply {
+            text = "Disposition de l’accueil"
+            textSize = 16f
+        })
+        val layoutGroup = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
+        listOf(
+            LauncherHomePreferences.SHOWCASE to "Véhicule au centre",
+            LauncherHomePreferences.APPS to "Applications prioritaires",
+            LauncherHomePreferences.COMPACT to "Compacte"
+        ).forEach { (value, label) ->
+            layoutGroup.addView(RadioButton(this).apply {
+                id = ViewIds.next()
+                tag = value
+                text = label
+                isChecked = value == LauncherHomePreferences.layout(this@SettingsActivity)
+                minHeight = dp(48)
+            })
+        }
+        content.addView(layoutGroup)
+        layoutGroup.setOnCheckedChangeListener { group, checkedId ->
+            val value = group.findViewById<RadioButton>(checkedId)?.tag as? String ?: return@setOnCheckedChangeListener
+            LauncherHomePreferences.setLayout(this, value)
+        }
+
+        content.addView(TextView(this).apply {
+            text = "Lignes de la bibliothèque"
+            textSize = 16f
+            setPadding(0, dp(12), 0, dp(2))
+        })
+        val rowGroup = RadioGroup(this).apply { orientation = RadioGroup.HORIZONTAL }
+        (2..5).forEach { rows ->
+            rowGroup.addView(RadioButton(this).apply {
+                id = ViewIds.next()
+                tag = rows
+                text = rows.toString()
+                contentDescription = "$rows lignes"
+                isChecked = rows == LauncherHomePreferences.appRows(this@SettingsActivity)
+                minWidth = dp(52)
+                minHeight = dp(48)
+            })
+        }
+        content.addView(rowGroup)
+        rowGroup.setOnCheckedChangeListener { group, checkedId ->
+            val rows = group.findViewById<RadioButton>(checkedId)?.tag as? Int ?: return@setOnCheckedChangeListener
+            LauncherHomePreferences.setAppRows(this, rows)
         }
     }
 

@@ -31,3 +31,9 @@ Le tableau de bord sépare l'état du Launcher des widgets véhicule. Vitesse, c
 `ui/` est la source de rendu HTML/CSS commune au Launcher, à Auto Cloud et au futur Companion. L'APK embarque ces fichiers et les ouvre en local dans un `WebView`, sans dépendance au réseau, JavaScript, stockage web ou pont JavaScript/natif. Le contexte fournit les destinations de chaque lien par des remplacements de gabarit : l'APK utilise `blobora://open/` pour le diagnostic et les paramètres ; Portal pourra injecter ses routes dans CLD-03 sans dupliquer l'interface.
 
 Le WebView ne charge que l'interface locale et bloque toutes les navigations externes. Le mode réduit les surfaces d'interaction et conserve l'accueil disponible hors ligne.
+
+## LCH-12 — Dispositions et bibliothèque d'applications
+
+L'accueil propose les dispositions « véhicule au centre », « applications prioritaires » et « compacte ». La bibliothèque répertorie les applications qui déclarent une activité `MAIN`/`LAUNCHER`, dans l'ordre alphabétique, avec un choix local de 2 à 5 lignes. Le lancement repasse par un intent Android explicitement obtenu pour le paquet visible ; la liste est produite côté natif et injectée dans le HTML statique.
+
+La visibilité des paquets est limitée par une requête de manifeste `MAIN`/`LAUNCHER` ; aucune permission `QUERY_ALL_PACKAGES`, aucun pont JavaScript et aucun chargement réseau ne sont ajoutés. Android 9 conserve une présentation native accessible. Les dispositions, lignes et volets n'impliquent ni découverte d'applications sans activité de lancement, ni favoris, ni réglage de fond/couleur, ni personnalisation de widgets.
