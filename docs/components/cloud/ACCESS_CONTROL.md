@@ -12,6 +12,12 @@
 
 Référence de compatibilité : [exigences de sécurité du Portal](https://github.com/Geekmagfr/Blobora-Portal/blob/main/SECURITY.md), notamment les sections authentification et autorisation. Le choix entre module Portal et application OIDC reste à confirmer lors de CLD-02/J2.
 
+## Appareils Launcher
+
+J2-03 définit le futur appairage par un flux OAuth d'autorisation d'appareil, approuvé depuis une session Portal par un utilisateur ayant un rôle explicite sur le véhicule. L'octroi est limité à un compte, un appareil, un véhicule et la permission de lecture `vehicle.read`. Les jetons sont révocables ; le renouvellement doit tourner et détecter le rejeu. Aucun secret client ne peut être embarqué dans l'APK. Voir [contrat d'appairage v1](../../../contracts/device-pairing/v1/README.md).
+
+Cette association est une autorisation applicative, pas une preuve d'installation du matériel dans le véhicule. La preuve réelle attend J7.1 ; jusque-là aucun accès Launcher à des données véhicule réelles n'est autorisé par cette proposition.
+
 ## Deux niveaux d'autorisation
 
 Chaque accès doit satisfaire les deux contrôles suivants :
