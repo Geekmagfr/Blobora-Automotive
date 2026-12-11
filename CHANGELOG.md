@@ -4,6 +4,9 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **SIM-07 clôturé** : CI Android Emulator API 28/36 existante (PR #45) archivée comme preuve d'émulation. BlueStacks et autoradio physique non testés.
+
+
 - **SIM-06 livré** (Automotive PR #72) : journal synthétique versionné, capture/replay temporisés avec validation stricte et import atomique. CI PR/post-fusion verte ; aucun essai matériel.
 
 
