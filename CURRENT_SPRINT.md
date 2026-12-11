@@ -1,4 +1,4 @@
-# CURRENT_SPRINT.md — J2-01 en cours, CLD-04 bloqué par J2
+# CURRENT_SPRINT.md — J2-02 en cours, CLD-04 bloqué par J2
 
 **Ouverture :** 2026-12-11
 **État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 démarre pour spécifier la télécommande du simulateur entre deux appareils. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
