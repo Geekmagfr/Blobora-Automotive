@@ -4,7 +4,10 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
-- **J1-02 en cours** : schéma sémantique d'erreurs partagé, avec les règles d'accès Cloud existantes référencées sans nouveau mécanisme d'authentification.
+- **J1 clôturé** : contrats sémantiques Vehicle API et erreurs partagées, identité/permissions et flux logiques documentés, parcours simulé conforme simulateur → Data Hub validé en mémoire. CI PR et post-fusion vertes.
+
+
+- **J2-01 en cours** : contrat Cloud–Companion v1 pour le PWA servi sous la même origine Portal, avec session Portal et API HTTPS/JSON versionnée. CI à suivre.
 
 - **J1-01 livré** (Automotive PR #50) : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub ; 97 tests locaux, CI PR et post-fusion vertes.
 

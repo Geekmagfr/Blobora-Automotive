@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blobora:cloud-companion:v1:response",
+  "title": "Blobora Cloud Companion API response envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "data"],
+  "properties": {
+    "apiVersion": { "const": 1 },
+    "data": { "type": "object" }
+  }
+}

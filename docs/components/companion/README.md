@@ -11,6 +11,9 @@ Le Companion est une Progressive Web App installable depuis le navigateur et ajo
 - Adapter les instructions et le parcours d'installation aux différences entre Android et iOS.
 - L'installation PWA ne doit pas être obligatoire : le Companion reste utilisable dans le navigateur.
 
+## Hébergement et échanges J2-01
+Le Companion PWA est servi sous la même origine Portal que le module Auto Cloud. Il utilise l'API HTTPS/JSON versionnée du Cloud avec la session Portal existante ; il ne possède ni compte d'identité ni stockage de jeton OAuth distinct. Les réponses API privées ne sont pas conservées hors ligne par le service worker. Voir [Cloud–Companion API v1](../../../contracts/cloud-companion/v1/README.md) et [ADR-0011](../../DECISIONS.md).
+
 ## Fonctions décrites à ce stade
 - récupération de paramètres de bord ;
 - affichage des paramètres récupérés ;
