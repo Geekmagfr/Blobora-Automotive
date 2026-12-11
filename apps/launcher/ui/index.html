@@ -19,8 +19,8 @@
 
     <main id="contenu" class="content">
       <p class="eyebrow">VOTRE ESPACE DE CONDUITE</p>
-      <h1>Bonjour</h1>
-      <p class="intro">Retrouvez vos outils et vos réglages au même endroit.</p>
+      <h1>Tableau de bord</h1>
+      <p class="intro">L’état du Launcher et les informations actuellement disponibles.</p>
 
       <section class="status-card" aria-labelledby="status-title">
         <div class="status-card__icon" aria-hidden="true">◉</div>
@@ -33,7 +33,7 @@
         <span class="status-card__badge">LOCAL</span>
       </section>
 
-      <section class="widgets" aria-label="Outils du Launcher">
+      <section class="widgets" aria-label="Actions rapides du Launcher">
         <a class="widget" href="{{diagnostic_url}}">
           <span class="widget__icon" aria-hidden="true">⌁</span>
           <span class="widget__title">Diagnostic Android</span>
@@ -52,6 +52,33 @@
           <span class="widget__detail" aria-hidden="true">Accéder aux réglages de l’appareil</span>
           <span class="widget__action" aria-hidden="true">Ouvrir <span aria-hidden="true">→</span></span>
         </a>
+      </section>
+
+      <section class="vehicle-widgets" aria-labelledby="vehicle-title">
+        <div class="section-heading">
+          <h2 id="vehicle-title">État du véhicule</h2>
+          <p>Les valeurs apparaîtront lorsqu’une source sera connectée.</p>
+        </div>
+        <div class="vehicle-grid">
+          <article class="data-widget" aria-labelledby="speed-title">
+            <span class="data-widget__icon" aria-hidden="true">↗</span>
+            <h3 id="speed-title">Vitesse</h3>
+            <p class="data-widget__value">Indisponible</p>
+            <p class="data-widget__detail">Aucune source connectée</p>
+          </article>
+          <article class="data-widget" aria-labelledby="fuel-title">
+            <span class="data-widget__icon" aria-hidden="true">◒</span>
+            <h3 id="fuel-title">Carburant</h3>
+            <p class="data-widget__value">Indisponible</p>
+            <p class="data-widget__detail">Aucune source connectée</p>
+          </article>
+          <article class="data-widget" aria-labelledby="doors-title">
+            <span class="data-widget__icon" aria-hidden="true">▱</span>
+            <h3 id="doors-title">Ouvrants</h3>
+            <p class="data-widget__value">Indisponible</p>
+            <p class="data-widget__detail">Aucune source connectée</p>
+          </article>
+        </div>
       </section>
 
       <p class="local-note"><span aria-hidden="true">●</span> Mode local. Aucune connexion au véhicule ou au réseau.</p>

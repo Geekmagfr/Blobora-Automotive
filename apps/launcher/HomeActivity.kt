@@ -5,12 +5,14 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.ViewGroup
 import android.view.View
 import android.view.WindowInsets
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -23,11 +25,23 @@ class HomeActivity : Activity() {
         val startup = (application as LauncherApplication).startup
         // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
-            showNativeFallback(startup)
+            showNativeFallback(startup, "Compatibilité Android 9")
             return
         }
         try {
             val webView = WebView(this)
+            val loadingView = createNativeFallback(startup, "Chargement de l’interface")
+            val root = FrameLayout(this).apply {
+                addView(webView, FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                ))
+                addView(loadingView, FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                ))
+            }
+            setContentView(root)
             webView.settings.apply {
                 javaScriptEnabled = false
                 domStorageEnabled = false
@@ -47,6 +61,19 @@ class HomeActivity : Activity() {
 
                 override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean =
                     handleUiAction(request.url.toString())
+
+                override fun onPageFinished(view: WebView?, url: String?) {
+                    if (view == null) return
+                    view.postVisualStateCallback(1L, object : WebView.VisualStateCallback() {
+                        override fun onComplete(requestId: Long) {
+                            loadingView.visibility = View.GONE
+                            view.isFocusable = true
+                            view.isFocusableInTouchMode = true
+                            view.requestFocus()
+                            if (Build.VERSION.SDK_INT >= 35) view.requestApplyInsets()
+                        }
+                    })
+                }
             }
             if (Build.VERSION.SDK_INT >= 35) {
                 webView.setOnApplyWindowInsetsListener { view, insets ->
@@ -55,11 +82,6 @@ class HomeActivity : Activity() {
                     insets
                 }
             }
-            setContentView(webView)
-            if (Build.VERSION.SDK_INT >= 35) webView.requestApplyInsets()
-            webView.isFocusable = true
-            webView.isFocusableInTouchMode = true
-            webView.requestFocus()
 
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
             val html = template
@@ -80,25 +102,36 @@ class HomeActivity : Activity() {
                 null
             )
         } catch (_: Exception) {
-            showNativeFallback(startup)
+            showNativeFallback(startup, "Interface indisponible")
         } catch (_: LinkageError) {
-            showNativeFallback(startup)
+            showNativeFallback(startup, "Interface indisponible")
         }
     }
 
-    private fun showNativeFallback(startup: LauncherStartup) {
+    private fun showNativeFallback(startup: LauncherStartup, message: String) {
+        setContentView(createNativeFallback(startup, message))
+    }
+
+    private fun createNativeFallback(startup: LauncherStartup, message: String): View {
         val padding = (24 * resources.displayMetrics.density).toInt()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(padding, padding, padding, padding)
+            setBackgroundColor(android.graphics.Color.rgb(10, 22, 18))
         }
         content.addView(TextView(this).apply {
             text = "Blobora Launcher"
             textSize = 28f
+            setTextColor(android.graphics.Color.WHITE)
         })
         content.addView(TextView(this).apply {
-            text = "Interface indisponible · Profil ${startup.profile} · ${startup.status}"
+            text = "$message · Profil ${startup.profile} · ${startup.status}"
             textSize = 16f
+            setTextColor(android.graphics.Color.rgb(167, 185, 174))
+        })
+        content.addView(TextView(this).apply {
+            text = "Véhicule · Indisponible · Aucune source connectée"
+            textSize = 14f
         })
         content.addView(Button(this).apply {
             text = "Diagnostic Android"
@@ -112,7 +145,7 @@ class HomeActivity : Activity() {
             text = "Paramètres Android"
             setOnClickListener { startSafely(Intent(android.provider.Settings.ACTION_SETTINGS)) }
         })
-        setContentView(content)
+        return content
     }
 
     private fun handleUiAction(url: String): Boolean {

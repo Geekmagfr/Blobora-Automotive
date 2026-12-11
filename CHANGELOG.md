@@ -5,7 +5,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 ## Non publié
 
 - **CLD-02 livré** : module Auto Cloud fusionné dans Portal et première maquette vérifiée visuellement ; aucun accès aux données véhicule n'est ajouté.
-- **LCH-03 en cours** : remplacement de l'accueil Android minimal par une UI HTML/CSS locale, commune au Launcher et réutilisable par Auto Cloud ; les interactions natives restent contrôlées et hors ligne.
+- **LCH-03 livré** (PR #43) : UI HTML/CSS locale commune intégrée au Launcher, liens natifs contrôlés et écran de compatibilité accessible sur Android 9 ; CI API 28/36 et contract verte.
+- **LCH-04 en cours** : tableau de bord et widgets essentiels préparés ; vitesse, carburant et ouvrants restent explicitement indisponibles, sans données simulées, en attendant LCH-06.
 
 - Mise en place du pilotage par roadmaps de composants et d'une roadmap maître.
 - Ajout du sprint courant, de la boîte à idées et des instructions communes pour les assistants IA.
