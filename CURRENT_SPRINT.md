@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — J2-04 en cours, CLD-04 bloqué par J2
+# CURRENT_SPRINT.md — J2-05 en cours, CLD-04 bloqué par J2
 
 **Ouverture :** 2026-12-11
-**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 démarre pour le package de configuration Cloud → Launcher. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
+**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 démarre pour le contrat de lecture locale Launcher–passerelle. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
 
 ## Règles du sprint
 
@@ -23,16 +23,15 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ## Tâche active
 
-### J2-04 — Package et transfert de configuration Cloud → Launcher · ◐
+### J2-05 — Contrat de lecture Launcher/Core ↔ passerelle locale · ◐
 
-- **Dépôt/branche prévue :** Automotive · `j2-04-config-package-transfer`
-- **Dépend de :** J2-01 ☑, J2-03 ☑, CLD-05, CORE-08 ☑.
-- **Périmètre :** comparer transfert HTTPS authentifié et import local fichier ; définir le package de configuration partagé par Cloud et Launcher, son authenticité, son intégrité, sa compatibilité, son import atomique et le retour d'état. Ne pas installer de code ou firmware et ne pas inclure de commandes véhicule.
-- **Fichiers prévus :** décision dans `docs/DECISIONS.md`, contrat versionné dans `contracts/vehicle-configuration/`, exemples synthétiques et tests de validation/intégrité, `docs/components/cloud/README.md`, `docs/VEHICLE_API.md` si nécessaire, `docs/ROADMAP.md`, `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`.
-- **Fini quand :** transports en ligne et hors ligne motivés ; manifeste et payload versionnés avec compatibilité stricte, signature/confiance vérifiables sans clé secrète dans le dépôt ; limites de taille, expiration, prévention du rejeu et résultat de l'import définis ; test synthétique passe et tampering/version inconnue sont refusés ; CI verte ; aucun package réel, installation firmware ou validation matérielle ; PR fusionnée.
+- **Dépôt/branche prévue :** Automotive · `j2-05-local-vehicle-bridge`
+- **Dépend de :** CORE-01 ☑, CORE-02 ☑, CORE-03 ☑, CORE-04 ☑, J1-01 ☑ ; cadrage matériel BBX-01/BBX-03 encore ouvert.
+- **Périmètre :** transformer le cadrage existant de PSAVanCanBridge en contrat de lecture locale versionné, en comparant HTTP/JSON sur Wi-Fi à USB série et Bluetooth. Définir configuration explicite d'adresse, discovery optionnelle, timeouts, taille, parsing de champs absents, unités/provenance, fraîcheur, erreurs et comportement lors des pertes réseau. Le contrat porte sur l'interface d'acquisition vers DataProvider/Core, pas sur le choix ou la validation d'un matériel.
+- **Fichiers prévus :** décision J2 dans `docs/DECISIONS.md`, contrat et fixtures sous `contracts/local-vehicle-bridge/v1/`, tests de compatibilité synthétiques, mise à jour `docs/adapters/psa-vancanbridge.md`, `docs/VEHICLE_NETWORKS.md`, `docs/ROADMAP.md`, `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md` et `CHANGELOG.md`.
+- **Fini quand :** options de transport et limites du choix sont motivées ; l'enveloppe conserve la sémantique Vehicle API v1 sans bus brut ; champs absents, réponses invalides/surdimensionnées, timeout et données périmées sont testés ; aucun mDNS obligatoire, aucune commande véhicule et aucun secret ne sont introduits ; CI verte ; aucune validation matérielle ou véhicule réel revendiquée ; PR fusionnée.
 
 ---
-
 ## Prochaine tâche (bloquée)
 
 ### CLD-04 — Simulateur en ligne et télécommande · [!]
