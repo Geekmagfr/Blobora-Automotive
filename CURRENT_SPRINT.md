@@ -26,7 +26,7 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 ### J1-02 — Vocabulaire partagé d'erreurs · ◐
 
 - **Dépôt/branche prévue :** Automotive · `j1-02-error-contract`
-- **Dépend de :** J1-01 ◐
+- **Dépend de :** J1-01 ☑
 - **Périmètre :** définir et tester l'enveloppe sémantique fermée des erreurs partagées. Référencer les règles d'identité et d'autorisation déjà cadrées par CLD-01 et CORE ; ne pas créer de comptes, jetons ou mécanismes d'accès.
 - **Fichiers prévus :** `contracts/errors/v1/`, `contracts/README.md`, `contracts/vehicle-api/v1/README.md`, `docs/components/cloud/ACCESS_CONTROL.md`, tests de schéma/fixtures, `CURRENT_SPRINT.md`, `docs/ROADMAP.md`, `ROADMAP.md`, `CHANGELOG.md`.
 - **Fini quand :** schéma strict et exemples synthétiques validés ; codes d'erreur documentés sans détail sensible ; politique d'accès privée référence le code de refus sans fuite d'existence ; télémétrie sémantique clarifiée comme une suite d'observations v1 ; CI verte ; aucun statut HTTP, transport ou reprise décidé ; PR fusionnée.
