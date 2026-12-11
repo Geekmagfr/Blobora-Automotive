@@ -14,7 +14,7 @@
 - ☑ **CLD-01 — Accès privé, identité et rôles** : modèle d'accès documenté ; aucune implémentation d'accès véhicule.
 - ☑ **CLD-02 — Intégration à Blobora Portal et première maquette** : module Portal privé, cadre visuel, icône et maquette Hello World ; Mode Autoradio et retour vérifiés visuellement.
 - ☑ **CLD-03 — UI commune et Mode Autoradio** : intégration de l'UI commune LCH-03 dans Portal, retour portail, navigation au clavier et états véhicule indisponibles. PR Portal #144 fusionnée ; revue visuelle Safari locale le 11/12/2026. La zone Cloud remplit la fenêtre de contenu ; les commandes Safari restent visibles. Aucune validation tactile sur téléphone ni autoradio réel.
-- [!] **CLD-04 — Simulateur en ligne et télécommande** : simulateur hébergé et pilotable depuis un second appareil ; données SIMULATED. Dépend de : SIM-01 ☑, J2 ☐. Bloquée jusqu'à la définition et validation des contrats de communication sécurisée J2.
+- ◐ **CLD-04 — Simulateur en ligne et télécommande** : simulateur hébergé et pilotable depuis un second appareil ; données SIMULATED, via les contrats J2 HTTPS/JSON de même origine et de télécommande synthétique. Dépend de : CLD-03 ☑, SIM-01 ☑, J2 périmètre Cloud/Launcher ☑. Transport véhicule local hors périmètre.
 - ☐ **CLD-05 — Configuration du Launcher depuis Cloud** : widgets, raccourcis, icônes, disposition, véhicule et prévisualisation. Dépend de : LCH-03.
 - ☐ **CLD-06 — Package de configuration et transfert** : package versionné/authentifié, envoi à l'autoradio, accusé de réception et erreurs. Dépend de : J2, CLD-05.
 - ☐ **CLD-07 — Import local hors ligne** : import depuis stockage local/clé USB, intégrité et compatibilité. Dépend de : CLD-06.
