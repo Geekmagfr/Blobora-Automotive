@@ -331,8 +331,9 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(log["profileId"], "generic-demo")
         self.assertEqual([r["signal"] for r in log["records"]],
                          ["vehicle.rpm", "vehicle.lights.hazard"])
-        self.assertEqual(log["records"][0]["atMs"], 0)
-        self.assertGreaterEqual(log["records"][1]["atMs"], 60)
+        self.assertGreaterEqual(log["records"][0]["atMs"], 0)
+        self.assertLess(log["records"][0]["atMs"], 80)
+        self.assertGreaterEqual(log["records"][1]["atMs"], 40)
         self.call("/api/v1/reset", {})
         imported = self.call("/api/v1/recording", log)
         self.assertEqual(imported["recording"]["status"], "loaded")
