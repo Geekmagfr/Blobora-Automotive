@@ -106,6 +106,7 @@ class HomeActivity : Activity() {
             val html = reorderShortcutMarkup(template)
                 .replace("data-layout=\"showcase\"", "data-layout=\"${LauncherHomePreferences.layout(this)}\"")
                 .replace("style=\"--app-rows:3\"", "style=\"--app-rows:$rows\"")
+                .replace("{{app_rows}}", rows.toString())
                 .replace("<!-- launcher-home-apps:inject -->", renderAppTiles(apps.take(8)))
                 .replace("<!-- launcher-library-apps:inject -->", renderAppTiles(apps))
                 .replace("{{theme}}", if (LauncherTheme.isLight(this)) "light" else "dark")
