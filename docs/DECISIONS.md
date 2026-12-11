@@ -102,3 +102,16 @@ Le serveur vérifie token, révocation, rôle actuel `cloud.trajet.importer`, ta
 **Limites :** la spécification est synthétique. Le Portal n'expose actuellement ni API resource authentifiée, ni grant device, ni import GPX Launcher. Aucun upload n'a été testé avec un compte, un appareil ou un trajet réel. Les observations continues et la télémétrie live restent hors de ce contrat.
 
 Voir [Launcher–Cloud GPX Upload v1](../contracts/trip-gpx-upload/v1/README.md), [RFC 9530](https://www.rfc-editor.org/rfc/rfc9530.html), [GPX 1.1](https://www.topografix.com/GPX/1/1/) et [J2-03 device pairing](../contracts/device-pairing/v1/README.md).
+
+
+## ADR-0016 — Priorité OBD-II et passerelle véhicule différée
+
+**Statut :** accepté le 2026-12-11.
+
+Commencer l'acquisition véhicule par des PIDs moteur OBD-II/EOBD standard, en lecture seule, via un adaptateur commercial de qualité et facile à sourcer. L'OBDLink MX+ est un candidat à évaluer ; compatibilité moteur/protocole/PIDs, intégration Android, veille et prix doivent être confirmés avant sélection ou achat. OBD-II ne couvre pas les états VAN de carrosserie.
+
+Reporter le transport PSAVanCanBridge à BBX-01/03/04 jusqu'à audit d'une révision et d'un firmware précis, résolution des risques d'émission, sécurisation du réseau local, validation sur banc et clarification de l'approvisionnement. Étudier une conception matérielle propre comme option, sans engagement de fabrication.
+
+Le blocage matériel VAN/CAN ne bloque pas les contrats ou le simulateur synthétique Cloud/Launcher. Voir le [plan passerelle véhicule](hardware/vehicle-gateway-plan.md).
+
+**Raison :** un adaptateur OBD-II commercial traçable réduit le travail matériel initial et fournit une première voie de lecture standardisée, tandis que la passerelle VAN étudiée présente des incertitudes de sécurité, révision, disponibilité et validation. Les données de confort nécessitent toujours un chemin distinct. Aucun véhicule réel n'est accédé par CLD-04.
