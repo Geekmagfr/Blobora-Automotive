@@ -189,7 +189,7 @@ class HomeActivity : Activity() {
             setBackgroundColor(if (light) android.graphics.Color.rgb(242, 245, 242) else android.graphics.Color.rgb(10, 22, 18))
         }
         val scroll = ScrollView(this).apply {
-            fillViewport = true
+            isFillViewport = true
             addView(content)
         }
         content.addView(TextView(this).apply {
