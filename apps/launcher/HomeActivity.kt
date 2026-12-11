@@ -5,12 +5,14 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.ViewGroup
 import android.view.View
 import android.view.WindowInsets
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -26,9 +28,20 @@ class HomeActivity : Activity() {
             showNativeFallback(startup, "Compatibilité Android 9")
             return
         }
-        showNativeFallback(startup, "Chargement de l’interface")
         try {
             val webView = WebView(this)
+            val loadingView = createNativeFallback(startup, "Chargement de l’interface")
+            val root = FrameLayout(this).apply {
+                addView(webView, FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                ))
+                addView(loadingView, FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                ))
+            }
+            setContentView(root)
             webView.settings.apply {
                 javaScriptEnabled = false
                 domStorageEnabled = false
@@ -53,7 +66,7 @@ class HomeActivity : Activity() {
                     if (view == null) return
                     view.postVisualStateCallback(1L, object : WebView.VisualStateCallback() {
                         override fun onComplete(requestId: Long) {
-                            setContentView(view)
+                            loadingView.visibility = View.GONE
                             view.isFocusable = true
                             view.isFocusableInTouchMode = true
                             view.requestFocus()
@@ -96,18 +109,25 @@ class HomeActivity : Activity() {
     }
 
     private fun showNativeFallback(startup: LauncherStartup, message: String) {
+        setContentView(createNativeFallback(startup, message))
+    }
+
+    private fun createNativeFallback(startup: LauncherStartup, message: String): View {
         val padding = (24 * resources.displayMetrics.density).toInt()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(padding, padding, padding, padding)
+            setBackgroundColor(android.graphics.Color.rgb(10, 22, 18))
         }
         content.addView(TextView(this).apply {
             text = "Blobora Launcher"
             textSize = 28f
+            setTextColor(android.graphics.Color.WHITE)
         })
         content.addView(TextView(this).apply {
             text = "$message · Profil ${startup.profile} · ${startup.status}"
             textSize = 16f
+            setTextColor(android.graphics.Color.rgb(167, 185, 174))
         })
         content.addView(TextView(this).apply {
             text = "Véhicule · Indisponible · Aucune source connectée"
@@ -125,7 +145,7 @@ class HomeActivity : Activity() {
             text = "Paramètres Android"
             setOnClickListener { startSafely(Intent(android.provider.Settings.ACTION_SETTINGS)) }
         })
-        setContentView(content)
+        return content
     }
 
     private fun handleUiAction(url: String): Boolean {
