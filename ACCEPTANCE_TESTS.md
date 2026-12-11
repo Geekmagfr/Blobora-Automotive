@@ -558,3 +558,21 @@ Fusion : [Automotive PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Les valeurs restent synthétiques ; aucune connexion OBD-II, CAN/VAN, publication réelle, installation sur téléphone/autoradio ou validation véhicule n'est revendiquée.
 
 Livraison fonctionnelle : [Portal PR #147](https://github.com/Geekmagfr/Blobora-Portal/pull/147), commit `8bf01bb2091ab7be9cd228f7b345786699b88d99` ; limites et critères : [Portal PR #148](https://github.com/Geekmagfr/Blobora-Portal/pull/148), commit `78be753c62b7a08dce782ee9717b550d28f83e65`. [CI PR #147](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48823559327), [CI post-fusion #147](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48826531543), [CI PR #148](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48827654315) et [CI post-fusion #148](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48830418686) réussies. Les runs post-fusion cités correspondent aux commits fusionnés sur `main` ; les tests multi-clients sont automatisés, aucun second appareil physique n'a été testé.
+
+
+## LCH-10 — Préférences de thème clair/sombre · ☑
+
+**Branche :** lch-theme-options  
+**Dépend de :** LCH-03 ☑, LCH-05 ☑.
+
+**Fini quand**
+- [x] Les choix manuel clair, manuel sombre et automatique sont proposés et conservés dans les préférences Launcher.
+- [x] Le mode solaire calcule localement le lever/coucher, utilise une position approximative facultative enregistrée sur l’appareil et explique le repli par fuseau horaire ; aucun service météo ou réseau n’est appelé.
+- [x] Les transitions mettent à jour l’accueil ; le décalage d’heure UTC relevé en revue a été corrigé.
+- [x] Le choix phares est exposé et son état est expliqué ; sans observation véhicule vehicle.lights.lowBeam, il suit le calcul solaire.
+- [x] La checklist fonctionnelle du Launcher est ajoutée dans [FEATURE_CHECKLIST.md](docs/components/launcher/FEATURE_CHECKLIST.md).
+- [x] CI PR #76 : validate-contract et qualifications Android API 28/36 vertes sur le commit 053a0d40cdf77637864e4e2da9a6e59b68a0484a.
+- [x] CI post-fusion : validate-contract vert sur le commit de fusion ; aucun test Android post-fusion distinct n’a été nécessaire/rapporté.
+- [x] Aucun essai autoradio ou véhicule réel n’est revendiqué ; le signal de phares réel reste dépendant d’une future source Vehicle API.
+
+Fusion : [Automotive PR #76](https://github.com/Geekmagfr/Blobora-Automotive/pull/76), commit 990862e34717def2c4eaf3c0a27d4116e93258b7. [CI Android PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48875871937) : API 28/36 vertes ; [CI contract PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48875872108) et [CI contract post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48880166207) vertes. Aucun matériel testé.
