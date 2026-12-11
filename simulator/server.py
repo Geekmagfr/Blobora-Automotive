@@ -35,6 +35,8 @@ ANDROID_PROFILES = {profile["id"]: profile for profile in android_profile_catalo
 MAX_BODY = 128 * 1024
 MAX_STEPS = 200
 MAX_DURATION_MS = 600_000
+MAX_RECORDING_MS = 600_000
+RECORDING_SPEEDS = {0.5, 1, 2, 4}
 
 def timestamp():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
@@ -100,6 +102,31 @@ def validate_scenario(scenario):
     return result
 
 
+
+def validate_recording(recording):
+    keys = {"recordingVersion", "origin", "profileId", "records"}
+    if (not isinstance(recording, dict) or set(recording) != keys
+            or type(recording["recordingVersion"]) is not int
+            or recording["recordingVersion"] != 1
+            or recording["origin"] != "SIMULATED"
+            or recording["profileId"] not in PROFILES
+            or not isinstance(recording["records"], list)
+            or len(recording["records"]) > MAX_STEPS):
+        raise ValueError("Journal incompatible")
+    records, previous = [], 0
+    for record in recording["records"]:
+        if not isinstance(record, dict) or set(record) != {"atMs", "signal", "value"}:
+            raise ValueError("Entrée de journal invalide")
+        at_ms = record["atMs"]
+        if type(at_ms) is not int or at_ms < previous or at_ms > MAX_RECORDING_MS:
+            raise ValueError("Horodatage de journal invalide")
+        previous = at_ms
+        signal, value = validate_change({"signal": record["signal"], "value": record["value"]})
+        records.append({"atMs": at_ms, "signal": signal, "value": value})
+    return {"recordingVersion": 1, "origin": "SIMULATED",
+            "profileId": recording["profileId"], "records": records}
+
+
 class Bench:
     def __init__(self):
         self.lock = RLock()
@@ -122,12 +149,19 @@ class Bench:
             self.drive_scenario = None
             self.drive_index = 0
             self.drive_status = None
+            self.recording_status = "idle"
+            self.recording_started = None
+            self.recording_records = []
+            self.loaded_recording = None
+            self.recording_speed = None
 
     def select_profile(self, data):
         if (not isinstance(data, dict) or set(data) != {"id"}
                 or not isinstance(data["id"], str) or data["id"] not in PROFILES):
             raise ValueError("Profil inconnu")
         with self.lock:
+            if self.recording_status == "recording":
+                raise ValueError("Arrêter l'enregistrement avant de changer de profil")
             self.profile = data["id"]
             self.reset()
 
@@ -205,6 +239,11 @@ class Bench:
                 raise ValueError("Réinitialiser avant une modification manuelle")
             if len(self.steps) >= MAX_STEPS:
                 raise ValueError("Journal plein : exporter puis réinitialiser")
+            if self.recording_status == "recording":
+                elapsed = int((monotonic() - self.recording_started) * 1000)
+                if elapsed > MAX_RECORDING_MS or len(self.recording_records) >= MAX_STEPS:
+                    raise ValueError("Enregistrement plein ou trop long")
+                self.recording_records.append({"atMs": elapsed, "signal": signal, "value": value})
             self.steps.append({"signal": signal, "value": value})
             return self._apply(signal, value)
 
@@ -219,10 +258,105 @@ class Bench:
                     "observations": [observation(s, v, self.profile) for s, v in self.values.items()],
                     "events": list(self.events),
                     "semanticEvents": list(self.semantic_events),
+                    "recording": {"status": self.recording_status,
+                                  "count": len(self.recording_records),
+                                  "elapsedMs": (int((monotonic() - self.recording_started) * 1000)
+                                                if self.recording_status == "recording" else None)},
                     "playback": {"status": self.playback,
-                                 "name": self.scenario["name"] if self.scenario else None,
+                                 "name": self.scenario["name"] if self.scenario else
+                                         ("Replay du journal" if self.recording_speed else None),
                                  "applied": len(self.events),
-                                 "total": len(self.scenario["steps"]) if self.scenario else None}}
+                                 "total": (len(self.scenario["steps"]) if self.scenario else
+                                           len(self.loaded_recording["records"]) if self.recording_speed
+                                           and self.loaded_recording else None),
+                                 "speed": self.recording_speed}}
+
+
+    def export_recording(self):
+        with self.lock:
+            recording = self.loaded_recording
+            if recording is None:
+                recording = {"recordingVersion": 1, "origin": "SIMULATED",
+                             "profileId": self.profile, "records": self.recording_records}
+            return validate_recording({**recording, "records": [dict(r) for r in recording["records"]]})
+
+    def start_recording(self, data):
+        if data != {}:
+            raise ValueError("Démarrage invalide")
+        with self.lock:
+            if self.playback != "manual" or self.powertrain is not None:
+                raise ValueError("Mode manuel requis")
+            self.recording_records = []
+            self.loaded_recording = None
+            self.recording_started = monotonic()
+            self.recording_status = "recording"
+            return self.snapshot()
+
+    def stop_recording(self, data):
+        if data != {}:
+            raise ValueError("Arrêt invalide")
+        with self.lock:
+            if self.recording_status != "recording":
+                raise ValueError("Aucun enregistrement actif")
+            self.recording_status = "stopped"
+            self.recording_started = None
+            return self.snapshot()
+
+    def import_recording(self, recording):
+        normalized = validate_recording(recording)
+        with self.lock:
+            if self.recording_status == "recording":
+                raise ValueError("Arrêter l'enregistrement avant l'import")
+            self.loaded_recording = normalized
+            self.recording_records = [dict(record) for record in normalized["records"]]
+            self.recording_status = "loaded"
+            self.profile = normalized["profileId"]
+            return self.snapshot()
+
+    def replay_recording(self, data):
+        if not isinstance(data, dict) or set(data) != {"recording", "speed"}:
+            raise ValueError("Commande de replay invalide")
+        recording = validate_recording(data["recording"])
+        speed = data["speed"]
+        if type(speed) not in (int, float) or speed not in RECORDING_SPEEDS:
+            raise ValueError("Vitesse de replay invalide")
+        with self.lock:
+            if self.recording_status == "recording":
+                raise ValueError("Arrêter l'enregistrement avant le replay")
+            self.reset()
+            self.profile = recording["profileId"]
+            self.loaded_recording = recording
+            self.recording_records = [dict(record) for record in recording["records"]]
+            self.recording_status = "loaded"
+            self.recording_speed = speed
+            self.playback = "running"
+            start = monotonic()
+            records = recording["records"]
+            index = 0
+            for record in records:
+                if record["atMs"] != 0:
+                    break
+                self._apply(record["signal"], record["value"])
+                index += 1
+            if index == len(records):
+                self.playback = "completed"
+            else:
+                Thread(target=self._play_recording, args=(recording, speed, self.cancel, start, index),
+                       daemon=True, name="blobora-recording-replay").start()
+            return self.snapshot()
+
+    def _play_recording(self, recording, speed, cancel, start, index):
+        for record in recording["records"][index:]:
+            target = start + record["atMs"] / 1000 / speed
+            if cancel.wait(max(0, target - monotonic())):
+                return
+            with self.lock:
+                if cancel is not self.cancel or cancel.is_set():
+                    return
+                self._apply(record["signal"], record["value"])
+        with self.lock:
+            if cancel is self.cancel and not cancel.is_set():
+                self.playback = "completed"
 
     def export(self):
         with self.lock:
@@ -318,6 +452,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_data(200, self.server.bench.export())
             except ValueError:
                 self.send_data(409, {"error": "Export dynamique non disponible"})
+        elif self.path == "/api/v1/recording":
+            self.send_data(200, self.server.bench.export_recording())
         elif self.path in {"/examples/sapin-noel.json", "/examples/drive-demo.json"}:
             self.send_data(200, json.loads((STATIC.parent / self.path.lstrip("/")).read_text()))
         elif self.path in {"/", "/app.js", "/style.css"}:
@@ -330,7 +466,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.authorized():
             return
-        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile", "/api/v1/android-profile", "/api/v1/drive-mode", "/api/v1/drive", "/api/v1/drive-restart", "/api/v1/drive-scenario"}:
+        if self.path not in {"/api/v1/change", "/api/v1/scenario", "/api/v1/recording", "/api/v1/recording/start", "/api/v1/recording/stop", "/api/v1/replay", "/api/v1/reset", "/api/v1/stop", "/api/v1/profile", "/api/v1/android-profile", "/api/v1/drive-mode", "/api/v1/drive", "/api/v1/drive-restart", "/api/v1/drive-scenario"}:
             self.send_data(404, {"error": "Introuvable"})
             return
         try:
@@ -344,6 +480,14 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.bench.change(data)
             elif self.path == "/api/v1/scenario":
                 self.server.bench.load(data)
+            elif self.path == "/api/v1/recording/start":
+                self.server.bench.start_recording(data)
+            elif self.path == "/api/v1/recording/stop":
+                self.server.bench.stop_recording(data)
+            elif self.path == "/api/v1/recording":
+                self.server.bench.import_recording(data)
+            elif self.path == "/api/v1/replay":
+                self.server.bench.replay_recording(data)
             elif self.path == "/api/v1/profile":
                 self.server.bench.select_profile(data)
             elif self.path == "/api/v1/android-profile":
