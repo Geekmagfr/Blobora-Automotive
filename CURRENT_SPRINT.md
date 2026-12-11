@@ -21,7 +21,7 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ---
 
-## État
+## Résultat SIM-08
 
 SIM-08 est livré et fusionné côté Portal (PR #147/#148) ; SIM-J3 et la roadmap du Simulateur sont complets. Aucun test Cloud public, téléphone réel, autoradio, adaptateur ou véhicule n'a été effectué. La prochaine tâche à choisir se trouve dans les roadmaps Launcher, Companion, Cloud ou Blobbox ; aucune nouvelle tâche n'est active dans ce sprint.
 
