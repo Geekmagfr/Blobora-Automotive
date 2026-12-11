@@ -13,6 +13,8 @@ from simulator.server import make_server
 CONTRACTS = Path(__file__).parents[1] / "contracts/vehicle-api/v1"
 SCHEMA = json.loads((CONTRACTS / "observation.schema.json").read_text())
 EVENT_SCHEMA = json.loads((CONTRACTS / "event.schema.json").read_text())
+ANDROID_DIAGNOSTIC_SCHEMA = json.loads(
+    (Path(__file__).parents[1] / "contracts/android-diagnostic/v1/report.schema.json").read_text())
 EVENT_VALIDATOR = Draft202012Validator(
     EVENT_SCHEMA,
     registry=Registry().with_resource(
@@ -189,6 +191,7 @@ class SimulatorTests(unittest.TestCase):
         })
         profile = next(p for p in profiles if p["id"] == "autoradio-api28-anonymized-demo")
         diagnostic = profile["diagnostic"]
+        Draft202012Validator(ANDROID_DIAGNOSTIC_SCHEMA).validate(diagnostic)
         self.assertEqual(profile["origin"], "SIMULATED")
         self.assertEqual(diagnostic["origin"], "SIMULATED")
         self.assertEqual(diagnostic["declaredRelease"], "15")
