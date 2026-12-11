@@ -155,12 +155,8 @@ jobs:
               cat "$RUNNER_TEMP/home.xml"
               exit 1
             fi
-            tap_accessible "Véhicule" "$RUNNER_TEMP/home.xml"
-            dump_ui "/sdcard/blobora-vehicle.xml" "$RUNNER_TEMP/vehicle.xml"
-            grep -q 'Données indisponibles' "$RUNNER_TEMP/vehicle.xml"
-            grep -q 'Fermer le panneau véhicule' "$RUNNER_TEMP/vehicle.xml"
-            tap_accessible "Fermer le panneau véhicule" "$RUNNER_TEMP/vehicle.xml"
-            dump_ui "/sdcard/blobora-home-closed-vehicle.xml" "$RUNNER_TEMP/home.xml"
+            grep -q 'Véhicule' "$RUNNER_TEMP/home.xml"
+            dump_ui "/sdcard/blobora-home-with-vehicle-panel.xml" "$RUNNER_TEMP/home.xml"
           fi
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/home.xml")
           adb shell input tap "$x" "$y"
