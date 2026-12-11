@@ -516,3 +516,18 @@ Fusion : [Automotive PR #67](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Aucun matériel acheté, benchmark, test autoradio ou test véhicule revendiqué ; aucune conception électrique détaillée n’est réalisée.
 
 Fusion : [Automotive PR #69](https://github.com/Geekmagfr/Blobora-Automotive/pull/69), commit `9af6db0fc4e46cebbd98cbc630bf7a9c32013fe3`, puis [PR #70](https://github.com/Geekmagfr/Blobora-Automotive/pull/70), commit `40cf4d24f7bc7f841e88b59dcec7b6d8464a58ca`. [CI PR #69](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48849961850), [CI post-fusion #69](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48850190916), [CI PR #70](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48850973014) et [CI post-fusion #70](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48851179153) réussies.
+
+
+## SIM-06 — Enregistrement et replay · ☑
+
+**Branche :** `sim-06-recording-replay`  
+**Dépend de :** SIM-01 ☑, SIM-02 ☑, SIM-03 ☑, SIM-04 ☑.
+
+**Fini quand**
+- [x] Le journal temporel v1 est distinct du format de scénario et ne contient que des changements synthétiques validés.
+- [x] Les imports sont stricts et atomiques ; profils, clés, nombre d'entrées, durée, offsets et vitesses de replay sont bornés.
+- [x] L'enregistrement et le replay peuvent être arrêtés/réinitialisés sans travail différé résiduel ; les observations reconstruites restent `SIMULATED`.
+- [x] Tests Python/API, syntaxe JavaScript et smoke navigateur exécutés par la CI de PR ; un défaut de contrôle de replay trouvé par le premier smoke a été corrigé avant le run vert.
+- [x] Aucun enregistrement matériel ni validation autoradio/véhicule réel n'est revendiqué.
+
+Fusion : [Automotive PR #72](https://github.com/Geekmagfr/Blobora-Automotive/pull/72), commit `73f13867570797ade442e2a9a77712820faac239`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48854018424) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48854233472) réussies (122 tests Python, syntaxe JS, smoke Chrome).
