@@ -5,12 +5,12 @@
 Blobora doit exploiter plusieurs générations de véhicules sans faire dépendre le Core d'un constructeur, d'un bus ou d'un adaptateur précis.
 
 Stratégie de référence :
-- **VAN-first** pour le premier véhicule cible, une Peugeot 307 SW phase 1 de 2004, afin d'accéder aux états de carrosserie et de confort ;
-- **OBD-II en complément** pour les paramètres moteur et le diagnostic standard ;
+- **OBD-II/EOBD en premier** pour tenter les paramètres moteur standard, avec un adaptateur commercial traçable et une liste de PIDs effectivement vérifiée sur le véhicule ;
+- **VAN différé** pour les états de carrosserie/confort non exposés par OBD-II, jusqu'à l'audit de la passerelle, de son firmware et de son approvisionnement ;
 - **CAN-ready** pour les véhicules plus récents ;
 - simulateur comme source de données de développement et de test.
 
-Cette priorité est un choix de développement pour le premier véhicule, pas une limitation de la plateforme.
+Cette priorité de développement n'implique ni que tous les PIDs soient disponibles, ni qu'OBD-II expose les signaux de carrosserie. Voir le [plan passerelle véhicule](hardware/vehicle-gateway-plan.md).
 
 ## 2. Séparer les couches
 

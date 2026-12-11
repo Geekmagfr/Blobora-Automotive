@@ -12,7 +12,9 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - **J2-03 livré** (Automotive PR #59) : appairage Launcher–Cloud défini par OAuth Device Authorization, consentement Portal, lecture seule et révocation ; CI PR/post-fusion vertes. Évolution Portal et preuve véhicule J7.1 nécessaires avant données réelles.
 - **J2-04 livré** (Automotive PR #61, commit `da3ff88`) : contrat du package Launcher v1 en JWS Compact RS256, limité aux raccourcis supportés ; CI PR et post-fusion vertes. Les transferts Portal/Android restent à implémenter.
 - **J2-05 livré** (Automotive PR #63, commit `aa812e5`) : upload opt-in de GPX Launcher → Cloud, grant distinct, Content-Digest SHA-256, bornes XML, file hors ligne et idempotence. CI PR/post-fusion vertes (117 tests, syntaxe JS, smoke Chrome).
-- **J2-06 bloqué** : l'intégration locale de PSAVanCanBridge attend une passerelle et un firmware audités, lecture seule et transport authentifié/chiffré.
+- **J2 périmètre Cloud/Launcher clôturé** : J2-01 à J2-05 livrent les contrats nécessaires au simulateur synthétique multi-appareils ; le transport véhicule local est explicitement différé vers BBX-01/03/04.
+- **Passerelle véhicule documentée** : OBD-II/EOBD standard en lecture seule avec adaptateur commercial traçable prioritaire ; PSAVanCanBridge reste soumis à audit sécurité, révision, approvisionnement et banc. La conception propre est une option à étudier, sans décision d'achat ou de fabrication. Voir `docs/hardware/vehicle-gateway-plan.md`.
+- **CLD-04 débloqué** : peut implémenter le simulateur en ligne sur les contrats J2 existants, avec données exclusivement synthétiques.
 
 - **J1-01 livré** (Automotive PR #50) : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub ; 97 tests locaux, CI PR et post-fusion vertes.
 
