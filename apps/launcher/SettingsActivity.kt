@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import org.blobora.automotive.diagnostic.DiagnosticActivity
 
 /** Local Launcher preferences and navigation; this activity never replaces Android HOME. */
@@ -92,9 +93,17 @@ class SettingsActivity : Activity() {
 
     private fun openShortcut(id: String) {
         when (id) {
-            LauncherShortcuts.DIAGNOSTIC -> startActivity(Intent(this, DiagnosticActivity::class.java))
+            LauncherShortcuts.DIAGNOSTIC -> startSafely(Intent(this, DiagnosticActivity::class.java))
             LauncherShortcuts.LAUNCHER_SETTINGS -> finish()
-            LauncherShortcuts.ANDROID_SETTINGS -> startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
+            LauncherShortcuts.ANDROID_SETTINGS -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
+        }
+    }
+
+    private fun startSafely(intent: Intent) {
+        try {
+            startActivity(intent)
+        } catch (_: RuntimeException) {
+            Toast.makeText(this, "Écran indisponible sur cet appareil", Toast.LENGTH_LONG).show()
         }
     }
 }

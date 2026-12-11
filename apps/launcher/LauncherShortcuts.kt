@@ -33,8 +33,6 @@ internal object LauncherShortcuts {
             .apply()
     }
 
-    fun position(context: Context, id: String): Int = ordered(context).indexOf(id)
-
     private const val PREFERENCES = "launcher-settings"
     private const val ORDER_KEY = "shortcut-order-v1"
 }

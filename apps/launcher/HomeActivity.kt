@@ -87,7 +87,7 @@ class HomeActivity : Activity() {
             }
 
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
-            val html = template
+            val html = reorderShortcutMarkup(template)
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
                 .replace("{{detail}}", escapeHtml(startup.detail))
@@ -97,9 +97,6 @@ class HomeActivity : Activity() {
                 .replace("{{diagnostic_url}}", "blobora://open/diagnostic")
                 .replace("{{launcher_settings_url}}", "blobora://open/launcher-settings")
                 .replace("{{android_settings_url}}", "blobora://open/android-settings")
-                .replace("{{diagnostic_order}}", LauncherShortcuts.position(this, LauncherShortcuts.DIAGNOSTIC).toString())
-                .replace("{{launcher_settings_order}}", LauncherShortcuts.position(this, LauncherShortcuts.LAUNCHER_SETTINGS).toString())
-                .replace("{{android_settings_order}}", LauncherShortcuts.position(this, LauncherShortcuts.ANDROID_SETTINGS).toString())
             webView.loadDataWithBaseURL(
                 "file:///android_asset/launcher-ui/",
                 html,
@@ -166,6 +163,19 @@ class HomeActivity : Activity() {
             LauncherShortcuts.DIAGNOSTIC -> startSafely(Intent(this, DiagnosticActivity::class.java))
             LauncherShortcuts.LAUNCHER_SETTINGS -> startSafely(Intent(this, SettingsActivity::class.java))
             LauncherShortcuts.ANDROID_SETTINGS -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
+        }
+    }
+
+    private fun reorderShortcutMarkup(template: String): String {
+        val sectionPattern = Regex("(?s)(<!-- launcher-shortcuts:start -->)(.*?)(<!-- launcher-shortcuts:end -->)")
+        val anchorPattern = Regex("(?s)<a\\b[^>]*data-shortcut=\"([^\"]+)\"[^>]*>.*?</a>")
+        return sectionPattern.replace(template) { section ->
+            val anchors = anchorPattern.findAll(section.groupValues[2])
+                .associate { it.groupValues[1] to it.value }
+            val ordered = LauncherShortcuts.ordered(this)
+                .mapNotNull { anchors[it] }
+                .joinToString("\n")
+            "${section.groupValues[1]}\n$ordered\n${section.groupValues[3]}"
         }
     }
 
