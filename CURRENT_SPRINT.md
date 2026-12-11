@@ -21,15 +21,8 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ---
 
-## Tâche active
+## État
 
-### SIM-08 — Simulateur en ligne et télécommande Cloud · ◐
-
-- **Dépôt/branche prévue :** Automotive · `sim-08-cloud-simulator-conformance`
-- **Dépend de :** CLD-04 ☑ (Portal PR #147/#148), J2 périmètre Cloud/Launcher ☑, SIM-06 ☑.
-- **Périmètre :** clôturer la qualification côté simulateur Automotive en s'appuyant sur le simulateur Cloud multi-appareils déjà livré dans Portal ; vérifier les contrats J2 et consigner la validation synthétique authentifiée et ses limites.
-- **Fichiers prévus :** `docs/simulator/ROADMAP.md`, `ROADMAP.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`, `CURRENT_SPRINT.md`.
-- **Fini quand :** les tests d'intégration multi-clients et leurs cas de sécurité/limites des PR Portal #147/#148 sont vérifiés dans la CI ; la correspondance avec CLD-04 est documentée et l'état synthétique (sans véhicule réel) est explicite.
-- **Limites :** aucune validation sur déploiement Cloud public, second appareil physique, autoradio, adaptateur ou véhicule réel.
+SIM-08 est livré et fusionné côté Portal (PR #147/#148) ; SIM-J3 et la roadmap du Simulateur sont complets. Aucun test Cloud public, téléphone réel, autoradio, adaptateur ou véhicule n'a été effectué. La prochaine tâche à choisir se trouve dans les roadmaps Launcher, Companion, Cloud ou Blobbox ; aucune nouvelle tâche n'est active dans ce sprint.
 
 ---
