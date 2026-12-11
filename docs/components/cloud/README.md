@@ -80,6 +80,8 @@ Un bouton **« Envoyer à l'autoradio »** transmet à l'autoradio associé un p
 
 Le parcours hors ligne doit également être pris en charge : depuis l'autoradio, l'utilisateur peut copier/importer directement un package de configuration disponible localement, par exemple depuis une clé USB avec le gestionnaire de fichiers. Ce parcours est une fonction à implémenter, même si le transfert direct depuis Cloud évite ces manipulations lorsque l'autoradio est connecté.
 
+Le contrat J2-04 définit le premier package signable [Vehicle Configuration Package v1](../../../contracts/vehicle-configuration/v1/README.md). Il transporte pour l'instant uniquement l'ordre des trois raccourcis effectivement reconnus par le Launcher actuel ; widgets, icônes personnalisées, disposition et véhicule sélectionné restent hors de ce format tant que leurs contrats et implémentations ne sont pas décidés. Le même package est conçu pour HTTPS authentifié et import local hors ligne, mais les endpoints, clés de signature et écran d'import restent à implémenter.
+
 #### Simulateur hors ligne et autoradio
 
 **Scénario hors ligne :** le simulateur fonctionne localement et communique directement avec l'autoradio. L'interaction et son résultat sont visibles sur l'écran de l'autoradio. Ce mode complète le scénario en ligne et permet de tester l'interface embarquée sans serveur Cloud.

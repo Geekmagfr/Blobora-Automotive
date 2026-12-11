@@ -1,0 +1,10 @@
+{
+  "packageVersion": 1,
+  "packageId": "4fa3b342-5c0b-4fc7-8fa4-bce64cfe6a10",
+  "configRevision": 3,
+  "issuedAt": "2026-12-11T14:30:00Z",
+  "target": "blobora-launcher",
+  "configuration": {
+    "shortcutOrder": ["diagnostic", "android-settings", "launcher-settings"]
+  }
+}
