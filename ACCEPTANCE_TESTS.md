@@ -52,6 +52,20 @@ Fusion : [PR #43](https://github.com/Geekmagfr/Blobora-Automotive/pull/43), 11/1
 
 Fusion : [PR #44](https://github.com/Geekmagfr/Blobora-Automotive/pull/44), 11/12/2026, commit de fusion `fcdbd9390ef1e830482221e7b54dac80ec5cc2e8`. CI Android : workflow [qualification](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48759718496), reruns API 28/36 réussis ; [validate-contract](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48759718554) réussi.
 
+## LCH-05 — Navigation et raccourcis applications · ☑
+
+**Branche :** `lch-05-navigation-app-shortcuts`
+**Dépend de :** LCH-02 ☑, LCH-04 ☑.
+
+**Fini quand**
+- [x] L'ordre des trois destinations intégrées peut être modifié et conservé localement.
+- [x] Le même ordre est appliqué au DOM WebView et à l'écran natif API 28 ; la tabulation suit donc l'ordre affiché.
+- [x] Depuis les paramètres, les destinations prises en charge sont lançables ; Android Settings gère proprement une activité absente ou refusée.
+- [x] `validate-contract` et qualification Android API 28/36 réussis sur le commit `34dd3243d181ea251459e531bfe4e7f06ea86e3d`.
+- [x] Aucune découverte d'applications tierces ni permission de visibilité de packages n'est ajoutée.
+
+Fusion : [PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pull/45), 11/12/2026, commit de fusion `ac7678f44e1694b08f01a0be90eea17a7d6f5704`. [CI Android](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48763125492) API 28/36 et [validate-contract](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48763125553) réussis. Aucun lancement d'application tierce ni essai sur autoradio réel.
+
 ## Historique
 
 ## CORE-01 — Contrat machine-readable Vehicle API v1 · ☑

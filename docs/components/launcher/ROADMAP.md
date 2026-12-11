@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 4/9
+**Préfixe :** LCH · **Progression :** 5/9
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
@@ -15,11 +15,11 @@
 - ☑ **LCH-02 — Socle Launcher et démarrage** : application minimale, cycle de vie, démarrage, navigation de base et erreurs ; diagnostic au lancement avant activation des fonctionnalités coûteuses, profil léger conservateur et adaptation par CORE-05. Dépend de : CORE-04, CORE-05.
 - ☑ **LCH-03 — UI commune et système de widgets** : bundle HTML/CSS local commun au Launcher, au Mode Autoradio Cloud et au Companion ; tuiles accessibles, interactions natives via navigation contrôlée. API 28 conserve un écran natif de compatibilité, son WebView n'exposant pas les libellés HTML de façon exploitable à l'accessibilité. CI Android API 28/36 et contract réussies. Dépend de : CLD-02, CORE-04.
 - ☑ **LCH-04 — Tableau de bord et widgets essentiels** : écran d'accueil, actions rapides compactes et états véhicule explicitement indisponibles ; aucune mesure inventée avant LCH-06. CI contract et Android API 28/36 réussies. Dépend de : LCH-03, CORE-01.
-- ◐ **LCH-05 — Navigation et raccourcis applications** : ordre personnalisable des destinations intégrées, icônes cohérentes et retour fiable entre écrans ; aucune découverte d'applications tierces. Dépend de : LCH-02, LCH-04.
+- ☑ **LCH-05 — Navigation et raccourcis applications** : ordre local des destinations intégrées personnalisable, tabulation alignée sur l'ordre affiché, retour fiable entre écrans et lancement protégé ; aucune découverte d'applications tierces. CI contract et Android API 28/36 réussies. Dépend de : LCH-02, LCH-04.
 - ☐ **LCH-06 — Affichage des états véhicule** : vitesse, régime, carburant, ouvrants et éclairage selon disponibilité, fraîcheur et provenance. Dépend de : CORE-03, SIM-01, J7.
 - ☐ **LCH-07 — Performance et compatibilité autoradios** : démarrage, mémoire, fluidité et mode dégradé sur émulateurs et appareils représentatifs. Dépend de : LCH-02 à LCH-06.
 
 - ☐ **LCH-08 — Estimation du rapport et widget consultatif (ID-12)** : extension hors Core, moteur de conseil partagé avec le simulateur ; rapport direct seulement si prouvé, sinon estimation avec confiance et provenance, flèches montée/descente, aucun conseil en cas d'incertitude. Dépend de : LCH-03, CORE-03, SIM-10. Critères : tests du moteur, mode indisponible, temporisation, désactivation et absence d'écriture.
 - ☐ **LCH-09 — Calibration et validation véhicule (ID-12)** : analyse hors trajet de relevés autorisés et stables, validation du profil moteur/boîte et de la pertinence des conseils ; différencier mesures et estimations. Dépend de : LCH-08, J7. Critères : rapport de calibration, essais réels documentés et validation humaine avant activation sur véhicule ; aucune interaction exigée du conducteur roulant.
 
-LCH-01 ajoute le diagnostic aux paramètres et LCH-02 l'accueil minimal. LCH-03 apporte l'UI commune locale, avec un écran natif accessible conservé pour API 28. LCH-04 ajoute le tableau de bord sans fabriquer de valeurs véhicule. Le Launcher ne remplace pas l'accueil Android ; l'intégration véhicule reste hors lot jusqu'aux tâches correspondantes.
+LCH-01 ajoute le diagnostic aux paramètres et LCH-02 l'accueil minimal. LCH-03 apporte l'UI commune locale, avec un écran natif accessible conservé pour API 28. LCH-04 ajoute le tableau de bord sans fabriquer de valeurs véhicule. LCH-05 permet de réordonner les destinations intégrées. Le Launcher ne remplace pas l'accueil Android ; l'intégration véhicule reste hors lot jusqu'aux tâches correspondantes.
