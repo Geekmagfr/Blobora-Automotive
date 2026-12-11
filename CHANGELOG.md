@@ -4,7 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
-- **CLD-02 en cours** : branches `cld-02-cloud-portal` (Automotive) et `cld-02-portal-integration` (Portal) créées après CLD-01 ; maquette Portal protégée par `cloud.acceder`, avec Hello World et Mode Autoradio plein écran. Aucun accès aux données véhicule n'est ajouté par cette tâche.
+- **CLD-02 livré** : module Auto Cloud fusionné dans Portal et première maquette vérifiée visuellement ; aucun accès aux données véhicule n'est ajouté.
+- **LCH-03 en cours** : remplacement de l'accueil Android minimal par une UI HTML/CSS locale, commune au Launcher et réutilisable par Auto Cloud ; les interactions natives restent contrôlées et hors ligne.
 
 - Mise en place du pilotage par roadmaps de composants et d'une roadmap maître.
 - Ajout du sprint courant, de la boîte à idées et des instructions communes pour les assistants IA.

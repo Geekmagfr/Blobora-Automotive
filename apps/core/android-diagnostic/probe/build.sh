@@ -12,10 +12,16 @@ variant="${2:-probe}"
 manifest="$root/probe/AndroidManifest.xml"
 apk="blobora-diagnostic.apk"
 extra=()
+launcher_assets=""
 if [[ "$variant" == launcher ]]; then
   launcher="$(cd "$root/../../launcher" && pwd)"
   manifest="$launcher/AndroidManifest.xml"
   apk="blobora-launcher.apk"
+  launcher_assets="$launcher/ui"
+  if grep -Eiq '<script|https?://' "$launcher_assets/index.html" "$launcher_assets/ui.css"; then
+    echo "Launcher UI assets must remain script-free and offline" >&2
+    exit 1
+  fi
   extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/HomeActivity.kt")
 elif [[ "$variant" != probe ]]; then
   echo "Unknown variant: $variant" >&2; exit 1
@@ -26,6 +32,14 @@ kotlinc "$root/AndroidDiagnostic.kt" "$root/probe/DiagnosticActivity.kt" "$root/
 "$tools/d8" --min-api 19 --lib "$platform" --output "$out/dex" "$out/probe.jar"
 "$tools/aapt2" link -I "$platform" --manifest "$manifest" -o "$out/unsigned.apk"
 (cd "$out/dex" && zip -q "$out/unsigned.apk" classes*.dex)
+if [[ -n "$launcher_assets" ]]; then
+  mkdir -p "$out/assets/launcher-ui"
+  cp -R "$launcher_assets"/. "$out/assets/launcher-ui/"
+  (cd "$out" && zip -q -r unsigned.apk assets)
+  unzip -l "$out/unsigned.apk" > "$out/archive-list.txt"
+  grep -Fq 'assets/launcher-ui/index.html' "$out/archive-list.txt"
+  grep -Fq 'assets/launcher-ui/ui.css' "$out/archive-list.txt"
+fi
 "$tools/zipalign" -f 4 "$out/unsigned.apk" "$out/aligned.apk"
 # Ephemeral local test key; never reused or published.
 keytool -genkeypair -keystore "$out/test.jks" -storepass android -keypass android -alias qualification -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Blobora CI Test"

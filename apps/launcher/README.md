@@ -16,6 +16,12 @@ Le Launcher de qualification ouvre une page Paramètres, puis le même écran di
 
 ## LCH-02 — Socle et démarrage
 
-`HomeActivity` fournit l'accueil minimal ; `LauncherApplication` collecte les capacités locales avec CORE-06 avant l'affichage. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau, véhicule ou remplacement de HOME Android n'est activé.
+`LCH-02` a livré l'accueil minimal ; depuis `LCH-03`, `HomeActivity` héberge l'interface locale décrite ci-dessous. `LauncherApplication` collecte les capacités locales avec CORE-06 avant l'affichage. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau, véhicule ou remplacement de HOME Android n'est activé.
 
 Qualification : le workflow Android construit l'APK et vérifie sur API 28 et 36 le démarrage de l'accueil, l'état du profil léger, l'ouverture du diagnostic et le retour à l'accueil. Les tests émulateur ne valident pas un autoradio réel ni la performance de tous les appareils.
+
+## LCH-03 — UI commune
+
+`ui/` est la source de rendu HTML/CSS commune au Launcher, à Auto Cloud et au futur Companion. L'APK embarque ces fichiers et les ouvre en local dans un `WebView`, sans dépendance au réseau, JavaScript, stockage web ou pont JavaScript/natif. Le contexte fournit les destinations de chaque lien par des remplacements de gabarit : l'APK utilise `blobora://open/` pour le diagnostic et les paramètres ; Portal pourra injecter ses routes dans CLD-03 sans dupliquer l'interface.
+
+Le WebView ne charge que l'interface locale et bloque toutes les navigations externes. Le mode réduit les surfaces d'interaction et conserve l'accueil disponible hors ligne.
