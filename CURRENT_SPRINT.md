@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — J2-02 en cours, CLD-04 bloqué par J2
+# CURRENT_SPRINT.md — J2-03 en cours, CLD-04 bloqué par J2
 
 **Ouverture :** 2026-12-11
-**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 démarre pour spécifier la télécommande du simulateur entre deux appareils. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
+**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 démarre pour définir l'identité et l'appairage Launcher–Cloud. CLD-04 reste bloqué jusqu'à la sortie complète de J2.
 
 ## Règles du sprint
 
@@ -23,13 +23,13 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ## Tâche active
 
-### J2-02 — Canal de télécommande du simulateur en ligne · ◐
+### J2-03 — Identité et appairage Launcher–Cloud · ◐
 
-- **Dépôt/branche prévue :** Automotive · `j2-02-simulator-control-channel`
-- **Dépend de :** J2-01 ☑, CLD-01 ☑, CLD-02 ☑, SIM-01 ☑.
-- **Périmètre :** comparer et décider le transport et le contrat de commandes/état entre le Mode Autoradio Cloud affiché et le Companion télécommande. Le canal ne pilote que l'état synthétique du simulateur, jamais Vehicle API ni un véhicule. Réutiliser la session Portal et les permissions existantes.
-- **Fichiers prévus :** décision dans `docs/DECISIONS.md`, contrat versionné dans `contracts/`, exemples synthétiques et tests d'interopérabilité deux clients, `docs/components/cloud/README.md`, `docs/ROADMAP.md`, `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`.
-- **Fini quand :** options comparées au regard de Portal/hébergement mutualisé, latence et réseau mobile ; transport retenu avec délais et charge attendus ; session et commande strictement validées, versionnées, autorisées, bornées et expirables ; déduplication et conflit d'état définis ; test synthétique Companion → simulateur → Mode Autoradio réussi ; CI verte ; aucune commande véhicule ni validation matérielle ; PR fusionnée.
+- **Dépôt/branche prévue :** Automotive · `j2-03-launcher-cloud-pairing`
+- **Dépend de :** J2-01 ☑, CLD-01 ☑, CORE-04 ☑, CORE-06 ☑.
+- **Périmètre :** définir comment un Launcher Android est associé à un compte Portal et à un véhicule avant tout échange Cloud. Comparer les possibilités OIDC Portal actuelles et un parcours d'appairage contrôlé par l'utilisateur ; choisir le modèle d'identité, d'autorisation, de révocation et de renouvellement. Ne pas embarquer de secret dans l'APK ni contourner les permissions de véhicule existantes.
+- **Fichiers prévus :** décision dans `docs/DECISIONS.md`, exigences et contrat si pertinent dans `contracts/`, tests de schéma/fixtures, `docs/components/cloud/ACCESS_CONTROL.md`, `docs/ROADMAP.md`, `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`, `CHANGELOG.md`.
+- **Fini quand :** options comparées avec les capacités OIDC réellement disponibles ; le modèle retenu définit appairage explicite, preuve de possession, portée véhicule, durée/renouvellement, révocation et messages d'erreur ; aucun compte parallèle, secret APK ou accès implicite d'administrateur ; exemples/tests synthétiques de l'échange ; CI verte ; aucune association réelle de véhicule ou validation matérielle ; PR fusionnée.
 
 ---
 
