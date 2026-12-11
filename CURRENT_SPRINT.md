@@ -1,4 +1,4 @@
-# CURRENT_SPRINT.md — après LCH-11
+# CURRENT_SPRINT.md — LCH-12 après LCH-11
 
 **Ouverture :** 2026-12-11
 **État :** BBX-01 est livré (Automotive PR #69, commit `9af6db0`, et PR #70, commit `40cf4d2`) ; CI PR et post-fusion vertes. Les prix fournisseurs et fabricants sont des affichages datés, pas des achats ni une preuve de stock local ; aucun benchmark, test matériel ou test véhicule. La sélection du calculateur reste ouverte jusqu’à la définition du besoin caméra/IA, de la puissance et du budget complet. SIM-06 est fusionné (Automotive PR #72, commit `73f1386`), CI PR et post-fusion vertes ; le prochain travail sans matériel est SIM-07. SIM-05 est livré (Automotive PR #67, commit `f45b28b`) ; CI PR et post-fusion vertes. Le profil Android anonymisé est synthétique et ne constitue pas une qualification matérielle. Aucun achat ni test véhicule n’est revendiqué. CLD-04 est terminé dans Portal (PR #147/#148), CI PR et post-fusion vertes. Aucun accès véhicule réel n’est impliqué. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. Le périmètre de contrats J2 requis par Cloud/Launcher est terminé ; J2-06, transport véhicule local, est différé vers BBX-03/04. CLD-04 est terminé dans Portal (PR #147/#148) sur le simulateur synthétique uniquement ; CI PR et post-fusion vertes. Le transport véhicule J2-06 reste différé vers BBX-03/04.
@@ -36,6 +36,13 @@ LCH-11 est fusionné par la [PR #78](https://github.com/Geekmagfr/Blobora-Automo
 
 ## Tâche active
 
-Aucune tâche active. Attendre une demande explicite du propriétaire avant de démarrer la suite.
+### LCH-12 — Dispositions d’accueil et bibliothèque d’applications · ◐
+
+- **Dépôt/branche prévue :** Automotive · lch-12-home-app-library
+- **Dépend de :** LCH-03 ☑, LCH-05 ☑, LCH-11 ☑
+- **Périmètre :** intégrer au Launcher Android trois dispositions locales persistantes (« véhicule au centre », « applications prioritaires », « compacte »), une bibliothèque d’applications lançables avec choix persistant de 2 à 5 lignes et des volets locaux pour la bibliothèque et l’état véhicule. La découverte s’appuie uniquement sur les activités Android MAIN/LAUNCHER visibles ; lancement par intent explicite vérifié. Aucun inventaire global, pont JavaScript ou accès réseau.
+- **Compatibilité :** préserver l’écran natif accessible sur Android 9/API 28 ; le rendu WebView reste sans JavaScript.
+- **Fichiers prévus :** apps/launcher/HomeActivity.kt, SettingsActivity.kt, LauncherHomePreferences.kt, AndroidManifest.xml, ui/index.html, ui/ui.css, README.md, script de build Launcher, checklist, roadmap composant et roadmap maître.
+- **Fini quand :** les dispositions/lignes persistent et sont reflétées à l’accueil ; les panneaux s’ouvrent et se ferment ; seules les applications déclarant une activité de lancement sont affichées et chacune lance son propre paquet ; API 28 conserve une liste native accessible et les préférences s’appliquent aussi ; CI contract et Android API 28/36 vertes. Aucun essai autoradio ou véhicule réel n’est revendiqué.
 
 ---
