@@ -8,7 +8,10 @@ from threading import Event, RLock, Thread
 from time import monotonic
 
 from simulator.profiles import catalog
-from simulator.android_profiles import catalog as android_profile_catalog, get_profile as get_android_profile
+from simulator.android_profiles import (
+    catalog as android_profile_catalog,
+    get_profile as get_android_profile,
+)
 from simulator.powertrain import Powertrain, PROFILES as MECHANICAL, catalog as mechanical_catalog
 from simulator.drive_scenarios import validate as validate_drive
 
