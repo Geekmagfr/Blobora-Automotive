@@ -86,20 +86,34 @@ object LauncherTheme {
             set(Calendar.MILLISECOND, 0)
         }
         val utcMidnight = utc.timeInMillis
-        // At polar latitudes there is no sunrise/set; use a clear local-time fallback.
-        val riseMinute: Double
-        val setMinute: Double
+        // Solar equations return UTC minutes; adding the device offset would shift the instant twice.
+        // At polar latitudes there is no sunrise/set, so use a separate 07:00–20:00 local fallback.
+        val sunriseMillis: Long
+        val sunsetMillis: Long
         if (hourAngle == null) {
-            riseMinute = 7.0 * 60
-            setMinute = 20.0 * 60
+            sunriseMillis = Calendar.getInstance().apply {
+                timeInMillis = now
+                set(Calendar.HOUR_OF_DAY, 7)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+            sunsetMillis = Calendar.getInstance().apply {
+                timeInMillis = now
+                set(Calendar.HOUR_OF_DAY, 20)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
         } else {
-            riseMinute = 720.0 - 4.0 * longitude - equation - 4.0 * hourAngle
-            setMinute = 720.0 - 4.0 * longitude - equation + 4.0 * hourAngle
+            val riseMinute = 720.0 - 4.0 * longitude - equation - 4.0 * hourAngle
+            val setMinute = 720.0 - 4.0 * longitude - equation + 4.0 * hourAngle
+            sunriseMillis = utcMidnight + (riseMinute * 60_000).toLong()
+            sunsetMillis = utcMidnight + (setMinute * 60_000).toLong()
         }
-        val utcOffsetMinutes = TimeZone.getDefault().getOffset(now) / 60_000.0
         return SunSchedule(
-            utcMidnight + ((riseMinute + utcOffsetMinutes) * 60_000).toLong(),
-            utcMidnight + ((setMinute + utcOffsetMinutes) * 60_000).toLong(),
+            sunriseMillis,
+            sunsetMillis,
             coordinates.third
         )
     }
