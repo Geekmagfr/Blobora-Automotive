@@ -10,7 +10,7 @@
 
 ## Tâches
 
-- ☐ **BBX-01 — Cadrage matériel et choix de plateforme** : comparer matériel commercial et conception propre, révision/BOM, fournisseurs, stock, coût total, alternatives, consommation, support et cycle de vie. Inclut l'étude de disponibilité de la passerelle VAN/CAN.
+- ◐ **BBX-01 — Cadrage matériel et choix de plateforme** : comparer matériel commercial et conception propre, révision/BOM, fournisseurs, stock, coût total, alternatives, consommation, support et cycle de vie. Inclut l'étude de disponibilité de la passerelle VAN/CAN. Le cadrage documentaire OBD-II prioritaire est en cours ; aucun achat ni test matériel n'est revendiqué.
 - ☐ **BBX-02 — Alimentation et intégration automobile** : protections, transitoires, veille, démarrage/arrêt, consommation, thermique et sécurité électrique.
 - ☐ **BBX-03 — Interfaces et périphériques** : USB, réseau, stockage, caméras et interfaces véhicule nécessaires ; audit transceiver, révisions et sécurité des bus. L'OBD-II lecture seule est prioritaire ; VAN/CAN reste conditionnel.
 - ☐ **BBX-04 — Acquisition et transport des données** : contrats avec Launcher, Core et Cloud indépendants du matériel. Dépend de : CORE-01, J2 ; le transport véhicule local attend BBX-01/03 et un banc validé.

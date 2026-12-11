@@ -1,7 +1,7 @@
-# CURRENT_SPRINT.md — CLD-04 simulateur Cloud en cours
+# CURRENT_SPRINT.md — BBX-01 cadrage matériel en cours
 
 **Ouverture :** 2026-12-11
-**État :** CLD-03 est fusionné dans Portal (PR #144) et sa revue visuelle desktop est faite. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. Le périmètre de contrats J2 requis par Cloud/Launcher est terminé ; J2-06, transport véhicule local, est différé vers BBX-01/03/04. CLD-04 est débloqué et actif sur le simulateur synthétique uniquement.
+**État :** CLD-04 est terminé dans Portal (PR #147, fonctionnalités ; PR #148, tests d’intégration et clôture), CI PR et post-fusion vertes. Le simulateur reste synthétique ; aucun accès véhicule réel n’est impliqué. BBX-01 est démarré ci-dessous après cadrage de la passerelle dans `docs/hardware/vehicle-gateway-plan.md`. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. Le périmètre de contrats J2 requis par Cloud/Launcher est terminé ; J2-06, transport véhicule local, est différé vers BBX-01/03/04. CLD-04 est terminé dans Portal (PR #147/#148) sur le simulateur synthétique uniquement ; CI PR et post-fusion vertes. Le transport véhicule J2-06 reste différé vers BBX-01/03/04.
 
 ## Règles du sprint
 
@@ -23,13 +23,13 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ## Tâche active
 
-### CLD-04 — Simulateur en ligne et télécommande · ◐
+### BBX-01 — Cadrage matériel et choix de plateforme · ◐
 
-- **Dépôt/branche prévue :** Portal · `cld-04-cloud-simulator`
-- **Dépend de :** CLD-03 ☑, SIM-01 ☑, contrats J2 Cloud/Launcher ☑ (J2-01/02). Le transport véhicule local J2-06 est différé et n'est pas une dépendance.
-- **Périmètre :** héberger une session de simulateur et permettre à un second appareil connecté au même compte/Portal de piloter les états synthétiques ; le Mode Autoradio affiche un snapshot versionné. Respecter les contrats d'authentification, permissions, CSRF, révision, idempotence/déduplication, limites, timeouts et réponses privées non cachées.
-- **Fichiers prévus :** `src/Modules/Cloud/`, vues Mode Autoradio et télécommande, tests d'intégration Portal, documentation/contrats si un écart est nécessaire.
-- **Fini quand :** deux clients distincts partagent une session contrôlée ; les valeurs et leur provenance portent explicitement `SIMULATED` ; tests couvrent permissions, CSRF, commandes dupliquées, conflit de révision, session absente et snapshots ; aucun accès ni commande véhicule ; CI Portal verte et parcours multi-appareils validé.
-- **Limites :** aucune donnée réelle, routeur OBD-II, passerelle VAN/CAN ou accès matériel n'est impliqué. Les exigences J2 sont des contrats de départ ; toute divergence constatée devra être documentée et traitée sans élargir le périmètre.
+- **Dépôt/branche prévue :** Automotive · `bbx-01-hardware-cadrage`
+- **Dépend de :** CORE-01 à CORE-05 ☑, stratégie véhicule/Vehicle API ☑, plan de passerelle documenté. La sélection du véhicule exact, l'achat d'un adaptateur et tout test sur véhicule ne sont pas des prérequis à la comparaison documentaire.
+- **Périmètre :** comparer une première intégration OBD-II/EOBD en lecture seule avec adaptateur commercial traçable, les options filaires/sans fil et la conception d'un adaptateur propre ; distinguer cet adaptateur du calculateur Blobbox et différer VAN/CAN tant que la révision, l'émission firmware et le banc ne sont pas établis. Décrire le circuit d'approvisionnement et les critères de choix sans engager d'achat.
+- **Fichiers prévus :** `docs/hardware/vehicle-gateway-plan.md`, `docs/components/blobbox/ROADMAP.md`, `CURRENT_SPRINT.md`.
+- **Fini quand :** une matrice compare fonctions, protocoles/compatibilité à confirmer, interface Android, consommation revendiquée, sécurité, support/firmware, prix/stock avec date et incertitude, alternatives d'approvisionnement et coût/risque d'une conception maison ; la recommandation OBD-II est explicite et réversible ; critères de sélection ferme et de conception interne sont définis ; limites et sources sont tracées ; aucun matériel ou test réel n'est revendiqué.
+- **Limites :** pas d'achat, pas de connexion sur véhicule, pas de capture de données réelles ni de conception électrique détaillée dans cette tâche.
 
 ---
