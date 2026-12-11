@@ -3,7 +3,6 @@ package org.blobora.automotive.launcher
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
-import android.location.Location
 import android.location.LocationManager
 import android.os.Build
 import java.util.Calendar
@@ -57,6 +56,7 @@ object LauncherTheme {
                     if (s.usesStoredLocation) "Position approximative enregistrée localement." else
                         "Position approchée selon le fuseau horaire ; aucune position GPS disponible."
             }
+        }
     }
 
     fun schedule(context: Context, now: Long = System.currentTimeMillis()): SunSchedule {
