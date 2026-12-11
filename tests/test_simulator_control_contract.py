@@ -18,17 +18,35 @@ def synthetic_companion():
     return COMMAND
 
 
-def synthetic_simulator(command):
+def synthetic_simulator(command, current_snapshot, seen_commands):
     COMMAND_VALIDATOR.validate(command)
-    snapshot = {**SNAPSHOT, "revision": command["baseRevision"] + 1}
+    if command["commandId"] in seen_commands:
+        return seen_commands[command["commandId"]]
+    if command["baseRevision"] != current_snapshot["revision"]:
+        raise ValueError("CONFLICT")
+
+    snapshot = {**current_snapshot, "revision": current_snapshot["revision"] + 1}
+    state = dict(current_snapshot["state"])
     if command["type"] == "setSpeed":
-        snapshot["state"] = {**snapshot["state"], "speedKph": command["value"]}
+        state["speedKph"] = command["value"]
+    elif command["type"] == "setRpm":
+        state["rpm"] = command["value"]
+    elif command["type"] == "reset":
+        state.update({"speedKph": 0, "rpm": 800, "fuelPercent": 100})
+    snapshot["state"] = state
+    seen_commands[command["commandId"]] = snapshot
     return snapshot
 
 
 def synthetic_dashboard(snapshot):
     SNAPSHOT_VALIDATOR.validate(snapshot)
     return snapshot["state"]
+
+
+def initial_snapshot():
+    snapshot = {**SNAPSHOT, "revision": 0}
+    snapshot["state"] = {**SNAPSHOT["state"], "speedKph": 0, "rpm": 800, "fuelPercent": 100}
+    return snapshot
 
 
 class SimulatorControlContractTests(unittest.TestCase):
@@ -39,11 +57,24 @@ class SimulatorControlContractTests(unittest.TestCase):
         SNAPSHOT_VALIDATOR.validate(SNAPSHOT)
 
     def test_companion_command_reaches_simulated_dashboard_state(self):
+        current = initial_snapshot()
+        seen = {}
         command = synthetic_companion()
-        snapshot = synthetic_simulator(command)
+        snapshot = synthetic_simulator(command, current, seen)
         displayed_state = synthetic_dashboard(snapshot)
         self.assertEqual(displayed_state["speedKph"], 42)
         self.assertEqual(displayed_state["origin"], "SIMULATED")
+
+    def test_duplicate_command_is_deduplicated_and_stale_revision_conflicts(self):
+        current = initial_snapshot()
+        seen = {}
+        command = synthetic_companion()
+        first = synthetic_simulator(command, current, seen)
+        replay = synthetic_simulator(command, current, seen)
+        self.assertEqual(first, replay)
+        stale = {**COMMAND, "commandId": "2abc87bb-85dc-426d-a4a6-921301d7a262"}
+        with self.assertRaisesRegex(ValueError, "CONFLICT"):
+            synthetic_simulator(stale, first, seen)
 
     def test_command_bounds_version_and_extra_fields_are_rejected(self):
         for mutation in (
