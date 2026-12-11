@@ -4,6 +4,8 @@ Ce répertoire contient et accueillera les interfaces versionnées échangées e
 
 Le contrat d'observation et le contrat d'événement sémantique initiaux sont [Vehicle API v1](vehicle-api/v1/README.md). Aucun transport réseau n'est fixé par ces contrats. Les premiers contrats doivent être décidés au jalon J0/J1 de la roadmap, documenter les producteurs et consommateurs, et inclure des exemples/fixtures synthétiques.
 
+Le [vocabulaire d'erreurs partagé v1](errors/v1/README.md) définit les codes sémantiques communs sans statut HTTP, identifiant de corrélation ni règle de reprise. Les règles d'identité et d'autorisation Cloud restent décrites dans [ACCESS_CONTROL.md](../docs/components/cloud/ACCESS_CONTROL.md) et les permissions véhicule dans [Vehicle API](../docs/VEHICLE_API.md).
+
 ## Règles
 
 - Toute interface consommée par plusieurs composants doit avoir une version et une politique de compatibilité.
