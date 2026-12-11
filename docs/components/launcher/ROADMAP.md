@@ -1,6 +1,8 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 5/9
+**Préfixe :** LCH · **Progression :** 5/10
+
+La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
@@ -8,6 +10,7 @@
 | LCH-J2 | Interface et navigation | LCH-03 à LCH-05 | 0/3 |
 | LCH-J3 | Données véhicule et validation | LCH-06 à LCH-07 | 0/2 |
 | LCH-J4 | Aide consultative au changement de rapport | LCH-08 à LCH-09 | 0/2 |
+| LCH-J5 | Préférences d'apparence | LCH-10 | 0/1 |
 
 ## Tâches
 
@@ -21,5 +24,6 @@
 
 - ☐ **LCH-08 — Estimation du rapport et widget consultatif (ID-12)** : extension hors Core, moteur de conseil partagé avec le simulateur ; rapport direct seulement si prouvé, sinon estimation avec confiance et provenance, flèches montée/descente, aucun conseil en cas d'incertitude. Dépend de : LCH-03, CORE-03, SIM-10. Critères : tests du moteur, mode indisponible, temporisation, désactivation et absence d'écriture.
 - ☐ **LCH-09 — Calibration et validation véhicule (ID-12)** : analyse hors trajet de relevés autorisés et stables, validation du profil moteur/boîte et de la pertinence des conseils ; différencier mesures et estimations. Dépend de : LCH-08, J7. Critères : rapport de calibration, essais réels documentés et validation humaine avant activation sur véhicule ; aucune interaction exigée du conducteur roulant.
+- ◐ **LCH-10 — Préférences de thème clair/sombre** : choix manuel clair/sombre ou automatisation selon les horaires locaux de lever/coucher du soleil ou le signal de phares disponible. Le calcul solaire fonctionne hors ligne avec une position approximative conservée localement et un repli par fuseau horaire ; le mode phares suit le signal véhicule lorsqu'il sera fourni et utilise le calcul solaire en attendant. Dépend de : LCH-03, LCH-05. Critères : préférence persistante, bascule aux transitions solaires, explication des replis et qualification Android API 28/36. Aucune validation sur autoradio réel n'est implicite.
 
-LCH-01 ajoute le diagnostic aux paramètres et LCH-02 l'accueil minimal. LCH-03 apporte l'UI commune locale, avec un écran natif accessible conservé pour API 28. LCH-04 ajoute le tableau de bord sans fabriquer de valeurs véhicule. LCH-05 permet de réordonner les destinations intégrées. Le Launcher ne remplace pas l'accueil Android ; l'intégration véhicule reste hors lot jusqu'aux tâches correspondantes.
+LCH-01 ajoute le diagnostic aux paramètres et LCH-02 l'accueil minimal. LCH-03 apporte l'UI commune locale, avec un écran natif accessible conservé pour API 28. LCH-04 ajoute le tableau de bord sans fabriquer de valeurs véhicule. LCH-05 permet de réordonner les destinations intégrées. LCH-10 ajoute des préférences locales d'apparence ; aucune donnée météo en ligne n'est nécessaire. Le Launcher ne remplace pas l'accueil Android ; l'intégration véhicule reste hors lot jusqu'aux tâches correspondantes.

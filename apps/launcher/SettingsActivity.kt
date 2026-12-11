@@ -1,12 +1,16 @@
 package org.blobora.automotive.launcher
 
 import android.app.Activity
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -14,6 +18,8 @@ import org.blobora.automotive.diagnostic.DiagnosticActivity
 
 /** Local Launcher preferences and navigation; this activity never replaces Android HOME. */
 class SettingsActivity : Activity() {
+    private var settingsContent: LinearLayout? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val scroll = ScrollView(this)
@@ -32,7 +38,16 @@ class SettingsActivity : Activity() {
             }
             scroll.requestApplyInsets()
         }
+        settingsContent = content
         renderShortcuts(content)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == LOCATION_PERMISSION_REQUEST && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+            LauncherTheme.rememberLastLocation(this)
+        }
+        settingsContent?.let { renderShortcuts(it) }
     }
 
     private fun renderShortcuts(content: LinearLayout) {
@@ -40,7 +55,17 @@ class SettingsActivity : Activity() {
         content.addView(TextView(this).apply { text = "Blobora Launcher"; textSize = 28f })
         content.addView(TextView(this).apply { text = "Paramètres · Raccourcis"; textSize = 20f })
         content.addView(TextView(this).apply {
+            text = "Choisissez l’apparence de l’accueil et l’ordre des destinations."
+        })
+        renderThemeSettings(content)
+        content.addView(TextView(this).apply {
+            text = "Raccourcis de l’accueil"
+            textSize = 20f
+            setPadding(0, dp(24), 0, dp(4))
+        })
+        content.addView(TextView(this).apply {
             text = "Choisissez l’ordre des destinations affichées sur l’accueil."
+            setPadding(0, 0, 0, dp(8))
         })
         LauncherShortcuts.ordered(this).forEachIndexed { index, id ->
             val row = LinearLayout(this).apply {
@@ -85,6 +110,98 @@ class SettingsActivity : Activity() {
         })
     }
 
+    private fun renderThemeSettings(content: LinearLayout) {
+        content.addView(TextView(this).apply {
+            text = "Thème de l’interface"
+            textSize = 20f
+            setPadding(0, dp(20), 0, dp(4))
+        })
+        content.addView(TextView(this).apply {
+            text = "Clair et sombre peuvent être choisis manuellement, ou basculer automatiquement."
+            setPadding(0, 0, 0, dp(6))
+        })
+
+        val selectedMode = LauncherTheme.mode(this)
+        val modeGroup = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
+        listOf(
+            LauncherTheme.MANUAL_LIGHT to "Clair · manuel",
+            LauncherTheme.MANUAL_DARK to "Sombre · manuel",
+            LauncherTheme.AUTOMATIC to "Automatique"
+        ).forEach { (value, label) ->
+            modeGroup.addView(RadioButton(this).apply {
+                id = ViewIds.next()
+                tag = value
+                text = label
+                isChecked = value == selectedMode
+                minHeight = dp(48)
+            })
+        }
+        content.addView(modeGroup)
+        modeGroup.setOnCheckedChangeListener { group, checkedId ->
+            val value = group.findViewById<RadioButton>(checkedId)?.tag as? String ?: return@setOnCheckedChangeListener
+            displayPreferences().edit().putString(LauncherTheme.MODE, value).apply()
+            if (value == LauncherTheme.AUTOMATIC && LauncherTheme.trigger(this) == LauncherTheme.BY_SUN) {
+                requestApproximateLocationIfNeeded()
+            }
+            renderShortcuts(content)
+        }
+
+        if (selectedMode == LauncherTheme.AUTOMATIC) {
+            content.addView(TextView(this).apply {
+                text = "Mode automatique"
+                textSize = 16f
+                setPadding(dp(16), dp(8), 0, dp(2))
+            })
+            val triggerGroup = RadioGroup(this).apply {
+                orientation = RadioGroup.VERTICAL
+                setPadding(dp(16), 0, 0, 0)
+            }
+            listOf(
+                LauncherTheme.BY_SUN to "Selon le lever et le coucher du soleil",
+                LauncherTheme.BY_HEADLIGHTS to "Selon l’allumage des phares"
+            ).forEach { (value, label) ->
+                triggerGroup.addView(RadioButton(this).apply {
+                    id = ViewIds.next()
+                    tag = value
+                    text = label
+                    isChecked = value == LauncherTheme.trigger(this@SettingsActivity)
+                    minHeight = dp(48)
+                })
+            }
+            content.addView(triggerGroup)
+            triggerGroup.setOnCheckedChangeListener { group, checkedId ->
+                val value = group.findViewById<RadioButton>(checkedId)?.tag as? String ?: return@setOnCheckedChangeListener
+                displayPreferences().edit().putString(LauncherTheme.AUTO_TRIGGER, value).apply()
+                if (value == LauncherTheme.BY_SUN) requestApproximateLocationIfNeeded()
+                renderShortcuts(content)
+            }
+            content.addView(TextView(this).apply {
+                text = LauncherTheme.description(this@SettingsActivity)
+                setPadding(dp(16), dp(2), dp(16), dp(4))
+            })
+            content.addView(TextView(this).apply {
+                text = "La position approximative sert uniquement au calcul local des horaires. Elle est arrondie et conservée sur cet appareil. Aucun service météo ni appel Internet n’est utilisé."
+                setPadding(dp(16), 0, dp(16), dp(12))
+            })
+        }
+    }
+
+    private fun requestApproximateLocationIfNeeded() {
+        if (Build.VERSION.SDK_INT < 23) {
+            LauncherTheme.rememberLastLocation(this)
+            return
+        }
+        if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            LauncherTheme.rememberLastLocation(this)
+        } else {
+            requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), LOCATION_PERMISSION_REQUEST)
+        }
+    }
+
+    private fun displayPreferences() = getSharedPreferences(LauncherTheme.PREFS, MODE_PRIVATE)
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+
     private fun shortcutLabel(id: String): String = when (id) {
         LauncherShortcuts.DIAGNOSTIC -> "Diagnostic Android"
         LauncherShortcuts.LAUNCHER_SETTINGS -> "Paramètres du Launcher"
@@ -105,5 +222,14 @@ class SettingsActivity : Activity() {
         } catch (_: RuntimeException) {
             Toast.makeText(this, "Écran indisponible sur cet appareil", Toast.LENGTH_LONG).show()
         }
+    }
+
+    private object ViewIds {
+        private var value = 10_000
+        fun next(): Int = value++
+    }
+
+    companion object {
+        private const val LOCATION_PERMISSION_REQUEST = 14
     }
 }

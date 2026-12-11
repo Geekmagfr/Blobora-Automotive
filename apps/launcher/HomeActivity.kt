@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.ViewGroup
 import android.view.View
 import android.view.WindowInsets
@@ -21,11 +23,15 @@ import org.blobora.automotive.diagnostic.DiagnosticActivity
 /** Local, offline host for the shared Launcher/Cloud UI. No JavaScript bridge or network access. */
 class HomeActivity : Activity() {
     private var renderedShortcutOrder: List<String> = emptyList()
+    private var renderedTheme = ""
+    private val themeHandler = Handler(Looper.getMainLooper())
+    private val themeTransition = Runnable { recreate() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val startup = (application as LauncherApplication).startup
         renderedShortcutOrder = LauncherShortcuts.ordered(this)
+        renderedTheme = themeSignature()
         // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
             showNativeFallback(startup, "Compatibilité Android 9")
@@ -56,7 +62,7 @@ class HomeActivity : Activity() {
                     allowUniversalAccessFromFileURLs = false
                 }
             }
-            webView.setBackgroundColor(android.graphics.Color.rgb(10, 22, 18))
+            webView.setBackgroundColor(if (LauncherTheme.isLight(this)) android.graphics.Color.rgb(242, 245, 242) else android.graphics.Color.rgb(10, 22, 18))
             webView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             webView.webViewClient = object : WebViewClient() {
                 @Suppress("DEPRECATION")
@@ -88,6 +94,7 @@ class HomeActivity : Activity() {
 
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
             val html = reorderShortcutMarkup(template)
+                .replace("{{theme}}", if (LauncherTheme.isLight(this)) "light" else "dark")
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
                 .replace("{{detail}}", escapeHtml(startup.detail))
@@ -113,9 +120,34 @@ class HomeActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        if (renderedShortcutOrder.isNotEmpty() && renderedShortcutOrder != LauncherShortcuts.ordered(this)) {
-            recreate()
+        if (LauncherTheme.mode(this) == LauncherTheme.AUTOMATIC && LauncherTheme.trigger(this) == LauncherTheme.BY_SUN) {
+            LauncherTheme.rememberLastLocation(this)
         }
+        val shortcutsChanged = renderedShortcutOrder.isNotEmpty() && renderedShortcutOrder != LauncherShortcuts.ordered(this)
+        if (shortcutsChanged || renderedTheme != themeSignature()) {
+            recreate()
+        } else {
+            scheduleThemeTransition()
+        }
+    }
+
+    override fun onPause() {
+        themeHandler.removeCallbacks(themeTransition)
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        themeHandler.removeCallbacks(themeTransition)
+        super.onDestroy()
+    }
+
+    private fun themeSignature(): String = "${LauncherTheme.mode(this)}:${LauncherTheme.trigger(this)}:${LauncherTheme.isLight(this)}"
+
+    private fun scheduleThemeTransition() {
+        themeHandler.removeCallbacks(themeTransition)
+        if (LauncherTheme.mode(this) != LauncherTheme.AUTOMATIC) return
+        val delay = (LauncherTheme.nextTransitionMillis(this) - System.currentTimeMillis() + 1_000L).coerceAtLeast(1_000L)
+        themeHandler.postDelayed(themeTransition, delay)
     }
 
     private fun showNativeFallback(startup: LauncherStartup, message: String) {
@@ -124,28 +156,33 @@ class HomeActivity : Activity() {
 
     private fun createNativeFallback(startup: LauncherStartup, message: String): View {
         val padding = (24 * resources.displayMetrics.density).toInt()
+        val light = LauncherTheme.isLight(this)
+        val foreground = if (light) android.graphics.Color.rgb(23, 37, 29) else android.graphics.Color.WHITE
+        val secondary = if (light) android.graphics.Color.rgb(82, 102, 90) else android.graphics.Color.rgb(167, 185, 174)
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(padding, padding, padding, padding)
-            setBackgroundColor(android.graphics.Color.rgb(10, 22, 18))
+            setBackgroundColor(if (light) android.graphics.Color.rgb(242, 245, 242) else android.graphics.Color.rgb(10, 22, 18))
         }
         content.addView(TextView(this).apply {
             text = "Blobora Launcher"
             textSize = 28f
-            setTextColor(android.graphics.Color.WHITE)
+            setTextColor(foreground)
         })
         content.addView(TextView(this).apply {
             text = "$message · Profil ${startup.profile} · ${startup.status}"
             textSize = 16f
-            setTextColor(android.graphics.Color.rgb(167, 185, 174))
+            setTextColor(secondary)
         })
         content.addView(TextView(this).apply {
             text = "Véhicule · Indisponible · Aucune source connectée"
             textSize = 14f
+            setTextColor(foreground)
         })
         LauncherShortcuts.ordered(this).forEach { id ->
             content.addView(Button(this).apply {
                 text = shortcutLabel(id)
+                setTextColor(foreground)
                 setOnClickListener { openShortcut(id) }
             })
         }

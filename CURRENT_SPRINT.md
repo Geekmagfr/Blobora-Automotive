@@ -1,4 +1,4 @@
-# CURRENT_SPRINT.md — SIM-08 livré, prochain jalon à choisir
+# CURRENT_SPRINT.md — LCH-10 après SIM-08
 
 **Ouverture :** 2026-12-11
 **État :** BBX-01 est livré (Automotive PR #69, commit `9af6db0`, et PR #70, commit `40cf4d2`) ; CI PR et post-fusion vertes. Les prix fournisseurs et fabricants sont des affichages datés, pas des achats ni une preuve de stock local ; aucun benchmark, test matériel ou test véhicule. La sélection du calculateur reste ouverte jusqu’à la définition du besoin caméra/IA, de la puissance et du budget complet. SIM-06 est fusionné (Automotive PR #72, commit `73f1386`), CI PR et post-fusion vertes ; le prochain travail sans matériel est SIM-07. SIM-05 est livré (Automotive PR #67, commit `f45b28b`) ; CI PR et post-fusion vertes. Le profil Android anonymisé est synthétique et ne constitue pas une qualification matérielle. Aucun achat ni test véhicule n’est revendiqué. CLD-04 est terminé dans Portal (PR #147/#148), CI PR et post-fusion vertes. Aucun accès véhicule réel n’est impliqué. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. Le périmètre de contrats J2 requis par Cloud/Launcher est terminé ; J2-06, transport véhicule local, est différé vers BBX-03/04. CLD-04 est terminé dans Portal (PR #147/#148) sur le simulateur synthétique uniquement ; CI PR et post-fusion vertes. Le transport véhicule J2-06 reste différé vers BBX-03/04.
@@ -23,6 +23,20 @@ Le lot initial Core est terminé (CORE-01 à CORE-11). LCH-02 est fusionné (PR 
 
 ## Résultat SIM-08
 
-SIM-08 est livré et fusionné côté Portal (PR #147/#148) ; SIM-J3 et la roadmap du Simulateur sont complets. Aucun test Cloud public, téléphone réel, autoradio, adaptateur ou véhicule n'a été effectué. La prochaine tâche à choisir se trouve dans les roadmaps Launcher, Companion, Cloud ou Blobbox ; aucune nouvelle tâche n'est active dans ce sprint.
+SIM-08 est livré et fusionné côté Portal (PR #147/#148) ; SIM-J3 et la roadmap du Simulateur sont complets. Aucun test Cloud public, téléphone réel, autoradio, adaptateur ou véhicule n'a été effectué.
+
+## Tâche active
+
+### LCH-10 — Préférences de thème clair/sombre · ◐
+
+- **Dépôt/branche prévue :** Automotive · `lch-theme-options`
+- **Dépend de :** LCH-03 ☑, LCH-05 ☑
+- **Périmètre :** proposer les thèmes clairs et sombres manuels, puis deux critères automatiques : horaires locaux de soleil et phares. Calcul solaire hors ligne ; position approximative facultative, stockée localement. Sans signal de phares, repli sur le calcul solaire.
+- **Fichiers prévus :** `apps/launcher/LauncherTheme.kt`, `SettingsActivity.kt`, `HomeActivity.kt`, `AndroidManifest.xml`, `ui/index.html`, `ui/ui.css`, script de build Launcher, documentation et roadmap.
+- **Fini quand :** les choix persistent, la page d'accueil adopte la palette sélectionnée, le thème solaire se met à jour aux transitions et les replis sont expliqués ; qualification CI Android API 28/36 verte. Aucune validation autoradio n'est revendiquée.
+
+---
+
+Sur demande explicite, LCH-10 est la tâche active de ce sprint.
 
 ---

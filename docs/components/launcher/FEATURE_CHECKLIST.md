@@ -1,0 +1,109 @@
+# Checklist fonctionnelle — Blobora Launcher
+
+**État de référence :** 11/12/2026  
+**Périmètre :** exigences exprimées dans le cahier des charges, la maquette Launcher fournie et les demandes de personnalisation de l’IHM.  
+**Branche d’audit :** `lch-theme-options` ; PR [#76](https://github.com/Geekmagfr/Blobora-Automotive/pull/76) ouverte.
+
+Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’implémentation, la qualification logicielle et la validation matérielle. Une case « implémenté » ne signifie pas que la fonction est validée sur autoradio. Les demandes ci-dessous sont celles connues à cette date ; les choix marqués « à préciser » devront être décidés avec le propriétaire du projet avant leur réalisation.
+
+Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste de personnalisation formulée dans la conversation et les interactions du launcher de référence examinées à la demande du propriétaire. La référence sert à comprendre les attentes d’ergonomie ; son code et ses assets ne sont pas repris ici.
+
+## Légende
+
+- **Branche** : ☑ présent dans le code de la branche courante ; ◐ partiel ou en attente de fusion ; ☐ absent ; ? décision produit requise.
+- **Preuve** : CI, revue visuelle, émulateur ou matériel — indiquer le niveau réellement réalisé.
+- Ne pas cocher une validation matérielle sans essai sur un autoradio représentatif.
+
+## 1. Accueil et navigation
+
+| ID | Fonction attendue | État branche | Preuve / critère de validation |
+|---|---|---:|---|
+| HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | L’accueil actuel est un tableau de bord compact ; revue de la maquette cible et essai sur tailles/densités Android à faire. |
+| HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ☐ | Choisir les dispositions initiales et vérifier que l’utilisateur peut les réorganiser et les retrouver après redémarrage. |
+| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ☐ | Définir les panneaux, gestes/touches, ouverture/fermeture, focus clavier et comportement quand l’écran est compact. |
+| HOME-04 | Bibliothèque/lanceur d’applications | ☐ | Parcourir et lancer les applications autorisées de l’appareil ; l’actuel catalogue de raccourcis Blobora est fermé et ne découvre pas les applications tierces. |
+| HOME-05 | Nombre de lignes configurable dans la bibliothèque d’applications | ☐ | Paramètre de lignes avec limites adaptées à la résolution et au nombre d’applications ; persistance vérifiée. |
+| HOME-06 | Raccourcis et ordre des destinations intégrées | ☑ | LCH-05 permet de réordonner les destinations intégrées ; CI Android API 28/36 documentée dans [ACCEPTANCE_TESTS.md](../../../ACCEPTANCE_TESTS.md). |
+| HOME-07 | Barre latérale/zone permanente d’accès rapide comme sur la maquette | ☐ | Définir les éléments fixes, l’état de sélection et la gestion du manque d’espace. |
+| HOME-08 | Heure, connectivité et informations d’état utiles sur l’accueil | ☐ | Définir les indicateurs réellement disponibles ; ne pas afficher de statut supposé. |
+| HOME-09 | Démarrage avec logo constructeur automatiquement choisi selon le véhicule | ☐ | À fournir par le pack véhicule sélectionné ; vérifier logo présent, inconnu, absent et temps d’affichage. |
+| HOME-10 | Choix manuel de la marque si la détection ne permet pas de choisir le pack | ☐ | Permettre le choix explicite, afficher la source du choix et conserver un comportement générique si inconnu. |
+| HOME-11 | Priorité de la marque déclarée dans le pack voiture JSON lorsqu’elle est fournie | ☐ | Définir le champ et sa validation dans le schéma du pack ; le pack peut forcer la marque affichée sans prétendre à une détection matérielle. |
+| HOME-12 | Accès directs « Personnaliser » et « Véhicule » de la maquette | ☐ | Définir les écrans ouverts, les actions disponibles et les états sans véhicule sélectionné. |
+
+## 2. Dimensions, affichage et ergonomie
+
+| ID | Fonction attendue | État branche | Preuve / critère de validation |
+|---|---|---:|---|
+| DISP-01 | Taille/échelle de l’interface réglable | ☐ | Proposer des niveaux lisibles sans casser la grille ; contrôler les densités, résolutions et tailles tactiles. |
+| DISP-02 | Masquage optionnel des barres système Android | ☐ | Définir le mode immersif, les gestes de réapparition et les appareils où le firmware l’autorise. |
+| DISP-03 | Effet verre/transparence des panneaux | ☐ | Réglage activable et mode de repli peu coûteux pour GPU/Android anciens ; mesurer lisibilité et fluidité. |
+| DISP-04 | Contraste, lisibilité et cibles tactiles adaptées à la conduite à l’arrêt | ◐ | CSS responsive et compatibilité d’accessibilité de base existent ; revue ergonomique sur écran réel et critères détaillés manquants. |
+| DISP-05 | Navigation clavier/focus et retour prévisible | ◐ | Navigation/retour de base présente ; qualification complète du parcours clavier à réaliser. |
+| DISP-06 | Maintien d’un mode léger pour les autoradios anciens | ◐ | Socle Android conserve un fallback API 28 et un profil léger ; mesures de mémoire, démarrage et fluidité sur appareils représentatifs à faire (LCH-07). |
+| DISP-07 | Véhicule représenté au centre de l’accueil, à partir du pack choisi | ☐ | Définir visuel 2D/3D, cadrage, disponibilité des modèles, attribution/licence des assets et repli pour les appareils peu puissants. |
+
+## 3. Personnalisation visuelle
+
+| ID | Fonction attendue | État branche | Preuve / critère de validation |
+|---|---|---:|---|
+| THEME-01 | Thème clair manuel | ◐ | Réglage et palette implémentés dans PR #76 ; CI contract et Android API 28/36 verte sur la branche, fusion en attente. |
+| THEME-02 | Thème sombre manuel | ◐ | Réglage et palette implémentés dans PR #76 ; CI contract et Android API 28/36 verte sur la branche, fusion en attente. |
+| THEME-03 | Mode automatique selon lever/coucher du soleil | ◐ | Calcul local hors ligne, transition planifiée et position approximative facultative ; CI verte dans PR #76. Vérifier visuellement les deux palettes et les fuseaux/latitudes extrêmes. |
+| THEME-04 | Mode automatique selon l’allumage des phares | ◐ | Choix affiché ; véritable signal véhicule pas encore connecté. En attendant, le mode suit le soleil. Terminer après disponibilité d’une observation Vehicle API `vehicle.lights.lowBeam`. |
+| THEME-05 | Couleur d’accent personnalisable | ☐ | Choisir palette, contraste et persistance ; prévoir une valeur de repli accessible. |
+| THEME-06 | Fonds d’écran au choix, avec fonds par défaut | ☐ | Fournir des fonds Blobora licenciés et un choix local ; vérifier recadrage paysage, contraste et fonctionnement hors ligne. |
+| THEME-07 | Import d’un fond d’écran personnel | ☐ | Choisir un fichier avec le sélecteur système, aperçu/recadrage et possibilité de revenir au fond par défaut. |
+| THEME-08 | Icônes personnelles/personnalisées | ☐ | Définir import, formats, masques, tailles et repli pour une icône absente ou invalide. |
+| THEME-09 | Présentation inspirée des codes Android Auto ou Apple CarPlay | ? | Choisir des styles génériques compatibles avec les règles de marque et les contraintes de licence ; ne pas reprendre leurs logos ou assets sans autorisation. |
+
+## 4. Widgets et fonctions d’infodivertissement
+
+| ID | Fonction attendue | État branche | Preuve / critère de validation |
+|---|---|---:|---|
+| WID-01 | Widgets d’action rapide sur l’accueil | ◐ | Tuiles d’actions rapides présentes ; personnalisation de leur contenu, taille et disposition absente. |
+| WID-02 | Widgets véhicule configurables | ☐ | Choix, placement et taille ; ne montrer que des observations connues avec provenance et fraîcheur. |
+| WID-03 | Vitesse, régime, carburant, ouvrants et éclairage selon disponibilité | ◐ | Vitesse, carburant et ouvrants affichés comme indisponibles sans source ; régime et éclairage à ajouter. LCH-06 doit brancher les observations réelles ou simulées explicitement. |
+| WID-04 | Widget horloge visible sur l’accueil | ☐ | Affichage et format/configuration à préciser ; vérifier mise à jour et lisibilité de jour/nuit. |
+| WID-05 | Widget audio/média (source, lecture, commandes) comme sur la maquette | ☐ | Définir sources supportées, contrôles Android MediaSession et comportement sans média ; aucune lecture ne doit être simulée. |
+| WID-06 | Rappel d’entretien ou état de maintenance | ☐ | Définir origine des intervalles, configuration et mention « à renseigner » quand aucune donnée fiable n’existe. |
+| WID-07 | Commandes rapides personnalisables (par exemple radio, égaliseur, véhicule, luminosité) | ☐ | Définir le catalogue des actions, leur ordre, les API autorisées et le comportement si l’autoradio ne les expose pas. |
+
+## 5. Véhicule et packs voiture
+
+| ID | Fonction attendue | État branche | Preuve / critère de validation |
+|---|---|---:|---|
+| CAR-01 | Détection automatique du véhicule/de la marque quand une source fiable existe | ☐ | Spécifier les sources et niveaux de confiance ; conserver le choix manuel si la détection est absente ou ambiguë. |
+| CAR-02 | Importer et sélectionner un pack voiture | ☐ | Définir le parcours local et, ultérieurement, le parcours signé ; prévisualiser le véhicule et ses capacités avant activation. |
+| CAR-03 | Aide pour importer un pack voiture | ☐ | Guide pas à pas, erreurs compréhensibles, validation avant application et retour arrière. |
+| CAR-04 | Aide pour construire un pack voiture | ☐ | Documenter le schéma, les champs obligatoires, provenance des données, assets/licences, exemples et validation hors matériel. |
+| CAR-05 | Pack inconnu/incomplet ou marque absente | ☐ | Interface générique, aucune marque inventée ; expliquer ce qui manque et permettre un choix manuel. |
+| CAR-06 | Pack Peugeot 307 SW de 2004 comme premier exemple | ◐ | Un pack Car Launcher distinct a été préparé dans un travail antérieur ; import dans Blobora, schéma compatible et validation sur autoradio ne sont pas établis ici. |
+
+## 6. Qualité, confidentialité et validation
+
+| ID | Fonction attendue / contrainte | État branche | Preuve / critère de validation |
+|---|---|---:|---|
+| QUAL-01 | Accueil et fonctions essentielles utilisables hors ligne | ◐ | Bundle HTML/CSS local et calcul solaire hors ligne ; vérifier aussi les parcours bibliothèque, fonds, packs et médias lorsqu’ils seront construits. |
+| QUAL-02 | Ne jamais inventer une donnée véhicule ou une capacité | ☑ | Les valeurs véhicule sans source sont marquées indisponibles ; conserver cette règle dans chaque widget. |
+| QUAL-03 | Pas d’accès réseau gratuit/non documenté dans l’accueil | ☑ | L’UI embarquée actuelle bloque les chargements réseau ; toute future intégration Cloud doit être explicitement autorisée et documentée. |
+| QUAL-04 | Qualification automatique Android et contrôles de contrat | ◐ | PR #76 : `validate-contract` et qualifications Android API 28/36 vertes ; cette preuve couvre la branche, pas le matériel. |
+| QUAL-05 | Revue visuelle navigateur aux tailles cibles | ☐ | Utiliser le navigateur pour les premières itérations, à plusieurs rapports d’aspect et échelles ; consigner captures et anomalies. |
+| QUAL-06 | Validation sur autoradio représentatif et véhicule | ☐ | Aucun matériel actuellement disponible : l’essai réel reste à planifier ; ne pas le déduire d’une CI ou d’un navigateur. |
+| QUAL-07 | Audit des logos, icônes, fonds et autres assets | ☐ | Vérifier les droits de chaque asset indépendamment du droit d’accès au code d’un launcher de référence. |
+
+## 7. Questions produit à trancher
+
+- Quelles dimensions/résolutions, orientation et nombre de lignes constituent les cibles de première version ?
+- La « bibliothèque d’apps » doit-elle lancer toutes les applications Android installées, ou seulement un catalogue choisi/autorisé ?
+- Quels volets dynamiques et quels gestes sont indispensables à l’accueil initial ?
+- L’effet verre, le plein écran et la personnalisation des icônes/fonds sont-ils des options, ou des éléments de la première version ?
+- Quels widgets audio/média et quelles commandes sont attendus ?
+- Quel service ou signal local fournira l’allumage des phares, et quel comportement attendre si le signal devient périmé ?
+- Le pack voiture doit-il être modifiable par l’utilisateur, signé, exportable et partageable ? Quelle priorité exacte entre détection, pack et choix manuel ?
+- Pour les thèmes inspirés d’Android Auto/CarPlay, quels styles et couleurs sont souhaités sans reproduire leurs marques ?
+- Quels logos constructeur peuvent être distribués légalement dans un pack ?
+
+## Règle de mise à jour
+
+À chaque jalon Launcher, mettre à jour l’état de chaque ligne touchée et indiquer le lien vers la PR, le commit et les preuves réellement obtenues. Ajouter toute nouvelle demande avant de l’implémenter. Une fonction validée automatiquement reste distincte d’une validation visuelle, sur autoradio ou véhicule. La checklist est complète pour les demandes explicites connues au 11/12/2026, mais ne remplace pas les décisions produit encore ouvertes ci-dessus.

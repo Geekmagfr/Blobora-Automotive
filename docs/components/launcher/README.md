@@ -3,10 +3,18 @@
 ## Rôle
 Gérer l'écran d'accueil de l'équipement Android embarqué, afficher les widgets, permettre la navigation entre les applications et présenter les informations véhicule accessibles.
 
+La checklist fonctionnelle vivante et les points à préciser sont suivis dans [FEATURE_CHECKLIST.md](FEATURE_CHECKLIST.md).
+
 ## Fonctions décrites à ce stade
 - écran d'accueil et widgets ;
 - navigation entre applications ;
 - affichage d'informations récupérées par bus véhicule ou OBD-II.
+- thème clair/sombre sélectionnable manuellement ou automatiquement selon le soleil ou, lorsque disponible, l'état des phares.
+
+## Préférences d'apparence (LCH-10)
+Le choix clair/sombre est enregistré localement. Le mode solaire calcule les horaires du jour hors ligne à partir d'une position approximative conservée localement lorsque la permission de localisation approximative a été accordée. Sans position, le Launcher utilise une position indicative liée au fuseau horaire ; aux latitudes où le soleil ne se lève ou ne se couche pas, il utilise une plage de repli 07:00–20:00. Aucun service météo ni appel Internet n'est utilisé.
+
+Le mode phares est exposé dans les préférences, mais la lecture d'un signal de phares véhicule dépendra d'une source Vehicle API validée. Tant qu'aucun signal n'est fourni, le Launcher suit les mêmes horaires solaires. Cette option ne commande jamais l'éclairage du véhicule.
 
 ## Dépendances et frontières
 Le Launcher consomme des états sémantiques depuis la Vehicle API et les adaptateurs disponibles. Il ne décode pas directement de trames CAN constructeur. Il doit rester utilisable dans les limites de performances et de connectivité de l'équipement cible.
