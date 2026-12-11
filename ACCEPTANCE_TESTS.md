@@ -421,3 +421,18 @@ Fusion : [PR #39](https://github.com/Geekmagfr/Blobora-Automotive/pull/39), 10/1
 - [x] Aucune API de production, commande véhicule ou validation matérielle n'est revendiquée.
 
 Fusion : [Automotive PR #54](https://github.com/Geekmagfr/Blobora-Automotive/pull/54), commit `81c9cc94296383b7a294e3dea89ade6740c9e479`, puis [PR #55](https://github.com/Geekmagfr/Blobora-Automotive/pull/55), commit `1b33612b338dce737ad2294cfd585b850f802f6d`. CI PR [#54](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48796411608), post-fusion [#54](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48796711591), CI PR [#55](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48796994496) et post-fusion [#55](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48797238999) réussies. Aucun test sur appareils réels.
+
+
+## J2-02 — Canal de télécommande du simulateur en ligne · ☑
+
+**Branche :** `j2-02-simulator-control-channel`  
+**Dépend de :** J2-01 ☑, CLD-01 ☑, CLD-02 ☑, SIM-01 ☑.
+
+**Fini quand**
+- [x] Polling HTTPS/JSON et POST de même origine documentés et comparés à WebSocket/SSE pour le Portal sur hébergement mutualisé.
+- [x] Sessions et commandes versionnées, bornées, authentifiées par la session Portal, autorisées au propriétaire, expirables et protégées contre rejeu/conflit.
+- [x] Le test synthétique Companion → simulateur → Mode Autoradio valide la commande `setSpeed`, la provenance `SIMULATED`, la déduplication et le rejet d'une révision périmée.
+- [x] CI PR et post-fusion vertes.
+- [x] Aucune intégration véhicule, commande réelle ou validation matérielle n'est revendiquée.
+
+Fusion : [Automotive PR #57](https://github.com/Geekmagfr/Blobora-Automotive/pull/57), commit `62e8c8360774ba6082ffa10ae55def34e65e7dad`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48798960867) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48799242147) réussies.
