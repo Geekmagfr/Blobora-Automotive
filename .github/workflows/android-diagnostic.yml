@@ -115,8 +115,7 @@ jobs:
           adb shell am start -W -n org.blobora.automotive.launcher/org.blobora.automotive.launcher.HomeActivity
           home_ready=0
           for attempt in {1..10}; do
-            adb shell uiautomator dump /sdcard/blobora-home.xml >/dev/null
-            adb pull /sdcard/blobora-home.xml "$RUNNER_TEMP/home.xml" >/dev/null
+            dump_ui "/sdcard/blobora-home.xml" "$RUNNER_TEMP/home.xml"
             if grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
               && grep -q 'Profil léger' "$RUNNER_TEMP/home.xml" \
               && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
@@ -141,8 +140,7 @@ jobs:
           adb shell input tap "$x" "$y"
           settings_diagnostic_ready=0
           for attempt in {1..8}; do
-            adb shell uiautomator dump /sdcard/blobora-settings.xml
-            adb pull /sdcard/blobora-settings.xml "$RUNNER_TEMP/settings.xml"
+            dump_ui "/sdcard/blobora-settings.xml" "$RUNNER_TEMP/settings.xml"
             if grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings.xml"; then
               settings_diagnostic_ready=1
               break
