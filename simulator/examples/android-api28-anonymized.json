@@ -1,0 +1,147 @@
+{
+  "id": "autoradio-api28-anonymized-demo",
+  "label": "Autoradio fourni · API 28 · versions incohérentes",
+  "origin": "SIMULATED",
+  "diagnostic": {
+    "schemaVersion": 1,
+    "origin": "SIMULATED",
+    "declaredRelease": "15",
+    "releaseConsistency": "inconsistent",
+    "capabilities": {
+      "sdk": {
+        "value": 28,
+        "method": "anonymized diagnostic profile",
+        "status": "reported",
+        "unit": "API",
+        "confidence": "reported"
+      },
+      "release": {
+        "value": "12",
+        "method": "anonymized diagnostic profile",
+        "status": "reported",
+        "unit": null,
+        "confidence": "reported"
+      },
+      "manufacturer": {
+        "value": null,
+        "method": "redacted synthetic diagnostic profile",
+        "status": "unknown",
+        "unit": null,
+        "confidence": "unknown"
+      },
+      "model": {
+        "value": null,
+        "method": "redacted synthetic diagnostic profile",
+        "status": "unknown",
+        "unit": null,
+        "confidence": "unknown"
+      },
+      "hardware": {
+        "value": null,
+        "method": "redacted synthetic diagnostic profile",
+        "status": "unknown",
+        "unit": null,
+        "confidence": "unknown"
+      },
+      "board": {
+        "value": null,
+        "method": "redacted synthetic diagnostic profile",
+        "status": "unknown",
+        "unit": null,
+        "confidence": "unknown"
+      },
+      "abis": {
+        "value": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "armeabi"
+        ],
+        "method": "anonymized diagnostic profile",
+        "status": "reported",
+        "unit": null,
+        "confidence": "reported"
+      },
+      "ramBytes": {
+        "value": 4294967296,
+        "method": "anonymized diagnostic profile",
+        "status": "observed",
+        "unit": "bytes",
+        "confidence": "api-observed"
+      },
+      "storageBytes": {
+        "value": 68719476736,
+        "method": "anonymized diagnostic profile",
+        "status": "observed",
+        "unit": "bytes",
+        "confidence": "api-observed"
+      },
+      "widthPx": {
+        "value": 1280,
+        "method": "anonymized diagnostic profile",
+        "status": "observed",
+        "unit": "px",
+        "confidence": "api-observed"
+      },
+      "heightPx": {
+        "value": 720,
+        "method": "anonymized diagnostic profile",
+        "status": "observed",
+        "unit": "px",
+        "confidence": "api-observed"
+      },
+      "densityDpi": {
+        "value": 160,
+        "method": "anonymized diagnostic profile",
+        "status": "observed",
+        "unit": "dpi",
+        "confidence": "api-observed"
+      },
+      "webViewVersion": {
+        "value": "66.0.3359.158",
+        "method": "anonymized diagnostic profile",
+        "status": "observed",
+        "unit": null,
+        "confidence": "api-observed"
+      },
+      "glEsVersion": {
+        "value": "3.2",
+        "method": "anonymized diagnostic profile",
+        "status": "reported",
+        "unit": null,
+        "confidence": "reported"
+      }
+    }
+  },
+  "sdkExpectedRelease": "9",
+  "sdkReleaseConsistency": "inconsistent",
+  "displayedSdkConsistency": "inconsistent",
+  "apiSdkConflicts": [],
+  "apiProbes": [
+    {
+      "introducedApi": 21,
+      "name": "Size",
+      "status": "success"
+    },
+    {
+      "introducedApi": 23,
+      "name": "Process.is64Bit",
+      "status": "success"
+    },
+    {
+      "introducedApi": 24,
+      "name": "LocaleList.getDefault",
+      "status": "success"
+    },
+    {
+      "introducedApi": 26,
+      "name": "VibrationEffect.createOneShot",
+      "status": "success"
+    },
+    {
+      "introducedApi": 30,
+      "name": "SdkExtensions.getExtensionVersion",
+      "status": "missing"
+    }
+  ],
+  "note": "Profil synthétique anonymisé dérivé du diagnostic fourni ; aucun identifiant fabricant, modèle ou carte n’est conservé."
+}
