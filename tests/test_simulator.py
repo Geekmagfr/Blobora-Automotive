@@ -315,5 +315,93 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(state["playback"]["total"], 11)
         self.call("/api/v1/stop", {})
 
+
+    def test_recording_roundtrip_and_controlled_replay(self):
+        self.call("/api/v1/recording/start", {})
+        started = self.call("/api/v1/state")["recording"]
+        self.assertEqual(started["status"], "recording")
+        self.call("/api/v1/change", {"signal": "vehicle.rpm", "value": 1200})
+        time.sleep(.08)
+        self.call("/api/v1/change", {"signal": "vehicle.lights.hazard", "value": True})
+        stopped = self.call("/api/v1/recording/stop", {})
+        self.assertEqual(stopped["recording"]["status"], "stopped")
+        log = self.call("/api/v1/recording")
+        with self.assertRaises(HTTPError) as err:
+            self.call("/api/v1/scenario")
+        self.assertEqual(err.exception.code, 409)
+        self.assertEqual(log["recordingVersion"], 1)
+        self.assertEqual(log["origin"], "SIMULATED")
+        self.assertEqual(log["profileId"], "generic-demo")
+        self.assertEqual([r["signal"] for r in log["records"]],
+                         ["vehicle.rpm", "vehicle.lights.hazard"])
+        self.assertGreaterEqual(log["records"][0]["atMs"], 0)
+        self.assertLess(log["records"][0]["atMs"], 80)
+        self.assertGreaterEqual(log["records"][1]["atMs"], 40)
+        self.call("/api/v1/reset", {})
+        imported = self.call("/api/v1/recording", log)
+        self.assertEqual(imported["recording"]["status"], "loaded")
+        replay = self.call("/api/v1/replay", {"recording": log, "speed": 2})
+        self.assertEqual(replay["playback"]["status"], "running")
+        self.assertEqual(replay["playback"]["speed"], 2)
+        completed = self.await_status("completed")
+        self.verify(completed)
+        self.assertEqual([o["signal"] for o in completed["events"]],
+                         ["vehicle.rpm", "vehicle.lights.hazard"])
+        self.assertEqual([o["value"] for o in completed["events"]], [1200, True])
+        self.assertEqual(completed["playback"]["applied"], 2)
+        self.assertEqual(self.call("/api/v1/recording"), log)
+
+    def test_invalid_recording_and_speed_are_atomic(self):
+        valid = {"recordingVersion": 1, "origin": "SIMULATED", "profileId": "generic-demo",
+                 "records": [{"atMs": 0, "signal": "vehicle.rpm", "value": 900},
+                             {"atMs": 1000, "signal": "vehicle.rpm", "value": None}]}
+        self.call("/api/v1/recording", valid)
+        for bad in (
+            {**valid, "records": [valid["records"][1], valid["records"][0]]},
+            {**valid, "records": [{**valid["records"][0], "signal": "raw"}]},
+            {**valid, "records": [{**valid["records"][0], "extra": 1}]},
+            {**valid, "profileId": []},
+        ):
+            with self.assertRaises(HTTPError) as err:
+                self.call("/api/v1/recording", bad)
+            self.assertEqual(err.exception.code, 400)
+            self.assertEqual(self.call("/api/v1/recording"), valid)
+        for speed in (0, 0.1, 3, 5, True, "2"):
+            with self.assertRaises(HTTPError) as err:
+                self.call("/api/v1/replay", {"recording": valid, "speed": speed})
+            self.assertEqual(err.exception.code, 400)
+            self.assertEqual(self.call("/api/v1/recording"), valid)
+        self.assertEqual(self.call("/api/v1/state")["recording"]["status"], "loaded")
+
+    def test_recording_replay_stop_and_reset_remove_pending_events(self):
+        log = {"recordingVersion": 1, "origin": "SIMULATED", "profileId": "generic-demo",
+               "records": [{"atMs": 0, "signal": "vehicle.rpm", "value": 1000},
+                           {"atMs": 700, "signal": "vehicle.rpm", "value": 2000}]}
+        state = self.call("/api/v1/replay", {"recording": log, "speed": 1})
+        self.assertEqual(state["playback"]["status"], "running")
+        self.call("/api/v1/stop", {})
+        time.sleep(.8)
+        state = self.call("/api/v1/state")
+        self.assertEqual(state["playback"]["status"], "cancelled")
+        self.assertEqual([o["value"] for o in state["events"]], [1000])
+        self.call("/api/v1/replay", {"recording": log, "speed": 1})
+        self.call("/api/v1/reset", {})
+        time.sleep(.8)
+        state = self.call("/api/v1/state")
+        self.assertEqual(state["playback"]["status"], "manual")
+        self.assertEqual(state["recording"]["status"], "idle")
+        self.assertEqual(state["events"], [])
+
+    def test_recording_import_does_not_replace_running_scenario(self):
+        scenario = self.timed_scenario(800)
+        self.call("/api/v1/scenario", scenario)
+        log = {"recordingVersion": 1, "origin": "SIMULATED", "profileId": "generic-demo",
+               "records": [{"atMs": 0, "signal": "vehicle.rpm", "value": 1500}]}
+        with self.assertRaises(HTTPError) as err:
+            self.call("/api/v1/recording", log)
+        self.assertEqual(err.exception.code, 400)
+        self.assertEqual(self.call("/api/v1/scenario"), scenario)
+        self.call("/api/v1/stop", {})
+
 if __name__ == "__main__":
     unittest.main()

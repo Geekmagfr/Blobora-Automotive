@@ -53,3 +53,29 @@ GET /api/v1/mechanical-profiles : catalogue. POST /api/v1/drive-mode avec {"id":
 Conseil consultatif synthétique (flèche et rapport cible), calculé par un module Python indépendant du transport. Seuils du profil mécanique : montée à partir de 2500 tr/min avec accélérateur inférieur à 65 %, descente sous 1500 tr/min avec demande positive, régime projeté 1750–3000 tr/min, confirmation 1000 ms, hystérésis 100 tr/min. Ce sont des paramètres fictifs de test ; l'accélérateur n'est qu'un proxy de charge, aucune consigne mécanique réelle. Aucun conseil si rapport inconnu, embrayage non couplé, frein, calage, régime indisponible, données invalides ou incohérentes, projection hors plage ; changement de rapport réinitialise la temporisation. Le futur Launcher devra adapter les données et valider sur matériel avant toute activation réelle.
 
 Scénario de conduite v1 distinct du format sémantique v1/v2 : driveScenarioVersion:1, origin:SIMULATED, name, profile (identifiant mécanique), steps (1–200 commandes gear/engagement/throttle/brake/ms, mêmes limites que /drive). POST /api/v1/drive-scenario valide intégralement puis réinitialise et joue les commandes côté serveur ; chaque commande est appliquée à l'issue de son délai, intégration par pas fixes de 100 ms. Le profil électronique reste celui sélectionné. GET /api/v1/state contient driveScenario (name/status/applied/total). POST /api/v1/stop fige et retire le conseil ; reset annule et quitte. GET /api/v1/scenario exporte la définition intégrale, même après arrêt. Le mode libre ne possède pas encore d'enregistrement (SIM-06). Le bouton Promenade charge la fixture qui parcourt les cinq rapports, produit des conseils de montée et de descente, puis s'arrête. Les scénarios v1/v2 existants restent compatibles. Aucun accès réel au bus.
+
+
+## SIM-06 — Journaux temporels et replay
+
+Le journal enregistré est distinct d’un scénario (une intention éditable). Format JSON v1 :
+
+```json
+{
+  "recordingVersion": 1,
+  "origin": "SIMULATED",
+  "profileId": "generic-demo",
+  "records": [
+    {"atMs": 0, "signal": "vehicle.rpm", "value": 900},
+    {"atMs": 250, "signal": "vehicle.speed", "value": 12}
+  ]
+}
+```
+
+Seuls les changements faits pendant un enregistrement sont capturés ; les valeurs sont validées par le catalogue synthétique. Les horodatages sont des millisecondes relatives monotones depuis le début. Les imports exigent exactement les clés documentées, un profil connu, des offsets entiers non décroissants sur 10 minutes maximum et au plus 200 entrées. Toute origine est normalisée à `SIMULATED`.
+
+- `POST /api/v1/recording/start` et `POST /api/v1/recording/stop` avec `{}` démarrent/terminent la capture en mode manuel.
+- `GET /api/v1/recording` exporte le journal courant ; `POST /api/v1/recording` valide et charge un journal.
+- `POST /api/v1/replay` reçoit `{"recording": <journal>, "speed": 0.5|1|2|4}`. La validation précède toute modification, le replay est annulable par Stop/Reset, et la vitesse est dans cette liste fixe.
+- Les événements de replay sont reconstruits comme observations synthétiques actuelles ; les horodatages d’origine ne sont pas présentés comme des timestamps de véhicule.
+
+Toutes les routes restent loopback uniquement. Ce format ne transporte aucune trame ou donnée véhicule réelle.
