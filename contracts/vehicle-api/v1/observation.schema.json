@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blobora:vehicle-api:v1:observation",
   "title": "Blobora Vehicle API v1 — Observation",
   "type": "object",
   "additionalProperties": false,

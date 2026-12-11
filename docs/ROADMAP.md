@@ -15,11 +15,13 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 
 ## J1 — Contrats et parcours simulé
 
-- définir les schémas de données véhicule et télémétrie ;
+- définir les schémas sémantiques des observations véhicule, événements et télémétrie ;
 - définir identités, permissions, versions et erreurs ;
 - documenter les flux Launcher/Blobbox/Cloud/Companion ;
 - produire simulateur ou fixtures rejouables ;
 - démontrer un parcours de données sans véhicule réel.
+
+**Suivi :** J1 est en cours ; J1-01 ajoute le contrat sémantique d'événement et vérifie l'ingestion simulée par le Data Hub, sans choisir de transport.
 
 **Gate :** producteurs et consommateurs échangent des données simulées conformes aux contrats.
 
@@ -27,7 +29,7 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 
 - comparer transports entre autoradio, Blobbox, Portal/Cloud et Companion ;
 - évaluer API HTTPS, transfert de fichiers et solutions adaptées au réseau intermittent ;
-- décider formats et schémas de télémétrie ;
+- décider les formats filaires et transports de télémétrie, à partir des schémas sémantiques de J1 ;
 - définir authentification, autorisation, chiffrement, intégrité, reprise, idempotence, limites de taille et versionnement ;
 - produire contrats, exemples synthétiques et tests d'interopérabilité.
 

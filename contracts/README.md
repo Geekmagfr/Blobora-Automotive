@@ -2,7 +2,7 @@
 
 Ce répertoire contient et accueillera les interfaces versionnées échangées entre le Launcher, le Companion, le Cloud et la Blobbox : schémas de télémétrie, API, événements, erreurs et métadonnées de mise à jour.
 
-Le premier contrat d'observation proposé est [Vehicle API v1](vehicle-api/v1/README.md). Aucun transport réseau n'est fixé par ce contrat. Les premiers contrats doivent être décidés au jalon J0/J1 de la roadmap, documenter les producteurs et consommateurs, et inclure des exemples/fixtures synthétiques.
+Le contrat d'observation et le contrat d'événement sémantique initiaux sont [Vehicle API v1](vehicle-api/v1/README.md). Aucun transport réseau n'est fixé par ces contrats. Les premiers contrats doivent être décidés au jalon J0/J1 de la roadmap, documenter les producteurs et consommateurs, et inclure des exemples/fixtures synthétiques.
 
 ## Règles
 

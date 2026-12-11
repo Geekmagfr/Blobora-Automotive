@@ -56,6 +56,10 @@ def observation(signal, value, profile="generic-demo"):
                 provider="SIMULATOR", origin="SIMULATED", vehicleProfile=profile,
                 observedAt=now, receivedAt=now, ttlMs=3000)
 
+def observation_event(item):
+    return {"eventSchemaVersion": 1, "eventType": "vehicle.observation.updated",
+            "observation": item}
+
 def validate_scenario(scenario):
     if not isinstance(scenario, dict) or type(scenario.get("scenarioVersion")) is not int:
         raise ValueError("Scénario incompatible")
@@ -105,6 +109,7 @@ class Bench:
             self.values = {s: p[3] for s, p in SIGNALS.items()}
             self.steps = []
             self.events = []
+            self.semantic_events = []
             self.scenario = None
             self.playback = "manual"
             self.powertrain = None
@@ -177,6 +182,7 @@ class Bench:
         self.values[signal] = value
         item = observation(signal, value, self.profile)
         self.events.append(item)
+        self.semantic_events.append(observation_event(item))
         return item
 
     def change(self, change):
@@ -198,6 +204,7 @@ class Bench:
                                       if self.drive_scenario else None),
                     "observations": [observation(s, v, self.profile) for s, v in self.values.items()],
                     "events": list(self.events),
+                    "semanticEvents": list(self.semantic_events),
                     "playback": {"status": self.playback,
                                  "name": self.scenario["name"] if self.scenario else None,
                                  "applied": len(self.events),

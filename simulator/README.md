@@ -6,7 +6,7 @@ Depuis la racine, Python 3.11+ : `python -m simulator.server`, ouvrir http://127
 Les compteurs analogiques et numériques sont alimentés par les observations synthétiques ; les curseurs et cases permettent de modifier les états indépendamment. Cocher Indisponible produit null, jamais zéro ; lors du rétablissement la valeur du contrôle est utilisée. Le journal conserve les 200 dernières modifications au maximum, puis exige réinitialisation. Exporter le scénario JSON avant de réinitialiser. Importer [exemple porte + warnings](examples/door-hazard.json) ; le scénario remplace l'état après validation complète, les étapes sont appliquées sans délai. Le format v2 temporisé est décrit ci-dessous ; v1 reste compatible.
 
 ## HTTP local
-- GET /api/v1/state : snapshots et journal d'observations Vehicle API v1 ; chaque snapshot est une nouvelle observation synthétique, les événements conservent leur date.
+- GET /api/v1/state : snapshots d'observations Vehicle API v1, journal `events` (observations modifiées, conservé pour compatibilité) et `semanticEvents` (enveloppes `vehicle.observation.updated` conformes au schéma événementiel v1). Chaque événement sémantique encapsule l'observation synthétique source. Ce contrat ne fixe aucun transport inter-composants.
 - POST /api/v1/change : changement synthétique signal/value ; POST /api/v1/reset : objet vide.
 - GET et POST /api/v1/scenario : export/import local version 1 (origin SIMULATED, steps). Pas de script ni commande véhicule.
 - JSON limité en taille et nombre d'étapes ; contrôle de Host/Origin, pas de CORS ; chemins statiques stricts. Pas de garantie de sécurité pour exposition distante.

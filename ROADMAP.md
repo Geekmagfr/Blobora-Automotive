@@ -21,7 +21,7 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 0/7 |
 | Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 6/10 |
 
-**État :** CORE-01 à CORE-11 et SIM-01 sont validés et fusionnés ; SIM-02 est validé et fusionné ; SIM-03 est validé et fusionné (PR #48) ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 à LCH-05 sont fusionnées et qualifiées sur émulateurs ; CORE-10 est fusionnée ; CLD-03 est fusionnée dans Portal (PR #144) et revue visuellement en local. CLD-04 attend le jalon transversal J2.
+**État :** CORE-01 à CORE-11 et SIM-01 sont validés et fusionnés ; SIM-02 est validé et fusionné ; SIM-03 est validé et fusionné (PR #48) ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 à LCH-05 sont fusionnées et qualifiées sur émulateurs ; CORE-10 est fusionnée ; CLD-03 est fusionnée dans Portal (PR #144) et revue visuellement en local. J1-01 (contrat sémantique d'événement et échange simulateur → Data Hub) est en cours ; CLD-04 attend le jalon transversal J2.
 
 ## Jalons transversaux
 
@@ -30,7 +30,7 @@ La roadmap des jalons transversaux et de leurs critères de sortie est conservé
 | Jalon | Sujet | État initial | Dépendances principales |
 |---|---|---|---|
 | J0 | Cadrage, exigences, décisions et audit OSS | ☐ À consolider | Aucun |
-| J1 | Contrats partagés et parcours simulé | ☐ Planifié | J0 |
+| J1 | Contrats partagés et parcours simulé | ◐ En cours | J0 |
 | J2 | Communications, formats et transfert sécurisé | ☐ Planifié | J1 |
 | J3 | Core embarqué et Launcher | ☐ Planifié | J1, J2 |
 | J4 | Companion | ☐ Planifié | J1, J2 |
