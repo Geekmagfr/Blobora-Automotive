@@ -24,6 +24,20 @@ Ce fichier archive les critères d'acceptation réellement satisfaits par tâche
 
 Fusion : [Automotive PR #41](https://github.com/Geekmagfr/Blobora-Automotive/pull/41), commit `00918c1c723cfb44c6aac92e367c7fcb70d0700a` ; contrôle `validate-contract` réussi. [Portal PR #139](https://github.com/Geekmagfr/Blobora-Portal/pull/139), commit `909da1c7ed3554e09d600bec52e52d1f99b2bed7` ; CI PHP 8.2/8.4, qualification des changements, contrôles documentaires, stack locale et recette OIDC réussis. Vérification navigateur locale réussie le 11/12/2026. Aucun essai autoradio ou véhicule réel.
 
+## LCH-03 — UI commune et système de widgets · ☑
+
+**Branche :** `lch-03-ui-commune-widgets`
+**Dépend de :** CLD-02 ☑, CORE-04 ☑.
+
+**Fini quand**
+- [x] Le Launcher utilise le bundle HTML/CSS local commun sur les versions Android prises en charge ; API 28 conserve un écran natif accessible de compatibilité.
+- [x] Diagnostic et paramètres restent accessibles via des actions explicites ; aucun pont JavaScript, script embarqué ou chargement réseau n'est ajouté.
+- [x] Le parcours tactile diagnostic/paramètres passe sur les émulateurs Android API 28 et 36.
+- [x] CI `validate-contract` et qualification Android API 28/36 réussies sur le commit `1ef74aa695c97ceb3383c97eedceeb6211cfbfe6`.
+- [ ] Navigation clavier vérifiée sur émulateur : non effectuée dans cette tâche.
+
+Fusion : [PR #43](https://github.com/Geekmagfr/Blobora-Automotive/pull/43), 11/12/2026, commit de fusion `653d6d7685ddea1a2371fae13d7effb25411d392`. Aucun essai sur autoradio réel ni validation matérielle.
+
 ## Historique
 
 ## CORE-01 — Contrat machine-readable Vehicle API v1 · ☑

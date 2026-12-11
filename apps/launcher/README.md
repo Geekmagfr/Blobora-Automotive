@@ -24,6 +24,10 @@ Qualification : le workflow Android construit l'APK et vérifie sur API 28 et 36
 
 L'APK Android 9 (API 28) conserve un écran natif de compatibilité : le WebView système de cette version n'expose pas de façon exploitable les libellés HTML aux services d'accessibilité. Les actions Diagnostic et Paramètres restent accessibles ; les versions plus récentes utilisent le bundle commun embarqué.
 
+## LCH-04 — Tableau de bord
+
+Le tableau de bord sépare l'état du Launcher des widgets véhicule. Vitesse, carburant et ouvrants indiquent « Indisponible » tant qu'aucune source n'est connectée ; aucune valeur n'est simulée. Les actions Diagnostic et Paramètres restent des raccourcis distincts. L'affichage réel des données véhicule relève de LCH-06.
+
 `ui/` est la source de rendu HTML/CSS commune au Launcher, à Auto Cloud et au futur Companion. L'APK embarque ces fichiers et les ouvre en local dans un `WebView`, sans dépendance au réseau, JavaScript, stockage web ou pont JavaScript/natif. Le contexte fournit les destinations de chaque lien par des remplacements de gabarit : l'APK utilise `blobora://open/` pour le diagnostic et les paramètres ; Portal pourra injecter ses routes dans CLD-03 sans dupliquer l'interface.
 
 Le WebView ne charge que l'interface locale et bloque toutes les navigations externes. Le mode réduit les surfaces d'interaction et conserve l'accueil disponible hors ligne.

@@ -100,6 +100,10 @@ class HomeActivity : Activity() {
             text = "Interface indisponible · Profil ${startup.profile} · ${startup.status}"
             textSize = 16f
         })
+        content.addView(TextView(this).apply {
+            text = "Véhicule · Indisponible · Aucune source connectée"
+            textSize = 14f
+        })
         content.addView(Button(this).apply {
             text = "Diagnostic Android"
             setOnClickListener { startSafely(Intent(this@HomeActivity, DiagnosticActivity::class.java)) }

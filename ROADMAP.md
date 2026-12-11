@@ -1,7 +1,7 @@
 # ROADMAP.md — Roadmap maître de Blobora Automotive
 
 **Version :** 0.x — projet en phase de cadrage et de structuration  
-**Mise à jour :** 2026-12-10  
+**Mise à jour :** 2026-12-11
 **Rôle :** vue d'ensemble des composants, de leur progression et des jalons transversaux. Le détail des tâches appartient aux roadmaps de composants ; le travail actif est exclusivement dans `CURRENT_SPRINT.md` ; les idées non engagées sont dans `IDEES.md`.
 
 ## Règles de lecture
@@ -15,13 +15,13 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 | Composant | Roadmap détaillée | Préfixe | Périmètre | Progression |
 |---|---|---:|---|---:|
 | Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 11/11 |
-| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 1/9 |
+| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 3/9 |
 | Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 0/6 |
 | Blobora Auto Cloud | [docs/components/cloud/ROADMAP.md](docs/components/cloud/ROADMAP.md) | CLD | Application privée intégrée à Blobora Portal | 2/12 |
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 0/7 |
 | Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 5/10 |
 
-**État :** CORE-01 à CORE-11 et SIM-01 sont validés et fusionnés ; SIM-02 est validé et fusionné ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 est fusionnée et qualifiée sur émulateur ; CORE-10 est fusionnée.
+**État :** CORE-01 à CORE-11 et SIM-01 sont validés et fusionnés ; SIM-02 est validé et fusionné ; SIM-04 est validé et fusionné ; SIM-09 est validé et fusionné ; SIM-10 est validé et fusionné ; CORE-09 et CORE-11 sont fusionnées et qualifiées sur émulateur ; LCH-01 à LCH-03 sont fusionnées et qualifiées sur émulateurs ; CORE-10 est fusionnée.
 
 ## Jalons transversaux
 
