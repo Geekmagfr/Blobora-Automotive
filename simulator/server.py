@@ -177,6 +177,8 @@ class Bench:
                 or not isinstance(data["id"], str) or data["id"] not in MECHANICAL):
             raise ValueError("Profil mécanique inconnu")
         with self.lock:
+            if self.recording_status == "recording":
+                raise ValueError("Arrêter l'enregistrement avant le mode dynamique")
             self.reset()
             self.powertrain = Powertrain(MECHANICAL[data["id"]])
             self.playback = "dynamic"
@@ -305,8 +307,8 @@ class Bench:
     def import_recording(self, recording):
         normalized = validate_recording(recording)
         with self.lock:
-            if self.recording_status == "recording":
-                raise ValueError("Arrêter l'enregistrement avant l'import")
+            if self.recording_status == "recording" or self.playback == "running":
+                raise ValueError("Arrêter la lecture ou l'enregistrement avant l'import")
             self.loaded_recording = normalized
             self.recording_records = [dict(record) for record in normalized["records"]]
             self.recording_status = "loaded"
@@ -394,6 +396,8 @@ class Bench:
         # Validate before cancelling a running scenario or touching its state.
         scenario = validate_scenario(scenario)
         with self.lock:
+            if self.recording_status == "recording":
+                raise ValueError("Arrêter l'enregistrement avant de charger un scénario")
             self.reset()
             if scenario["scenarioVersion"] == 1:
                 for step in scenario["steps"]:
