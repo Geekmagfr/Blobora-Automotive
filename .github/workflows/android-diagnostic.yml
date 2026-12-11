@@ -85,11 +85,22 @@ jobs:
           adb install "$RUNNER_TEMP/launcher/blobora-launcher.apk"
           adb shell pm grant org.blobora.automotive.launcher android.permission.ACCESS_COARSE_LOCATION
           adb shell am start -W -n org.blobora.automotive.launcher/org.blobora.automotive.launcher.HomeActivity
-          adb shell uiautomator dump /sdcard/blobora-home.xml
-          adb pull /sdcard/blobora-home.xml "$RUNNER_TEMP/home.xml"
-          grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml"
-          grep -q 'Profil léger' "$RUNNER_TEMP/home.xml"
-          grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"
+          home_ready=0
+          for attempt in {1..10}; do
+            adb shell uiautomator dump /sdcard/blobora-home.xml >/dev/null
+            adb pull /sdcard/blobora-home.xml "$RUNNER_TEMP/home.xml" >/dev/null
+            if grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Profil léger' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
+              home_ready=1
+              break
+            fi
+            sleep 2
+          done
+          if [[ "$home_ready" != 1 ]]; then
+            cat "$RUNNER_TEMP/home.xml"
+            exit 1
+          fi
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/home.xml")
           adb shell input tap "$x" "$y"
           adb shell uiautomator dump /sdcard/blobora-launcher-ui.xml
