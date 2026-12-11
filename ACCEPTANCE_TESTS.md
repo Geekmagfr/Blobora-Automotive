@@ -451,3 +451,20 @@ Fusion : [Automotive PR #57](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] La sélection du véhicule n'est pas revendiquée comme preuve d'installation matérielle ; tout accès réel attend J7.1.
 
 Fusion : [Automotive PR #59](https://github.com/Geekmagfr/Blobora-Automotive/pull/59), commit `4429a8666e55ae210aa5356c089ee425245aad5d`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48800708842) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48801054024) réussies.
+
+
+## J2-04 — Package et transfert de configuration Cloud → Launcher · ☑
+
+**Branche :** `j2-04-config-package-transfer`  
+**Dépend de :** J2-01 ☑, J2-03 ☑, CORE-08 ☑.
+
+**Fini quand**
+- [x] Le transport HTTPS authentifié et l'import local hors ligne sont motivés pour le même package JSON borné, sans archive.
+- [x] Le package v1 et son schéma strict sont versionnés ; seuls les trois raccourcis pris en charge sont acceptés.
+- [x] JWS Compact RS256 signe les octets exacts du payload ; une clé privée n'est ni fournie ni conservée dans le dépôt, et les clés publiques sont prévues dans une version de Launcher digne de confiance.
+- [x] La limite de 64 KiB, l'absence d'expiration pour permettre l'import hors ligne, l'idempotence, le rejet des révisions anciennes et le rollback explicite sont documentés.
+- [x] Le test génère une clé RSA temporaire, vérifie un token signé et confirme qu'une altération réelle des octets du payload invalide la signature ; versions inconnues, champs privés et commandes véhicule sont rejetés par le schéma.
+- [x] La CI de PR et post-fusion est verte : validation contrats/fixtures, syntaxe JavaScript et smoke test Chrome.
+- [x] Aucun transfert réel, endpoint Portal, gestion de clé, import Android, package réel ou essai matériel n'est revendiqué.
+
+Fusion : [Automotive PR #61](https://github.com/Geekmagfr/Blobora-Automotive/pull/61), commit `da3ff880f25a1936b4acf3343cdde341248d8d8b`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48803382365) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48803638351) réussies.
