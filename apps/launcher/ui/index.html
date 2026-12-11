@@ -43,7 +43,7 @@
           <h2 id="home-apps-title">Applications</h2>
           <a href="#app-library">Voir tout</a>
         </div>
-        <div class="app-grid app-grid--home" style="--app-rows:3"><!-- launcher-home-apps:inject --></div>
+        <div class="app-grid app-grid--home" role="list" aria-label="Applications, {{app_rows}} lignes" style="--app-rows:3"><!-- launcher-home-apps:inject --></div>
       </section>
 
       <section class="widgets" aria-label="Actions rapides du Launcher">
@@ -106,7 +106,7 @@
       <a class="drawer__close" href="#contenu" aria-label="Fermer la bibliothèque">Fermer</a>
     </header>
     <p class="drawer__intro">Applications de cet appareil qui déclarent un écran de lancement. La liste est locale et aucun accès réseau n’est utilisé.</p>
-    <div class="app-grid app-grid--library" style="--app-rows:3"><!-- launcher-library-apps:inject --></div>
+    <div class="app-grid app-grid--library" role="list" aria-label="Bibliothèque, {{app_rows}} lignes" style="--app-rows:3"><!-- launcher-library-apps:inject --></div>
     <p class="drawer__footer"><a href="{{launcher_settings_url}}">Régler le nombre de lignes</a></p>
   </section>
 
