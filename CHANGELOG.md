@@ -4,7 +4,7 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
-- **J1-01 en cours** : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub.
+- **J1-01 livré** (Automotive PR #50) : contrat d'événement sémantique et vérification sans transport de l'ingestion simulateur → Data Hub ; 97 tests locaux, CI PR et post-fusion vertes.
 
 - **SIM-03 livré** (Automotive PR #48) : conformité Vehicle API v1 des observations et événements du simulateur documentée ; CI PR et post-fusion vertes. Aucun schéma événementiel autonome ni transport ajouté.
 - **CLD-02 livré** : module Auto Cloud fusionné dans Portal et première maquette vérifiée visuellement ; aucun accès aux données véhicule n'est ajouté.

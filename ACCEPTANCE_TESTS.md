@@ -83,6 +83,22 @@ Fusion : [PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pull/45), 11/1
 
 ## Historique
 
+## J1-01 — Contrat d'événement sémantique et parcours simulé · ☑
+
+**Branche :** `j1-01-semantic-events-datahub`  
+**Dépend de :** CORE-01 ☑, CORE-03 ☑, SIM-01 ☑, SIM-03 ☑.
+
+**Fini quand**
+- [x] Le schéma versionné `vehicle.observation.updated` enveloppe une observation Vehicle API v1 complète.
+- [x] Les fixtures synthétiques sont valides et les enveloppes incomplètes, versions inconnues et propriétés supplémentaires sont rejetées.
+- [x] Le simulateur publie `semanticEvents` sans modifier la forme déjà consommée du champ `events`.
+- [x] Un test transfère des observations synthétiques directement du simulateur au Data Hub en mémoire et vérifie valeur résolue et provenance.
+- [x] La suite locale compte 97 tests réussis ; la CI PR et post-fusion est verte, dont syntaxe JS et smoke Chrome.
+- [x] Aucun choix de transport, échange réseau, authentification ou validation matérielle n'est revendiqué.
+
+Fusion : [Automotive PR #50](https://github.com/Geekmagfr/Blobora-Automotive/pull/50), commit `a9b6d92c01916e98b31c831f84e1475025c15e89`. [CI PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48792599560) et [CI post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48792848356) réussies.
+
+
 ## SIM-03 — Compatibilité Vehicle API · ☑
 
 **Branche :** `sim-03-vehicle-api-compat`  
