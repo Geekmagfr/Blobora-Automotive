@@ -22,7 +22,7 @@ if [[ "$variant" == launcher ]]; then
     echo "Launcher UI assets must remain script-free and offline" >&2
     exit 1
   fi
-  extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/HomeActivity.kt")
+  extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/LauncherShortcuts.kt" "$launcher/HomeActivity.kt")
 elif [[ "$variant" != probe ]]; then
   echo "Unknown variant: $variant" >&2; exit 1
 fi

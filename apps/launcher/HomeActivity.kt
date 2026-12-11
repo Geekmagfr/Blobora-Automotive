@@ -20,9 +20,12 @@ import org.blobora.automotive.diagnostic.DiagnosticActivity
 
 /** Local, offline host for the shared Launcher/Cloud UI. No JavaScript bridge or network access. */
 class HomeActivity : Activity() {
+    private var renderedShortcutOrder: List<String> = emptyList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val startup = (application as LauncherApplication).startup
+        renderedShortcutOrder = LauncherShortcuts.ordered(this)
         // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
             showNativeFallback(startup, "Compatibilité Android 9")
@@ -94,6 +97,9 @@ class HomeActivity : Activity() {
                 .replace("{{diagnostic_url}}", "blobora://open/diagnostic")
                 .replace("{{launcher_settings_url}}", "blobora://open/launcher-settings")
                 .replace("{{android_settings_url}}", "blobora://open/android-settings")
+                .replace("{{diagnostic_order}}", LauncherShortcuts.position(this, LauncherShortcuts.DIAGNOSTIC).toString())
+                .replace("{{launcher_settings_order}}", LauncherShortcuts.position(this, LauncherShortcuts.LAUNCHER_SETTINGS).toString())
+                .replace("{{android_settings_order}}", LauncherShortcuts.position(this, LauncherShortcuts.ANDROID_SETTINGS).toString())
             webView.loadDataWithBaseURL(
                 "file:///android_asset/launcher-ui/",
                 html,
@@ -105,6 +111,13 @@ class HomeActivity : Activity() {
             showNativeFallback(startup, "Interface indisponible")
         } catch (_: LinkageError) {
             showNativeFallback(startup, "Interface indisponible")
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (renderedShortcutOrder.isNotEmpty() && renderedShortcutOrder != LauncherShortcuts.ordered(this)) {
+            recreate()
         }
     }
 
@@ -133,19 +146,27 @@ class HomeActivity : Activity() {
             text = "Véhicule · Indisponible · Aucune source connectée"
             textSize = 14f
         })
-        content.addView(Button(this).apply {
-            text = "Diagnostic Android"
-            setOnClickListener { startSafely(Intent(this@HomeActivity, DiagnosticActivity::class.java)) }
-        })
-        content.addView(Button(this).apply {
-            text = "Paramètres du Launcher"
-            setOnClickListener { startSafely(Intent(this@HomeActivity, SettingsActivity::class.java)) }
-        })
-        content.addView(Button(this).apply {
-            text = "Paramètres Android"
-            setOnClickListener { startSafely(Intent(android.provider.Settings.ACTION_SETTINGS)) }
-        })
+        LauncherShortcuts.ordered(this).forEach { id ->
+            content.addView(Button(this).apply {
+                text = shortcutLabel(id)
+                setOnClickListener { openShortcut(id) }
+            })
+        }
         return content
+    }
+
+    private fun shortcutLabel(id: String): String = when (id) {
+        LauncherShortcuts.DIAGNOSTIC -> "Diagnostic Android"
+        LauncherShortcuts.LAUNCHER_SETTINGS -> "Paramètres du Launcher"
+        else -> "Paramètres Android"
+    }
+
+    private fun openShortcut(id: String) {
+        when (id) {
+            LauncherShortcuts.DIAGNOSTIC -> startSafely(Intent(this, DiagnosticActivity::class.java))
+            LauncherShortcuts.LAUNCHER_SETTINGS -> startSafely(Intent(this, SettingsActivity::class.java))
+            LauncherShortcuts.ANDROID_SETTINGS -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
+        }
     }
 
     private fun handleUiAction(url: String): Boolean {

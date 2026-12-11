@@ -38,6 +38,20 @@ Fusion : [Automotive PR #41](https://github.com/Geekmagfr/Blobora-Automotive/pul
 
 Fusion : [PR #43](https://github.com/Geekmagfr/Blobora-Automotive/pull/43), 11/12/2026, commit de fusion `653d6d7685ddea1a2371fae13d7effb25411d392`. Aucun essai sur autoradio réel ni validation matérielle.
 
+## LCH-04 — Tableau de bord et widgets essentiels · ☑
+
+**Branche :** `lch-04-dashboard-essential-widgets`
+**Dépend de :** LCH-03 ☑, CORE-01 ☑.
+
+**Fini quand**
+- [x] Le tableau de bord sépare l'état du Launcher, les états véhicule et les actions rapides.
+- [x] Vitesse, carburant et ouvrants sont explicitement indisponibles sans source ; aucune valeur n'est simulée ou inventée.
+- [x] Les actions restent visibles dans la fenêtre compacte et accessibles sur API 28 (écran natif) et API 36 (UI commune).
+- [x] `validate-contract` et qualification Android API 28/36 réussis sur le commit `23412fc26865cc52e4a1623cdc65b9255f272e48`.
+- [x] Aucun raccordement à une source véhicule, aucune donnée véhicule réelle et aucun essai autoradio ne sont revendiqués.
+
+Fusion : [PR #44](https://github.com/Geekmagfr/Blobora-Automotive/pull/44), 11/12/2026, commit de fusion `fcdbd9390ef1e830482221e7b54dac80ec5cc2e8`. CI Android : workflow [qualification](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48759718496), reruns API 28/36 réussis ; [validate-contract](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48759718554) réussi.
+
 ## Historique
 
 ## CORE-01 — Contrat machine-readable Vehicle API v1 · ☑
