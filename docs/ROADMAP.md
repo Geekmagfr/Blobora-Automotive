@@ -33,7 +33,7 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 - définir authentification, autorisation, chiffrement, intégrité, reprise, idempotence, limites de taille et versionnement ;
 - produire contrats, exemples synthétiques et tests d'interopérabilité.
 
-**Suivi :** J2-01 (contrat Cloud–Companion HTTPS/JSON de même origine avec session Portal) est terminé (PR #54/#55). J2-02 spécifie le canal de télécommande du simulateur entre deux appareils par HTTPS/JSON polling (PR #57). J2-03 (appairage Launcher–Cloud par OAuth Device Authorization, PR #59) est terminé ; évolution Portal et validation véhicule J7.1 restent requises avant tout accès réel. J2-04 définit le package de configuration Cloud → Launcher ; les transferts Blobbox restent à décider.
+**Suivi :** J2-01 (contrat Cloud–Companion HTTPS/JSON de même origine avec session Portal) est terminé (PR #54/#55). J2-02 spécifie le canal de télécommande du simulateur entre deux appareils par HTTPS/JSON polling (PR #57). J2-03 (appairage Launcher–Cloud par OAuth Device Authorization, PR #59) est terminé ; évolution Portal et validation véhicule J7.1 restent requises avant tout accès réel. J2-04 (package de configuration Launcher signé, PR #61) est terminé avec CI PR/post-fusion vertes. J2-05 porte sur l'interface locale Launcher/Core ↔ passerelle de données ; les transports Blobbox spécifiques restent à cadrer avec le matériel.
 
 **Gate :** choix motivés et échanges simulés, sécurisés et testables.
 
