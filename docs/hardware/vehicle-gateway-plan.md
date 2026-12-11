@@ -13,7 +13,7 @@ OBD-II n'est pas un accès garanti à tous les calculateurs. Il ne remplace pas 
 
 ### Candidat à évaluer
 
-L'OBDLink MX+ est un candidat de référence à évaluer, pas un choix d'achat : le fabricant documente Android, Bluetooth Classic v3, les protocoles OBD-II courants dont ISO 9141-2, ISO 14230-4 et ISO 15765-4, ainsi qu'un lien sans fil chiffré. La fiche de comparaison recommande de confirmer d'abord la compatibilité OBD-II du véhicule. Au 11 décembre 2026, le distributeur OBDLink France affiche 145 € TTC et « en stock, expédié sous 24 h » ; prix et stock devront être revérifiés avant achat.
+L'OBDLink MX+ est un candidat de référence à évaluer, pas un choix d'achat : le fabricant documente Android, Bluetooth Classic v3, les protocoles OBD-II courants dont ISO 9141-2, ISO 14230-4 et ISO 15765-4, ainsi qu'un lien sans fil chiffré. La fiche de comparaison recommande de confirmer d'abord la compatibilité OBD-II du véhicule. Les prix et stocks chez les revendeurs ne sont pas confirmés ici et devront être relevés à nouveau avant achat.
 
 - [Fiche OBDLink MX+](https://www.obdlink.com/products/obdlink-mxp/)
 - [Comparaison officielle des adaptateurs et protocoles](https://support.obdlink.com/support/solutions/articles/43000713351-which-obdlink-adapter-is-right-for-me-)
@@ -35,6 +35,21 @@ L'OBDLink MX+ est un candidat de référence à évaluer, pas un choix d'achat :
 - Une API Blobora en lecture seule ne garantit pas que le firmware de l'adaptateur soit incapable d'émettre des requêtes. Limiter et auditer les requêtes réellement envoyées.
 - La compatibilité standard ne garantit ni PIDs constructeur étendus, ni données VAN, ni même tous les PIDs standard sur toutes les motorisations.
 - Le comportement d'alimentation peut décharger la batterie si l'adaptateur ne dort pas correctement.
+
+
+### Comparaison initiale d’approvisionnement OBD-II (11 décembre 2026)
+
+| Option | Éléments documentés | Inconnues / réserves | Position |
+|---|---|---|---|
+| **OBDLink MX+ — Bluetooth Classic** | Le fabricant documente Android, tous les protocoles OBD-II légiférés, liaison Bluetooth v3 avec chiffrement 128 bits et appairage par bouton. Il publie 62 mA en fonctionnement et 2 mA en mode basse consommation, plage 8–18 V, mises à jour firmware et garantie 3 ans. Un manuel développeur officiel décrit les commandes AT/STN. | La fiche constructeur indique que la compatibilité hors Amérique du Nord varie selon véhicule : confirmer précisément la Peugeot 307 (année, moteur, marché), l’accès OBD-II/EOBD, les PIDs, le pairing avec l’autoradio et la licence/conditions d’usage des commandes. Le manuel de commandes n’est pas à lui seul un SDK Android ni une garantie d’API réutilisable. Les courants sont des spécifications constructeur à mesurer dans notre intégration. Prix et stock locaux non confirmés. | **Candidat de référence à évaluer**, non retenu définitivement. Demander au vendeur référence/révision et disponibilité au moment de l’approvisionnement. |
+| **OBDLink EX — USB** | Option filaire de la même gamme ; peut éviter le pairing radio et fournit une référence de comparaison côté protocole. | Compatibilité avec l’autoradio Android, USB OTG, alimentation/veille et disponibilité locale à établir ; ne pas supposer que le support PC équivaut au support Android. | Alternative si Bluetooth Classic échoue et si l’hôte accepte l’USB OTG. |
+| **Interface OBD-II conçue par Blobora** | Permettrait d’adapter précisément interface hôte, diagnostics, veille et cycle d’approvisionnement ; firmware minimal contrôlable par le projet. | Il faut spécifier et qualifier transceiver(s), protection automobile, alimentation/veille, connecteur, interface USB ou radio, firmware, tests électriques/EMC, mises à jour, fabrication, support et coûts NRE. Pas de BOM ni devis validés à ce stade. | Étude conditionnelle, seulement si le commercial échoue sur un besoin mesuré ou sur la continuité d’approvisionnement, et après chiffrage/validation séparés. |
+
+**Approvisionnement prudent :** avant achat, contrôler au moins un canal de vente vérifiable et un fournisseur de remplacement, la référence et la révision matérielle, le firmware livrable, le prix TTC + livraison, les délais, retours/garantie et l’origine. Enregistrer ces preuves datées ; une fiche fabricant ou un résultat de recherche ne garantit pas le stock. Prévoir un adaptateur commercial de référence pour le banc ; l’achat reste à décider séparément.
+
+**Conception propre — seuil de déclenchement :** ouvrir l’étude électrique seulement si (a) aucun produit commercial traçable n’est disponible durablement, (b) l’interface hôte/firmware ne peut pas être intégrée selon ses conditions, ou (c) les mesures de veille, de reconnexion, de sécurité ou de données ne satisfont pas les critères OBD-II. La conception n’est pas présumée moins chère ni plus sûre. Comparer coût récurrent, NRE, validation/conformité, réparabilité, maintenance firmware et risque fournisseur.
+
+**Sources constructeur :** [comparatif officiel protocoles, interfaces, OS et tensions](https://support.obdlink.com/support/solutions/articles/43000713351-which-obdlink-adapter-is-right-for-me-) · [fiche MX+ (caractéristiques et garantie)](https://www.obdlink.com/products/obdlink-mxp/) · [ressources développeur OBDLink et référence AT/STN](https://www.obdlink.com/developers/) · [page d’assistance MX+ et firmware](https://www.obdlink.com/support/mxp/). La page française de revendeur précédemment repérée n’est pas retenue comme preuve de stock courant : contrôler à nouveau avant toute commande.
 
 ## 3. Option différée : passerelle locale VAN/CAN
 
