@@ -182,6 +182,44 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(psa["sources"]["vehicle.doors.driver"], "VAN")
         self.assertEqual(psa["sources"]["vehicle.fuel.level"], "UNASSIGNED")
 
+    def test_android_profile_catalog_and_selection_are_synthetic_and_independent(self):
+        profiles = self.call("/api/v1/android-profiles")
+        self.assertEqual({p["id"] for p in profiles}, {
+            "autoradio-api28-anonymized-demo", "android-coherent-demo", "android-unknown-demo"
+        })
+        profile = next(p for p in profiles if p["id"] == "autoradio-api28-anonymized-demo")
+        diagnostic = profile["diagnostic"]
+        self.assertEqual(profile["origin"], "SIMULATED")
+        self.assertEqual(diagnostic["origin"], "SIMULATED")
+        self.assertEqual(diagnostic["declaredRelease"], "15")
+        self.assertEqual(diagnostic["capabilities"]["sdk"]["value"], 28)
+        self.assertEqual(diagnostic["capabilities"]["release"]["value"], "12")
+        self.assertEqual(diagnostic["releaseConsistency"], "inconsistent")
+        self.assertEqual(profile["sdkExpectedRelease"], "9")
+        self.assertEqual(profile["displayedSdkConsistency"], "inconsistent")
+        self.assertEqual(profile["apiSdkConflicts"], [])
+        self.assertEqual(profile["apiProbes"][-1]["status"], "missing")
+        self.assertIsNone(diagnostic["capabilities"]["manufacturer"]["value"])
+        self.assertIsNone(diagnostic["capabilities"]["model"]["value"])
+        self.assertEqual(diagnostic["capabilities"]["ramBytes"]["value"], 4294967296)
+        self.assertEqual(diagnostic["capabilities"]["storageBytes"]["value"], 68719476736)
+
+        before = self.call("/api/v1/change", {"signal": "vehicle.rpm", "value": 1100})
+        selected = self.call("/api/v1/android-profile", {"id": profile["id"]})
+        self.assertEqual(selected["androidProfile"], profile)
+        self.assertEqual(selected["profile"], before["profile"])
+        self.assertEqual(selected["events"], before["events"])
+        self.verify(selected)
+
+        with self.assertRaises(HTTPError) as err:
+            self.call("/api/v1/android-profile", {"id": "../unknown"})
+        self.assertEqual(err.exception.code, 400)
+        self.assertEqual(self.call("/api/v1/state")["androidProfile"], profile)
+
+        for candidate in profiles:
+            self.assertEqual(candidate["origin"], "SIMULATED")
+            self.assertIn(candidate["diagnostic"]["releaseConsistency"], {"consistent", "inconsistent", "unknown"})
+
     def test_profile_switch_cancels_playback_and_preserves_selection(self):
         scenario = self.timed_scenario(500)
         self.call("/api/v1/scenario", scenario)
