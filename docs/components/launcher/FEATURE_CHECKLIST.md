@@ -2,7 +2,7 @@
 
 **État de référence :** 11/12/2026  
 **Périmètre :** exigences exprimées dans le cahier des charges, la maquette Launcher fournie et les demandes de personnalisation de l’IHM.  
-**Branche d’audit :** `lch-theme-options` ; PR [#76](https://github.com/Geekmagfr/Blobora-Automotive/pull/76) ouverte.
+**Dernière mise à jour :** PR #78 fusionnée ; LCH-11 ajoute une preuve de prototype pour les parcours explorés, sans assimiler la maquette à une intégration dans le Launcher Android.
 
 Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’implémentation, la qualification logicielle et la validation matérielle. Une case « implémenté » ne signifie pas que la fonction est validée sur autoradio. Les demandes ci-dessous sont celles connues à cette date ; les choix marqués « à préciser » devront être décidés avec le propriétaire du projet avant leur réalisation.
 
@@ -18,26 +18,26 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 
 | ID | Fonction attendue | État branche | Preuve / critère de validation |
 |---|---|---:|---|
-| HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | L’accueil actuel est un tableau de bord compact ; revue de la maquette cible et essai sur tailles/densités Android à faire. |
-| HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ☐ | Choisir les dispositions initiales et vérifier que l’utilisateur peut les réorganiser et les retrouver après redémarrage. |
-| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ☐ | Définir les panneaux, gestes/touches, ouverture/fermeture, focus clavier et comportement quand l’écran est compact. |
-| HOME-04 | Bibliothèque/lanceur d’applications | ☐ | Parcourir et lancer les applications autorisées de l’appareil ; l’actuel catalogue de raccourcis Blobora est fermé et ne découvre pas les applications tierces. |
-| HOME-05 | Nombre de lignes configurable dans la bibliothèque d’applications | ☐ | Paramètre de lignes avec limites adaptées à la résolution et au nombre d’applications ; persistance vérifiée. |
+| HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | Le prototype navigateur a été revu en 16:9 et 800×480 ; revue ergonomique sur écran tactile, tailles/densités Android et autoradio encore à faire. |
+| HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ◐ | Trois dispositions sont comparables dans le prototype LCH-11 ; choix définitif, personnalisation persistante et intégration Android restent à spécifier. |
+| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ◐ | Ouverture/fermeture dans le prototype LCH-11 ; gestes, focus clavier, comportement compact et intégration Android restent à valider. |
+| HOME-04 | Bibliothèque/lanceur d’applications | ◐ | Le prototype LCH-11 montre des tuiles fictives seulement ; découverte sécurisée, lancement réel et intégration Android restent à concevoir. |
+| HOME-05 | Nombre de lignes configurable dans la bibliothèque d’applications | ◐ | Réglage exploratoire de 2 à 5 lignes dans le prototype LCH-11 ; limites produit, persistance et intégration Android restent à spécifier. |
 | HOME-06 | Raccourcis et ordre des destinations intégrées | ☑ | LCH-05 permet de réordonner les destinations intégrées ; CI Android API 28/36 documentée dans [ACCEPTANCE_TESTS.md](../../../ACCEPTANCE_TESTS.md). |
-| HOME-07 | Barre latérale/zone permanente d’accès rapide comme sur la maquette | ☐ | Définir les éléments fixes, l’état de sélection et la gestion du manque d’espace. |
-| HOME-08 | Heure, connectivité et informations d’état utiles sur l’accueil | ☐ | Définir les indicateurs réellement disponibles ; ne pas afficher de statut supposé. |
+| HOME-07 | Barre latérale/zone permanente d’accès rapide comme sur la maquette | ◐ | Une barre latérale est visible dans le prototype LCH-11 ; contenu, état de sélection et intégration Android restent à valider. |
+| HOME-08 | Heure, connectivité et informations d’état utiles sur l’accueil | ◐ | Heure et connectivité sont illustratives dans le prototype LCH-11 ; aucun état réel d’appareil n’y est branché. |
 | HOME-09 | Démarrage avec logo constructeur automatiquement choisi selon le véhicule | ☐ | À fournir par le pack véhicule sélectionné ; vérifier logo présent, inconnu, absent et temps d’affichage. |
 | HOME-10 | Choix manuel de la marque si la détection ne permet pas de choisir le pack | ☐ | Permettre le choix explicite, afficher la source du choix et conserver un comportement générique si inconnu. |
 | HOME-11 | Priorité de la marque déclarée dans le pack voiture JSON lorsqu’elle est fournie | ☐ | Définir le champ et sa validation dans le schéma du pack ; le pack peut forcer la marque affichée sans prétendre à une détection matérielle. |
-| HOME-12 | Accès directs « Personnaliser » et « Véhicule » de la maquette | ☐ | Définir les écrans ouverts, les actions disponibles et les états sans véhicule sélectionné. |
+| HOME-12 | Accès directs « Personnaliser » et « Véhicule » de la maquette | ◐ | Les volets correspondants s’ouvrent dans le prototype LCH-11 ; les actions et leur intégration réelle restent à définir. |
 
 ## 2. Dimensions, affichage et ergonomie
 
 | ID | Fonction attendue | État branche | Preuve / critère de validation |
 |---|---|---:|---|
-| DISP-01 | Taille/échelle de l’interface réglable | ☐ | Proposer des niveaux lisibles sans casser la grille ; contrôler les densités, résolutions et tailles tactiles. |
-| DISP-02 | Masquage optionnel des barres système Android | ☐ | Définir le mode immersif, les gestes de réapparition et les appareils où le firmware l’autorise. |
-| DISP-03 | Effet verre/transparence des panneaux | ☐ | Réglage activable et mode de repli peu coûteux pour GPU/Android anciens ; mesurer lisibilité et fluidité. |
+| DISP-01 | Taille/échelle de l’interface réglable | ◐ | Curseur d’échelle exploratoire dans le prototype LCH-11 ; lisibilité par densité, persistance et intégration Android restent à valider. |
+| DISP-02 | Masquage optionnel des barres système Android | ◐ | Le prototype LCH-11 simule l’affichage/masquage d’une barre ; le mode immersif Android et les restrictions firmware ne sont pas testés. |
+| DISP-03 | Effet verre/transparence des panneaux | ◐ | Le prototype LCH-11 compare verre et fond opaque ; lisibilité et fluidité doivent être mesurées sur appareils représentatifs. |
 | DISP-04 | Contraste, lisibilité et cibles tactiles adaptées à la conduite à l’arrêt | ◐ | CSS responsive et compatibilité d’accessibilité de base existent ; revue ergonomique sur écran réel et critères détaillés manquants. |
 | DISP-05 | Navigation clavier/focus et retour prévisible | ◐ | Navigation/retour de base présente ; qualification complète du parcours clavier à réaliser. |
 | DISP-06 | Maintien d’un mode léger pour les autoradios anciens | ◐ | Socle Android conserve un fallback API 28 et un profil léger ; mesures de mémoire, démarrage et fluidité sur appareils représentatifs à faire (LCH-07). |
@@ -47,10 +47,10 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 
 | ID | Fonction attendue | État branche | Preuve / critère de validation |
 |---|---|---:|---|
-| THEME-01 | Thème clair manuel | ◐ | Réglage et palette implémentés dans PR #76 ; CI contract et Android API 28/36 verte sur la branche, fusion en attente. |
-| THEME-02 | Thème sombre manuel | ◐ | Réglage et palette implémentés dans PR #76 ; CI contract et Android API 28/36 verte sur la branche, fusion en attente. |
-| THEME-03 | Mode automatique selon lever/coucher du soleil | ◐ | Calcul local hors ligne, transition planifiée et position approximative facultative ; CI verte dans PR #76. Vérifier visuellement les deux palettes et les fuseaux/latitudes extrêmes. |
-| THEME-04 | Mode automatique selon l’allumage des phares | ◐ | Choix affiché ; véritable signal véhicule pas encore connecté. En attendant, le mode suit le soleil. Terminer après disponibilité d’une observation Vehicle API `vehicle.lights.lowBeam`. |
+| THEME-01 | Thème clair manuel | ☑ | Réglage/palette intégrés par PR #76 ; CI contract et Android API 28/36 réussies. Le prototype LCH-11 présente également la variante visuelle. |
+| THEME-02 | Thème sombre manuel | ☑ | Réglage/palette intégrés par PR #76 ; CI contract et Android API 28/36 réussies. Le prototype LCH-11 présente également la variante visuelle. |
+| THEME-03 | Mode automatique selon lever/coucher du soleil | ☑ | Calcul local hors ligne, transition planifiée et position approximative facultative intégrés par PR #76 ; CI contract et Android API 28/36 réussies. Tests extrêmes latitude/fuseau à compléter si requis. |
+| THEME-04 | Mode automatique selon l’allumage des phares | ◐ | Réglage présent ; sans observation Vehicle API vehicle.lights.lowBeam, le comportement retombe sur le calcul solaire. Une source véhicule reste à connecter. |
 | THEME-05 | Couleur d’accent personnalisable | ☐ | Choisir palette, contraste et persistance ; prévoir une valeur de repli accessible. |
 | THEME-06 | Fonds d’écran au choix, avec fonds par défaut | ☐ | Fournir des fonds Blobora licenciés et un choix local ; vérifier recadrage paysage, contraste et fonctionnement hors ligne. |
 | THEME-07 | Import d’un fond d’écran personnel | ☐ | Choisir un fichier avec le sélecteur système, aperçu/recadrage et possibilité de revenir au fond par défaut. |
@@ -64,10 +64,10 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 | WID-01 | Widgets d’action rapide sur l’accueil | ◐ | Tuiles d’actions rapides présentes ; personnalisation de leur contenu, taille et disposition absente. |
 | WID-02 | Widgets véhicule configurables | ☐ | Choix, placement et taille ; ne montrer que des observations connues avec provenance et fraîcheur. |
 | WID-03 | Vitesse, régime, carburant, ouvrants et éclairage selon disponibilité | ◐ | Vitesse, carburant et ouvrants affichés comme indisponibles sans source ; régime et éclairage à ajouter. LCH-06 doit brancher les observations réelles ou simulées explicitement. |
-| WID-04 | Widget horloge visible sur l’accueil | ☐ | Affichage et format/configuration à préciser ; vérifier mise à jour et lisibilité de jour/nuit. |
-| WID-05 | Widget audio/média (source, lecture, commandes) comme sur la maquette | ☐ | Définir sources supportées, contrôles Android MediaSession et comportement sans média ; aucune lecture ne doit être simulée. |
-| WID-06 | Rappel d’entretien ou état de maintenance | ☐ | Définir origine des intervalles, configuration et mention « à renseigner » quand aucune donnée fiable n’existe. |
-| WID-07 | Commandes rapides personnalisables (par exemple radio, égaliseur, véhicule, luminosité) | ☐ | Définir le catalogue des actions, leur ordre, les API autorisées et le comportement si l’autoradio ne les expose pas. |
+| WID-04 | Widget horloge visible sur l’accueil | ◐ | Une horloge illustrative apparaît dans le prototype LCH-11 ; format, mise à jour réelle, configuration et intégration Android restent à préciser. |
+| WID-05 | Widget audio/média (source, lecture, commandes) comme sur la maquette | ◐ | Le prototype LCH-11 en présente l’aspect seulement ; aucune lecture ni commande n’est simulée. Définir MediaSession et sources avant intégration. |
+| WID-06 | Rappel d’entretien ou état de maintenance | ◐ | Carte illustrative « À renseigner » visible dans le prototype LCH-11 ; origine des intervalles et intégration restent à définir. |
+| WID-07 | Commandes rapides personnalisables (par exemple radio, égaliseur, véhicule, luminosité) | ◐ | Icônes de commandes visibles dans le prototype LCH-11 sans action réelle ; catalogue, personnalisation et APIs autorisées restent à définir. |
 
 ## 5. Véhicule et packs voiture
 
@@ -106,4 +106,4 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 
 ## Règle de mise à jour
 
-À chaque jalon Launcher, mettre à jour l’état de chaque ligne touchée et indiquer le lien vers la PR, le commit et les preuves réellement obtenues. Ajouter toute nouvelle demande avant de l’implémenter. Une fonction validée automatiquement reste distincte d’une validation visuelle, sur autoradio ou véhicule. La checklist est complète pour les demandes explicites connues au 11/12/2026, mais ne remplace pas les décisions produit encore ouvertes ci-dessus.
+À chaque jalon Launcher, mettre à jour l’état de chaque ligne touchée et indiquer le lien vers la PR, le commit et les preuves réellement obtenues. LCH-11 n’est qu’une maquette navigateur : ses éléments interactifs ne constituent pas une intégration ni une validation dans l’application Android. Ajouter toute nouvelle demande avant de l’implémenter. Une fonction validée automatiquement reste distincte d’une validation visuelle, sur autoradio ou véhicule. La checklist est complète pour les demandes explicites connues au 11/12/2026, mais ne remplace pas les décisions produit encore ouvertes ci-dessus.
