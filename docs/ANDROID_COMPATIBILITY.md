@@ -54,7 +54,7 @@ WebView ancien
 
 ## CORE-06 : rapport v1 proposé
 
-Voir [contrat et exemples](../contracts/android-diagnostic/v1/README.md) et [source Kotlin candidate](../apps/core/android-diagnostic/README.md). Les champs Build et GL ES sont déclarés, les mesures via API ne constituent pas une preuve indépendante. Le minSdk reste à décider ; aucune compilation ou validation matérielle à ce stade.
+Voir [contrat et exemples](../contracts/android-diagnostic/v1/README.md) et [source Kotlin candidate](../apps/core/android-diagnostic/README.md). Les champs Build et GL ES sont déclarés, les mesures via API ne constituent pas une preuve indépendante. Le minSdk reste à décider ; aucune compilation ou validation matérielle à ce stade. SIM-05 intègre au simulateur un profil anonymisé issu d'un diagnostic d'autoradio (SDK 28, RELEASE 12, déclaration 15) afin de tester le traitement d'une incohérence sans publier le rapport brut ni prétendre qualifier l'appareil.
 
 
 ## Diagnostic permanent et démarrage adaptatif (ID-16)
