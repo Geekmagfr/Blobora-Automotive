@@ -63,7 +63,7 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 - développer visualisation des traces, pleins et statistiques par étapes ;
 - sécuriser les mises à jour distribuées par le Cloud.
 
-- ◐ **CLD-02** Intégration à Blobora Portal et première maquette — *Dépend de : CLD-01 ☑*. Détails et progression : `docs/components/cloud/ROADMAP.md`.
+- ☑ **CLD-02** Intégration à Blobora Portal et première maquette — *Dépend de : CLD-01 ☑*. Détails et progression : `docs/components/cloud/ROADMAP.md`.
 
 **Gate :** échanges conformes aux contrats et contrôles d'accès vérifiés.
 
