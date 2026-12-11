@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:blobora:vehicle-configuration:v1:payload",
+  "title": "Blobora Launcher configuration payload v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["packageVersion", "packageId", "configRevision", "issuedAt", "target", "configuration"],
+  "properties": {
+    "packageVersion": { "const": 1 },
+    "packageId": { "type": "string", "format": "uuid" },
+    "configRevision": { "type": "integer", "minimum": 1 },
+    "issuedAt": { "type": "string", "format": "date-time" },
+    "target": { "const": "blobora-launcher" },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shortcutOrder"],
+      "properties": {
+        "shortcutOrder": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": ["diagnostic", "launcher-settings", "android-settings"]
+          }
+        }
+      }
+    }
+  }
+}
