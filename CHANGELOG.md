@@ -4,6 +4,9 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **SIM-06 livré** (Automotive PR #72) : journal synthétique versionné, capture/replay temporisés avec validation stricte et import atomique. CI PR/post-fusion verte ; aucun essai matériel.
+
+
 - **SIM-05 livré** (Automotive PR #67) : profils Android cohérent, incohérent et inconnu dans le simulateur, avec diagnostic d'autoradio anonymisé ; tests API/contrat, JavaScript et smoke Chrome réussis. CI PR et post-fusion vertes. Aucune qualification matérielle.
 
 - **BBX-01 livré** (Automotive PR #69/#70) : offres OBD-II françaises datées et présélection documentaire CM5 / Jetson Orin Nano Super / carrier Blobora, sans achat ni test matériel ; choix calculateur laissé ouvert faute d’exigences caméra/IA et de devis locaux confirmés. CI PR et post-fusion vertes.
