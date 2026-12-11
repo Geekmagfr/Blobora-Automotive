@@ -33,9 +33,9 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 - définir authentification, autorisation, chiffrement, intégrité, reprise, idempotence, limites de taille et versionnement ;
 - produire contrats, exemples synthétiques et tests d'interopérabilité.
 
-**Suivi :** J2-01 (contrat Cloud–Companion HTTPS/JSON de même origine avec session Portal) est terminé (PR #54/#55). J2-02 spécifie le canal de télécommande du simulateur entre deux appareils par HTTPS/JSON polling (PR #57). J2-03 (appairage Launcher–Cloud par OAuth Device Authorization, PR #59) est terminé ; évolution Portal et validation véhicule J7.1 restent requises avant tout accès réel. J2-04 (package de configuration Launcher signé, PR #61) est terminé avec CI PR/post-fusion vertes. J2-05 (upload opt-in des GPX Launcher → Cloud, PR #63) est terminé avec CI PR/post-fusion vertes. J2-06, échanges Launcher/Core ↔ passerelle locale, est bloqué : le candidat PSAVanCanBridge documente HTTP sans TLS et des fonctions bus actives possibles ; le matériel/firmware doit être audité sur banc avant d'en faire un transport accepté.
+**Suivi :** J2-01 à J2-05 sont fusionnés et documentent les échanges Cloud/Companion et Launcher/Cloud, notamment HTTPS/JSON de même origine, télécommande synthétique, appairage, package signé et upload GPX opt-in. J2-06 est **différé vers BBX-01/03/04** : aucun transport local vers une passerelle VAN/CAN n'est accepté tant que matériel, firmware, sécurité et approvisionnement ne sont pas audités. Le premier parcours véhicule à étudier privilégie l'OBD-II standard avec adaptateur commercial ; voir [plan passerelle véhicule](hardware/vehicle-gateway-plan.md).
 
-**Gate :** choix motivés et échanges simulés, sécurisés et testables.
+**Gate ☑ (périmètre Cloud/Launcher) :** contrats de communication utilisés par les fonctions Cloud/Launcher et le simulateur synthétique définis, versionnés et testables. Le transport véhicule local est explicitement hors de ce périmètre et reste différé ; cette exception ne vaut pas validation matérielle.
 
 ## J3 — Socle embarqué et Launcher
 
