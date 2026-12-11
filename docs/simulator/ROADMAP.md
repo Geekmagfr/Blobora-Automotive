@@ -16,7 +16,7 @@
 - ☑ **SIM-03 — Compatibilité Vehicle API** : clôture de suivi de la conformité déjà implémentée avec SIM-01 ; observations et événements au format d'observation v1, origine SIMULATED. La CI valide les deux collections contre le schéma strict. À la clôture SIM-03, aucun schéma d'événement autonome n'était défini ; J1-01 ajoute maintenant ce contrat, sans fixer de transport. Dépend de : CORE-01, CORE-02.
 - ☑ **SIM-04 — Profils véhicule et réseaux logiques** : profils génériques et Peugeot, sources logiques VAN/OBD/CAN sans prétendre reproduire des trames physiques non validées.
 - ☑ **SIM-05 — Profils Android et diagnostic** : profils cohérent, incohérent et inconnu sélectionnables ; profil d'autoradio anonymisé marqué SIMULATED, avec version déclarée/rapportée/attendue, ABI, RAM, volume app, écran, WebView, OpenGL ES et sondes API. Données constructeur, modèle et carte retirées. Contrat Android v1, tests API, indépendance vis-à-vis des états véhicule, syntaxe JavaScript et smoke Chrome vérifiés. PR #67 et CI PR/post-fusion vertes. Aucun test matériel ou de performance réel.
-- ☐ **SIM-06 — Enregistrement et replay** : capture, rejeu à vitesse contrôlée et export d'un journal reproductible.
+- ◐ **SIM-06 — Enregistrement et replay** : capture, rejeu à vitesse contrôlée et export d'un journal reproductible. Tâche active sans matériel réel ; le journal reste synthétique.
 - ☐ **SIM-07 — Intégration Emulator / BlueStacks** : tests APK automatisables lorsque possible ; distinguer émulation et matériel réel.
 - ☐ **SIM-08 — Simulateur en ligne et télécommande Cloud** : fonctions du Mode Autoradio Cloud et scénario multi-appareils, avec authentification. Dépend de : CLD-04, J2.
 
