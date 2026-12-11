@@ -80,7 +80,7 @@ jobs:
           export ANDROID_SERIAL=emulator-5554
           tap_accessible() {
             local label="$1" hierarchy="$2"
-            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")==label or n.get("content-desc")==label); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$hierarchy" "$label")
+            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$hierarchy" "$label")
             adb shell input tap "$x" "$y"
             sleep 1
           }
@@ -141,7 +141,20 @@ jobs:
             grep -q 'Fermer la bibliothèque' "$RUNNER_TEMP/library.xml"
             grep -q 'Aucune application lançable' "$RUNNER_TEMP/library.xml" || grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/library.xml"
             tap_accessible "Fermer la bibliothèque" "$RUNNER_TEMP/library.xml"
-            dump_ui "/sdcard/blobora-home-closed-library.xml" "$RUNNER_TEMP/home.xml"
+            home_nav_ready=0
+            for attempt in {1..6}; do
+              dump_ui "/sdcard/blobora-home-closed-library.xml" "$RUNNER_TEMP/home.xml"
+              if python -c 'import sys,xml.etree.ElementTree as E; target="Véhicule"; print(any((n.get("text")==target or n.get("content-desc")==target) and n.get("bounds")!="[0,0][0,0]" for n in E.parse(sys.argv[1]).iter("node")))' "$RUNNER_TEMP/home.xml" | grep -Fxq True; then
+                home_nav_ready=1
+                break
+              fi
+              adb shell input swipe 160 150 160 580 300
+              sleep 1
+            done
+            if [[ "$home_nav_ready" != 1 ]]; then
+              cat "$RUNNER_TEMP/home.xml"
+              exit 1
+            fi
             tap_accessible "Véhicule" "$RUNNER_TEMP/home.xml"
             dump_ui "/sdcard/blobora-vehicle.xml" "$RUNNER_TEMP/vehicle.xml"
             grep -q 'Données indisponibles' "$RUNNER_TEMP/vehicle.xml"
