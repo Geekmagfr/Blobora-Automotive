@@ -24,6 +24,21 @@ Ce fichier archive les critères d'acceptation réellement satisfaits par tâche
 
 Fusion : [Automotive PR #41](https://github.com/Geekmagfr/Blobora-Automotive/pull/41), commit `00918c1c723cfb44c6aac92e367c7fcb70d0700a` ; contrôle `validate-contract` réussi. [Portal PR #139](https://github.com/Geekmagfr/Blobora-Portal/pull/139), commit `909da1c7ed3554e09d600bec52e52d1f99b2bed7` ; CI PHP 8.2/8.4, qualification des changements, contrôles documentaires, stack locale et recette OIDC réussis. Vérification navigateur locale réussie le 11/12/2026. Aucun essai autoradio ou véhicule réel.
 
+## CLD-03 — UI commune et Mode Autoradio · ☑
+
+**Branche :** `cld-03-cloud-ui` (Portal)
+**Dépend de :** CLD-02 ☑, LCH-03 ☑.
+
+**Fini quand**
+- [x] Le Mode Autoradio Portal réutilise l'UI commune et les libellés du Launcher.
+- [x] Le Mode Autoradio s'ouvre à la demande ; dans Safari, la boîte remplit la zone de contenu et reste utilisable avec les commandes du navigateur visibles.
+- [x] Retour au portail vérifié au pointeur et au clavier ; l'ouverture du Mode Autoradio au clavier est vérifiée.
+- [x] Vitesse, carburant et ouvrants restent indisponibles ; aucune donnée véhicule n'est lue ou inventée.
+- [x] Les contrôles Portal de la PR #144 réussissent ; CI PHP 8.2/8.4, qualification, documentation, stack locale et recette OIDC vertes.
+- [x] Revue visuelle locale Safari, bureau, le 11/12/2026. Aucun test sur écran tactile, téléphone, autoradio ou véhicule réel.
+
+Fusion : [Portal PR #144](https://github.com/Geekmagfr/Blobora-Portal/pull/144), commit `a845c0f824a1db335348456380041f6fb79c9687`. [CI](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48768563709) verte. Aucune validation matérielle.
+
 ## LCH-03 — UI commune et système de widgets · ☑
 
 **Branche :** `lch-03-ui-commune-widgets`
