@@ -134,7 +134,7 @@ jobs:
             exit 1
           fi
           if [[ "${{ matrix.api }}" == "36" ]]; then
-            tap_accessible "Voir tout" "$RUNNER_TEMP/home.xml"
+            tap_accessible "Applications" "$RUNNER_TEMP/home.xml"
             dump_ui "/sdcard/blobora-library.xml" "$RUNNER_TEMP/library.xml"
             grep -q 'BIBLIOTHÈQUE' "$RUNNER_TEMP/library.xml"
             grep -q 'Fermer la bibliothèque' "$RUNNER_TEMP/library.xml"
