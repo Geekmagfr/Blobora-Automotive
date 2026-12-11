@@ -326,6 +326,9 @@ class SimulatorTests(unittest.TestCase):
         stopped = self.call("/api/v1/recording/stop", {})
         self.assertEqual(stopped["recording"]["status"], "stopped")
         log = self.call("/api/v1/recording")
+        with self.assertRaises(HTTPError) as err:
+            self.call("/api/v1/scenario")
+        self.assertEqual(err.exception.code, 409)
         self.assertEqual(log["recordingVersion"], 1)
         self.assertEqual(log["origin"], "SIMULATED")
         self.assertEqual(log["profileId"], "generic-demo")
