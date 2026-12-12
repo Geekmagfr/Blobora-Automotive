@@ -61,7 +61,7 @@ class HomeActivity : Activity() {
             }
             setContentView(root)
             webView.settings.apply {
-                javaScriptEnabled = true
+                javaScriptEnabled = false
                 domStorageEnabled = false
                 allowFileAccess = true
                 allowContentAccess = false
