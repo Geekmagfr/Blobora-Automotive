@@ -37,6 +37,8 @@ Les jalons sont ordonnés par dépendance, sans engagement de date. Une PR = une
 
 **Gate ☑ (périmètre Cloud/Launcher) :** contrats de communication utilisés par les fonctions Cloud/Launcher et le simulateur synthétique définis, versionnés et testables. Le transport véhicule local est explicitement hors de ce périmètre et reste différé ; cette exception ne vaut pas validation matérielle.
 
+**Extension de périmètre planifiée :** [Entretiens véhicule](VEHICLE_MAINTENANCE.md), contrat CLD-13 à définir avant le nouveau flux bidirectionnel. Ce lot s’appuie sur J1/J2, sans rouvrir le gate J2 du périmètre initial. Les tâches LCH-14/LCH-15 et CLD-14 sont suivies dans leurs roadmaps de composants.
+
 ## J3 — Socle embarqué et Launcher
 
 - diagnostic réel de l'environnement Android ;

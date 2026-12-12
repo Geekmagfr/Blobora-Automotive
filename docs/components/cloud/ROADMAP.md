@@ -1,6 +1,6 @@
 # Roadmap — Blobora Auto Cloud
 
-**Préfixe :** CLD · **Progression :** 4/12
+**Préfixe :** CLD · **Progression :** 4/14
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
@@ -8,6 +8,7 @@
 | CLD-J2 | UI autoradio et simulateur en ligne | CLD-03 à CLD-04 | 2/2 |
 | CLD-J3 | Configuration et transfert | CLD-05 à CLD-07 | 0/3 |
 | CLD-J4 | Trajets, énergie et statistiques | CLD-08 à CLD-12 | 0/5 |
+| CLD-J5 | Entretiens véhicule et synchronisation | CLD-13 à CLD-14 | 0/2 |
 
 ## Tâches
 
@@ -23,5 +24,8 @@
 - ☐ **CLD-10 — Historique des pleins et recharges** : date, énergie, quantité, prix, coût, véhicule et odomètre si disponible ; filtres et corrections.
 - ☐ **CLD-11 — Calculs de coûts et statistiques** : coût par trajet/km, moyennes et graphiques avec hypothèses, sources et facteurs d'émission.
 - ☐ **CLD-12 — Confidentialité, export et évolution fonctionnelle** : rétention, export/suppression, protection GPX, contrôle des imports et revue ergonomique.
+
+- ☐ **CLD-13 — Contrat partagé Entretiens v1** : fixer les arbitrages du [cahier Entretiens](../../VEHICLE_MAINTENANCE.md), réutiliser `vehicle.odometer`, définir modèle versionné, validations, permissions/scopes, synchronisation, idempotence et vecteurs de recette synthétiques. Dépend de : J2-03, CORE-03, CLD-01 ; aucun accès réel à ce stade.
+- ☐ **CLD-14 — Entretiens dans Blobora Portal** : implémenter dans le module privé Cloud le formulaire, le calcul métier, l’historique, les révisions, la réconciliation et l’état de synchronisation selon CLD-13 ; vérifier isolation, permissions et parité des règles, en coordination avec LCH-14/LCH-15. Dépend de : CLD-13, CLD-02, implémentation des grants/appartenances requis ; association J7 avant données réelles.
 
 Le cahier des charges détaillé existe dans [README fonctionnel Cloud](README.md). Certaines fonctions y sont des propositions à confirmer avant implémentation. Aucune fonction Cloud n'est déclarée livrée.

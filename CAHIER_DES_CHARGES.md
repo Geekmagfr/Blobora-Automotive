@@ -152,6 +152,10 @@ Les extensions web HTML/CSS/JS/TypeScript utilisent un bridge natif strictement 
 
 Enregistrer trajets, distance, durée, consommation, pleins, litres et prix/litre. Calculer consommation, €/100 km, €/km et coût du trajet. Les valeurs d'odomètre et de carburant doivent conserver leur source et leur qualité.
 
+### Entretiens véhicule
+
+Le Launcher et Blobora Auto Cloud doivent partager un module d'entretiens offline-first, utilisable localement, avec rappels date/km, historique, renouvellement, kilométrage de référence et synchronisation bidirectionnelle sans réveil en veille profonde. Les exigences détaillées et les recettes à réaliser sont centralisées dans le [cahier des charges transversal Entretiens](docs/VEHICLE_MAINTENANCE.md), qui réutilise la Vehicle API et les autorisations Cloud existantes.
+
 ## 14. FM / DAB+
 
 Extensions facultatives. La disponibilité dépend du matériel et de ses interfaces documentées.

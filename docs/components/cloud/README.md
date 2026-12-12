@@ -185,12 +185,15 @@ Ajouter en option le nombre d'occupants par trajet, conducteur inclus, afin d'é
 - motif du trajet et catégories personnelles configurables ;
 - péages, stationnement et autres frais du trajet ;
 - coûts d'entretien, réparations, pneus et assurance ;
-- rappels de maintenance selon date ou kilométrage ;
 - recharge électrique : énergie, coût, durée et lieu saisis manuellement ;
 - coût par kilomètre et coût par occupant-kilomètre ;
 - répartition des trajets par période ou motif.
 
 Ces données restent facultatives, privées et exportables/supprimables selon les règles de confidentialité définies au Jalon Cloud 0.
+
+### Entretiens véhicule — exigence intégrée
+
+Les rappels date/km, formulaires, clôtures, historique et synchronisation bidirectionnelle avec le Launcher relèvent du [cahier des charges transversal Entretiens](../../VEHICLE_MAINTENANCE.md), et non d'une simple proposition statistique. Le module privé Cloud existant et son identité Portal sont réutilisés ; le simulateur Mode Autoradio reste synthétique. Les coûts d'entretien restent une proposition distincte.
 
 ### Jalon Cloud 6 — Refonte graphique
 

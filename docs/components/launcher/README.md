@@ -16,6 +16,9 @@ Le choix clair/sombre est enregistré localement. Le mode solaire calcule les ho
 
 Le mode phares est exposé dans les préférences, mais la lecture d'un signal de phares véhicule dépendra d'une source Vehicle API validée. Tant qu'aucun signal n'est fourni, le Launcher suit les mêmes horaires solaires. Cette option ne commande jamais l'éclairage du véhicule.
 
+## Entretiens véhicule
+Le widget WID-06 et le formulaire local doivent respecter le [cahier des charges transversal Entretiens](../../VEHICLE_MAINTENANCE.md) : calcul et persistance hors ligne, parité avec Portal et synchronisation sans réveil de veille profonde. La carte de la maquette seule ne livre pas cette fonctionnalité.
+
 ## Dépendances et frontières
 Le Launcher consomme des états sémantiques depuis la Vehicle API et les adaptateurs disponibles. Il ne décode pas directement de trames CAN constructeur. Il doit rester utilisable dans les limites de performances et de connectivité de l'équipement cible.
 
