@@ -1,6 +1,6 @@
-# CURRENT_SPRINT.md — clôture LCH-08
+# CURRENT_SPRINT.md — CMP-01
 
-**Ouverture :** 2026-12-11
+**Ouverture :** 2026-12-12
 **État :** BBX-01 est livré (Automotive PR #69, commit `9af6db0`, et PR #70, commit `40cf4d2`) ; CI PR et post-fusion vertes. Les prix fournisseurs et fabricants sont des affichages datés, pas des achats ni une preuve de stock local ; aucun benchmark, test matériel ou test véhicule. La sélection du calculateur reste ouverte jusqu’à la définition du besoin caméra/IA, de la puissance et du budget complet. SIM-06 est fusionné (Automotive PR #72, commit `73f1386`), CI PR et post-fusion vertes ; le prochain travail sans matériel est SIM-07. SIM-05 est livré (Automotive PR #67, commit `f45b28b`) ; CI PR et post-fusion vertes. Le profil Android anonymisé est synthétique et ne constitue pas une qualification matérielle. Aucun achat ni test véhicule n’est revendiqué. CLD-04 est terminé dans Portal (PR #147/#148), CI PR et post-fusion vertes. Aucun accès véhicule réel n’est impliqué. SIM-03 est fusionné (Automotive PR #48, commit `7e3c1ff`) ; CI PR et post-fusion vertes. J1-01 est fusionné (Automotive PR #50, commit `a9b6d92`) ; CI PR et post-fusion vertes. J1 est terminé : J1-01 (PR #50) démontre l'échange simulateur → Data Hub en mémoire selon Vehicle API v1 ; J1-02 (PR #52) fixe le vocabulaire partagé d'erreurs. CI PR et post-fusion des deux PR vertes. Le gate J1 est satisfait sans transport réseau ni validation matérielle. J2-01 est fusionné (Automotive PR #54/#55, commits `81c9cc9` et `1b33612`) ; CI PR et post-fusion vertes. J2-02 est fusionné (Automotive PR #57, commit `62e8c83`) ; CI PR et post-fusion vertes. J2-03 est fusionné (Automotive PR #59, commit `4429a86`) ; CI PR et post-fusion vertes. J2-04 est fusionné (Automotive PR #61, commit `da3ff88`) avec CI PR/post-fusion vertes ; J2-05 est fusionné (Automotive PR #63, commit `aa812e5`) ; CI PR et post-fusion vertes avec 117 tests, syntaxe et smoke Chrome. Le périmètre de contrats J2 requis par Cloud/Launcher est terminé ; J2-06, transport véhicule local, est différé vers BBX-03/04. CLD-04 est terminé dans Portal (PR #147/#148) sur le simulateur synthétique uniquement ; CI PR et post-fusion vertes. Le transport véhicule J2-06 reste différé vers BBX-03/04.
 
 ## Règles du sprint
@@ -52,5 +52,16 @@ LCH-08 est livré par la [PR #83](https://github.com/Geekmagfr/Blobora-Automotiv
 - Le widget est désactivé par défaut, activable localement, consultatif et indisponible faute de source véhicule qualifiée. Le Launcher ne lit ni n’écrit aucun signal du véhicule pour cette fonction.
 - Le contrôle de contrat PR #83 (run [#193](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48918463313)) et la qualification Android Emulator API 28/36 (run [#57](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48918463289)) sont verts.
 - Aucun téléphone physique, autoradio, véhicule ou matériel OBD n’a été testé ; aucune calibration ni validation routière n’est revendiquée.
+
+## Tâche active
+
+### CMP-01 — Socle web responsive · ◐
+
+- **Dépôt/branche :** Automotive · `cmp-01-companion-shell`
+- **Dépend de :** aucune.
+- **Périmètre :** créer la première interface Companion responsive, sa navigation de base et des états vides/erreurs accessibles. Le Companion reste utilisable dans un navigateur.
+- **Frontières :** aucun compte, appairage, appel Cloud, stockage de jeton, service worker, installation PWA ou donnée véhicule simulée ; ces capacités restent dans CMP-02 à CMP-05.
+- **Fichiers prévus :** `apps/companion/web/`, `apps/companion/README.md`, `docs/components/companion/README.md`, roadmaps et acceptation ; contrôles ciblés adaptés au frontend statique.
+- **Fini quand :** navigation clavier et tactile, adaptation smartphone/tablette/ordinateur, états vides et erreur lisibles, aucune donnée inventée ni accès réseau, vérification visuelle navigateur et CI pertinente verte. Aucun test matériel.
 
 ---

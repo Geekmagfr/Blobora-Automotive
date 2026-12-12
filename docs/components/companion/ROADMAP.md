@@ -1,6 +1,6 @@
 # Roadmap — Companion
 
-**Préfixe :** CMP · **Progression initiale :** 0/6
+**Préfixe :** CMP · **Progression :** 0/6
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
@@ -10,7 +10,7 @@
 
 ## Tâches
 
-- ☐ **CMP-01 — Socle web responsive** : structure applicative, navigation, adaptation smartphone/tablette/ordinateur et gestion des erreurs.
+- ◐ **CMP-01 — Socle web responsive** : coquille web locale statique, navigation, adaptation smartphone/tablette/ordinateur, états vides et erreurs accessibles. Aucune API, PWA, donnée véhicule ou validation matérielle.
 - ☐ **CMP-02 — Parcours d'installation PWA** : possibilité d'installation, invitation non répétitive, choix « Installer » / « Rappeler plus tard » et aide selon Android/iOS.
 - ☐ **CMP-03 — Identité, appairage et autorisations** : associer compte et véhicule, définir les droits et sécuriser les sessions. Dépend de : CLD-01, CORE-04.
 - ☐ **CMP-04 — Consultation des données véhicule** : API autorisées, provenance, fraîcheur et indisponibilité. Dépend de : CORE-01, CLD-03.
