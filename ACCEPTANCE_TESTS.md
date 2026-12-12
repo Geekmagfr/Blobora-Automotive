@@ -608,6 +608,20 @@ CI PR : [Vehicle API contract #193](https://github.com/Geekmagfr/Blobora-Automot
 
 Fusion : [Automotive PR #76](https://github.com/Geekmagfr/Blobora-Automotive/pull/76), commit 990862e34717def2c4eaf3c0a27d4116e93258b7. [CI Android PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48875871937) : API 28/36 vertes ; [CI contract PR](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48875872108) et [CI contract post-fusion](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48880166207) vertes. Aucun matériel testé.
 
+## CMP-01 — Socle web responsive · ☑
+
+**Branche :** `cmp-01-companion-shell`
+**Dépend de :** aucune.
+
+**Fini quand**
+- [x] Une coquille locale présente Accueil, Véhicule et Réglages, avec état sans véhicule/données et route inconnue.
+- [x] La mise en page s’adapte aux vues larges et étroites ; les liens sont utilisables au clavier, le lien d’accès au contenu ne perturbe pas le routeur et le titre d’erreur reçoit le focus.
+- [x] Aucune valeur véhicule fictive, API, ressource distante, compte, PWA ou donnée persistée n’est ajoutée.
+- [x] `node --check`, parseur HTML standard Python, contrôle de patch et revue Safari exécutés ; vues principales, route inconnue et lien clavier contrôlés.
+- [x] CI PR [#197](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48954203162) et post-fusion [#198](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48954379321) réussies.
+- [x] [PR #84](https://github.com/Geekmagfr/Blobora-Automotive/pull/84) fusionnée, commit `cd9b50cf8fa7f7342c1541f560ec23551acd0ca7`.
+- [x] Aucun test sur téléphone réel, autoradio, véhicule ou hardware n’est revendiqué ; aucune PWA ni connexion Cloud n’est livrée.
+
 ## LCH-12 — Dispositions d’accueil et bibliothèque d’applications · ☑
 
 **Dépend de :** LCH-03 ☑, LCH-05 ☑, LCH-11 ☑.
