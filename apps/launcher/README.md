@@ -18,7 +18,11 @@ Le Launcher de qualification ouvre une page Paramètres, puis le même écran di
 
 `LCH-02` a livré l'accueil minimal ; depuis `LCH-03`, `HomeActivity` héberge l'interface locale décrite ci-dessous. `LauncherApplication` collecte les capacités locales avec CORE-06 avant l'affichage. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau, véhicule ou remplacement de HOME Android n'est activé.
 
-Qualification : le workflow Android construit l'APK et vérifie sur API 28 et 36 le démarrage de l'accueil, l'état du profil léger, l'ouverture du diagnostic et le retour à l'accueil. Les tests émulateur ne valident pas un autoradio réel ni la performance de tous les appareils.
+## Conseil de rapport (LCH-08)
+
+Le widget est facultatif, désactivé par défaut, consultatif et sans commande véhicule. Le moteur Kotlin pur et les vecteurs communs `tests/fixtures/gear-advisor-vectors.csv` vérifient la parité avec `simulator/gear_advisor.py` en CI. Un libellé « stable » décrit uniquement la durée de stabilité configurée, jamais une probabilité ni une validation routière. Aucune source qualifiée de rapport, embrayage, charge ou profil mécanique n'est actuellement connectée au Launcher : l'activation du widget affiche donc « indisponible » et ne produit aucun conseil. Les seules sorties positives sont synthétiques dans les tests et le simulateur. Une intégration véhicule demeure conditionnée à J7 et à une validation sur matériel ; le widget ne donne aucune consigne de conduite.
+
+Qualification : PR #83, CI contrat et Android Emulator API 28/36 vertes. Le workflow vérifie les vecteurs partagés Kotlin/Python, construit les APK, puis teste l'activation/désactivation du widget et ses états indisponibles. Les tests émulateur ne valident pas un autoradio réel, une source véhicule, ni la performance de tous les appareils.
 
 ## LCH-03 — UI commune
 

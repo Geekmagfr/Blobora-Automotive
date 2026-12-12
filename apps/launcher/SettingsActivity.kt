@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -59,6 +60,7 @@ class SettingsActivity : Activity() {
         })
         renderThemeSettings(content)
         renderHomeSettings(content)
+        renderGearAdviceSettings(content)
         content.addView(TextView(this).apply {
             text = "Raccourcis de l’accueil"
             textSize = 20f
@@ -244,6 +246,39 @@ class SettingsActivity : Activity() {
             val rows = group.findViewById<RadioButton>(checkedId)?.tag as? Int ?: return@setOnCheckedChangeListener
             LauncherHomePreferences.setAppRows(this, rows)
         }
+    }
+
+    private fun renderGearAdviceSettings(content: LinearLayout) {
+        content.addView(TextView(this).apply {
+            text = "Conseil de rapport"
+            textSize = 20f
+            setPadding(0, dp(24), 0, dp(4))
+        })
+        content.addView(TextView(this).apply {
+            text = "Aide facultative et consultative. Elle ne commande jamais le véhicule et ne doit pas être utilisée comme consigne de conduite."
+            setPadding(0, 0, 0, dp(6))
+        })
+        val status = TextView(this)
+        val checkbox = CheckBox(this).apply {
+            text = "Activer le widget consultatif"
+            contentDescription = "Activer le widget consultatif de changement de rapport"
+            minHeight = dp(48)
+            isChecked = LauncherGearAdvicePreferences.enabled(this@SettingsActivity)
+            setOnCheckedChangeListener { _, checked ->
+                LauncherGearAdvicePreferences.setEnabled(this@SettingsActivity, checked)
+                status.text = gearAdviceStatusText(checked)
+            }
+        }
+        content.addView(checkbox)
+        status.text = gearAdviceStatusText(checkbox.isChecked)
+        status.setPadding(dp(8), 0, dp(8), dp(4))
+        content.addView(status)
+    }
+
+    private fun gearAdviceStatusText(enabled: Boolean): String = if (enabled) {
+        "État : indisponible. Aucune source véhicule qualifiée n’est connectée ; aucun rapport n’est estimé."
+    } else {
+        "État : désactivé. L’activation ne crée pas de source de données ; sans signaux valides, frais et cohérents, aucun conseil n’est affiché."
     }
 
     private fun requestApproximateLocationIfNeeded() {

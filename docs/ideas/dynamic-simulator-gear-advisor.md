@@ -1,6 +1,6 @@
 # ID-11 / ID-12 — Simulation dynamique et indicateur de changement de rapport
 
-Orientation acceptée par Eric le 10 décembre 2026 ; cadrage à spécifier avant implémentation. Les tâches sont planifiées, non démarrées. 
+Orientation acceptée par Eric le 10 décembre 2026. SIM-09/SIM-10 sont livrées ; LCH-08 est implémentée et qualifiée par CI sur données et vecteurs synthétiques (PR #83, Android Emulator API 28/36), sans raccordement ni qualification véhicule. LCH-09 reste distincte et dépend d’une validation matérielle et d’essais hors trajet.
 
 ## Interface SIM-01
 
@@ -29,4 +29,4 @@ Fixtures synthétiques et scénarios reproductibles : passage 1–5, rétrograda
 
 ## Phasage
 
-SIM-01 (instrumentation), SIM-09 (modèle dynamique), SIM-10 (scénarios/conseil), LCH-08 (extension consultative et estimation), LCH-09 (calibration et validation véhicule). Le sprint actif conserve son ordre et CORE-01 reste préalable. Les autres étapes ne démarrent pas automatiquement.
+SIM-01 (instrumentation), SIM-09 (modèle dynamique), SIM-10 (scénarios/conseil), LCH-08 (extension consultative et estimation, livrée par PR #83), LCH-09 (calibration et validation véhicule). LCH-09 nécessite des données véhicule autorisées, une calibration hors trajet et une validation humaine ; la CI synthétique ne la satisfait pas.
