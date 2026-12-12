@@ -1,25 +1,25 @@
 # Référence visuelle et thèmes du Launcher
 
-**Référence active unique :** [prototype navigateur](../../../apps/launcher/prototype/), fichier source [index.html](../../../apps/launcher/prototype/index.html).
+**Référence active unique :** le prototype [`apps/launcher/prototype/index.html`](../../../apps/launcher/prototype/index.html).
 
-Automotive Launcher et le Mode Autoradio de Portal doivent présenter le même écran et suivre les mêmes choix d’ergonomie. Le prototype du dépôt Automotive est l’original. Portal embarque une copie publiée de ce fichier pour fonctionner sans dépendance à un serveur de développement ; sa provenance doit indiquer le commit Automotive exact. Chaque évolution visuelle met à jour l’original et sa copie Portal dans le même lot de livraison. Les différences de données sont injectées par un adaptateur, jamais par un second dessin d’écran.
+La même page autonome sert de source visuelle au Launcher Android et au Mode Autoradio Portal. `apps/launcher/ui/index.html` est la copie exacte embarquée dans l’APK ; `HomeActivity` y injecte les applications Android détectées, les préférences de thème/disposition et les actions natives. Portal livre le fichier sous `public/assets/cloud/launcher-prototype/index.html` avec sa provenance. Un changement visuel part du prototype puis met à jour les deux copies dans le même lot de livraison. Les adaptations se limitent aux données et actions ; aucun second dessin d’écran n’est maintenu.
 
 ## Archives
 
-- L’ancienne interface verte utilisée par l’APK est conservée comme thème alternatif dans [apps/launcher/themes/green/index.html](../../../apps/launcher/themes/green/index.html). Elle n’est plus la référence ni une cible de développement.
-- L’ancienne interface verte de Portal reste disponible dans son historique et dans l’archive du module Cloud ; elle ne doit plus être ouverte en Mode Autoradio.
-- Les maquettes précédentes restent des archives de conception. Les nouvelles captures et validations doivent désigner le prototype ci-dessus.
+- L’ancienne interface verte utilisée par l’APK et sa feuille CSS sont conservées sous [`apps/launcher/themes/green/`](../../../apps/launcher/themes/green/) comme thème alternatif futur. Elles sont retirées du rendu courant et ne font plus l’objet de développement.
+- L’ancienne interface verte Portal est conservée dans `src/Modules/Cloud/templates/archives/` et dans l’historique Git ; aucune route active ne doit l’afficher.
+- Les maquettes antérieures restent des archives de conception. Les nouvelles captures et validations désignent le prototype ci-dessus.
 
-## Synchronisation
+## Intégration et synchronisation
 
 1. Modifier et relire le prototype Automotive.
-2. Copier exactement son HTML dans `Blobora-Portal/public/assets/cloud/launcher-prototype/index.html`.
-3. Mettre à jour la provenance Portal avec le SHA du commit Automotive.
-4. Mettre à jour l’intégration Portal et le Launcher Android dans les PR concernées.
-5. Contrôler que les deux interfaces chargent le même contenu ; aucune validation matérielle n’est implicite.
+2. Copier exactement son HTML dans `apps/launcher/ui/index.html` et dans `Blobora-Portal/public/assets/cloud/launcher-prototype/index.html`.
+3. Mettre à jour la provenance Portal avec le commit Automotive exact.
+4. Mettre à jour l’injection native Launcher et l’adaptateur Portal sans dupliquer l’écran.
+5. Contrôler que les trois fichiers sont identiques et que les PR Automotive/Portal sont alignées.
 
-La copie Portal est un artefact de distribution nécessaire aux dépôts indépendants, pas une maquette concurrente. Le simulateur Portal devra alimenter le prototype via un contrat de données versionné au jalon CLD-05 prévu ; les contrôles ne doivent pas fabriquer de valeurs hors session active.
+Le WebView Android reste local et hors ligne, sans pont JavaScript/natif ; il autorise uniquement les interactions JavaScript embarquées dans ce fichier et conserve le fallback d’accessibilité API 28. Portal transmet les snapshots synthétiques de sa session à la page même origine par `postMessage` v1. Le prototype rejette les messages d’une autre origine ou sans provenance `SIMULATED`. Aucun lien de simulation ne correspond à une source véhicule réelle.
 
 ## LCH-13 — Référence unique
 
-Cette tâche formalise le prototype comme référence, archive sans supprimer l’ancien thème vert et définit la synchronisation entre dépôts. L’intégration du prototype dans l’APK et l’adaptateur de simulation sont des critères de suivi séparés ; tant qu’ils ne sont pas validés, le prototype reste navigateur et l’APK n’est pas réputé aligné.
+Cette tâche établit la maquette comme rendu Android et Portal, archive l’ancien thème vert et versionne le lien entre dépôts. Les préférences Android alimentent les états initiaux de thème et de disposition ; les applications installées continuent d’être découvertes et lancées par le code natif.
