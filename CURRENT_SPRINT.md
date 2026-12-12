@@ -85,7 +85,7 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 **Fini quand**
 - [ ] `prototype/index.html`, `ui/index.html` et la copie Portal sont identiques ; Automotive et Mode Autoradio affichent la même maquette.
 - [ ] L’APK injecte les applis et réglages Android dans les marqueurs, garde les actions natives et le fallback accessibilité API 28.
-- [ ] Le WebView reste hors ligne, sans pont natif ; seul le JavaScript local de la maquette est activé.
+- [ ] Le WebView reste script-free, hors ligne, sans pont natif, conformément au contrôle de build Android.
 - [ ] Le simulateur Portal met à jour le même écran par snapshots synthétiques same-origin v1.
 - [ ] Le thème vert HTML/CSS et l’ancienne vue Portal sont archivés et documentés.
 - [ ] Roadmap, sprint, checklist et provenance inter-dépôts concordent ; CI Android API 28/36, Portal et revue navigateur réussissent. Aucune validation matérielle n’est revendiquée.
