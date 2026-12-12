@@ -3,7 +3,7 @@
 **État de référence :** 12/12/2026
 
 **Périmètre :** exigences exprimées dans le cahier des charges, la maquette Launcher fournie et les demandes de personnalisation de l’IHM.  
-**Dernière mise à jour :** LCH-08 fusionnée par la PR #83 ; les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
+**Dernière mise à jour :** LCH-13 en revue dans la PR #89 ; les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
 
 Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’implémentation, la qualification logicielle et la validation matérielle. Une case « implémenté » ne signifie pas que la fonction est validée sur autoradio. Les demandes ci-dessous sont celles connues à cette date ; les choix marqués « à préciser » devront être décidés avec le propriétaire du projet avant leur réalisation.
 
@@ -12,7 +12,7 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 
 ## Source d’interface commune
 
-La maquette de référence est [`apps/launcher/prototype/index.html`](../../../apps/launcher/prototype/index.html). L’APK utilise sa copie exacte `apps/launcher/ui/index.html` ; Portal distribue la même page et le Mode Autoradio l’ouvre directement. La règle de provenance, d’archivage du thème vert et de synchronisation des copies est dans [UI_SOURCE_OF_TRUTH.md](UI_SOURCE_OF_TRUTH.md). Les exigences ci-dessous restent le référentiel commun : une fonction absente ou partielle doit rester signalée ainsi dans chaque composant.
+La maquette de référence est [`apps/launcher/prototype/index.html`](../../../apps/launcher/prototype/index.html). Portal distribue une copie exacte de cette page et le Mode Autoradio l’ouvre directement ; l’APK utilise `apps/launcher/ui/index.html`, une adaptation sans script de même composition, avec injection native des applications et préférences. La règle de provenance, d’archivage du thème vert et de synchronisation des copies est dans [UI_SOURCE_OF_TRUTH.md](UI_SOURCE_OF_TRUTH.md). Les exigences ci-dessous restent le référentiel commun : une fonction absente ou partielle doit rester signalée ainsi dans chaque composant.
 
 ## Légende
 
