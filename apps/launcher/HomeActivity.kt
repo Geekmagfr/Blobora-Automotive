@@ -305,7 +305,7 @@ class HomeActivity : Activity() {
             val packageName = app.activityInfo?.packageName ?: return@joinToString ""
             val label = app.loadLabel(packageManager).toString()
             val initial = label.trim().firstOrNull()?.toString()?.uppercase(Locale.getDefault()) ?: "•"
-            "<a class=\"app-tile\" href=\"blobora://open/app/${escapeHtml(packageName)}\"><span class=\"app-tile__icon\" aria-hidden=\"true\">${escapeHtml(initial)}</span><span class=\"app-tile__name\">${escapeHtml(label)}</span></a>"
+            "<a class=\"app-tile\" aria-label=\"${escapeHtml(label)}\" href=\"blobora://open/app/${escapeHtml(packageName)}\"><span class=\"app-tile__icon\" aria-hidden=\"true\">${escapeHtml(initial)}</span><span class=\"app-tile__name\">${escapeHtml(label)}</span></a>"
         }
     }
 
