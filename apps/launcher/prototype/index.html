@@ -157,7 +157,7 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
-<body class="{{theme}}" data-layout="showcase">
+<body class="{{theme}} {{layout-class}}" data-layout="showcase">
   <div class="system-bar" aria-label="État système simulé"><span>21:00</span><span>◉ Wi-Fi</span><span>▰ 82 %</span></div>
   <div class="shell">
     <nav class="rail" aria-label="Navigation Launcher">
@@ -278,6 +278,8 @@
     });
     document.getElementById('glass-toggle').addEventListener('change', event => body.classList.toggle('no-glass', !event.target.checked));
     document.getElementById('system-toggle').addEventListener('change', event => body.classList.toggle('no-system', !event.target.checked));
+    document.querySelectorAll('[data-layout-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.layoutChoice === body.dataset.layout)));
+    document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === (body.classList.contains('theme-light') ? 'light' : 'dark'))));
     document.querySelectorAll('[data-layout-choice]').forEach(button => button.addEventListener('click', () => {
       body.classList.remove('layout-apps', 'compact');
       if (button.dataset.layoutChoice === 'apps') body.classList.add('layout-apps');
