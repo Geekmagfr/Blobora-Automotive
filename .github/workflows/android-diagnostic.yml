@@ -123,7 +123,7 @@ jobs:
           done
           adb get-state | grep -Fx device
           timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
-          adb shell wm size 800x480
+          if [[ "${{ matrix.api }}" == "28" ]]; then adb shell wm size 800x480; fi
           adb install "$RUNNER_TEMP/diagnostic/qualification.apk"
           adb shell am instrument -w org.blobora.automotive.diagnostic.qualifier/org.blobora.automotive.diagnostic.Qualification > "$RUNNER_TEMP/reports.txt"
           python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" ${{ matrix.api }}
@@ -137,6 +137,7 @@ jobs:
           adb install "$RUNNER_TEMP/launcher/blobora-launcher.apk"
           adb shell pm grant org.blobora.automotive.launcher android.permission.ACCESS_COARSE_LOCATION
           adb shell am start -W -n org.blobora.automotive.launcher/org.blobora.automotive.launcher.HomeActivity
+          qualification_phase=home-startup
           home_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-home.xml" "$RUNNER_TEMP/home.xml"
