@@ -622,6 +622,20 @@ Fusion : [Automotive PR #76](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] [PR #84](https://github.com/Geekmagfr/Blobora-Automotive/pull/84) fusionnée, commit `cd9b50cf8fa7f7342c1541f560ec23551acd0ca7`.
 - [x] Aucun test sur téléphone réel, autoradio, véhicule ou hardware n’est revendiqué ; aucune PWA ni connexion Cloud n’est livrée.
 
+## CMP-02 — Parcours d’installation PWA · ☑
+
+**Dépend de :** CMP-01 ☑.
+
+**Fini quand**
+- [x] Le manifeste et les icônes PWA existent aux tailles attendues ; le démarrage autonome et les métadonnées iOS sont déclarés.
+- [x] Le service worker ne conserve que la coquille et les ressources statiques, permet l’ouverture hors ligne après première visite et ne met en cache aucune API.
+- [x] L’invitation comprend « Installer » et « Rappeler plus tard » ; le report est de sept jours, le refus durable empêche les relances et l’aide reste accessible dans Réglages.
+- [x] Les parcours natif et de repli Android/iOS/générique ont un test navigateur Chrome ; manifeste, icônes, états différés/refusés et absence de cache API sont vérifiés.
+- [x] Revue Safari desktop : invitation, report, accès à l’aide, repli sans invite native et dialogue accessible contrôlés. Aucun téléphone physique testé.
+- [x] CI PR [#201](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48957023554) et post-fusion [#202](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48957139598) vertes ; smoke Chrome du simulateur et du Companion PWA inclus.
+- [x] [PR #86](https://github.com/Geekmagfr/Blobora-Automotive/pull/86) fusionnée, commit `7aba92965d57690c97cafc8c9b36bd979d959b2d`.
+- [x] La PWA n’ajoute ni identité, ni session, ni données véhicule ; aucun test sur téléphone réel, autoradio ou véhicule n’est revendiqué.
+
 ## LCH-12 — Dispositions d’accueil et bibliothèque d’applications · ☑
 
 **Dépend de :** LCH-03 ☑, LCH-05 ☑, LCH-11 ☑.

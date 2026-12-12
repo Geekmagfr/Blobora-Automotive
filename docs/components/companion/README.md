@@ -24,7 +24,7 @@ Le Companion PWA est servi sous la même origine Portal que le module Auto Cloud
 - affichage possible de l'UI commune du Launcher, comme défini dans le cahier des charges Cloud.
 
 ## Socle web CMP-01
-Le prototype statique [`apps/companion/web/`](../../../apps/companion/web/) pose une navigation responsive pour l'accueil, le véhicule et les réglages, ainsi que des états de données indisponibles et de page inconnue. Il ne fait aucun appel réseau, ne stocke aucune donnée et n'affiche aucune valeur véhicule simulée. Ce socle se consulte directement dans un navigateur ; il ne constitue ni une PWA ni une intégration Cloud.
+Le prototype statique [`apps/companion/web/`](../../../apps/companion/web/) pose une navigation responsive pour l'accueil, le véhicule et les réglages, ainsi que des états de données indisponibles et de page inconnue. CMP-02 le rend installable comme PWA et disponible hors ligne après première visite en ne mettant en cache que ses ressources statiques. Il ne fait toujours aucun appel Cloud, ne stocke aucune donnée véhicule et n'affiche aucune valeur inventée. Il ne constitue pas encore une intégration authentifiée Portal ni une intégration véhicule.
 
 ## Dépendances et frontières
 Le Companion consomme des API et schémas partagés. Les données consultables, leur source (autoradio, Blobbox ou Cloud), la synchronisation, les permissions et le comportement hors ligne restent à préciser.
