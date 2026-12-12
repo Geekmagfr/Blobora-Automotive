@@ -96,6 +96,10 @@ jobs:
             adb shell input tap "$x" "$y"
             sleep 1
           }
+          node_visible() {
+            local label="$1" hierarchy="$2"
+            python -c 'import sys,xml.etree.ElementTree as E; label=sys.argv[2]; sys.exit(0 if any((n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]" for n in E.parse(sys.argv[1]).iter("node")) else 1)' "$hierarchy" "$label"
+          }
           dump_ui() {
             local device_path="$1" host_path="$2"
             local attempt
@@ -203,9 +207,9 @@ jobs:
           grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings-back.xml"
           settings_theme_ready=0
           for attempt in {1..8}; do
-            if grep -q 'Thème de l’interface' "$RUNNER_TEMP/settings-back.xml" \
-              && grep -q 'Clair · manuel' "$RUNNER_TEMP/settings-back.xml" \
-              && grep -q 'Sombre · manuel' "$RUNNER_TEMP/settings-back.xml"; then
+            if node_visible 'Thème de l’interface' "$RUNNER_TEMP/settings-back.xml" \
+              && node_visible 'Clair · manuel' "$RUNNER_TEMP/settings-back.xml" \
+              && node_visible 'Sombre · manuel' "$RUNNER_TEMP/settings-back.xml"; then
               settings_theme_ready=1
               break
             fi
@@ -218,17 +222,29 @@ jobs:
             cat "$RUNNER_TEMP/settings-back.xml"
             exit 1
           fi
-          read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Automatique"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings-back.xml")
-          adb shell input tap "$x" "$y"
-          dump_ui "/sdcard/blobora-theme-auto.xml" "$RUNNER_TEMP/theme-auto.xml"
-          grep -q 'Selon le lever et le coucher du soleil' "$RUNNER_TEMP/theme-auto.xml"
-          grep -q 'Selon l’allumage des phares' "$RUNNER_TEMP/theme-auto.xml"
-          read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Sombre · manuel"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/theme-auto.xml")
-          adb shell input tap "$x" "$y"
+          qualification_phase=settings-theme-automatic
+          tap_accessible "Automatique" "$RUNNER_TEMP/settings-back.xml"
+          theme_auto_ready=0
+          for attempt in {1..8}; do
+            dump_ui "/sdcard/blobora-theme-auto.xml" "$RUNNER_TEMP/theme-auto.xml"
+            if node_visible 'Selon le lever et le coucher du soleil' "$RUNNER_TEMP/theme-auto.xml" \
+              && node_visible 'Selon l’allumage des phares' "$RUNNER_TEMP/theme-auto.xml"; then
+              theme_auto_ready=1
+              break
+            fi
+            adb shell input swipe 160 560 160 150 300
+            sleep 1
+          done
+          if [[ "$theme_auto_ready" != 1 ]]; then
+            cat "$RUNNER_TEMP/theme-auto.xml"
+            exit 1
+          fi
+          tap_accessible "Sombre · manuel" "$RUNNER_TEMP/theme-auto.xml"
+          qualification_phase=settings-layout-visible
           settings_layout_ready=0
           for attempt in {1..8}; do
             dump_ui "/sdcard/blobora-settings-layout.xml" "$RUNNER_TEMP/settings-layout.xml"
-            if grep -q 'Applications prioritaires' "$RUNNER_TEMP/settings-layout.xml"; then
+            if node_visible 'Applications prioritaires' "$RUNNER_TEMP/settings-layout.xml"; then
               settings_layout_ready=1
               break
             fi
@@ -239,12 +255,13 @@ jobs:
             cat "$RUNNER_TEMP/settings-layout.xml"
             exit 1
           fi
+          qualification_phase=settings-layout-select
           tap_accessible "Applications prioritaires" "$RUNNER_TEMP/settings-layout.xml"
           qualification_phase=settings-app-rows
           settings_rows_ready=0
           for attempt in {1..8}; do
             dump_ui "/sdcard/blobora-settings-rows.xml" "$RUNNER_TEMP/settings-rows.xml"
-            if grep -q '4 lignes' "$RUNNER_TEMP/settings-rows.xml"; then
+            if node_visible '4 lignes' "$RUNNER_TEMP/settings-rows.xml"; then
               settings_rows_ready=1
               break
             fi
@@ -255,13 +272,14 @@ jobs:
             cat "$RUNNER_TEMP/settings-rows.xml"
             exit 1
           fi
+          qualification_phase=settings-app-rows-select
           tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows.xml"
           qualification_phase=settings-advice-visible
           advice_settings_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-settings-advice.xml" "$RUNNER_TEMP/settings-advice.xml"
-            if grep -q 'Activer le widget consultatif' "$RUNNER_TEMP/settings-advice.xml" \
-              && grep -q 'État : désactivé' "$RUNNER_TEMP/settings-advice.xml"; then
+            if node_visible 'Activer le widget consultatif' "$RUNNER_TEMP/settings-advice.xml" \
+              && node_visible 'État : désactivé. L’activation ne crée pas de source de données ; sans signaux valides, frais et cohérents, aucun conseil n’est affiché.' "$RUNNER_TEMP/settings-advice.xml"; then
               advice_settings_ready=1
               break
             fi
