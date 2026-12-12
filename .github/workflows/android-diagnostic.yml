@@ -176,7 +176,7 @@ jobs:
                 home_nav_ready=1
                 break
               fi
-              adb shell input swipe 160 150 160 580 300
+              adb shell input swipe 160 130 160 430 300
               sleep 1
             done
             if [[ "$home_nav_ready" != 1 ]]; then
@@ -196,6 +196,7 @@ jobs:
           grep -q 'Paramètres du Launcher' "$RUNNER_TEMP/back.xml"
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Paramètres du Launcher"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/back.xml")
           adb shell input tap "$x" "$y"
+          qualification_phase=settings-diagnostic-visible
           settings_diagnostic_ready=0
           for attempt in {1..8}; do
             dump_ui "/sdcard/blobora-settings.xml" "$RUNNER_TEMP/settings.xml"
@@ -203,7 +204,7 @@ jobs:
               settings_diagnostic_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$settings_diagnostic_ready" != 1 ]]; then
@@ -225,7 +226,7 @@ jobs:
               settings_theme_ready=1
               break
             fi
-            adb shell input swipe 160 150 160 580 300
+            adb shell input swipe 160 130 160 430 300
             sleep 1
             adb shell uiautomator dump /sdcard/blobora-settings-back.xml
             adb pull /sdcard/blobora-settings-back.xml "$RUNNER_TEMP/settings-back.xml"
@@ -244,7 +245,7 @@ jobs:
               theme_auto_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$theme_auto_ready" != 1 ]]; then
@@ -292,7 +293,7 @@ jobs:
               settings_rows_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$settings_rows_ready" != 1 ]]; then
@@ -310,7 +311,7 @@ jobs:
               advice_settings_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$advice_settings_ready" != 1 ]]; then
@@ -360,7 +361,7 @@ jobs:
               settings_return_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$settings_return_ready" != 1 ]]; then
@@ -389,7 +390,7 @@ jobs:
               advice_home_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$advice_home_ready" != 1 ]]; then
@@ -403,7 +404,7 @@ jobs:
               app_tile_ready=1
               break
             fi
-            adb shell input swipe 160 150 160 560 300
+            adb shell input swipe 160 130 160 430 300
             sleep 1
           done
           if [[ "$app_tile_ready" != 1 ]]; then
