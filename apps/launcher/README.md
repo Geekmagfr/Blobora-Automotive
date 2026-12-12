@@ -32,7 +32,7 @@ L'APK Android 9 (API 28) conserve un écran natif de compatibilité : le WebView
 
 Le tableau de bord sépare l'état du Launcher des widgets véhicule. Vitesse, carburant et ouvrants indiquent « Indisponible » tant qu'aucune source n'est connectée ; aucune valeur n'est simulée. Les actions Diagnostic et Paramètres restent des raccourcis distincts. L'affichage réel des données véhicule relève de LCH-06.
 
-`ui/` est la source de rendu HTML/CSS commune au Launcher, à Auto Cloud et au futur Companion. L'APK embarque ces fichiers et les ouvre en local dans un `WebView`, sans dépendance au réseau, JavaScript, stockage web ou pont JavaScript/natif. Le contexte fournit les destinations de chaque lien par des remplacements de gabarit : l'APK utilise `blobora://open/` pour le diagnostic et les paramètres ; Portal pourra injecter ses routes dans CLD-03 sans dupliquer l'interface.
+`apps/launcher/prototype/index.html` est l’unique source visuelle. `apps/launcher/ui/index.html` est sa copie locale identique, injectée par `HomeActivity` avec les applications installées, les réglages de thème et des actions natives `blobora://open/`. Portal distribue la même page dans ses ressources statiques ; provenance et synchronisation sont suivies dans `docs/components/launcher/UI_SOURCE_OF_TRUTH.md`. Le WebView autorise le JavaScript embarqué requis par les volets, mais bloque les chargements réseau et n’expose aucun pont JavaScript/natif. API 28 garde le fallback natif d’accessibilité.
 
 Le WebView ne charge que l'interface locale et bloque toutes les navigations externes. Le mode réduit les surfaces d'interaction et conserve l'accueil disponible hors ligne.
 
@@ -46,3 +46,10 @@ La visibilité des paquets est limitée par une requête de manifeste `MAIN`/`LA
 ## Référence visuelle active
 
 Le prototype navigateur `apps/launcher/prototype/index.html` est l’unique référence d’interface Automotive et Mode Autoradio Portal. Les règles d’archivage de l’ancien thème vert et de synchronisation inter-dépôts sont décrites dans [UI_SOURCE_OF_TRUTH.md](../../docs/components/launcher/UI_SOURCE_OF_TRUTH.md). Le rendu vert historique est conservé dans `apps/launcher/themes/green/` comme thème alternatif futur.
+
+
+## LCH-13 — Référence unique et reprise de l’interface
+
+Le prototype est utilisé comme HTML embarqué de l’APK et comme source de la copie Portal. Les applications réellement lançables sont injectées par le code natif dans les marqueurs prévus ; les applications affichées dans un navigateur restent illustratives. Les choix de disposition et de thème sont initialisés depuis les préférences Android. L’ancienne interface et sa feuille CSS sont archivées dans `apps/launcher/themes/green/` comme thème alternatif futur.
+
+La vue Automotive reste locale et hors ligne : pas de pont JavaScript, pas de requête réseau ni de données véhicule simulées. Les messages du simulateur sont réservés au cadre Portal de même origine. Le fallback Android 9 conserve l’accessibilité native.
