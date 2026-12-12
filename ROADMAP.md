@@ -16,7 +16,7 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 |---|---|---:|---|---:|
 | Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 11/11 |
 | Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 9/12 |
-| Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 0/6 |
+| Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 1/6 |
 | Blobora Auto Cloud | [docs/components/cloud/ROADMAP.md](docs/components/cloud/ROADMAP.md) | CLD | Application privée intégrée à Blobora Portal | 4/12 |
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 1/7 |
 | Simulateur | [docs/simulator/ROADMAP.md](docs/simulator/ROADMAP.md) | SIM | Banc de test web, scénarios, replay et profils Android | 10/10 |
