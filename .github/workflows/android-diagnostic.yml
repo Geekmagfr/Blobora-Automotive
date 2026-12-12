@@ -69,12 +69,12 @@ jobs:
             if [[ $status != 0 ]]; then
               mkdir -p "$RUNNER_TEMP/qualification-diagnostics"
               printf '%s\n' "$qualification_phase" > "$RUNNER_TEMP/qualification-diagnostics/phase.txt"
-              adb logcat -d -t 3000 > "$RUNNER_TEMP/qualification-diagnostics/logcat.txt" 2>&1 || true
-              adb shell dumpsys activity activities > "$RUNNER_TEMP/qualification-diagnostics/activities.txt" 2>&1 || true
-              adb shell uiautomator dump /sdcard/blobora-failure.xml > /dev/null 2>&1 || true
-              adb pull /sdcard/blobora-failure.xml "$RUNNER_TEMP/qualification-diagnostics/ui.xml" > /dev/null 2>&1 || true
-              adb shell screencap -p /sdcard/blobora-failure.png > /dev/null 2>&1 || true
-              adb pull /sdcard/blobora-failure.png "$RUNNER_TEMP/qualification-diagnostics/screenshot.png" > /dev/null 2>&1 || true
+              timeout 10s adb logcat -d -t 3000 > "$RUNNER_TEMP/qualification-diagnostics/logcat.txt" 2>&1 || true
+              timeout 10s adb shell dumpsys activity activities > "$RUNNER_TEMP/qualification-diagnostics/activities.txt" 2>&1 || true
+              timeout 10s adb shell uiautomator dump /sdcard/blobora-failure.xml > /dev/null 2>&1 || true
+              timeout 10s adb pull /sdcard/blobora-failure.xml "$RUNNER_TEMP/qualification-diagnostics/ui.xml" > /dev/null 2>&1 || true
+              timeout 10s adb shell screencap -p /sdcard/blobora-failure.png > /dev/null 2>&1 || true
+              timeout 10s adb pull /sdcard/blobora-failure.png "$RUNNER_TEMP/qualification-diagnostics/screenshot.png" > /dev/null 2>&1 || true
               tail -50 "$RUNNER_TEMP/emulator.log" > "$RUNNER_TEMP/qualification-diagnostics/emulator-tail.txt" 2>&1 || true
             fi
             kill "$pid" 2>/dev/null || true
@@ -104,14 +104,14 @@ jobs:
             local device_path="$1" host_path="$2"
             local attempt
             for attempt in {1..5}; do
-              if adb shell uiautomator dump "$device_path" >/dev/null 2>&1 \
-                && adb pull "$device_path" "$host_path" >/dev/null 2>&1; then
+              if timeout 15s adb shell uiautomator dump "$device_path" >/dev/null 2>&1 \
+                && timeout 15s adb pull "$device_path" "$host_path" >/dev/null 2>&1; then
                 return 0
               fi
               sleep 1
             done
-            adb shell uiautomator dump "$device_path" > "$RUNNER_TEMP/qualification-diagnostics/uiautomator-final.txt" 2>&1 || true
-            adb pull "$device_path" "$host_path" > "$RUNNER_TEMP/qualification-diagnostics/adb-pull-final.txt" 2>&1 || true
+            timeout 10s adb shell uiautomator dump "$device_path" > "$RUNNER_TEMP/qualification-diagnostics/uiautomator-final.txt" 2>&1 || true
+            timeout 10s adb pull "$device_path" "$host_path" > "$RUNNER_TEMP/qualification-diagnostics/adb-pull-final.txt" 2>&1 || true
             echo "Unable to collect UI hierarchy from $device_path" >&2
             return 1
           }
