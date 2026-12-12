@@ -80,10 +80,10 @@ CMP-01 est fusionné par la [PR #84](https://github.com/Geekmagfr/Blobora-Automo
 ## LCH-13 — Référence Launcher unique et UI alignée · ◐
 Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée le 12/12/2026.
 
-**Fichiers prévus** : `apps/launcher/themes/green/`, `docs/components/launcher/UI_SOURCE_OF_TRUTH.md`, `docs/components/launcher/ROADMAP.md`, `apps/launcher/README.md`, `CURRENT_SPRINT.md`.
+**Fichiers prévus** : `apps/launcher/prototype/index.html`, adaptation `apps/launcher/ui/`, archive `apps/launcher/themes/green/`, `docs/components/launcher/UI_SOURCE_OF_TRUTH.md`, `docs/components/launcher/ROADMAP.md`, `docs/components/launcher/FEATURE_CHECKLIST.md`, `apps/launcher/README.md`, `CURRENT_SPRINT.md`. La copie Portal et son suivi sont livrés dans la PR CLD-13 liée.
 
 **Fini quand**
-- [ ] `prototype/index.html`, `ui/index.html` et la copie Portal sont identiques ; Automotive et Mode Autoradio affichent la même maquette.
+- [ ] `prototype/index.html` reste l’unique référence visuelle ; Portal en distribue une copie exacte et `ui/index.html` garde l’adaptation Android sans script de même composition. Automotive et Mode Autoradio restent visuellement alignés.
 - [ ] L’APK injecte les applis et réglages Android dans les marqueurs, garde les actions natives et le fallback accessibilité API 28.
 - [ ] Le WebView reste script-free, hors ligne, sans pont natif, conformément au contrôle de build Android.
 - [ ] Le simulateur Portal met à jour le même écran par snapshots synthétiques same-origin v1.
