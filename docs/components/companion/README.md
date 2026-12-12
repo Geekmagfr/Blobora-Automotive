@@ -6,10 +6,14 @@ Application associée accessible depuis smartphone, tablette et ordinateur, qui 
 ## Progressive Web App (PWA)
 Le Companion est une Progressive Web App installable depuis le navigateur et ajoutable à l'écran d'accueil comme une application sur smartphone Android et iOS.
 
-- À la première utilisation, proposer un pop-up invitant l'utilisateur à installer l'application, avec les choix « Installer » / « Accepter » et « Rappeler plus tard ». Ne pas répéter l'invitation à chaque ouverture après un refus ; permettre de la retrouver dans le menu.
-- Ajouter au menu une option permettant à tout moment d'installer ou d'activer le mode PWA, selon les possibilités du navigateur et de la plateforme.
+- À la première utilisation, proposer « Installer » / « Rappeler plus tard ». Mémoriser le refus et ne pas répéter automatiquement l'invitation ; conserver un accès manuel dans Réglages. Le report automatique expire après sept jours.
+- Ajouter dans Réglages une option permettant à tout moment d'installer ou d'afficher l'aide, selon les possibilités du navigateur et de la plateforme.
 - Adapter les instructions et le parcours d'installation aux différences entre Android et iOS.
 - L'installation PWA ne doit pas être obligatoire : le Companion reste utilisable dans le navigateur.
+- Le service worker peut mettre en cache uniquement la coquille et ses ressources statiques ; il ne conserve aucune réponse d'API privée ni donnée véhicule.
+- La production doit être servie sur une origine HTTPS. `localhost` reste autorisé pour le développement local.
+
+Le comportement suit le mécanisme d'installation disponible dans le navigateur : invitation native quand `beforeinstallprompt` est fourni, sinon instructions du système (menu du navigateur sur Android ; Partager → « Sur l’écran d’accueil » dans Safari iOS). Voir les recommandations [MDN sur l’installation PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) et [Apple sur les web apps Safari](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html).
 
 ## Hébergement et échanges J2-01
 Le Companion PWA est servi sous la même origine Portal que le module Auto Cloud. Il utilise l'API HTTPS/JSON versionnée du Cloud avec la session Portal existante ; il ne possède ni compte d'identité ni stockage de jeton OAuth distinct. Les réponses API privées ne sont pas conservées hors ligne par le service worker. Voir [Cloud–Companion API v1](../../../contracts/cloud-companion/v1/README.md) et [ADR-0011](../../DECISIONS.md).

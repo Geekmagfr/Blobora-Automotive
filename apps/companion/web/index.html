@@ -3,9 +3,15 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#102520">
+    <meta name="theme-color" content="#17684d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Blobora">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Companion — Blobora Automotive</title>
-    <link rel="stylesheet" href="companion.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="./assets/companion-icon.svg">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="./companion.css">
     <script src="companion.js" defer></script>
   </head>
   <body>
@@ -86,6 +92,11 @@
             <h2>Confidentialité</h2>
             <p>Aucune donnée véhicule ni information de compte n’est chargée par cette version locale.</p>
           </article>
+          <article class="settings-card install-card" aria-labelledby="install-heading">
+            <h2 id="install-heading">Installation</h2>
+            <p id="install-status">L’installation est facultative. Le Companion reste disponible dans le navigateur.</p>
+            <button class="button-link" id="open-install" type="button">Voir les options d’installation</button>
+          </article>
         </section>
 
         <section class="view error-view" id="erreur" data-view="erreur" aria-labelledby="error-title" hidden>
@@ -100,6 +111,29 @@
 
         <p class="global-error" role="alert" hidden></p>
       </main>
+
+      <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-dialog-title">
+        <div class="dialog-content">
+          <button class="dialog-close" id="close-install-dialog" type="button" aria-label="Fermer">×</button>
+          <h2 id="install-dialog-title">Installer le Companion&nbsp;?</h2>
+          <section data-install-panel="invite">
+            <p class="eyebrow">BLOBORA COMPANION</p>
+            <p class="dialog-copy">Ajoutez-le à votre écran d’accueil pour le retrouver comme une application. Vous pourrez toujours continuer dans votre navigateur.</p>
+            <div class="dialog-actions">
+              <button class="button-link" id="install-primary" type="button">Installer</button>
+              <button class="secondary-button" id="install-later" type="button">Rappeler plus tard</button>
+            </div>
+          </section>
+          <section data-install-panel="help" hidden>
+            <p class="eyebrow">INSTALLATION</p>
+            <p class="dialog-copy" id="install-instructions"></p>
+            <div class="dialog-actions">
+              <button class="button-link" id="install-help-primary" type="button" hidden>Installer</button>
+              <button class="secondary-button" id="install-help-close" type="button">Fermer</button>
+            </div>
+          </section>
+        </div>
+      </dialog>
 
       <footer class="app-footer">
         <span>Blobora Automotive</span>
