@@ -15,7 +15,7 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 | Composant | Roadmap détaillée | Préfixe | Périmètre | Progression |
 |---|---|---:|---|---:|
 | Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 11/11 |
-| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 9/12 |
+| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 9/13 |
 | Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 1/6 |
 | Blobora Auto Cloud | [docs/components/cloud/ROADMAP.md](docs/components/cloud/ROADMAP.md) | CLD | Application privée intégrée à Blobora Portal | 4/12 |
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 1/7 |
@@ -43,7 +43,7 @@ Les jalons transversaux ne dupliquent pas le statut des tâches de composants. I
 
 ## Prochaines tâches proposées
 
-Aucune tâche n’est actuellement active. La prochaine tâche devra être explicitement ajoutée à [CURRENT_SPRINT.md](CURRENT_SPRINT.md) avant son démarrage.
+**LCH-13 — Référence Launcher unique** est active dans [CURRENT_SPRINT.md](CURRENT_SPRINT.md) et en revue dans la [PR #89](https://github.com/Geekmagfr/Blobora-Automotive/pull/89). La [PR Portal #170](https://github.com/Geekmagfr/Blobora-Portal/pull/170) porte CLD-13 et dépend de cette référence Automotive. La tâche suivante sera inscrite au sprint après clôture de ces dépendances.
 
 ## Documents de pilotage
 
