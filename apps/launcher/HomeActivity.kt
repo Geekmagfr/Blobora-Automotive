@@ -113,6 +113,8 @@ class HomeActivity : Activity() {
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
                 .replace("{{detail}}", escapeHtml(startup.detail))
+                .replace("{{gear_advice_status}}", gearAdviceStatus())
+                .replace("{{gear_advice_detail}}", gearAdviceDetail())
                 .replace("{{home_url}}", "#contenu")
                 .replace("{{home_label}}", "Blobora Automotive, accueil Launcher")
                 .replace("{{mode_label}}", "LAUNCHER")
@@ -161,7 +163,16 @@ class HomeActivity : Activity() {
 
     private fun themeSignature(): String = "${LauncherTheme.mode(this)}:${LauncherTheme.trigger(this)}:${LauncherTheme.isLight(this)}"
 
-    private fun homeSettingsSignature(): String = "${LauncherHomePreferences.layout(this)}:${LauncherHomePreferences.appRows(this)}"
+    private fun homeSettingsSignature(): String = "${LauncherHomePreferences.layout(this)}:${LauncherHomePreferences.appRows(this)}:${LauncherGearAdvicePreferences.enabled(this)}"
+
+    private fun gearAdviceStatus(): String =
+        if (LauncherGearAdvicePreferences.enabled(this)) "Conseil indisponible" else "Conseil désactivé"
+
+    private fun gearAdviceDetail(): String = if (LauncherGearAdvicePreferences.enabled(this)) {
+        "Aucune source véhicule qualifiée n’est connectée. Aucun rapport n’est estimé."
+    } else {
+        "Option consultative désactivée. Aucun signal véhicule n’est lu ni écrit."
+    }
 
     private fun appsSignature(apps: List<ResolveInfo>): String = apps.joinToString("|") {
         "${it.activityInfo?.packageName}:${it.activityInfo?.name}:${it.loadLabel(packageManager)}"
@@ -208,6 +219,12 @@ class HomeActivity : Activity() {
             text = "Véhicule · Indisponible · Aucune source connectée"
             textSize = if (compact) 12f else 14f
             setTextColor(foreground)
+        })
+        content.addView(TextView(this).apply {
+            text = "Conseil de rapport · ${gearAdviceStatus()}\n${gearAdviceDetail()}"
+            textSize = if (compact) 12f else 14f
+            setTextColor(secondary)
+            setPadding(0, dp(12), 0, dp(8))
         })
         LauncherShortcuts.ordered(this).forEach { id ->
             content.addView(Button(this).apply {

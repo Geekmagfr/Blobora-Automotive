@@ -1,4 +1,5 @@
 import json
+import csv
 import unittest
 from pathlib import Path
 from simulator.gear_advisor import GearAdvisor, AdvicePolicy
@@ -51,3 +52,36 @@ class AdviceTests(unittest.TestCase):
         directions={s[0]["advice"]["direction"] for s in results[0]}
         self.assertTrue({"up","down",None} <= directions)
         self.assertEqual(results[0][-1][1],0)
+
+    def test_shared_advisor_vectors(self):
+        vectors = Path(__file__).parent / "fixtures" / "gear-advisor-vectors.csv"
+        with vectors.open(newline="", encoding="utf-8") as source:
+            for row in csv.DictReader(source):
+                advisor = GearAdvisor()
+                sample = dict(
+                    speed=float(row["speed_kmh"]), rpm=float(row["rpm"]),
+                    gear=int(row["gear"]), engagement=int(row["engagement"]),
+                    throttle=int(row["throttle"]), brake=int(row["brake"]),
+                    running=row["running"] == "true", status=row["status"],
+                    ratios=(10, 18, 28, 38, 48), elapsed_ms=100,
+                    valid=row["valid"] == "true", fresh=row["fresh"] == "true",
+                    enabled=row["enabled"] == "true", origin=row["origin"],
+                )
+                result = None
+                for _ in range(11):
+                    result = advisor.update(**sample)
+                expected = int(row["expected_target"])
+                self.assertEqual(result["target"] or 0, expected, row["name"])
+                self.assertEqual(result["origin"], row["origin"] or "UNKNOWN", row["name"])
+                self.assertEqual(result["confidence"], "stable" if expected else None, row["name"])
+
+    def test_advisor_waits_for_stable_duration_and_resets_on_gear_change(self):
+        advisor = GearAdvisor()
+        data = dict(speed=78.4, rpm=2800, gear=3, engagement=100, throttle=40,
+                    brake=0, running=True, status="coupled", ratios=(10,18,28,38,48),
+                    elapsed_ms=100)
+        for _ in range(10):
+            self.assertIsNone(advisor.update(**data)["target"])
+        self.assertEqual(advisor.update(**data)["target"], 4)
+        shifted = dict(data, gear=4, speed=76.0, rpm=2000)
+        self.assertIsNone(advisor.update(**shifted)["target"])

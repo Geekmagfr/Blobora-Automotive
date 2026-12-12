@@ -27,6 +27,8 @@ jobs:
           python-version: '3.11'
       - name: Install contract validator
         run: python -m pip install -r requirements-contracts.txt
+      - name: Qualify shared Launcher gear advisor
+        run: bash tests/run_gear_advisor_kotlin.sh
       - name: Compile and sign ephemeral test APK
         run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
       - name: Build standalone diagnostic APK
@@ -243,6 +245,24 @@ jobs:
             exit 1
           fi
           tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows.xml"
+          advice_settings_ready=0
+          for attempt in {1..10}; do
+            dump_ui "/sdcard/blobora-settings-advice.xml" "$RUNNER_TEMP/settings-advice.xml"
+            if grep -q 'Activer le widget consultatif' "$RUNNER_TEMP/settings-advice.xml" \
+              && grep -q 'État : désactivé' "$RUNNER_TEMP/settings-advice.xml"; then
+              advice_settings_ready=1
+              break
+            fi
+            adb shell input swipe 160 560 160 150 300
+            sleep 1
+          done
+          if [[ "$advice_settings_ready" != 1 ]]; then
+            cat "$RUNNER_TEMP/settings-advice.xml"
+            exit 1
+          fi
+          tap_accessible "Activer le widget consultatif" "$RUNNER_TEMP/settings-advice.xml"
+          dump_ui "/sdcard/blobora-settings-advice-enabled.xml" "$RUNNER_TEMP/settings-advice-enabled.xml"
+          grep -q 'État : indisponible' "$RUNNER_TEMP/settings-advice-enabled.xml"
           settings_return_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-settings-return.xml" "$RUNNER_TEMP/settings-return.xml"
@@ -271,7 +291,35 @@ jobs:
             cat "$RUNNER_TEMP/home-rows.xml"
             exit 1
           fi
-          tap_accessible "Blobora Diagnostic" "$RUNNER_TEMP/home-rows.xml"
+          advice_home_ready=0
+          for attempt in {1..8}; do
+            dump_ui "/sdcard/blobora-home-advice.xml" "$RUNNER_TEMP/home-advice.xml"
+            if grep -q 'Conseil indisponible' "$RUNNER_TEMP/home-advice.xml"; then
+              advice_home_ready=1
+              break
+            fi
+            adb shell input swipe 160 560 160 150 300
+            sleep 1
+          done
+          if [[ "$advice_home_ready" != 1 ]]; then
+            cat "$RUNNER_TEMP/home-advice.xml"
+            exit 1
+          fi
+          app_tile_ready=0
+          for attempt in {1..8}; do
+            dump_ui "/sdcard/blobora-home-apps.xml" "$RUNNER_TEMP/home-apps.xml"
+            if grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/home-apps.xml"; then
+              app_tile_ready=1
+              break
+            fi
+            adb shell input swipe 160 150 160 560 300
+            sleep 1
+          done
+          if [[ "$app_tile_ready" != 1 ]]; then
+            cat "$RUNNER_TEMP/home-apps.xml"
+            exit 1
+          fi
+          tap_accessible "Blobora Diagnostic" "$RUNNER_TEMP/home-apps.xml"
           dump_ui "/sdcard/blobora-launched-app.xml" "$RUNNER_TEMP/launched-app.xml"
           grep -q 'Exporter JSON' "$RUNNER_TEMP/launched-app.xml"
           adb shell input keyevent KEYCODE_BACK

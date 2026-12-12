@@ -25,20 +25,25 @@ class GearAdvisor:
         self.duration = 0
 
     def update(self, *, speed, rpm, gear, engagement, throttle, brake, running,
-               status, ratios, elapsed_ms, valid=True):
+               status, ratios, elapsed_ms, valid=True, fresh=True,
+               enabled=True, origin="SIMULATED"):
         p = self.policy
         changed = gear != self.gear
         self.gear = gear
-        if (changed or not valid or running is not True or status != "coupled"
+        valid_ratios = (isinstance(ratios, (tuple, list)) and bool(ratios)
+                        and all(type(v) in (int,float) and isfinite(v) and v > 0 for v in ratios))
+        if (not enabled or changed or not valid or not fresh
+                or not isinstance(origin, str) or not origin.strip()
+                or running is not True or status != "coupled"
                 or engagement != 100 or brake != 0 or type(gear) is not int
-                or not 1 <= gear <= len(ratios)
+                or not valid_ratios or not 1 <= gear <= len(ratios)
                 or any(type(v) not in (int,float) or not isfinite(v)
                        for v in (speed,rpm,throttle,elapsed_ms))
                 or speed <= 0 or rpm <= 0 or not 0 <= throttle <= 100
-                or not 0 < elapsed_ms <= 1000
+                or type(elapsed_ms) is not int or not 0 < elapsed_ms <= 1000
                 or abs(speed * 1000 / ratios[gear-1] - rpm) > 100):
             self.clear()
-            return self.result()
+            return self.result(origin)
         target = None
         up = p.up_rpm - (p.hysteresis if self.active == gear+1 else 0)
         down = p.down_rpm + (p.hysteresis if self.active == gear-1 else 0)
@@ -59,9 +64,11 @@ class GearAdvisor:
             self.duration += elapsed_ms
         if self.pending is not None and self.duration >= p.stable_ms:
             self.active = self.pending
-        return self.result()
+        return self.result(origin)
 
-    def result(self):
+    def result(self, origin="SIMULATED"):
         return {"target": self.active,
                 "direction": ("up" if self.active > self.gear else "down") if self.active is not None else None,
-                "origin": "SIMULATED"}
+                # This is a stability label, not a probability or road qualification.
+                "confidence": "stable" if self.active is not None else None,
+                "origin": origin.strip() if isinstance(origin, str) and origin.strip() else "UNKNOWN"}

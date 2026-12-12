@@ -1,6 +1,6 @@
 # ID-11 / ID-12 — Simulation dynamique et indicateur de changement de rapport
 
-Orientation acceptée par Eric le 10 décembre 2026 ; cadrage à spécifier avant implémentation. Les tâches sont planifiées, non démarrées. 
+Orientation acceptée par Eric le 10 décembre 2026 ; cadrage à spécifier avant implémentation. SIM-09/SIM-10 sont livrées ; LCH-08 est en cours de réalisation sur données synthétiques, sans qualification véhicule.
 
 ## Interface SIM-01
 
