@@ -81,7 +81,8 @@
     .demo-badge { position: absolute; z-index: 2; right: 18px; bottom: 16px; color: rgb(255 255 255 / 70%); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }
     .drawer-backdrop { position: fixed; z-index: 5; inset: 0; background: rgb(2 8 15 / 52%); }
     .drawer-backdrop[hidden], .drawer[hidden] { display: none; }
-    .drawer { position: fixed; z-index: 6; top: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; width: min(530px, calc(100vw - 120px)); padding: 24px; overflow: auto; border: 1px solid var(--line); border-radius: 28px; background: var(--glass-strong); backdrop-filter: blur(28px); box-shadow: 0 25px 70px rgb(0 0 0 / 55%); }
+    .drawer { display: none; position: fixed; z-index: 6; top: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; width: min(530px, calc(100vw - 120px)); padding: 24px; overflow: auto; border: 1px solid var(--line); border-radius: 28px; background: var(--glass-strong); backdrop-filter: blur(28px); box-shadow: 0 25px 70px rgb(0 0 0 / 55%); }
+    .drawer:target { display: flex; }
     .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
     .drawer-head h2 { margin: 0; font-size: 1.45rem; }
     .close-button { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
@@ -163,11 +164,11 @@
     <nav class="rail" aria-label="Navigation Launcher">
       <div class="clock-mini">21:00</div><div class="wifi" aria-hidden="true">◉</div>
       <button class="rail-button" aria-label="Musique" title="Musique">♫</button>
-      <button class="rail-button active" aria-label="Bibliothèque d’applications" title="Bibliothèque" data-open="apps">▦</button>
+      <a class="rail-button active" aria-label="Bibliothèque d’applications" title="Bibliothèque" href="#apps">▦</a>
       <button class="rail-button" aria-label="Photos" title="Photos">▣</button>
       <button class="rail-button" aria-label="Luminosité" title="Luminosité">☼</button>
       <div class="rail-spacer"></div>
-      <button class="rail-button apps" aria-label="Disposition et affichage" title="Disposition" data-open="layout">⠿</button>
+      <a class="rail-button apps" aria-label="Disposition et affichage" title="Disposition" href="{{launcher_settings_url}}">⠿</a>
     </nav>
 
     <main class="screen" id="home">
@@ -175,8 +176,8 @@
         <header class="hero-head">
           <div><h1 class="vehicle-name" id="vehicle-name">307 SW</h1><p class="vehicle-caption">Pack sélectionné · Peugeot · 2004</p></div>
           <div class="head-actions">
-            <button class="pill" data-open="layout">✎ &nbsp;Personnaliser</button>
-            <button class="pill" data-open="vehicle">♧ &nbsp;Véhicule</button>
+            <a class="pill" href="{{launcher_settings_url}}">✎ &nbsp;Personnaliser</a>
+            <a class="pill" href="#vehicle">♧ &nbsp;Véhicule</a>
             <a class="pill" href="{{diagnostic_url}}">Diagnostic</a>
             <a class="pill" href="{{launcher_settings_url}}">Paramètres</a>
           </div>
@@ -206,106 +207,30 @@
         </div>
         <div class="home-apps" aria-label="Aperçu des applications prioritaires"><!-- launcher-home-apps:inject --><template data-prototype-apps><a class="app-tile" href="#"><span class="app-tile__icon">♫</span><span class="app-tile__name">Musique</span></a><a class="app-tile" href="#"><span class="app-tile__icon">⌖</span><span class="app-tile__name">Navigation</span></a><a class="app-tile" href="#"><span class="app-tile__icon">◉</span><span class="app-tile__name">Radio</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▤</span><span class="app-tile__name">Diagnostic</span></a></template></div>
         <div class="maintenance"><span class="maintenance-icon" aria-hidden="true">🔧</span><div><strong>Conseil de rapport</strong><span>{{gear_advice_status}}</span><span>{{gear_advice_detail}}</span></div></div>
-        <section class="simulator-status" data-simulator-status hidden aria-label="Données du simulateur"><div class="simulator-status__value"><strong data-simulator-speed>—</strong><span>km/h</span></div><div class="simulator-status__value"><strong data-simulator-rpm>—</strong><span>tr/min</span></div><span class="simulator-status__source" data-simulator-origin></span></section>
         <span class="demo-badge">Prototype · véhicule illustratif</span>
       </section>
 
       <section class="dock" aria-label="Widgets de l’accueil">
         <div class="dock-card time-card"><time>21:00</time><small>Vendredi · mode nuit</small></div>
         <div class="dock-card media-card"><div class="media-cover" aria-hidden="true">♫</div><div class="media-copy"><strong>Aucune lecture</strong><span>Touchez une source pour choisir</span></div><div class="transport" aria-label="Commandes média simulées"><button aria-label="Précédent">◀◀</button><button class="play" aria-label="Lecture">▶</button><button aria-label="Suivant">▶▶</button></div></div>
-        <div class="dock-card quick-card" aria-label="Raccourcis"><button class="dock-action" aria-label="Radio">◉</button><button class="dock-action" aria-label="Égaliseur">☷</button><button class="dock-action" aria-label="Véhicule" data-open="vehicle">♧</button><button class="dock-action" aria-label="Luminosité">☼</button></div>
+        <div class="dock-card quick-card" aria-label="Raccourcis"><button class="dock-action" aria-label="Radio">◉</button><button class="dock-action" aria-label="Égaliseur">☷</button><a class="dock-action" aria-label="Véhicule" href="#vehicle">♧</a><button class="dock-action" aria-label="Luminosité">☼</button></div>
       </section>
     </main>
   </div>
 
-  <div class="drawer-backdrop" hidden></div>
-  <aside class="drawer" id="apps" role="dialog" aria-modal="true" aria-labelledby="apps-title" hidden>
-    <div class="drawer-head"><h2 id="apps-title">Bibliothèque d’applications</h2><button class="close-button" aria-label="Fermer">×</button></div>
-    <p class="drawer-intro">Aperçu de navigation uniquement. Ces tuiles sont fictives et ne lancent aucune application installée.</p>
-    <div class="setting"><label for="row-count">Nombre de lignes <output id="row-value">3</output></label><input id="row-count" type="range" min="2" max="5" value="3"></div>
+  <aside class="drawer" id="apps" role="region" aria-labelledby="apps-title">
+    <div class="drawer-head"><h2 id="apps-title">Bibliothèque d’applications</h2><a href="#home" class="close-button" aria-label="Fermer">×</a></div>
+    <p class="drawer-intro">Applications de cet appareil qui déclarent un écran de lancement. La liste est locale.</p>
+    <p class="drawer-intro"><a href="{{launcher_settings_url}}">Régler le nombre de lignes</a></p>
     <div class="app-grid" style="--app-rows:3" aria-label="Exemples d’applications"><!-- launcher-library-apps:inject --><template data-prototype-apps><a class="app-tile" href="#"><span class="app-tile__icon">♫</span><span class="app-tile__name">Musique</span></a><a class="app-tile" href="#"><span class="app-tile__icon">⌖</span><span class="app-tile__name">Navigation</span></a><a class="app-tile" href="#"><span class="app-tile__icon">◉</span><span class="app-tile__name">Radio</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▣</span><span class="app-tile__name">Photos</span></a><a class="app-tile" href="#"><span class="app-tile__icon">☼</span><span class="app-tile__name">Éclairage</span></a><a class="app-tile" href="#"><span class="app-tile__icon">♧</span><span class="app-tile__name">Véhicule</span></a><a class="app-tile" href="#"><span class="app-tile__icon">⚙</span><span class="app-tile__name">Réglages</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▤</span><span class="app-tile__name">Diagnostic</span></a><a class="app-tile" href="#"><span class="app-tile__icon">◌</span><span class="app-tile__name">Bluetooth</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▧</span><span class="app-tile__name">Fichiers</span></a></template></div>
   </aside>
 
-  <aside class="drawer" id="layout" role="dialog" aria-modal="true" aria-labelledby="layout-title" hidden>
-    <div class="drawer-head"><h2 id="layout-title">Personnaliser l’accueil</h2><button class="close-button" aria-label="Fermer">×</button></div>
-    <p class="drawer-intro">Choisissez une disposition et vérifiez le rendu dans cette maquette locale.</p>
-    <fieldset class="setting"><legend>Disposition</legend><div class="choices"><button class="choice" data-layout-choice="showcase" aria-pressed="true">Véhicule au centre</button><button class="choice" data-layout-choice="apps" aria-pressed="false">Apps prioritaires</button><button class="choice" data-layout-choice="compact" aria-pressed="false">Compact</button></div></fieldset>
-    <div class="setting"><label for="scale-range">Taille de l’interface <output id="scale-value">100 %</output></label><input id="scale-range" type="range" min="85" max="115" value="100"></div>
-    <div class="setting"><label><input id="glass-toggle" type="checkbox" checked> Effet verre</label><label><input id="system-toggle" type="checkbox" checked> Afficher la barre système simulée</label></div>
-    <div class="setting"><label for="theme-choice">Thème</label><div class="choices"><button class="choice" data-theme-choice="dark" aria-pressed="true">Sombre</button><button class="choice" data-theme-choice="light" aria-pressed="false">Clair</button></div><p class="drawer-intro">Le mode automatique selon soleil/phares est suivi dans les réglages Android du Launcher ; cette maquette montre les variantes visuelles.</p></div>
-  </aside>
-
-  <aside class="drawer" id="vehicle" role="dialog" aria-modal="true" aria-labelledby="vehicle-title" hidden>
-    <div class="drawer-head"><h2 id="vehicle-title">Véhicule sélectionné</h2><button class="close-button" aria-label="Fermer">×</button></div>
+  <aside class="drawer" id="vehicle" role="region" aria-labelledby="vehicle-title">
+    <div class="drawer-head"><h2 id="vehicle-title">Véhicule sélectionné</h2><a href="#home" class="close-button" aria-label="Fermer">×</a></div>
     <p class="drawer-intro">Peugeot 307 SW · 2004. Identité de démonstration issue d’un exemple de pack, pas d’une détection réelle.</p>
-    <div class="setting"><label>Marque affichée</label><div class="choices"><button class="choice" aria-pressed="true">Déclarée par le pack</button><button class="choice" aria-pressed="false">Choix manuel</button></div></div>
-    <div class="setting"><label for="pack-file">Charger un exemple JSON</label><input id="pack-file" type="file" accept="application/json,.json"><p class="drawer-intro" id="pack-state">Aucun fichier lu ; le contenu ne quitte pas cet appareil.</p></div>
+    <p class="drawer-intro">La marque et le véhicule seront fournis par le pack sélectionné. Les réglages du pack se trouvent dans Paramètres.</p><p><a href="{{launcher_settings_url}}">Ouvrir les paramètres du Launcher</a></p>
   </aside>
 
-  <script>
-    const body = document.body;
-    const backdrop = document.querySelector('.drawer-backdrop');
-    let activeDrawer = null;
-    document.querySelectorAll('template[data-prototype-apps]').forEach(template => {
-      const target = template.parentElement;
-      if (target && !target.querySelector('.app-tile')) target.insertAdjacentHTML('beforeend', template.innerHTML);
-    });
-    const closeDrawer = () => {
-      if (!activeDrawer) return;
-      activeDrawer.hidden = true;
-      backdrop.hidden = true;
-      activeDrawer = null;
-    };
-    document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
-      closeDrawer();
-      activeDrawer = document.getElementById(button.dataset.open);
-      activeDrawer.hidden = false;
-      backdrop.hidden = false;
-      activeDrawer.querySelector('.close-button').focus();
-    }));
-    document.querySelectorAll('.close-button').forEach(button => button.addEventListener('click', closeDrawer));
-    backdrop.addEventListener('click', closeDrawer);
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeDrawer(); });
-
-    const rows = document.getElementById('row-count');
-    rows.addEventListener('input', () => {
-      document.querySelector('.app-grid').style.setProperty('--app-rows', rows.value);
-      document.getElementById('row-value').value = rows.value;
-      document.getElementById('row-value').textContent = rows.value;
-    });
-    document.getElementById('scale-range').addEventListener('input', event => {
-      document.documentElement.style.setProperty('--scale', event.target.value / 100);
-      document.getElementById('scale-value').value = `${event.target.value} %`;
-      document.getElementById('scale-value').textContent = `${event.target.value} %`;
-    });
-    document.getElementById('glass-toggle').addEventListener('change', event => body.classList.toggle('no-glass', !event.target.checked));
-    document.getElementById('system-toggle').addEventListener('change', event => body.classList.toggle('no-system', !event.target.checked));
-    document.querySelectorAll('[data-layout-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.layoutChoice === body.dataset.layout)));
-    document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === (body.classList.contains('theme-light') ? 'light' : 'dark'))));
-    document.querySelectorAll('[data-layout-choice]').forEach(button => button.addEventListener('click', () => {
-      body.classList.remove('layout-apps', 'compact');
-      if (button.dataset.layoutChoice === 'apps') body.classList.add('layout-apps');
-      if (button.dataset.layoutChoice === 'compact') body.classList.add('compact');
-      document.querySelectorAll('[data-layout-choice]').forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
-    }));
-    document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
-      body.classList.toggle('theme-light', button.dataset.themeChoice === 'light');
-      document.querySelectorAll('[data-theme-choice]').forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
-    }));
-    document.getElementById('pack-file').addEventListener('change', event => {
-      const file = event.target.files?.[0];
-      document.getElementById('pack-state').textContent = file ? `${file.name} sélectionné pour cette maquette ; aucun schéma n’est appliqué.` : 'Aucun fichier lu ; le contenu ne quitte pas cet appareil.';
-    });
-    window.addEventListener('message', event => {
-      if (event.origin !== window.location.origin || event.source !== window.parent || !event.data || event.data.type !== 'blobora.simulator.snapshot.v1') return;
-      const snapshot = event.data;
-      if (snapshot.protocolVersion !== 1 || typeof snapshot.sessionId !== 'string' || !Number.isInteger(snapshot.revision) || !snapshot.state || snapshot.state.origin !== 'SIMULATED') return;
-      if (!Number.isFinite(snapshot.state.speedKph) || !Number.isFinite(snapshot.state.rpm)) return;
-      document.querySelector('[data-simulator-speed]').textContent = String(snapshot.state.speedKph);
-      document.querySelector('[data-simulator-rpm]').textContent = String(snapshot.state.rpm);
-      document.querySelector('[data-simulator-origin]').textContent = snapshot.state.origin;
-      document.querySelector('[data-simulator-status]').hidden = false;
-    });
-  </script>
+  
 </body>
 </html>
