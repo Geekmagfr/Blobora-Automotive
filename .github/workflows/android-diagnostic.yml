@@ -151,12 +151,12 @@ jobs:
             exit 1
           fi
           if [[ "${{ matrix.api }}" == "36" ]]; then
-            tap_accessible "Applications" "$RUNNER_TEMP/home.xml"
+            tap_accessible "Bibliothèque d’applications" "$RUNNER_TEMP/home.xml"
             dump_ui "/sdcard/blobora-library.xml" "$RUNNER_TEMP/library.xml"
-            grep -q 'BIBLIOTHÈQUE' "$RUNNER_TEMP/library.xml"
-            grep -q 'Fermer la bibliothèque' "$RUNNER_TEMP/library.xml"
+            grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/library.xml"
+            grep -q 'aria-label="Fermer"' "$RUNNER_TEMP/library.xml"
             grep -q 'Aucune application lançable' "$RUNNER_TEMP/library.xml" || grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/library.xml"
-            tap_accessible "Fermer la bibliothèque" "$RUNNER_TEMP/library.xml"
+            tap_accessible "Fermer" "$RUNNER_TEMP/library.xml"
             home_nav_ready=0
             for attempt in {1..6}; do
               dump_ui "/sdcard/blobora-home-closed-library.xml" "$RUNNER_TEMP/home.xml"
