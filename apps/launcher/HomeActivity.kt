@@ -105,6 +105,11 @@ class HomeActivity : Activity() {
             val rows = LauncherHomePreferences.appRows(this)
             val html = reorderShortcutMarkup(template)
                 .replace("data-layout=\"showcase\"", "data-layout=\"${LauncherHomePreferences.layout(this)}\"")
+                .replace("{{layout-class}}", when (LauncherHomePreferences.layout(this)) {
+                    "apps" -> "layout-apps"
+                    "compact" -> "compact"
+                    else -> ""
+                })
                 .replace("style=\"--app-rows:3\"", "style=\"--app-rows:$rows\"")
                 .replace("{{app_rows}}", rows.toString())
                 .replace("<!-- launcher-home-apps:inject -->", renderAppTiles(apps.take(8)))
