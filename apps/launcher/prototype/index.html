@@ -177,6 +177,8 @@
           <div class="head-actions">
             <button class="pill" data-open="layout">✎ &nbsp;Personnaliser</button>
             <button class="pill" data-open="vehicle">♧ &nbsp;Véhicule</button>
+            <a class="pill" href="{{diagnostic_url}}">Diagnostic</a>
+            <a class="pill" href="{{launcher_settings_url}}">Paramètres</a>
           </div>
         </header>
         <div class="car-stage" aria-hidden="true">
@@ -203,7 +205,7 @@
           </svg>
         </div>
         <div class="home-apps" aria-label="Aperçu des applications prioritaires"><!-- launcher-home-apps:inject --><template data-prototype-apps><a class="app-tile" href="#"><span class="app-tile__icon">♫</span><span class="app-tile__name">Musique</span></a><a class="app-tile" href="#"><span class="app-tile__icon">⌖</span><span class="app-tile__name">Navigation</span></a><a class="app-tile" href="#"><span class="app-tile__icon">◉</span><span class="app-tile__name">Radio</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▤</span><span class="app-tile__name">Diagnostic</span></a></template></div>
-        <div class="maintenance"><span class="maintenance-icon" aria-hidden="true">🔧</span><div><strong>Entretien</strong><span>À renseigner</span></div></div>
+        <div class="maintenance"><span class="maintenance-icon" aria-hidden="true">🔧</span><div><strong>Conseil de rapport</strong><span>{{gear_advice_status}}</span><span>{{gear_advice_detail}}</span></div></div>
         <section class="simulator-status" data-simulator-status hidden aria-label="Données du simulateur"><div class="simulator-status__value"><strong data-simulator-speed>—</strong><span>km/h</span></div><div class="simulator-status__value"><strong data-simulator-rpm>—</strong><span>tr/min</span></div><span class="simulator-status__source" data-simulator-origin></span></section>
         <span class="demo-badge">Prototype · véhicule illustratif</span>
       </section>
