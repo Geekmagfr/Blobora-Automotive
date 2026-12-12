@@ -61,7 +61,7 @@ class HomeActivity : Activity() {
             }
             setContentView(root)
             webView.settings.apply {
-                javaScriptEnabled = false
+                javaScriptEnabled = true
                 domStorageEnabled = false
                 allowFileAccess = true
                 allowContentAccess = false
@@ -71,7 +71,7 @@ class HomeActivity : Activity() {
                     allowUniversalAccessFromFileURLs = false
                 }
             }
-            webView.setBackgroundColor(if (LauncherTheme.isLight(this)) android.graphics.Color.rgb(242, 245, 242) else android.graphics.Color.rgb(10, 22, 18))
+            webView.setBackgroundColor(if (LauncherTheme.isLight(this)) android.graphics.Color.rgb(220, 234, 240) else android.graphics.Color.rgb(16, 36, 58))
             webView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             webView.webViewClient = object : WebViewClient() {
                 @Suppress("DEPRECATION")
@@ -109,7 +109,7 @@ class HomeActivity : Activity() {
                 .replace("{{app_rows}}", rows.toString())
                 .replace("<!-- launcher-home-apps:inject -->", renderAppTiles(apps.take(8)))
                 .replace("<!-- launcher-library-apps:inject -->", renderAppTiles(apps))
-                .replace("{{theme}}", if (LauncherTheme.isLight(this)) "light" else "dark")
+                .replace("{{theme}}", if (LauncherTheme.isLight(this)) "theme-light" else "")
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
                 .replace("{{detail}}", escapeHtml(startup.detail))
