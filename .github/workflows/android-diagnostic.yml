@@ -240,19 +240,30 @@ jobs:
             exit 1
           fi
           tap_accessible "Sombre · manuel" "$RUNNER_TEMP/theme-auto.xml"
+          qualification_phase=settings-layout-top
+          settings_layout_top=0
+          for attempt in {1..12}; do
+            dump_ui "/sdcard/blobora-settings-layout-top.xml" "$RUNNER_TEMP/settings-layout-top.xml"
+            if node_visible 'Thème de l’interface' "$RUNNER_TEMP/settings-layout-top.xml"; then
+              settings_layout_top=1
+              break
+            fi
+            adb shell input swipe 10 250 10 380 300
+            sleep 1
+          done
+          if [[ "$settings_layout_top" != 1 ]]; then
+            cat "$RUNNER_TEMP/settings-layout-top.xml"
+            exit 1
+          fi
           qualification_phase=settings-layout-visible
           settings_layout_ready=0
-          for attempt in {1..8}; do
+          for attempt in {1..12}; do
             dump_ui "/sdcard/blobora-settings-layout.xml" "$RUNNER_TEMP/settings-layout.xml"
             if node_visible 'Applications prioritaires' "$RUNNER_TEMP/settings-layout.xml"; then
               settings_layout_ready=1
               break
             fi
-            if (( attempt % 2 == 1 )); then
-              adb shell input swipe 10 150 10 560 300
-            else
-              adb shell input swipe 10 560 10 150 300
-            fi
+            adb shell input swipe 10 450 10 320 300
             sleep 1
           done
           if [[ "$settings_layout_ready" != 1 ]]; then
