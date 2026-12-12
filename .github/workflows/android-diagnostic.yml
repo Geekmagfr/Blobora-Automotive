@@ -69,12 +69,12 @@ jobs:
             if [[ $status != 0 ]]; then
               mkdir -p "$RUNNER_TEMP/qualification-diagnostics"
               printf '%s\n' "$qualification_phase" > "$RUNNER_TEMP/qualification-diagnostics/phase.txt"
-              adb logcat -d -t 3000 > "$RUNNER_TEMP/qualification-diagnostics/logcat.txt" 2>&1 || true
-              adb shell dumpsys activity activities > "$RUNNER_TEMP/qualification-diagnostics/activities.txt" 2>&1 || true
-              adb shell uiautomator dump /sdcard/blobora-failure.xml > /dev/null 2>&1 || true
-              adb pull /sdcard/blobora-failure.xml "$RUNNER_TEMP/qualification-diagnostics/ui.xml" > /dev/null 2>&1 || true
-              adb shell screencap -p /sdcard/blobora-failure.png > /dev/null 2>&1 || true
-              adb pull /sdcard/blobora-failure.png "$RUNNER_TEMP/qualification-diagnostics/screenshot.png" > /dev/null 2>&1 || true
+              timeout 10s adb logcat -d -t 3000 > "$RUNNER_TEMP/qualification-diagnostics/logcat.txt" 2>&1 || true
+              timeout 10s adb shell dumpsys activity activities > "$RUNNER_TEMP/qualification-diagnostics/activities.txt" 2>&1 || true
+              timeout 10s adb shell uiautomator dump /sdcard/blobora-failure.xml > /dev/null 2>&1 || true
+              timeout 10s adb pull /sdcard/blobora-failure.xml "$RUNNER_TEMP/qualification-diagnostics/ui.xml" > /dev/null 2>&1 || true
+              timeout 10s adb shell screencap -p /sdcard/blobora-failure.png > /dev/null 2>&1 || true
+              timeout 10s adb pull /sdcard/blobora-failure.png "$RUNNER_TEMP/qualification-diagnostics/screenshot.png" > /dev/null 2>&1 || true
               tail -50 "$RUNNER_TEMP/emulator.log" > "$RUNNER_TEMP/qualification-diagnostics/emulator-tail.txt" 2>&1 || true
             fi
             kill "$pid" 2>/dev/null || true
@@ -86,7 +86,8 @@ jobs:
           export ANDROID_SERIAL=emulator-5554
           tap_accessible() {
             local label="$1" hierarchy="$2"
-            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$hierarchy" "$label")
+            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,b+min(20,max(1,(d-b)//2)))' "$hierarchy" "$label")
+            printf "Tapping %s at (%s,%s)\\n" "$label" "$x" "$y"
             adb shell input tap "$x" "$y"
             sleep 1
           }
@@ -104,14 +105,14 @@ jobs:
             local device_path="$1" host_path="$2"
             local attempt
             for attempt in {1..5}; do
-              if adb shell uiautomator dump "$device_path" >/dev/null 2>&1 \
-                && adb pull "$device_path" "$host_path" >/dev/null 2>&1; then
+              if timeout 15s adb shell uiautomator dump "$device_path" >/dev/null 2>&1 \
+                && timeout 15s adb pull "$device_path" "$host_path" >/dev/null 2>&1; then
                 return 0
               fi
               sleep 1
             done
-            adb shell uiautomator dump "$device_path" > "$RUNNER_TEMP/qualification-diagnostics/uiautomator-final.txt" 2>&1 || true
-            adb pull "$device_path" "$host_path" > "$RUNNER_TEMP/qualification-diagnostics/adb-pull-final.txt" 2>&1 || true
+            timeout 10s adb shell uiautomator dump "$device_path" > "$RUNNER_TEMP/qualification-diagnostics/uiautomator-final.txt" 2>&1 || true
+            timeout 10s adb pull "$device_path" "$host_path" > "$RUNNER_TEMP/qualification-diagnostics/adb-pull-final.txt" 2>&1 || true
             echo "Unable to collect UI hierarchy from $device_path" >&2
             return 1
           }
@@ -122,6 +123,7 @@ jobs:
           done
           adb get-state | grep -Fx device
           timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          if [[ "${{ matrix.api }}" == "28" ]]; then adb shell wm size 800x480; fi
           adb install "$RUNNER_TEMP/diagnostic/qualification.apk"
           adb shell am instrument -w org.blobora.automotive.diagnostic.qualifier/org.blobora.automotive.diagnostic.Qualification > "$RUNNER_TEMP/reports.txt"
           python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" ${{ matrix.api }}
@@ -135,15 +137,26 @@ jobs:
           adb install "$RUNNER_TEMP/launcher/blobora-launcher.apk"
           adb shell pm grant org.blobora.automotive.launcher android.permission.ACCESS_COARSE_LOCATION
           adb shell am start -W -n org.blobora.automotive.launcher/org.blobora.automotive.launcher.HomeActivity
+          qualification_phase=home-startup
           home_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-home.xml" "$RUNNER_TEMP/home.xml"
-            if grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
-              && grep -q 'Profil léger' "$RUNNER_TEMP/home.xml" \
+            if [[ "${{ matrix.api }}" == "36" ]]; then
+              if grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
+                && grep -q '307 SW' "$RUNNER_TEMP/home.xml" \
+                && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
+                && grep -q 'Profil léger' "$RUNNER_TEMP/home.xml" \
+                && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
+                home_ready=1
+              fi
+            elif grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Compatibilité Android 9' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Véhicule · Indisponible' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Applications · 3 lignes' "$RUNNER_TEMP/home.xml" \
               && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
               home_ready=1
-              break
             fi
+            if [[ "$home_ready" == 1 ]]; then break; fi
             sleep 2
           done
           if [[ "$home_ready" != 1 ]]; then
@@ -151,12 +164,12 @@ jobs:
             exit 1
           fi
           if [[ "${{ matrix.api }}" == "36" ]]; then
-            tap_accessible "Applications" "$RUNNER_TEMP/home.xml"
+            tap_accessible "Bibliothèque d’applications" "$RUNNER_TEMP/home.xml"
             dump_ui "/sdcard/blobora-library.xml" "$RUNNER_TEMP/library.xml"
-            grep -q 'BIBLIOTHÈQUE' "$RUNNER_TEMP/library.xml"
-            grep -q 'Fermer la bibliothèque' "$RUNNER_TEMP/library.xml"
+            grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/library.xml"
+            grep -q 'Fermer' "$RUNNER_TEMP/library.xml"
             grep -q 'Aucune application lançable' "$RUNNER_TEMP/library.xml" || grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/library.xml"
-            tap_accessible "Fermer la bibliothèque" "$RUNNER_TEMP/library.xml"
+            tap_accessible "Fermer" "$RUNNER_TEMP/library.xml"
             home_nav_ready=0
             for attempt in {1..6}; do
               dump_ui "/sdcard/blobora-home-closed-library.xml" "$RUNNER_TEMP/home.xml"
@@ -164,7 +177,7 @@ jobs:
                 home_nav_ready=1
                 break
               fi
-              adb shell input swipe 160 150 160 580 300
+              adb shell input swipe 160 130 160 430 300
               sleep 1
             done
             if [[ "$home_nav_ready" != 1 ]]; then
@@ -184,6 +197,7 @@ jobs:
           grep -q 'Paramètres du Launcher' "$RUNNER_TEMP/back.xml"
           read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Paramètres du Launcher"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/back.xml")
           adb shell input tap "$x" "$y"
+          qualification_phase=settings-diagnostic-visible
           settings_diagnostic_ready=0
           for attempt in {1..8}; do
             dump_ui "/sdcard/blobora-settings.xml" "$RUNNER_TEMP/settings.xml"
@@ -191,7 +205,7 @@ jobs:
               settings_diagnostic_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$settings_diagnostic_ready" != 1 ]]; then
@@ -213,7 +227,7 @@ jobs:
               settings_theme_ready=1
               break
             fi
-            adb shell input swipe 160 150 160 580 300
+            adb shell input swipe 160 130 160 430 300
             sleep 1
             adb shell uiautomator dump /sdcard/blobora-settings-back.xml
             adb pull /sdcard/blobora-settings-back.xml "$RUNNER_TEMP/settings-back.xml"
@@ -232,7 +246,7 @@ jobs:
               theme_auto_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$theme_auto_ready" != 1 ]]; then
@@ -280,7 +294,7 @@ jobs:
               settings_rows_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$settings_rows_ready" != 1 ]]; then
@@ -298,7 +312,7 @@ jobs:
               advice_settings_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$advice_settings_ready" != 1 ]]; then
@@ -348,7 +362,7 @@ jobs:
               settings_return_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$settings_return_ready" != 1 ]]; then
@@ -377,7 +391,7 @@ jobs:
               advice_home_ready=1
               break
             fi
-            adb shell input swipe 160 560 160 150 300
+            adb shell input swipe 160 430 160 130 300
             sleep 1
           done
           if [[ "$advice_home_ready" != 1 ]]; then
@@ -391,13 +405,14 @@ jobs:
               app_tile_ready=1
               break
             fi
-            adb shell input swipe 160 150 160 560 300
+            adb shell input swipe 160 130 160 430 300
             sleep 1
           done
           if [[ "$app_tile_ready" != 1 ]]; then
             cat "$RUNNER_TEMP/home-apps.xml"
             exit 1
           fi
+          qualification_phase=home-app-tile-launch
           tap_accessible "Blobora Diagnostic" "$RUNNER_TEMP/home-apps.xml"
           dump_ui "/sdcard/blobora-launched-app.xml" "$RUNNER_TEMP/launched-app.xml"
           grep -q 'Exporter JSON' "$RUNNER_TEMP/launched-app.xml"

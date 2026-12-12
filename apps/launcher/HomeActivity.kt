@@ -71,7 +71,7 @@ class HomeActivity : Activity() {
                     allowUniversalAccessFromFileURLs = false
                 }
             }
-            webView.setBackgroundColor(if (LauncherTheme.isLight(this)) android.graphics.Color.rgb(242, 245, 242) else android.graphics.Color.rgb(10, 22, 18))
+            webView.setBackgroundColor(if (LauncherTheme.isLight(this)) android.graphics.Color.rgb(220, 234, 240) else android.graphics.Color.rgb(16, 36, 58))
             webView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             webView.webViewClient = object : WebViewClient() {
                 @Suppress("DEPRECATION")
@@ -105,11 +105,16 @@ class HomeActivity : Activity() {
             val rows = LauncherHomePreferences.appRows(this)
             val html = reorderShortcutMarkup(template)
                 .replace("data-layout=\"showcase\"", "data-layout=\"${LauncherHomePreferences.layout(this)}\"")
+                .replace("{{layout-class}}", when (LauncherHomePreferences.layout(this)) {
+                    "apps" -> "layout-apps"
+                    "compact" -> "compact"
+                    else -> ""
+                })
                 .replace("style=\"--app-rows:3\"", "style=\"--app-rows:$rows\"")
                 .replace("{{app_rows}}", rows.toString())
                 .replace("<!-- launcher-home-apps:inject -->", renderAppTiles(apps.take(8)))
                 .replace("<!-- launcher-library-apps:inject -->", renderAppTiles(apps))
-                .replace("{{theme}}", if (LauncherTheme.isLight(this)) "light" else "dark")
+                .replace("{{theme}}", if (LauncherTheme.isLight(this)) "theme-light" else "")
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
                 .replace("{{detail}}", escapeHtml(startup.detail))
@@ -300,7 +305,7 @@ class HomeActivity : Activity() {
             val packageName = app.activityInfo?.packageName ?: return@joinToString ""
             val label = app.loadLabel(packageManager).toString()
             val initial = label.trim().firstOrNull()?.toString()?.uppercase(Locale.getDefault()) ?: "•"
-            "<a class=\"app-tile\" href=\"blobora://open/app/${escapeHtml(packageName)}\"><span class=\"app-tile__icon\" aria-hidden=\"true\">${escapeHtml(initial)}</span><span class=\"app-tile__name\">${escapeHtml(label)}</span></a>"
+            "<a class=\"app-tile\" aria-label=\"${escapeHtml(label)}\" href=\"blobora://open/app/${escapeHtml(packageName)}\"><span class=\"app-tile__icon\" aria-hidden=\"true\">${escapeHtml(initial)}</span><span class=\"app-tile__name\">${escapeHtml(label)}</span></a>"
         }
     }
 
@@ -346,7 +351,7 @@ class HomeActivity : Activity() {
     private fun handleUiAction(url: String): Boolean {
         val uri = Uri.parse(url)
         if (uri.scheme == "file" && uri.path == "/android_asset/launcher-ui/" &&
-            uri.fragment in setOf("contenu", "app-library", "vehicle-panel")) {
+            uri.fragment in setOf("apps", "home", "vehicle")) {
             return false
         }
         if (uri.scheme != "blobora" || uri.host != "open") return true

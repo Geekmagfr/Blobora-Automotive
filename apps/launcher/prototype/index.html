@@ -51,6 +51,12 @@
     .car-stage { position: absolute; inset: 90px 6% 10px; display: grid; place-items: center; }
     .pedestal { position: absolute; bottom: 3%; width: min(88%, 960px); height: 22%; border-radius: 50%; background: linear-gradient(#6f7678, #202326); border: 3px solid rgb(255 255 255 / 65%); box-shadow: 0 20px 34px rgb(0 0 0 / 44%); transform: perspective(650px) rotateX(58deg); }
     .car-illustration { position: relative; z-index: 1; width: min(90%, 1000px); max-height: 88%; filter: drop-shadow(0 28px 25px rgb(0 0 0 / 52%)); }
+    .simulator-status { position: absolute; z-index: 4; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 18px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--glass-strong); box-shadow: 0 14px 28px rgb(0 0 0 / 30%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .simulator-status[hidden] { display: none; }
+    .simulator-status__value { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 4px; min-width: 88px; }
+    .simulator-status__value strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+    .simulator-status__value span { color: var(--muted); font-size: .75rem; }
+    .simulator-status__source { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
     .maintenance { position: absolute; z-index: 2; left: 18%; bottom: 8%; display: flex; align-items: center; gap: 12px; max-width: 270px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass-strong); box-shadow: 0 14px 28px rgb(0 0 0 / 30%); }
     .maintenance-icon { font-size: 1.4rem; }
     .maintenance strong, .maintenance span { display: block; }
@@ -86,6 +92,10 @@
     .choices { display: flex; flex-wrap: wrap; gap: 8px; }
     .choice { min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 13px; background: rgb(255 255 255 / 8%); cursor: pointer; }
     .choice[aria-pressed="true"] { border-color: var(--accent); background: rgb(85 200 250 / 20%); }
+    .home-apps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(110px, 1fr); gap: 10px; overflow-x: auto; }
+    .app-grid .app-tile, .home-apps .app-tile { display: flex; min-width: 90px; min-height: 78px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 8px; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); text-align: center; text-decoration: none; background: var(--glass); }
+    .app-tile__icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; font-size: 19px; font-weight: 800; background: linear-gradient(145deg, #5ed1ff, #168fda); }
+    .app-tile__name { max-width: 100%; overflow: hidden; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
     .app-grid { display: grid; grid-template-rows: repeat(var(--app-rows, 3), minmax(82px, 1fr)); grid-auto-flow: column; grid-auto-columns: minmax(85px, 1fr); gap: 10px; min-height: 280px; overflow-x: auto; padding: 3px 2px 14px; }
     .app-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 82px; padding: 9px; border: 1px solid var(--line); border-radius: 18px; background: rgb(255 255 255 / 9%); text-align: center; }
     .app-tile .icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(145deg, #4dbcf0, #1d5ac4); font-size: 1.5rem; }
@@ -147,7 +157,7 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
-<body>
+<body class="{{theme}} {{layout-class}}" data-layout="showcase">
   <div class="system-bar" aria-label="État système simulé"><span>21:00</span><span>◉ Wi-Fi</span><span>▰ 82 %</span></div>
   <div class="shell">
     <nav class="rail" aria-label="Navigation Launcher">
@@ -167,6 +177,8 @@
           <div class="head-actions">
             <button class="pill" data-open="layout">✎ &nbsp;Personnaliser</button>
             <button class="pill" data-open="vehicle">♧ &nbsp;Véhicule</button>
+            <a class="pill" href="{{diagnostic_url}}">Diagnostic</a>
+            <a class="pill" href="{{launcher_settings_url}}">Paramètres</a>
           </div>
         </header>
         <div class="car-stage" aria-hidden="true">
@@ -192,8 +204,9 @@
             <path d="M514 287h47" stroke="#3d494e" stroke-width="8" stroke-linecap="round"/><path d="M397 287h30" stroke="#3d494e" stroke-width="8" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="home-apps" aria-label="Aperçu des applications prioritaires"><button>♫ &nbsp;Musique</button><button>⌖ &nbsp;Navigation</button><button>◉ &nbsp;Radio</button><button>▤ &nbsp;Diagnostic</button></div>
-        <div class="maintenance"><span class="maintenance-icon" aria-hidden="true">🔧</span><div><strong>Entretien</strong><span>À renseigner</span></div></div>
+        <div class="home-apps" aria-label="Aperçu des applications prioritaires"><!-- launcher-home-apps:inject --><template data-prototype-apps><a class="app-tile" href="#"><span class="app-tile__icon">♫</span><span class="app-tile__name">Musique</span></a><a class="app-tile" href="#"><span class="app-tile__icon">⌖</span><span class="app-tile__name">Navigation</span></a><a class="app-tile" href="#"><span class="app-tile__icon">◉</span><span class="app-tile__name">Radio</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▤</span><span class="app-tile__name">Diagnostic</span></a></template></div>
+        <div class="maintenance"><span class="maintenance-icon" aria-hidden="true">🔧</span><div><strong>Conseil de rapport</strong><span>{{gear_advice_status}}</span><span>{{gear_advice_detail}}</span></div></div>
+        <section class="simulator-status" data-simulator-status hidden aria-label="Données du simulateur"><div class="simulator-status__value"><strong data-simulator-speed>—</strong><span>km/h</span></div><div class="simulator-status__value"><strong data-simulator-rpm>—</strong><span>tr/min</span></div><span class="simulator-status__source" data-simulator-origin></span></section>
         <span class="demo-badge">Prototype · véhicule illustratif</span>
       </section>
 
@@ -210,9 +223,7 @@
     <div class="drawer-head"><h2 id="apps-title">Bibliothèque d’applications</h2><button class="close-button" aria-label="Fermer">×</button></div>
     <p class="drawer-intro">Aperçu de navigation uniquement. Ces tuiles sont fictives et ne lancent aucune application installée.</p>
     <div class="setting"><label for="row-count">Nombre de lignes <output id="row-value">3</output></label><input id="row-count" type="range" min="2" max="5" value="3"></div>
-    <div class="app-grid" aria-label="Exemples d’applications">
-      <div class="app-tile"><span class="icon">♫</span><span>Musique</span></div><div class="app-tile"><span class="icon">⌖</span><span>Navigation</span></div><div class="app-tile"><span class="icon">◉</span><span>Radio</span></div><div class="app-tile"><span class="icon">▣</span><span>Photos</span></div><div class="app-tile"><span class="icon">☼</span><span>Éclairage</span></div><div class="app-tile"><span class="icon">♧</span><span>Véhicule</span></div><div class="app-tile"><span class="icon">⚙</span><span>Réglages</span></div><div class="app-tile"><span class="icon">▤</span><span>Diagnostic</span></div><div class="app-tile"><span class="icon">◌</span><span>Bluetooth</span></div><div class="app-tile"><span class="icon">▧</span><span>Fichiers</span></div>
-    </div>
+    <div class="app-grid" style="--app-rows:3" aria-label="Exemples d’applications"><!-- launcher-library-apps:inject --><template data-prototype-apps><a class="app-tile" href="#"><span class="app-tile__icon">♫</span><span class="app-tile__name">Musique</span></a><a class="app-tile" href="#"><span class="app-tile__icon">⌖</span><span class="app-tile__name">Navigation</span></a><a class="app-tile" href="#"><span class="app-tile__icon">◉</span><span class="app-tile__name">Radio</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▣</span><span class="app-tile__name">Photos</span></a><a class="app-tile" href="#"><span class="app-tile__icon">☼</span><span class="app-tile__name">Éclairage</span></a><a class="app-tile" href="#"><span class="app-tile__icon">♧</span><span class="app-tile__name">Véhicule</span></a><a class="app-tile" href="#"><span class="app-tile__icon">⚙</span><span class="app-tile__name">Réglages</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▤</span><span class="app-tile__name">Diagnostic</span></a><a class="app-tile" href="#"><span class="app-tile__icon">◌</span><span class="app-tile__name">Bluetooth</span></a><a class="app-tile" href="#"><span class="app-tile__icon">▧</span><span class="app-tile__name">Fichiers</span></a></template></div>
   </aside>
 
   <aside class="drawer" id="layout" role="dialog" aria-modal="true" aria-labelledby="layout-title" hidden>
@@ -235,6 +246,10 @@
     const body = document.body;
     const backdrop = document.querySelector('.drawer-backdrop');
     let activeDrawer = null;
+    document.querySelectorAll('template[data-prototype-apps]').forEach(template => {
+      const target = template.parentElement;
+      if (target && !target.querySelector('.app-tile')) target.insertAdjacentHTML('beforeend', template.innerHTML);
+    });
     const closeDrawer = () => {
       if (!activeDrawer) return;
       activeDrawer.hidden = true;
@@ -265,7 +280,10 @@
     });
     document.getElementById('glass-toggle').addEventListener('change', event => body.classList.toggle('no-glass', !event.target.checked));
     document.getElementById('system-toggle').addEventListener('change', event => body.classList.toggle('no-system', !event.target.checked));
+    document.querySelectorAll('[data-layout-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.layoutChoice === body.dataset.layout)));
+    document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === (body.classList.contains('theme-light') ? 'light' : 'dark'))));
     document.querySelectorAll('[data-layout-choice]').forEach(button => button.addEventListener('click', () => {
+      body.dataset.layout = button.dataset.layoutChoice;
       body.classList.remove('layout-apps', 'compact');
       if (button.dataset.layoutChoice === 'apps') body.classList.add('layout-apps');
       if (button.dataset.layoutChoice === 'compact') body.classList.add('compact');
@@ -278,6 +296,16 @@
     document.getElementById('pack-file').addEventListener('change', event => {
       const file = event.target.files?.[0];
       document.getElementById('pack-state').textContent = file ? `${file.name} sélectionné pour cette maquette ; aucun schéma n’est appliqué.` : 'Aucun fichier lu ; le contenu ne quitte pas cet appareil.';
+    });
+    window.addEventListener('message', event => {
+      if (event.origin !== window.location.origin || event.source !== window.parent || !event.data || event.data.type !== 'blobora.simulator.snapshot.v1') return;
+      const snapshot = event.data;
+      if (snapshot.protocolVersion !== 1 || typeof snapshot.sessionId !== 'string' || !Number.isInteger(snapshot.revision) || !snapshot.state || snapshot.state.origin !== 'SIMULATED') return;
+      if (!Number.isFinite(snapshot.state.speedKph) || !Number.isFinite(snapshot.state.rpm)) return;
+      document.querySelector('[data-simulator-speed]').textContent = String(snapshot.state.speedKph);
+      document.querySelector('[data-simulator-rpm]').textContent = String(snapshot.state.rpm);
+      document.querySelector('[data-simulator-origin]').textContent = snapshot.state.origin;
+      document.querySelector('[data-simulator-status]').hidden = false;
     });
   </script>
 </body>

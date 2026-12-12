@@ -1,0 +1,27 @@
+# Référence visuelle et thèmes du Launcher
+
+**Référence active unique :** le prototype apps/launcher/prototype/index.html.
+
+Automotive Launcher et Mode Autoradio Portal partagent le même rendu visuel. Portal distribue exactement le prototype sous public/assets/cloud/launcher-prototype/index.html. L’APK utilise apps/launcher/ui/index.html, une adaptation sans script qui conserve la même composition, palette, illustrations et états initiaux ; les applications installées et actions Android y sont injectées nativement. Les panneaux Android utilisent des ancres CSS et ouvrent les réglages persistants dans l’activité native. Cette différence technique ne crée pas une deuxième maquette visuelle.
+
+Toute modification visuelle part du prototype puis met à jour la copie Portal et l’adaptation Android dans le même lot de livraison. La CI Android impose des fichiers d’interface script-free et hors ligne : ce garde-fou ne doit pas être retiré. La provenance Portal conserve le commit Automotive exact.
+
+## Archives
+
+- L’ancienne interface verte utilisée par l’APK et sa feuille CSS sont conservées sous apps/launcher/themes/green/ comme thème alternatif futur. Elles sont retirées du rendu courant et ne font plus l’objet de développement.
+- L’ancienne interface verte Portal est conservée dans src/Modules/Cloud/templates/archives/ et sa CSS sous public/assets/cloud/archive-green/. Aucune route active ne doit l’afficher.
+- Les maquettes antérieures restent des archives de conception. Les nouvelles captures et validations désignent le prototype ci-dessus.
+
+## Intégration et synchronisation
+
+1. Modifier et relire le prototype Automotive.
+2. Reporter ses évolutions visuelles dans l’adaptation script-free apps/launcher/ui/index.html.
+3. Copier exactement le prototype dans Blobora-Portal/public/assets/cloud/launcher-prototype/index.html.
+4. Mettre à jour la provenance Portal avec le commit Automotive exact et le contrat simulateur.
+5. Contrôler que les vues Android et Portal sont visuellement alignées et que les PR Automotive/Portal sont liées.
+
+Le WebView Android reste local et hors ligne, sans JavaScript ni pont natif ; le simulateur Portal utilise le JavaScript de la page prototype et envoie les snapshots synthétiques de sa session par postMessage v1, même origine. Le prototype rejette les messages d’une autre origine ou sans provenance SIMULATED. Aucun lien de simulation ne correspond à une source véhicule réelle.
+
+## LCH-13 — Référence unique
+
+Cette tâche établit la maquette comme rendu visuel Android et Portal, archive l’ancien thème vert et versionne le lien entre dépôts. Les préférences Android alimentent les états initiaux de thème/disposition et les applications installées restent découvertes/lancées nativement.
