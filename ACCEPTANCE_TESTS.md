@@ -574,6 +574,23 @@ Fusion : [Automotive PR #45](https://github.com/Geekmagfr/Blobora-Automotive/pul
 Livraison fonctionnelle : [Portal PR #147](https://github.com/Geekmagfr/Blobora-Portal/pull/147), commit `8bf01bb2091ab7be9cd228f7b345786699b88d99` ; limites et critères : [Portal PR #148](https://github.com/Geekmagfr/Blobora-Portal/pull/148), commit `78be753c62b7a08dce782ee9717b550d28f83e65`. [CI PR #147](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48823559327), [CI post-fusion #147](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48826531543), [CI PR #148](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48827654315) et [CI post-fusion #148](https://github.com/Geekmagfr/Blobora-Portal/actions/runs/48830418686) réussies. Les runs post-fusion cités correspondent aux commits fusionnés sur `main` ; les tests multi-clients sont automatisés, aucun second appareil physique n'a été testé.
 
 
+## LCH-08 — Estimation du rapport et widget consultatif (ID-12) · ☑
+
+**Branche :** `lch-08-gear-advisor`
+
+**Dépend de :** LCH-03 ☑, CORE-03 ☑, SIM-10 ☑. LCH-06/J7 reste indépendant ; aucun raccordement véhicule n’est inclus.
+
+**Fini quand**
+- [x] Le moteur Kotlin pur et le simulateur Python respectent des vecteurs synthétiques communs pour les cas positifs et négatifs, temporisation et hystérésis.
+- [x] Les entrées invalides, périmées, incohérentes, non fraîches ou d’origine inconnue, ainsi que l’incertitude, le changement de rapport, le freinage ou les conditions non admissibles, ne produisent aucun conseil.
+- [x] Le widget est facultatif, désactivé par défaut et conserve un état « indisponible » explicite sans source véhicule qualifiée ; l’activation ne crée pas de source de données.
+- [x] Aucun accès de lecture ou d’écriture au véhicule, aucune commande véhicule et aucun conseil de conduite ne sont ajoutés.
+- [x] Le scénario du réglage et de l’état du widget passe sur Android Emulator API 28 et 36 ; le contrôle de contrat PR #83 est vert.
+- [x] La [PR #83](https://github.com/Geekmagfr/Blobora-Automotive/pull/83) est fusionnée ; tête de code qualifiée `d08367b69b56ff70a2bd5cee339957d72b942f87`.
+- [x] Aucun téléphone physique, autoradio, véhicule ou matériel OBD n’a été testé ; aucune calibration ni validation routière n’est revendiquée.
+
+CI PR : [Vehicle API contract #193](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48918463313) et [Android Emulator API 28/36 #57](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48918463289), tous deux verts. Les tests Python ciblés et les vecteurs Kotlin sont aussi exécutés dans le workflow Android. La qualification ne constitue pas une preuve matérielle.
+
 ## LCH-10 — Préférences de thème clair/sombre · ☑
 
 **Branche :** lch-theme-options  

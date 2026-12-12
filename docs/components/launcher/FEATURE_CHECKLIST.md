@@ -3,7 +3,7 @@
 **État de référence :** 12/12/2026
 
 **Périmètre :** exigences exprimées dans le cahier des charges, la maquette Launcher fournie et les demandes de personnalisation de l’IHM.  
-**Dernière mise à jour :** LCH-08 en cours après LCH-12 ; les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
+**Dernière mise à jour :** LCH-08 fusionnée par la PR #83 ; les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
 
 Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’implémentation, la qualification logicielle et la validation matérielle. Une case « implémenté » ne signifie pas que la fonction est validée sur autoradio. Les demandes ci-dessous sont celles connues à cette date ; les choix marqués « à préciser » devront être décidés avec le propriétaire du projet avant leur réalisation.
 
@@ -69,7 +69,7 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 | WID-05 | Widget audio/média (source, lecture, commandes) comme sur la maquette | ◐ | Le prototype LCH-11 en présente l’aspect seulement ; aucune lecture ni commande n’est simulée. Définir MediaSession et sources avant intégration. |
 | WID-06 | Rappel d’entretien ou état de maintenance | ◐ | Carte illustrative « À renseigner » visible dans le prototype LCH-11 ; origine des intervalles et intégration restent à définir. |
 | WID-07 | Commandes rapides personnalisables (par exemple radio, égaliseur, véhicule, luminosité) | ◐ | Icônes de commandes visibles dans le prototype LCH-11 sans action réelle ; catalogue, personnalisation et APIs autorisées restent à définir. |
-| WID-08 | Conseil consultatif de changement de rapport | ◐ | Moteur Kotlin et vecteurs de parité avec Python ajoutés ; qualification CI en attente. Activation facultative désactivée par défaut. L’accueil montre « indisponible » sans source qualifiée. Aucune calibration ni validation véhicule réalisée ; voir LCH-08. |
+| WID-08 | Conseil consultatif de changement de rapport | ☑ | Moteur Kotlin et simulateur Python validés par vecteurs synthétiques communs ; frais, validité, cohérence, provenance, temporisation, hystérésis et désactivation vérifiés. Widget facultatif désactivé par défaut, « indisponible » sans source qualifiée. CI PR #83 verte sur Android Emulator API 28/36 et contrat. Aucun accès véhicule, calibration ou test matériel. |
 
 ## 5. Véhicule et packs voiture
 
