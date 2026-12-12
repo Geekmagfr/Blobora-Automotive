@@ -12,6 +12,8 @@ L'application a deux présentations :
 
 ### UI commune Launcher / Mode Autoradio
 
+Les fonctions d’accueil et de personnalisation partagées sont suivies dans la [checklist fonctionnelle Launcher](../launcher/FEATURE_CHECKLIST.md), référentiel des attendus et de leur état. Le présent cahier des charges reste la source des comportements propres à Cloud ; la roadmap de chaque brique suit séparément son état d’intégration. Le code de rendu partagé reste `apps/launcher/ui/`.
+
 Le Mode Autoradio de Blobora Auto Cloud affiche **strictement la même interface que le Launcher Blobora Automotive**. Il ne s'agit pas d'une interface seulement inspirée du Launcher ni d'une seconde implémentation : l'UI est un composant commun, réutilisé par le Launcher et le Mode Autoradio de Cloud. Le Companion pourra également afficher cette même UI. Les différences de contexte (portail, navigateur, écran embarqué ou Companion) ne doivent pas créer de divergence visuelle ou fonctionnelle dans l'interface partagée.
 
 Le Mode Autoradio Cloud est hébergé en ligne. Il n'est pas connecté directement à la voiture et ne lit pas ses bus CAN/VAN ni son OBD2. Les données affichées proviennent du simulateur en ligne, hébergé sur le même serveur. Elles doivent être identifiées comme simulées (SIMULATED) et ne jamais être présentées comme des mesures réelles du véhicule. Cette séparation permet de développer et tester sans voiture ni autoradio ; un utilisateur peut également découvrir et tester l'interface sans disposer de l'autoradio.
