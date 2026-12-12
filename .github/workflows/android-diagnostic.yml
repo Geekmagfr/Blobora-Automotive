@@ -62,11 +62,13 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx blobora-ci
           "$ANDROID_HOME/emulator/emulator" -avd blobora-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
+          qualification_phase=emulator-startup
           trap 'status=$?; printf "line=%s\\ncommand=%s\\nstatus=%s\\n" "$LINENO" "$BASH_COMMAND" "$status" > "$RUNNER_TEMP/qualification-diagnostics/failure.txt"; exit "$status"' ERR
           collect_failure_diagnostics() {
             status=$?
             if [[ $status != 0 ]]; then
               mkdir -p "$RUNNER_TEMP/qualification-diagnostics"
+              printf '%s\n' "$qualification_phase" > "$RUNNER_TEMP/qualification-diagnostics/phase.txt"
               adb logcat -d -t 3000 > "$RUNNER_TEMP/qualification-diagnostics/logcat.txt" 2>&1 || true
               adb shell dumpsys activity activities > "$RUNNER_TEMP/qualification-diagnostics/activities.txt" 2>&1 || true
               adb shell uiautomator dump /sdcard/blobora-failure.xml > /dev/null 2>&1 || true
@@ -238,6 +240,7 @@ jobs:
             exit 1
           fi
           tap_accessible "Applications prioritaires" "$RUNNER_TEMP/settings-layout.xml"
+          qualification_phase=settings-app-rows
           settings_rows_ready=0
           for attempt in {1..8}; do
             dump_ui "/sdcard/blobora-settings-rows.xml" "$RUNNER_TEMP/settings-rows.xml"
@@ -253,6 +256,7 @@ jobs:
             exit 1
           fi
           tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows.xml"
+          qualification_phase=settings-advice-visible
           advice_settings_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-settings-advice.xml" "$RUNNER_TEMP/settings-advice.xml"
@@ -268,6 +272,7 @@ jobs:
             cat "$RUNNER_TEMP/settings-advice.xml"
             exit 1
           fi
+          qualification_phase=settings-advice-toggle
           advice_enabled=0
           for attempt in {1..4}; do
             advice_checked=0
@@ -302,6 +307,7 @@ jobs:
             cat "$RUNNER_TEMP/settings-advice-enabled.xml"
             exit 1
           fi
+          qualification_phase=settings-return
           settings_return_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-settings-return.xml" "$RUNNER_TEMP/settings-return.xml"
@@ -317,6 +323,7 @@ jobs:
             exit 1
           fi
           tap_accessible "Retour au Launcher" "$RUNNER_TEMP/settings-return.xml"
+          qualification_phase=home-advice-visible
           home_rows_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-home-rows.xml" "$RUNNER_TEMP/home-rows.xml"
