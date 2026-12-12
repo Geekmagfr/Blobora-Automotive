@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **Entretiens véhicule — spécification intégrée, non implémentée** : exigences centralisées Launcher/Auto Cloud (odomètre avec repli manuel, formulaires communs, rappels, clôture et renouvellement, synchronisation sans réveil, doublons et conflits), rattachement au widget WID-06 et planification CLD-13/14 et LCH-14/15. Arbitrages et recettes à réaliser dans le [cahier des charges Entretiens](docs/VEHICLE_MAINTENANCE.md). Aucun changement de code, de contrat machine-readable, de sprint ou de statut livré.
+
 - **LCH-11 livré** (Automotive PR #78, commit `53ae667`) : prototype navigateur de l’accueil et de la bibliothèque, avec trois dispositions, volets, lignes réglables et options d’apparence en aperçu. CI contract et Android API 28/36, puis contract post-fusion vertes ; revue visuelle 16:9 et 800×480. Aucune intégration Android ou qualification matérielle.
 
 - **LCH-10 livré** (Automotive PR #76) : thèmes clair/sombre manuels et automatiques selon le soleil, checklist fonctionnelle complète des attentes connues du Launcher. CI PR Android API 28/36 et contract vertes, contrôle post-fusion contract vert ; aucun test sur autoradio réel. Le mode phares reste en repli solaire tant que la source Vehicle API n’est pas branchée.

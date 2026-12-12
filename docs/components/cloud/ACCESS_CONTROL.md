@@ -22,6 +22,10 @@ Cette association est une autorisation applicative, pas une preuve d'installatio
 
 Le scope `trip.gpx.upload` est distinct de `vehicle.read` et doit faire l'objet d'une approbation explicite. Il autorise uniquement l'envoi d'un fichier GPX pour le véhicule lié au grant, si le rôle Cloud actuel permet `cloud.trajet.importer`. Il ne donne aucun droit de lire des données véhicule, de lire les trajets Cloud, d'exporter des données ou de commander le véhicule. Voir [contrat GPX Upload v1](../../../contracts/trip-gpx-upload/v1/README.md). Le Portal ne fournit pas encore ces grants ou routes.
 
+## Entretiens véhicule (à spécifier)
+
+Le futur lot CLD-13/CLD-14 applique ces mêmes contrôles au [module Entretiens](../../VEHICLE_MAINTENANCE.md). Les permissions métier et scopes d'appareil distincts restent à définir par le contrat. Aucun droit de lecture/modification d'entretiens n'est implicitement accordé par `cloud.acceder`, `vehicle.read` ou `trip.gpx.upload` ; toute donnée relève d'un véhicule autorisé, sans droit d'écriture sur le bus.
+
 ## Deux niveaux d'autorisation
 
 Chaque accès doit satisfaire les deux contrôles suivants :
