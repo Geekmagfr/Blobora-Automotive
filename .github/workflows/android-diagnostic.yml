@@ -260,9 +260,30 @@ jobs:
             cat "$RUNNER_TEMP/settings-advice.xml"
             exit 1
           fi
-          tap_accessible "Activer le widget consultatif" "$RUNNER_TEMP/settings-advice.xml"
-          dump_ui "/sdcard/blobora-settings-advice-enabled.xml" "$RUNNER_TEMP/settings-advice-enabled.xml"
-          grep -q 'État : indisponible' "$RUNNER_TEMP/settings-advice-enabled.xml"
+          advice_enabled=0
+          for attempt in {1..4}; do
+            advice_checked=0
+            tap_accessible "Activer le widget consultatif" "$RUNNER_TEMP/settings-advice.xml"
+            for state_attempt in {1..5}; do
+              dump_ui "/sdcard/blobora-settings-advice-enabled.xml" "$RUNNER_TEMP/settings-advice-enabled.xml"
+              if python -c 'import sys,xml.etree.ElementTree as E; nodes=[n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Activer le widget consultatif"]; sys.exit(0 if nodes and nodes[0].get("checked")=="true" else 1)' "$RUNNER_TEMP/settings-advice-enabled.xml"; then
+                advice_checked=1
+                if grep -q 'État : indisponible' "$RUNNER_TEMP/settings-advice-enabled.xml"; then
+                  advice_enabled=1
+                fi
+                break
+              fi
+              sleep 1
+            done
+            if [[ "$advice_enabled" == 1 ]]; then break; fi
+            if [[ "$advice_checked" == 1 ]]; then break; fi
+            dump_ui "/sdcard/blobora-settings-advice.xml" "$RUNNER_TEMP/settings-advice.xml"
+          done
+          if [[ "$advice_enabled" != 1 ]]; then
+            echo "Le réglage du conseil de rapport ne s’est pas activé après plusieurs tentatives." >&2
+            cat "$RUNNER_TEMP/settings-advice-enabled.xml"
+            exit 1
+          fi
           settings_return_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-settings-return.xml" "$RUNNER_TEMP/settings-return.xml"
