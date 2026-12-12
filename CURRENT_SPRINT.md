@@ -83,8 +83,9 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 **Fichiers prévus** : `apps/launcher/themes/green/`, `docs/components/launcher/UI_SOURCE_OF_TRUTH.md`, `docs/components/launcher/ROADMAP.md`, `apps/launcher/README.md`, `CURRENT_SPRINT.md`.
 
 **Fini quand**
-- [ ] Le prototype `apps/launcher/prototype/index.html` est déclaré référence unique Automotive/Portal.
-- [ ] L’ancien thème vert est conservé à son emplacement d’archive, sans suppression ni développement supplémentaire.
-- [ ] Les anciennes maquettes et l’ancienne vue verte Portal sont documentées comme archivées.
-- [ ] Le chemin de synchronisation vers l’APK et Portal, avec provenance, est documenté.
-- [ ] Les roadmaps et sprint distinguent prototype de référence, intégration Android, copie Portal et interactions simulateur ; aucune validation matérielle n’est revendiquée.
+- [ ] `prototype/index.html`, `ui/index.html` et la copie Portal sont identiques ; Automotive et Mode Autoradio affichent la même maquette.
+- [ ] L’APK injecte les applis et réglages Android dans les marqueurs, garde les actions natives et le fallback accessibilité API 28.
+- [ ] Le WebView reste hors ligne, sans pont natif ; seul le JavaScript local de la maquette est activé.
+- [ ] Le simulateur Portal met à jour le même écran par snapshots synthétiques same-origin v1.
+- [ ] Le thème vert HTML/CSS et l’ancienne vue Portal sont archivés et documentés.
+- [ ] Roadmap, sprint, checklist et provenance inter-dépôts concordent ; CI Android API 28/36, Portal et revue navigateur réussissent. Aucune validation matérielle n’est revendiquée.
