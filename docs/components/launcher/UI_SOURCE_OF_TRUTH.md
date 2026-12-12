@@ -1,6 +1,6 @@
 # Référence visuelle et thèmes du Launcher
 
-**Référence active unique :** [prototype navigateur](../../../../apps/launcher/prototype/), fichier source [index.html](../../../../apps/launcher/prototype/index.html).
+**Référence active unique :** [prototype navigateur](../../../apps/launcher/prototype/), fichier source [index.html](../../../apps/launcher/prototype/index.html).
 
 Automotive Launcher et le Mode Autoradio de Portal doivent présenter le même écran et suivre les mêmes choix d’ergonomie. Le prototype du dépôt Automotive est l’original. Portal embarque une copie publiée de ce fichier pour fonctionner sans dépendance à un serveur de développement ; sa provenance doit indiquer le commit Automotive exact. Chaque évolution visuelle met à jour l’original et sa copie Portal dans le même lot de livraison. Les différences de données sont injectées par un adaptateur, jamais par un second dessin d’écran.
 
