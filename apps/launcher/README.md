@@ -32,7 +32,7 @@ L'APK Android 9 (API 28) conserve un écran natif de compatibilité : le WebView
 
 Le tableau de bord sépare l'état du Launcher des widgets véhicule. Vitesse, carburant et ouvrants indiquent « Indisponible » tant qu'aucune source n'est connectée ; aucune valeur n'est simulée. Les actions Diagnostic et Paramètres restent des raccourcis distincts. L'affichage réel des données véhicule relève de LCH-06.
 
-`apps/launcher/prototype/index.html` est l’unique source visuelle. `apps/launcher/ui/index.html` est sa copie locale identique, injectée par `HomeActivity` avec les applications installées, les réglages de thème et des actions natives `blobora://open/`. Portal distribue la même page dans ses ressources statiques ; provenance et synchronisation sont suivies dans `docs/components/launcher/UI_SOURCE_OF_TRUTH.md`. Le WebView autorise le JavaScript embarqué requis par les volets, mais bloque les chargements réseau et n’expose aucun pont JavaScript/natif. API 28 garde le fallback natif d’accessibilité.
+apps/launcher/prototype/index.html est l’unique référence visuelle. Portal distribue exactement cette page. apps/launcher/ui/index.html en est l’adaptation Android sans script, avec les mêmes formes, styles et états initiaux ; HomeActivity y injecte les applications installées, le thème, la disposition et les actions blobora://open/. Les volets Android utilisent des ancres CSS ; la personnalisation complète reste dans les Paramètres natifs. Le WebView garde JavaScript désactivé, bloque le réseau et n’expose aucun pont natif. L’ancien thème vert complet est archivé dans apps/launcher/themes/green/. API 28 garde le fallback natif d’accessibilité. Synchronisation et provenance : docs/components/launcher/UI_SOURCE_OF_TRUTH.md.
 
 Le WebView ne charge que l'interface locale et bloque toutes les navigations externes. Le mode réduit les surfaces d'interaction et conserve l'accueil disponible hors ligne.
 
@@ -50,6 +50,6 @@ Le prototype navigateur `apps/launcher/prototype/index.html` est l’unique réf
 
 ## LCH-13 — Référence unique et reprise de l’interface
 
-Le prototype est utilisé comme HTML embarqué de l’APK et comme source de la copie Portal. Les applications réellement lançables sont injectées par le code natif dans les marqueurs prévus ; les applications affichées dans un navigateur restent illustratives. Les choix de disposition et de thème sont initialisés depuis les préférences Android. L’ancienne interface et sa feuille CSS sont archivées dans `apps/launcher/themes/green/` comme thème alternatif futur.
+Le prototype est la source visuelle ; Portal en reprend le fichier exact, tandis que l’APK embarque une adaptation sans script de même apparence pour respecter le garde-fou de build. Les applications Android sont injectées nativement et lançables ; le navigateur garde des applications illustratives. Les préférences initiales de disposition et de thème viennent des réglages Android. Les volets Android utilisent des ancres CSS et ouvrent les réglages persistants dans l’activité native.
 
-La vue Automotive reste locale et hors ligne : pas de pont JavaScript, pas de requête réseau ni de données véhicule simulées. Les messages du simulateur sont réservés au cadre Portal de même origine. Le fallback Android 9 conserve l’accessibilité native.
+Le Launcher reste local et hors ligne, JavaScript désactivé, sans pont natif ni données véhicule synthétiques. Le simulateur Portal seul transmet ses snapshots à la maquette de même origine. Le fallback Android 9 conserve l’accessibilité native.
