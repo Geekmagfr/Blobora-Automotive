@@ -351,7 +351,7 @@ class HomeActivity : Activity() {
     private fun handleUiAction(url: String): Boolean {
         val uri = Uri.parse(url)
         if (uri.scheme == "file" && uri.path == "/android_asset/launcher-ui/" &&
-            uri.fragment in setOf("contenu", "app-library", "vehicle-panel")) {
+            uri.fragment in setOf("apps", "home", "vehicle")) {
             return false
         }
         if (uri.scheme != "blobora" || uri.host != "open") return true
