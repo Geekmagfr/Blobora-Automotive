@@ -282,11 +282,11 @@ jobs:
                 break
               fi
               if [[ "$state_attempt" == 1 ]]; then
-                for focus_attempt in {1..4}; do
-                  adb shell input keyevent KEYCODE_TAB
+                for focus_attempt in {1..8}; do
+                  adb shell input keyevent KEYCODE_DPAD_DOWN
                   dump_ui "/sdcard/blobora-settings-advice-focus.xml" "$RUNNER_TEMP/settings-advice-focus.xml"
                   if python -c 'import sys,xml.etree.ElementTree as E; nodes=[n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Activer le widget consultatif"]; sys.exit(0 if nodes and nodes[0].get("focused")=="true" else 1)' "$RUNNER_TEMP/settings-advice-focus.xml"; then
-                    adb shell input keyevent KEYCODE_SPACE
+                    adb shell input keyevent KEYCODE_DPAD_CENTER
                     break
                   fi
                 done
