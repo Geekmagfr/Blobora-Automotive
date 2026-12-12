@@ -1,13 +1,13 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 9/12
+**Préfixe :** LCH · **Progression :** 9/13
 
 La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
 | Jalon composant | Objectif | Tâches | Progression |
 |---|---|---|---:|
 | LCH-J1 | Diagnostic et socle | LCH-01 à LCH-02 | 2/2 |
-| LCH-J2 | Interface et navigation | LCH-03 à LCH-05 | 0/3 |
+| LCH-J2 | Interface et navigation | LCH-03 à LCH-05 | 3/3 |
 | LCH-J3 | Données véhicule et validation | LCH-06 à LCH-07 | 0/2 |
 | LCH-J4 | Aide consultative au changement de rapport | LCH-08 à LCH-09 | 1/2 |
 | LCH-J5 | Préférences d'apparence | LCH-10 | 1/1 |
@@ -35,4 +35,4 @@ LCH-01 ajoute le diagnostic aux paramètres et LCH-02 l'accueil minimal. LCH-03 
 
 ## Réalignement de la référence visuelle (12/12/2026)
 
-- ◐ **LCH-13 — Maquette unique dans Android et Portal** : `apps/launcher/prototype/index.html` est la source visuelle ; son HTML embarqué est identique dans `apps/launcher/ui/index.html` et dans la copie Portal. `HomeActivity` injecte les applications Android et les préférences natives, garde le fallback accessible API 28, le réseau et JavaScript bloqués, sans pont natif. L’ancien thème vert (HTML/CSS) est archivé dans `apps/launcher/themes/green/`. Le Mode Autoradio Portal réutilise la même page ; le simulateur synthétique l’alimente en même origine. Dépend de : LCH-11, LCH-12, CLD-04. Critères dans `CURRENT_SPRINT.md` et [UI_SOURCE_OF_TRUTH.md](UI_SOURCE_OF_TRUTH.md).
+- ◐ **LCH-13 — Maquette unique dans Android et Portal** : `apps/launcher/prototype/index.html` est l’unique référence visuelle ; Portal en distribue une copie exacte. `apps/launcher/ui/index.html` est l’adaptation Android sans script, de même composition et apparence. `HomeActivity` injecte les applications Android et les préférences natives, garde le fallback accessible API 28, le réseau et JavaScript bloqués, sans pont natif. L’ancien thème vert (HTML/CSS) est archivé dans `apps/launcher/themes/green/`. Le Mode Autoradio Portal utilise la même référence ; le simulateur synthétique l’alimente en même origine. Dépend de : LCH-11, LCH-12, CLD-04. Critères dans `CURRENT_SPRINT.md` et [UI_SOURCE_OF_TRUTH.md](UI_SOURCE_OF_TRUTH.md).
