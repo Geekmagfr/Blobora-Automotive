@@ -51,6 +51,12 @@
     .car-stage { position: absolute; inset: 90px 6% 10px; display: grid; place-items: center; }
     .pedestal { position: absolute; bottom: 3%; width: min(88%, 960px); height: 22%; border-radius: 50%; background: linear-gradient(#6f7678, #202326); border: 3px solid rgb(255 255 255 / 65%); box-shadow: 0 20px 34px rgb(0 0 0 / 44%); transform: perspective(650px) rotateX(58deg); }
     .car-illustration { position: relative; z-index: 1; width: min(90%, 1000px); max-height: 88%; filter: drop-shadow(0 28px 25px rgb(0 0 0 / 52%)); }
+    .simulator-status { position: absolute; z-index: 4; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 18px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--glass-strong); box-shadow: 0 14px 28px rgb(0 0 0 / 30%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .simulator-status[hidden] { display: none; }
+    .simulator-status__value { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 4px; min-width: 88px; }
+    .simulator-status__value strong { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+    .simulator-status__value span { color: var(--muted); font-size: .75rem; }
+    .simulator-status__source { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
     .maintenance { position: absolute; z-index: 2; left: 18%; bottom: 8%; display: flex; align-items: center; gap: 12px; max-width: 270px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--glass-strong); box-shadow: 0 14px 28px rgb(0 0 0 / 30%); }
     .maintenance-icon { font-size: 1.4rem; }
     .maintenance strong, .maintenance span { display: block; }
@@ -194,6 +200,7 @@
         </div>
         <div class="home-apps" aria-label="Aperçu des applications prioritaires"><button>♫ &nbsp;Musique</button><button>⌖ &nbsp;Navigation</button><button>◉ &nbsp;Radio</button><button>▤ &nbsp;Diagnostic</button></div>
         <div class="maintenance"><span class="maintenance-icon" aria-hidden="true">🔧</span><div><strong>Entretien</strong><span>À renseigner</span></div></div>
+        <section class="simulator-status" data-simulator-status hidden aria-label="Données du simulateur"><div class="simulator-status__value"><strong data-simulator-speed>—</strong><span>km/h</span></div><div class="simulator-status__value"><strong data-simulator-rpm>—</strong><span>tr/min</span></div><span class="simulator-status__source" data-simulator-origin></span></section>
         <span class="demo-badge">Prototype · véhicule illustratif</span>
       </section>
 
@@ -278,6 +285,16 @@
     document.getElementById('pack-file').addEventListener('change', event => {
       const file = event.target.files?.[0];
       document.getElementById('pack-state').textContent = file ? `${file.name} sélectionné pour cette maquette ; aucun schéma n’est appliqué.` : 'Aucun fichier lu ; le contenu ne quitte pas cet appareil.';
+    window.addEventListener('message', event => {
+      if (event.origin !== window.location.origin || event.source !== window.parent || !event.data || event.data.type !== 'blobora.simulator.snapshot.v1') return;
+      const snapshot = event.data;
+      if (snapshot.protocolVersion !== 1 || typeof snapshot.sessionId !== 'string' || !Number.isInteger(snapshot.revision) || !snapshot.state || snapshot.state.origin !== 'SIMULATED') return;
+      if (!Number.isFinite(snapshot.state.speedKph) || !Number.isFinite(snapshot.state.rpm)) return;
+      document.querySelector('[data-simulator-speed]').textContent = String(snapshot.state.speedKph);
+      document.querySelector('[data-simulator-rpm]').textContent = String(snapshot.state.rpm);
+      document.querySelector('[data-simulator-origin]').textContent = snapshot.state.origin;
+      document.querySelector('[data-simulator-status]').hidden = false;
+    });
     });
   </script>
 </body>
