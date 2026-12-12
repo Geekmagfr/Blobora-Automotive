@@ -64,7 +64,7 @@ internal class GearAdvisor(
             || input.engagementPercent != 100 || brake != 0
             || selectedGear == null || selectedGear !in 1..ratios.size || !validRatios
             || speed == null || rpm == null || throttle == null
-            || !speed.isFinite() || !rpm.isFinite() || !throttle.isFinite()
+            || !speed.isFinite() || !rpm.isFinite()
             || speed <= 0 || rpm <= 0 || throttle !in 0..100
             || input.elapsedMs !in 1..1000
             || abs(speed * 1000.0 / ratios[selectedGear - 1] - rpm) > 100.0
