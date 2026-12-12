@@ -86,6 +86,12 @@ jobs:
             adb shell input tap "$x" "$y"
             sleep 1
           }
+          tap_checkbox() {
+            local label="$1" hierarchy="$2"
+            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("class")=="android.widget.CheckBox" and n.get("text")==label and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print(a+min(16,(c-a)//2),(b+d)//2)' "$hierarchy" "$label")
+            adb shell input tap "$x" "$y"
+            sleep 1
+          }
           dump_ui() {
             local device_path="$1" host_path="$2"
             local attempt
@@ -263,7 +269,7 @@ jobs:
           advice_enabled=0
           for attempt in {1..4}; do
             advice_checked=0
-            tap_accessible "Activer le widget consultatif" "$RUNNER_TEMP/settings-advice.xml"
+            tap_checkbox "Activer le widget consultatif" "$RUNNER_TEMP/settings-advice.xml"
             for state_attempt in {1..5}; do
               dump_ui "/sdcard/blobora-settings-advice-enabled.xml" "$RUNNER_TEMP/settings-advice-enabled.xml"
               if python -c 'import sys,xml.etree.ElementTree as E; nodes=[n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Activer le widget consultatif"]; sys.exit(0 if nodes and nodes[0].get("checked")=="true" else 1)' "$RUNNER_TEMP/settings-advice-enabled.xml"; then
