@@ -29,3 +29,5 @@ jobs:
           node --version
           google-chrome --version
           node tests/browser/simulator.mjs
+      - name: Companion PWA browser smoke (Chrome)
+        run: node tests/browser/companion-pwa.mjs
