@@ -87,6 +87,7 @@ jobs:
           tap_accessible() {
             local label="$1" hierarchy="$2"
             read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,b+min(20,max(1,(d-b)//2)))' "$hierarchy" "$label")
+            printf "Tapping %s at (%s,%s)\\n" "$label" "$x" "$y"
             adb shell input tap "$x" "$y"
             sleep 1
           }
@@ -122,6 +123,7 @@ jobs:
           done
           adb get-state | grep -Fx device
           timeout 240 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          adb shell wm size 800x480
           adb install "$RUNNER_TEMP/diagnostic/qualification.apk"
           adb shell am instrument -w org.blobora.automotive.diagnostic.qualifier/org.blobora.automotive.diagnostic.Qualification > "$RUNNER_TEMP/reports.txt"
           python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TEMP/reports.txt" ${{ matrix.api }}
@@ -400,6 +402,7 @@ jobs:
             cat "$RUNNER_TEMP/home-apps.xml"
             exit 1
           fi
+          qualification_phase=home-app-tile-launch
           tap_accessible "Blobora Diagnostic" "$RUNNER_TEMP/home-apps.xml"
           dump_ui "/sdcard/blobora-launched-app.xml" "$RUNNER_TEMP/launched-app.xml"
           grep -q 'Exporter JSON' "$RUNNER_TEMP/launched-app.xml"
