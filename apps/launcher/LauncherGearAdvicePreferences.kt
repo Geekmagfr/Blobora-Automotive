@@ -12,6 +12,7 @@ internal object LauncherGearAdvicePreferences {
 
     fun setEnabled(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit().putBoolean(ENABLED, enabled).apply()
+            // Persist before SettingsActivity closes so the returning HomeActivity sees the choice.
+            .edit().putBoolean(ENABLED, enabled).commit()
     }
 }
