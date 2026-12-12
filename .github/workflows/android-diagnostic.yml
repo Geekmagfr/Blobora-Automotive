@@ -248,7 +248,11 @@ jobs:
               settings_layout_ready=1
               break
             fi
-            adb shell input swipe 10 150 10 560 300
+            if (( attempt % 2 == 1 )); then
+              adb shell input swipe 10 150 10 560 300
+            else
+              adb shell input swipe 10 560 10 150 300
+            fi
             sleep 1
           done
           if [[ "$settings_layout_ready" != 1 ]]; then
