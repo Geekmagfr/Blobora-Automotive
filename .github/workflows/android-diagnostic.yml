@@ -71,6 +71,8 @@ jobs:
               adb shell dumpsys activity activities > "$RUNNER_TEMP/qualification-diagnostics/activities.txt" 2>&1 || true
               adb shell uiautomator dump /sdcard/blobora-failure.xml > /dev/null 2>&1 || true
               adb pull /sdcard/blobora-failure.xml "$RUNNER_TEMP/qualification-diagnostics/ui.xml" > /dev/null 2>&1 || true
+              adb shell screencap -p /sdcard/blobora-failure.png > /dev/null 2>&1 || true
+              adb pull /sdcard/blobora-failure.png "$RUNNER_TEMP/qualification-diagnostics/screenshot.png" > /dev/null 2>&1 || true
               tail -50 "$RUNNER_TEMP/emulator.log" > "$RUNNER_TEMP/qualification-diagnostics/emulator-tail.txt" 2>&1 || true
             fi
             kill "$pid" 2>/dev/null || true
