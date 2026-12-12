@@ -140,14 +140,22 @@ jobs:
           home_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-home.xml" "$RUNNER_TEMP/home.xml"
-            if grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
-              && grep -q '307 SW' "$RUNNER_TEMP/home.xml" \
-              && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
-              && grep -q 'Profil léger' "$RUNNER_TEMP/home.xml" \
+            if [[ "${{ matrix.api }}" == "36" ]]; then
+              if grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
+                && grep -q '307 SW' "$RUNNER_TEMP/home.xml" \
+                && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
+                && grep -q 'Profil léger' "$RUNNER_TEMP/home.xml" \
+                && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
+                home_ready=1
+              fi
+            elif grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Compatibilité Android 9' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Véhicule · Indisponible' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Applications · 3 lignes' "$RUNNER_TEMP/home.xml" \
               && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
               home_ready=1
-              break
             fi
+            if [[ "$home_ready" == 1 ]]; then break; fi
             sleep 2
           done
           if [[ "$home_ready" != 1 ]]; then
