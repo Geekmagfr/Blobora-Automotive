@@ -41,3 +41,8 @@ Le WebView ne charge que l'interface locale et bloque toutes les navigations ext
 L'accueil propose les dispositions « véhicule au centre », « applications prioritaires » et « compacte ». La bibliothèque répertorie les applications qui déclarent une activité `MAIN`/`LAUNCHER`, dans l'ordre alphabétique, avec un choix local de 2 à 5 lignes. Le lancement repasse par un intent Android explicitement obtenu pour le paquet visible ; la liste est produite côté natif et injectée dans le HTML statique.
 
 La visibilité des paquets est limitée par une requête de manifeste `MAIN`/`LAUNCHER` ; aucune permission `QUERY_ALL_PACKAGES`, aucun pont JavaScript et aucun chargement réseau ne sont ajoutés. Android 9 conserve une présentation native accessible. Les dispositions, lignes et volets n'impliquent ni découverte d'applications sans activité de lancement, ni favoris, ni réglage de fond/couleur, ni personnalisation de widgets.
+
+
+## Référence visuelle active
+
+Le prototype navigateur `apps/launcher/prototype/index.html` est l’unique référence d’interface Automotive et Mode Autoradio Portal. Les règles d’archivage de l’ancien thème vert et de synchronisation inter-dépôts sont décrites dans [UI_SOURCE_OF_TRUTH.md](../../docs/components/launcher/UI_SOURCE_OF_TRUTH.md). Le rendu vert historique est conservé dans `apps/launcher/themes/green/` comme thème alternatif futur.
