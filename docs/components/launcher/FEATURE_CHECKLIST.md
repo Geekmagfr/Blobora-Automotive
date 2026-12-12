@@ -9,6 +9,11 @@ Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’im
 
 Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste de personnalisation formulée dans la conversation et les interactions du launcher de référence examinées à la demande du propriétaire. La référence sert à comprendre les attentes d’ergonomie ; son code et ses assets ne sont pas repris ici.
 
+
+## Source d’interface commune
+
+La maquette de référence est [`apps/launcher/prototype/index.html`](../../../apps/launcher/prototype/index.html). L’APK utilise sa copie exacte `apps/launcher/ui/index.html` ; Portal distribue la même page et le Mode Autoradio l’ouvre directement. La règle de provenance, d’archivage du thème vert et de synchronisation des copies est dans [UI_SOURCE_OF_TRUTH.md](UI_SOURCE_OF_TRUTH.md). Les exigences ci-dessous restent le référentiel commun : une fonction absente ou partielle doit rester signalée ainsi dans chaque composant.
+
 ## Légende
 
 - **Branche** : ☑ présent dans le code de la branche courante ; ◐ partiel ou en attente de fusion ; ☐ absent ; ? décision produit requise.
@@ -19,9 +24,9 @@ Les sources de cet inventaire sont la maquette fournie le 11/12/2026, la liste d
 
 | ID | Fonction attendue | État branche | Preuve / critère de validation |
 |---|---|---:|---|
-| HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | Le prototype navigateur a été revu en 16:9 et 800×480 ; revue ergonomique sur écran tactile, tailles/densités Android et autoradio encore à faire. |
+| HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | La même page est désormais intégrée au WebView moderne et à Portal ; revue ergonomique sur écran tactile, tailles/densités Android et autoradio encore à faire. La CI LCH-13 qualifiera le rendu logiciel, pas le matériel. |
 | HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ☑ | Trois dispositions sont intégrées et conservées localement. CI PR #80/#81 sur API 28/36 ; le parcours CI a exercé « applications prioritaires » et quatre lignes, pas chaque permutation de disposition. Pas de validation matérielle. |
-| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ◐ | Le volet Bibliothèque CSS `:target` s’ouvre et se ferme dans la CI API 36, sans JavaScript ni pont natif. Le panneau Véhicule est présent dans l’interface, mais son interaction n’a pas été vérifiée séparément par la CI. |
+| HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ◐ | Les volets de la maquette s’ouvrent dans le WebView moderne avec le JavaScript local du fichier partagé ; aucun pont natif ni accès réseau. Le fallback natif API 28 reste maintenu. Le panneau Véhicule est présent dans l’interface, mais son interaction n’a pas été vérifiée séparément par la CI. |
 | HOME-04 | Bibliothèque/lanceur d’applications | ☑ | La bibliothèque découvre les activités `MAIN`/`LAUNCHER` visibles ; la CI lance Blobora Diagnostic depuis la grille. Aucun inventaire global. CI Android API 28/36 (PR #80/#81). |
 | HOME-05 | Nombre de lignes configurable dans la bibliothèque d’applications | ☑ | Réglage persistant de 2 à 5 lignes ; le parcours CI règle quatre lignes et vérifie leur rendu au retour à l’accueil sur API 28/36 (PR #80/#81). |
 | HOME-06 | Raccourcis et ordre des destinations intégrées | ☑ | LCH-05 permet de réordonner les destinations intégrées ; CI Android API 28/36 documentée dans [ACCEPTANCE_TESTS.md](../../../ACCEPTANCE_TESTS.md). |
