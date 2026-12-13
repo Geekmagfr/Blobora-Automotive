@@ -95,6 +95,13 @@ jobs:
             adb shell input tap "$x" "$y"
             sleep 1
           }
+          tap_clickable_ancestor() {
+            local label="$1" hierarchy="$2"
+            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; root=E.parse(sys.argv[1]).getroot(); parents={child:parent for parent in root.iter() for child in parent}; label=sys.argv[2]; node=next(n for n in root.iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); target=node; current=node; exec("while current in parents:\\n current=parents[current]\\n if current.get(\"clickable\")==\"true\": target=current; break"); a,b,c,d=map(int,re.findall(r"\\d+",target.get("bounds"))); print((a+c)//2,b+min(6,max(1,(d-b)//4)))' "$hierarchy" "$label")
+            printf "Tapping clickable container for %s at (%s,%s)\\n" "$label" "$x" "$y"
+            adb shell input tap "$x" "$y"
+            sleep 1
+          }
           tap_checkbox() {
             local label="$1" hierarchy="$2"
             read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("class")=="android.widget.CheckBox" and n.get("text")==label and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print(a+min(16,(c-a)//2),(b+d)//2)' "$hierarchy" "$label")
@@ -103,7 +110,7 @@ jobs:
           }
           node_visible() {
             local label="$1" hierarchy="$2"
-            python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; nodes=list(E.parse(sys.argv[1]).iter("node")); rect=lambda n: tuple(map(int,re.findall(r"\d+",n.get("bounds", "")))); screen=rect(nodes[0]); width,height=screen[2]-screen[0],screen[3]-screen[1]; status=next((rect(n) for n in nodes if n.get("resource-id")=="android:id/statusBarBackground"), (0,0,0,0)); nav=next((rect(n) for n in nodes if n.get("resource-id")=="android:id/navigationBarBackground"), (0,height,0,height)); top=status[3] if status[3]>status[1] else 0; bottom=min(nav[1] if nav[1]<height else height,height-24); visible=any((n.get("text")==label or n.get("content-desc")==label) and len((r:=rect(n)))==4 and r[2]>r[0] and r[3]>r[1] and r[0]>=0 and r[1]>=top and r[2]<=width and r[3]<=bottom for n in nodes); sys.exit(0 if visible else 1)' "$hierarchy" "$label"
+            python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; nodes=list(E.parse(sys.argv[1]).iter("node")); rect=lambda n: tuple(map(int,re.findall(r"\d+",n.get("bounds", "")))); screen=rect(nodes[0]); width,height=screen[2]-screen[0],screen[3]-screen[1]; status=next((rect(n) for n in nodes if n.get("resource-id")=="android:id/statusBarBackground"), (0,0,0,0)); nav=next((rect(n) for n in nodes if n.get("resource-id")=="android:id/navigationBarBackground"), None); top=status[3] if status[3]>status[1] else 0; bottom=nav[1] if nav and nav[3]>nav[1] else height; visible=any((n.get("text")==label or n.get("content-desc")==label) and len((r:=rect(n)))==4 and r[2]>r[0] and r[3]>r[1] and r[0]>=0 and r[1]>=top and r[2]<=width and r[3]<=bottom for n in nodes); sys.exit(0 if visible else 1)' "$hierarchy" "$label"
           }
           dump_ui() {
             local device_path="$1" host_path="$2"
@@ -472,9 +479,12 @@ jobs:
             exit 1
           fi
           qualification_phase=home-app-tile-launch
-          tap_accessible "Blobora Diagnostic" "$RUNNER_TEMP/home-apps.xml"
+          tap_clickable_ancestor "Blobora Diagnostic" "$RUNNER_TEMP/home-apps.xml"
           dump_ui "/sdcard/blobora-launched-app.xml" "$RUNNER_TEMP/launched-app.xml"
-          grep -q 'Exporter JSON' "$RUNNER_TEMP/launched-app.xml"
+          if ! grep -q 'Exporter JSON' "$RUNNER_TEMP/launched-app.xml"; then
+            cat "$RUNNER_TEMP/launched-app.xml"
+            exit 1
+          fi
           adb shell input keyevent KEYCODE_BACK
       - name: Upload qualification failure diagnostics
         if: failure()
