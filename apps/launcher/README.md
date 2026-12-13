@@ -62,7 +62,7 @@ La maquette web locale propose les mêmes gestes et le même sélecteur. Le WebV
 
 ## LCH-17 — Vu-mètre stéréo à aiguilles
 
-La rangée de widgets place le vu-mètre à côté du widget OEL, au même format 4:1. Deux cadrans rétroéclairés ambre, gauche (L) et droite (R), suivent l’échelle VU classique −20…+3, linéaire en tension, avec 0 VU aligné sur −18 dBFS (EBU R68), zone rouge et lampe PEAK (crête ≥ −2 dBFS, maintenue 0,4 s). L’aiguille suit un mouvement du second ordre : 99 % d’un échelon en ≈ 300 ms et léger dépassement (≈ 1 %). Le dessin est original ; il s’inspire de l’annuaire Audio Macross sans en reprendre le code ni les images.
+La rangée de widgets place le vu-mètre à côté du widget OEL, au même format 4:1. Deux cadrans rétroéclairés ambre, gauche (L) et droite (R), suivent l’échelle VU classique −20…+3, linéaire en tension, avec 0 VU calé sur −12 dBFS RMS (plutôt que −18 dBFS en diffusion, pour que la musique actuelle, mixée fort, ne colle pas les aiguilles en butée), zone rouge et lampe PEAK (crête ≥ −2 dBFS, maintenue 0,4 s). L’aiguille suit un mouvement du second ordre : 99 % d’un échelon en ≈ 300 ms et léger dépassement (≈ 1 %). Le dessin est original ; il s’inspire de l’annuaire Audio Macross sans en reprendre le code ni les images.
 
 | État affiché | Source | Condition |
 |---|---|---|
