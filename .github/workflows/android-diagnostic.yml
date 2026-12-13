@@ -208,7 +208,9 @@ jobs:
           if [[ "${{ matrix.api }}" == "36" ]]; then
             tap_accessible "Fermer" "$RUNNER_TEMP/home.xml"
             dump_ui "/sdcard/blobora-home-clean.xml" "$RUNNER_TEMP/home.xml"
-            tap_accessible "Diagnostic" "$RUNNER_TEMP/home.xml"
+            tap_accessible "Disposition et affichage" "$RUNNER_TEMP/home.xml"
+            dump_ui "/sdcard/blobora-settings-entry.xml" "$RUNNER_TEMP/settings-entry.xml"
+            tap_accessible "Diagnostic Android" "$RUNNER_TEMP/settings-entry.xml"
           else
             tap_accessible "Diagnostic Android" "$RUNNER_TEMP/home.xml"
           fi
@@ -218,8 +220,7 @@ jobs:
           adb shell input keyevent KEYCODE_BACK
           dump_ui "/sdcard/blobora-back.xml" "$RUNNER_TEMP/back.xml"
           if [[ "${{ matrix.api }}" == "36" ]]; then
-            grep -q '307 SW' "$RUNNER_TEMP/back.xml"
-            tap_accessible "Disposition et affichage" "$RUNNER_TEMP/back.xml"
+            grep -q 'Diagnostic Android' "$RUNNER_TEMP/back.xml"
           else
             grep -q 'Paramètres du Launcher' "$RUNNER_TEMP/back.xml"
             read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Paramètres du Launcher"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/back.xml")
