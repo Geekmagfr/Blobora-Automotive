@@ -1,8 +1,10 @@
 # Prototype navigateur — Launcher
 
-Cette maquette web locale sert à explorer l’ergonomie de l’accueil sans autoradio. Elle n’est pas incluse dans l’APK et ne se connecte ni aux applications installées, ni au véhicule, ni à un service externe ; sa seule requête réseau locale fournit l’heure du serveur.
+Cette maquette web locale sert à explorer l’ergonomie de l’accueil sans autoradio. Elle n’est pas incluse dans l’APK et ne se connecte ni aux applications installées, ni au véhicule, ni à un service externe ; ses ressources et l’heure du serveur passent par le serveur local.
 
 Depuis la racine du dépôt, lancer `python3 apps/launcher/prototype/server.py`, puis ouvrir `http://127.0.0.1:8765/apps/launcher/prototype/`. Le lecteur Pioneer charge les `.lkd` depuis le même serveur ; un accès direct en `file://` ne permet pas de récupérer les clips. Les horloges de la barre système, de la colonne et du widget principal utilisent l’heure locale du serveur via `/api/clock`, avec synchronisation au changement de minute et au retour dans l’onglet. Pour un accès depuis un autre appareil du réseau, ajouter `--host 0.0.0.0` et ouvrir l’adresse de cet ordinateur.
+
+Le lecteur audio du dock s’appuie sur [Howler.js 2.2.4](https://github.com/goldfire/howler.js), sous licence MIT, embarqué dans `vendor/` pour fonctionner sans CDN. Touchez la pochette ou Lecture pour choisir plusieurs fichiers audio locaux ; les commandes précédent/suivant, lecture/pause et la barre de position pilotent la vraie lecture et passent à la piste suivante en fin de morceau. Les fichiers restent dans la mémoire de l’onglet et ne sont ni téléversés ni conservés après fermeture. Les formats lisibles dépendent du navigateur. La licence Howler.js est fournie avec la bibliothèque dans `vendor/HOWLER-LICENSE.md`.
 
 `viewport-800x480.html` affiche la maquette dans un cadre dont le viewport interne fait exactement 800×480 pixels CSS. Les tuiles d’applications sont fictives. Les volets « Personnaliser » et « Bibliothèque » permettent d’essayer trois dispositions, le nombre de lignes, l’échelle, l’effet verre, la barre système simulée et les variantes claire/sombre. Le volet véhicule montre une sélection d’exemple et un sélecteur de fichier local sans importer ni appliquer un pack.
 
