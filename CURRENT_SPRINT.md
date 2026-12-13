@@ -128,9 +128,9 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] La maquette web (`apps/launcher/prototype/`) propose le même widget et le même comportement (INACTIF → STÉRÉO → MONO), animé par les vrais niveaux G/D du lecteur audio du dock.
 - [ ] Documentation, ADR, audit open source, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
 
-## LCH-21 — Sélecteur de widgets lisible et filtrable · ☐
+## LCH-21 — Sélecteur de widgets lisible et filtrable · ◐
 
-**Demande :** Eric, 14/12/2026 ; démarrage autorisé le 14/12/2026. **Branche prévue :** `lch-21-selecteur-widgets`, depuis `main`.
+**Demande :** Eric, 14/12/2026 ; démarrage autorisé le 14/12/2026. **Branche :** `lch-21-selecteur-widgets`, depuis `main`.
 **Dépend de :** LCH-13, LCH-16, LCH-17.
 **Périmètre :** sélecteur de la maquette de référence en fenêtre centrée à 96 % de l’écran ; barre de catégories fixée en haut (Tous, Données véhicule, Identité, Audio, Divers, Android) avec compteurs, dernier filtre mémorisé et catégories vides masquées ; tuiles de même taille (mini-vignette + libellé), largeur commune calée sur le libellé le plus long, grille à colonnes automatiques ; suppression de la mention répétée « Ajouter un widget » ; seconde ligne réservée aux états utiles ; widgets incompatibles avec la zone grisés avec leur raison. Le filtre Android de la maquette annonce « Disponible sur l’appareil uniquement » (hébergement réel dans LCH-22).
 **Frontières :** maquette web et copie Portal uniquement ; aucun changement Android natif, aucune donnée véhicule, aucun pont JavaScript.
@@ -141,6 +141,6 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Aucune tuile n’affiche « Ajouter un widget » ; seuls les états utiles apparaissent en seconde ligne.
 - [ ] Le volet occupe 96 % de la largeur et de la hauteur ; toutes les tuiles ont la largeur du libellé le plus long, en français et en anglais, et la grille passe sur plusieurs colonnes en grand format.
 - [ ] Les catégories filtrent les widgets, affichent leur nombre, masquent les catégories vides et rouvrent sur le dernier filtre.
-- [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé.
-- [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; copie Portal identique.
+- [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé. *Sans objet pour les widgets actuels : l’OEL et le vu-mètre se réduisent dans toute zone (mesuré le 14/12/2026). Le grisage est reporté à LCH-22, où les widgets Android déclarent une taille minimale.*
+- [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; sélecteur reporté dans la copie Portal. *La copie Portal n’est plus identique (widget voiture et poste de travail CLD-14, 430 lignes d’écart au 14/12/2026) : le sélecteur y est reporté par une PR Portal liée, sans recopier le fichier entier.*
 - [ ] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
