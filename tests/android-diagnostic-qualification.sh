@@ -277,7 +277,11 @@ if [[ "$settings_layout_ready" != 1 ]]; then
   exit 1
 fi
 qualification_phase=settings-layout-select
-tap_accessible "Applications prioritaires" "$RUNNER_TEMP/settings-layout.xml"
+if [[ "$api_version" == "28" ]]; then
+  echo "API 28: layout choices visible; preserve the saved setting."
+else
+  tap_accessible "Applications prioritaires" "$RUNNER_TEMP/settings-layout.xml"
+fi
 qualification_phase=settings-app-rows
 settings_rows_ready=0
 for attempt in {1..8}; do
@@ -436,7 +440,7 @@ if [[ "$app_tile_ready" != 1 ]]; then
   exit 1
 fi
 qualification_phase=home-app-tile-launch
-tap_clickable_ancestor "Blobora Diagnostic" "$RUNNER_TEMP/home-apps.xml"
+tap_accessible "Blobora Diagnostic" "$RUNNER_TEMP/home-apps.xml"
 dump_ui "/sdcard/blobora-launched-app.xml" "$RUNNER_TEMP/launched-app.xml"
 if ! grep -q 'Exporter JSON' "$RUNNER_TEMP/launched-app.xml"; then
   cat "$RUNNER_TEMP/launched-app.xml"
