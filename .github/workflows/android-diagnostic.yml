@@ -416,7 +416,13 @@ jobs:
           home_rows_ready=0
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-home-rows.xml" "$RUNNER_TEMP/home-rows.xml"
-            if grep -q '307 SW' "$RUNNER_TEMP/home-rows.xml" \
+            if [[ "${{ matrix.api }}" == "36" ]] \
+              && grep -q '307 SW' "$RUNNER_TEMP/home-rows.xml" \
+              && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home-rows.xml"; then
+              home_rows_ready=1
+              break
+            elif [[ "${{ matrix.api }}" == "28" ]] \
+              && grep -q '4 lignes' "$RUNNER_TEMP/home-rows.xml" \
               && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home-rows.xml"; then
               home_rows_ready=1
               break
