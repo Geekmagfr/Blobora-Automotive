@@ -210,6 +210,21 @@ jobs:
             dump_ui "/sdcard/blobora-home-clean.xml" "$RUNNER_TEMP/home.xml"
             tap_accessible "Disposition et affichage" "$RUNNER_TEMP/home.xml"
             dump_ui "/sdcard/blobora-settings-entry.xml" "$RUNNER_TEMP/settings-entry.xml"
+            qualification_phase=settings-entry-diagnostic
+            settings_entry_ready=0
+            for attempt in {1..8}; do
+              if node_visible 'Diagnostic Android' "$RUNNER_TEMP/settings-entry.xml"; then
+                settings_entry_ready=1
+                break
+              fi
+              adb shell input swipe 160 500 160 180 300
+              sleep 1
+              dump_ui "/sdcard/blobora-settings-entry.xml" "$RUNNER_TEMP/settings-entry.xml"
+            done
+            if [[ "$settings_entry_ready" != 1 ]]; then
+              cat "$RUNNER_TEMP/settings-entry.xml"
+              exit 1
+            fi
             tap_accessible "Diagnostic Android" "$RUNNER_TEMP/settings-entry.xml"
           else
             tap_accessible "Diagnostic Android" "$RUNNER_TEMP/home.xml"
