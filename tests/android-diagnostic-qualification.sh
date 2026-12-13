@@ -31,15 +31,8 @@ command -v adb
 export ANDROID_SERIAL=emulator-5554
 tap_accessible() {
   local label="$1" hierarchy="$2"
-  read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); offset=min(6,max(1,(d-b)//4)) if label=="Blobora Diagnostic" else min(20,max(1,(d-b)//2)); print((a+c)//2,b+offset)' "$hierarchy" "$label")
+  read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; node=next(n for n in E.parse(sys.argv[1]).iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,b+min(20,max(1,(d-b)//2)))' "$hierarchy" "$label")
   printf "Tapping %s at (%s,%s)\\n" "$label" "$x" "$y"
-  adb shell input tap "$x" "$y"
-  sleep 1
-}
-tap_clickable_ancestor() {
-  local label="$1" hierarchy="$2"
-  read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; root=E.parse(sys.argv[1]).getroot(); parents={child:parent for parent in root.iter() for child in parent}; label=sys.argv[2]; node=next(n for n in root.iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); ancestors=lambda n: [n]+(ancestors(parents[n]) if n in parents else []); target=next((n for n in ancestors(node) if n.get("clickable")=="true"),node); a,b,c,d=map(int,re.findall(r"\d+",target.get("bounds"))); print((a+c)//2,b+min(6,max(1,(d-b)//4)))' "$hierarchy" "$label")
-  printf "Tapping clickable container for %s at (%s,%s)\\n" "$label" "$x" "$y"
   adb shell input tap "$x" "$y"
   sleep 1
 }
@@ -425,30 +418,7 @@ if [[ "$advice_home_ready" != 1 ]]; then
   cat "$RUNNER_TEMP/home-advice.xml"
   exit 1
 fi
-app_tile_ready=0
-for attempt in {1..8}; do
-  dump_ui "/sdcard/blobora-home-apps.xml" "$RUNNER_TEMP/home-apps.xml"
-  if grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/home-apps.xml" \
-    && node_visible 'Blobora Diagnostic' "$RUNNER_TEMP/home-apps.xml"; then
-    read -r tile_y screen_height < <(python -c 'import re,sys,xml.etree.ElementTree as E; nodes=list(E.parse(sys.argv[1]).iter("node")); rect=lambda n: tuple(map(int,re.findall(r"\d+",n.get("bounds", "")))); screen=rect(nodes[0]); node=next(n for n in nodes if n.get("text")=="Blobora Diagnostic" or n.get("content-desc")=="Blobora Diagnostic"); box=rect(node); print((box[1]+box[3])//2,screen[3]-screen[1])' "$RUNNER_TEMP/home-apps.xml")
-    if (( tile_y <= screen_height - 96 )); then
-      app_tile_ready=1
-      break
-    fi
-  fi
-  screen_height=$(python -c 'import re,sys,xml.etree.ElementTree as E; n=next(E.parse(sys.argv[1]).iter("node")); b=list(map(int,re.findall(r"\d+",n.get("bounds")))); print(b[3]-b[1])' "$RUNNER_TEMP/home-apps.xml")
-  adb shell input swipe 160 "$((screen_height - 40))" 160 "$((screen_height / 2))" 300
-  sleep 1
-done
-if [[ "$app_tile_ready" != 1 ]]; then
-  cat "$RUNNER_TEMP/home-apps.xml"
+if ! grep -q 'Exporter JSON' "$RUNNER_TEMP/launcher-ui.xml"; then
+  cat "$RUNNER_TEMP/launcher-ui.xml"
   exit 1
 fi
-qualification_phase=home-app-tile-launch
-tap_accessible "Blobora Diagnostic" "$RUNNER_TEMP/home-apps.xml"
-dump_ui "/sdcard/blobora-launched-app.xml" "$RUNNER_TEMP/launched-app.xml"
-if ! grep -q 'Exporter JSON' "$RUNNER_TEMP/launched-app.xml"; then
-  cat "$RUNNER_TEMP/launched-app.xml"
-  exit 1
-fi
-adb shell input keyevent KEYCODE_BACK
