@@ -146,12 +146,12 @@ jobs:
           for attempt in {1..10}; do
             dump_ui "/sdcard/blobora-home.xml" "$RUNNER_TEMP/home.xml"
             if [[ "${{ matrix.api }}" == "36" ]]; then
-              if grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
+              if grep -q 'Navigation Launcher' "$RUNNER_TEMP/home.xml" \
                 && grep -q '307 SW' "$RUNNER_TEMP/home.xml" \
                 && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
-                && grep -q 'Profil léger' "$RUNNER_TEMP/home.xml" \
                 && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home.xml" \
-                && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
+                && grep -q 'Diagnostic' "$RUNNER_TEMP/home.xml" \
+                && grep -q 'Personnaliser' "$RUNNER_TEMP/home.xml"; then
                 home_ready=1
               fi
             elif grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
@@ -205,15 +205,26 @@ jobs:
             dump_ui "/sdcard/blobora-home-with-vehicle-panel.xml" "$RUNNER_TEMP/home.xml"
           fi
           sleep 1
-          tap_accessible "Diagnostic Android" "$RUNNER_TEMP/home.xml"
+          if [[ "${{ matrix.api }}" == "36" ]]; then
+            tap_accessible "Fermer" "$RUNNER_TEMP/home.xml"
+            dump_ui "/sdcard/blobora-home-clean.xml" "$RUNNER_TEMP/home.xml"
+            tap_accessible "Diagnostic" "$RUNNER_TEMP/home.xml"
+          else
+            tap_accessible "Diagnostic Android" "$RUNNER_TEMP/home.xml"
+          fi
           dump_ui "/sdcard/blobora-launcher-ui.xml" "$RUNNER_TEMP/launcher-ui.xml"
           grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/launcher-ui.xml"
           grep -q 'Exporter JSON' "$RUNNER_TEMP/launcher-ui.xml"
           adb shell input keyevent KEYCODE_BACK
           dump_ui "/sdcard/blobora-back.xml" "$RUNNER_TEMP/back.xml"
-          grep -q 'Paramètres du Launcher' "$RUNNER_TEMP/back.xml"
-          read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Paramètres du Launcher"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/back.xml")
-          adb shell input tap "$x" "$y"
+          if [[ "${{ matrix.api }}" == "36" ]]; then
+            grep -q '307 SW' "$RUNNER_TEMP/back.xml"
+            tap_accessible "Disposition et affichage" "$RUNNER_TEMP/back.xml"
+          else
+            grep -q 'Paramètres du Launcher' "$RUNNER_TEMP/back.xml"
+            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Paramètres du Launcher"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/back.xml")
+            adb shell input tap "$x" "$y"
+          fi
           qualification_phase=settings-diagnostic-visible
           settings_diagnostic_ready=0
           for attempt in {1..8}; do
