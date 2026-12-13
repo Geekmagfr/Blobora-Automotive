@@ -141,6 +141,6 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Aucune tuile n’affiche « Ajouter un widget » ; seuls les états utiles apparaissent en seconde ligne.
 - [ ] Le volet occupe 96 % de la largeur et de la hauteur ; toutes les tuiles ont la largeur du libellé le plus long, en français et en anglais, et la grille passe sur plusieurs colonnes en grand format.
 - [ ] Les catégories filtrent les widgets, affichent leur nombre, masquent les catégories vides et rouvrent sur le dernier filtre.
-- [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé.
-- [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; copie Portal identique.
+- [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé. *Sans objet pour les widgets actuels : l’OEL et le vu-mètre se réduisent dans toute zone (mesuré le 14/12/2026). Le grisage est reporté à LCH-22, où les widgets Android déclarent une taille minimale.*
+- [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; sélecteur reporté dans la copie Portal. *La copie Portal n’est plus identique (widget voiture et poste de travail CLD-14, 430 lignes d’écart au 14/12/2026) : le sélecteur y est reporté par une PR Portal liée, sans recopier le fichier entier.*
 - [ ] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
