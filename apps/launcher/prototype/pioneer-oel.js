@@ -9,6 +9,7 @@
     ['stills', 'Images fixes', 'Stills'], ['meters', 'Vu-mètres', 'Level meters'], ['color', 'En couleur', 'Full color']
   ];
   const players = new Map();
+  const playbackByWidget = new Map();
   let catalogPromise, activePlayer = null, activeCategory = 'all', galleryDialog = null;
 
   const isEnglish = () => document.documentElement.lang === 'en';
@@ -173,6 +174,7 @@
       this.playlistCategory = 'all'; this.currentClip = null; this.frames = []; this.frameIndex = 0; this.clipIndex = 0;
       this.timer = 0; this.generation = 0; this.alive = true; this.visible = false; this.loading = false; this.abort = null;
       this.widget = canvas.closest('[data-widget-type="oel"]');
+      this.widgetId = this.widget?.dataset.widgetId || null;
       this.pickerButton = this.widget?.querySelector('[data-pioneer-oel-picker]');
       this.onPicker = event => { event.preventDefault(); event.stopPropagation(); this.pickerButton?.classList.remove('is-touch-visible'); openGallery(this); };
       this.pickerButton?.addEventListener('click', this.onPicker);
@@ -201,12 +203,14 @@
       if (!clips.length) return;
       this.generation++; this.abort?.abort(); this.loading = false; this.pause(); this.frames = [];
       this.clips = clips; this.clipIndex = Math.max(0, clips.indexOf(selectedName)); this.playlistCategory = activeCategory;
+      this.persistPlayback();
       this.context?.clearRect(0, 0, this.canvas.width, this.canvas.height);
       if (this.visible) this.loadNext();
     }
     advanceClip() {
       if (!this.clips.length || !this.visible || !this.alive) return;
       this.clipIndex = (this.clipIndex + 1) % this.clips.length;
+      this.persistPlayback();
       this.generation++; this.abort?.abort(); this.loading = false; this.frames = []; this.pause();
       this.context?.clearRect(0, 0, this.canvas.width, this.canvas.height); this.loadNext();
     }
@@ -215,9 +219,16 @@
       const generation = this.generation; this.loading = true; this.pause();
       try {
         if (!this.catalog) this.catalog = await loadCatalog();
-        if (!this.clips.length) this.clips = this.catalog;
+        if (!this.clips.length) {
+          const saved = this.widgetId ? playbackByWidget.get(this.widgetId) : null;
+          this.playlistCategory = saved?.category || 'all';
+          this.clips = this.playlistCategory === 'all' ? this.catalog : this.catalog.filter(name => categoryOf(name) === this.playlistCategory);
+          const savedIndex = saved ? this.clips.indexOf(saved.name) : -1;
+          this.clipIndex = savedIndex >= 0 ? savedIndex : 0;
+        }
         const name = this.clips[this.clipIndex % this.clips.length];
         this.currentClip = name; this.canvas.setAttribute('aria-label', `Animation Pioneer OEL · ${name}`);
+        this.persistPlayback();
         this.abort = new AbortController();
         const response = await fetch(new URL(encodeURIComponent(name), assetRoot), {signal: this.abort.signal, cache: 'force-cache'});
         if (!response.ok) throw new Error(`Clip ${name} indisponible (${response.status})`);
@@ -232,6 +243,13 @@
       } finally { if (generation === this.generation) this.loading = false; }
     }
     draw() { const frame = this.frames[this.frameIndex]; if (frame && this.context) this.context.putImageData(frame, 0, 0); }
+    persistPlayback() {
+      if (!this.widgetId || !this.clips.length) return;
+      playbackByWidget.set(this.widgetId, {
+        category: this.playlistCategory,
+        name: this.clips[this.clipIndex] || this.currentClip
+      });
+    }
     schedule() {
       this.pause(); if (!this.alive || !this.visible || !this.frames.length || document.hidden) return;
       if (this.frames.length === 1) { this.timer = window.setTimeout(() => { this.timer = 0; this.frameIndex = 0; this.draw(); this.schedule(); }, 3000); return; }
@@ -244,6 +262,7 @@
     }
     pause() { if (this.timer) { clearTimeout(this.timer); this.timer = 0; } }
     destroy() {
+      this.persistPlayback();
       this.alive = false; this.generation++; this.pause(); this.abort?.abort(); this.observer?.disconnect();
       this.pickerButton?.removeEventListener('click', this.onPicker); this.widget?.removeEventListener('click', this.onWidgetClick);
       if (this.advanceTimer) window.clearTimeout(this.advanceTimer); document.removeEventListener('visibilitychange', this.onVisibility);

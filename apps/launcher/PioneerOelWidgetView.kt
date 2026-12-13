@@ -15,6 +15,7 @@ import android.text.TextWatcher
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -51,6 +52,9 @@ internal class PioneerOelWidgetView(context: Context) : View(context) {
     private var lastTapX = 0f
     private var lastTapY = 0f
     private val singleTap = Runnable { performClick() }
+    private val pickerAccessibilityAction = AccessibilityNodeInfo.AccessibilityAction(
+        PICKER_ACCESSIBILITY_ACTION_ID, "Choisir une animation"
+    )
     private val advanceFrame = object : Runnable {
         override fun run() {
             if (!attached || frames.isEmpty()) return
@@ -63,9 +67,24 @@ internal class PioneerOelWidgetView(context: Context) : View(context) {
     init {
         setBackgroundColor(Color.BLACK)
         setLayerType(View.LAYER_TYPE_SOFTWARE, null)
-        contentDescription = "Animation Pioneer OEL : toucher brièvement pour la suivante, double toucher pour choisir"
+        contentDescription = "Animation Pioneer OEL"
         isFocusable = true
+        isClickable = true
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
+        accessibilityDelegate = object : AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.addAction(pickerAccessibilityAction)
+            }
+
+            override fun performAccessibilityAction(host: View, action: Int, arguments: android.os.Bundle?): Boolean {
+                if (action == PICKER_ACCESSIBILITY_ACTION_ID) {
+                    showCategoryPicker()
+                    return true
+                }
+                return super.performAccessibilityAction(host, action, arguments)
+            }
+        }
     }
 
     override fun onAttachedToWindow() {
@@ -234,7 +253,7 @@ internal class PioneerOelWidgetView(context: Context) : View(context) {
                 recycle(frames)
                 frames = bitmaps
                 framePosition = 0
-                contentDescription = "Animation Pioneer OEL : $selected"
+                contentDescription = "Animation Pioneer OEL"
                 invalidate()
                 scheduleFrame()
             }
@@ -332,6 +351,7 @@ internal class PioneerOelWidgetView(context: Context) : View(context) {
         private const val PICKER_WIDTH_DP = 104
         private const val PICKER_HEIGHT_DP = 32
         private const val PICKER_MARGIN_DP = 4
+        private const val PICKER_ACCESSIBILITY_ACTION_ID = 0x7f0f0017
         private const val CATEGORY_ALL = "all"
         private const val CATEGORY_MOVIES = "movies"
         private const val CATEGORY_BACKGROUNDS = "backgrounds"
