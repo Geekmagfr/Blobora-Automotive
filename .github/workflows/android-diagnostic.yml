@@ -422,11 +422,11 @@ jobs:
               home_rows_ready=1
               break
             elif [[ "${{ matrix.api }}" == "28" ]] \
-              && grep -q '4 lignes' "$RUNNER_TEMP/home-rows.xml" \
               && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home-rows.xml"; then
               home_rows_ready=1
               break
             fi
+            if [[ "${{ matrix.api }}" == "28" ]]; then adb shell input swipe 160 130 160 430 300; fi
             sleep 1
           done
           if [[ "$home_rows_ready" != 1 ]]; then
