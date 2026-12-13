@@ -97,7 +97,7 @@ jobs:
           }
           tap_clickable_ancestor() {
             local label="$1" hierarchy="$2"
-            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; root=E.parse(sys.argv[1]).getroot(); parents={child:parent for parent in root.iter() for child in parent}; label=sys.argv[2]; node=next(n for n in root.iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); target=node; current=node; exec("while current in parents:\n current=parents[current]\n if current.get(\"clickable\")==\"true\": target=current; break"); a,b,c,d=map(int,re.findall(r"\d+",target.get("bounds"))); print((a+c)//2,b+min(6,max(1,(d-b)//4)))' "$hierarchy" "$label")
+            read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; root=E.parse(sys.argv[1]).getroot(); parents={child:parent for parent in root.iter() for child in parent}; label=sys.argv[2]; node=next(n for n in root.iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); ancestors=lambda n: [n]+(ancestors(parents[n]) if n in parents else []); target=next((n for n in ancestors(node) if n.get("clickable")=="true"),node); a,b,c,d=map(int,re.findall(r"\d+",target.get("bounds"))); print((a+c)//2,b+min(6,max(1,(d-b)//4)))' "$hierarchy" "$label")
             printf "Tapping clickable container for %s at (%s,%s)\\n" "$label" "$x" "$y"
             adb shell input tap "$x" "$y"
             sleep 1
