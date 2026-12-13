@@ -51,6 +51,25 @@ Points d'audit obligatoires :
 
 Tant que les licences du code et du matériel ne sont pas confirmées, l'intégration Blobora reste un client indépendant de l'API documentée. Ne pas copier, modifier ou redistribuer le firmware, le PCB ou les fichiers de conception.
 
+Relevé du 13/12/2026 : le README du firmware n'affiche toujours pas de licence ; le dépôt matériel [PSAVanCanBridgeHW](https://github.com/morcibacsi/PSAVanCanBridgeHW) est sous GPL-3.0. Décision proposée : **INSPIRE** (documentation des messages AEE2001 de la 307), sans copie de code.
+
+### VanBus
+https://github.com/0xCAFEDECAF/VanBus
+
+Intérêt : bibliothèque Arduino de lecture et d'écriture de trames VAN (ESP8266, ESP32), contrôle et réparation du CRC, mode réception seule `VanBusRx`. Licence relevée le 13/12/2026 : **MIT**. 125 kbit/s uniquement (VAN Confort). Décision proposée : **ADAPT** pour le récepteur passif, en réception seule.
+
+### VanLiveConnect
+https://github.com/0xCAFEDECAF/VanLiveConnect
+
+Intérêt : décodage étendu du VAN Confort (ordinateur de bord, radio, alertes…) et diffusion WebSocket JSON. Licence relevée le 13/12/2026 : **MIT**. Développé sur une Peugeot 406 ; la 307 n'est pas citée ; le README ne précise pas si le projet émet sur le bus. Décision proposée : **INSPIRE** (tables de décodage, à confirmer par capture sur la 307).
+
+### esp32_rmt_van_rx
+https://github.com/morcibacsi/esp32_rmt_van_rx
+
+Intérêt : lecteur VAN pour ESP32 fondé sur le périphérique RMT, réception seule, VAN Confort et VAN Carrosserie simultanément. Licence relevée le 13/12/2026 : **MIT**. Décision proposée : **ADAPT**, en alternative à VanBus.
+
+Comparaison et recommandation : [récepteur VAN passif](adapters/psa-van-recepteur-passif.md). Ces décisions proposées attendent la revue d'Eric.
+
 ## Méthode
 
 Pour chaque projet :

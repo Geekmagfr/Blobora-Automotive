@@ -116,6 +116,8 @@ Avant de fabriquer le faisceau final, confirmer avec le mainteneur et par test s
 
 Si ces conditions ne sont pas réunies, ne pas détourner le bridge en sniffer improvisé : définir avec le mainteneur un mode de télémétrie dédié, ou concevoir un adaptateur passif spécifiquement validé.
 
+Une étude de cet adaptateur passif (ESP32, transceiver en réception seule, liaison USB) est décrite dans [Récepteur VAN passif](../adapters/psa-van-recepteur-passif.md) ; les schémas de la chaîne sont dans le [guide du bus VAN](peugeot-307-bus-van-guide.md).
+
 ## 5. Attention au brochage de la carte et du câble
 
 Le wiki logiciel documente un brochage JST XH6 pour les révisions de carte >= 1.5 : VAN DATA, VAN DATAB, CAN Low, CAN High, GND et +12 V. Le README du dépôt matériel décrit aussi des détails de raccordement propres aux révisions v1.6/v1.7 et avertit que les lignes DATA/DATAB ont été permutées par rapport aux cartes antérieures.

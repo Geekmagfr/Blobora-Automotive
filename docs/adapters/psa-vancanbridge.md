@@ -10,7 +10,8 @@ Décision de séquencement :
 - ne pas commencer de fournisseur PSAVanCanBridge ni brancher cette passerelle au véhicule avant les critères d'audit et de banc ;
 - garder l'application Android et les extensions Blobora en lecture seule ;
 - évaluer séparément disponibilité/révision/BOM et possibilité d'un matériel conçu en interne ;
-- suivre les exigences dans le [plan passerelle véhicule](../hardware/vehicle-gateway-plan.md).
+- suivre les exigences dans le [plan passerelle véhicule](../hardware/vehicle-gateway-plan.md) ;
+- comparer avec l'option d'un [récepteur VAN passif](psa-van-recepteur-passif.md) (VanBus, VanLiveConnect, esp32_rmt_van_rx), proposée le 13/12/2026.
 
 ## 2. Projet amont
 
