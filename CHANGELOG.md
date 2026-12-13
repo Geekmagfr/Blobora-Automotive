@@ -6,7 +6,7 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - **Documentation bus VAN de la 307** (13/12/2026) : guide débutant et technique du bus VAN (architecture AEE2001, couche physique, trames, chaîne matérielle, connecteurs, protocoles internes, commandes au volant, alimentation) avec schémas Mermaid ; étude d'un récepteur VAN passif comparant VanLiveConnect/VanBus et PSAVanCanBridge ; glossaire des sigles avec équivalents français ; audit open source complété (VanBus, VanLiveConnect, esp32_rmt_van_rx). Aucun matériel acheté ni testé.
 
-- **LCH-16 / ID-17 en cours** : ajout demandé d’un widget Android rectangulaire 4:1, animation seule, et des 83 clips Pioneer OEL hors ligne. Décodage Kotlin natif adapté aux dimensions variables ; CI et revue Android restent à effectuer. Le statut de licence des clips est documenté comme non déterminé ; aucun matériel testé.
+- **LCH-16 / ID-17 en cours** : widget Android Pioneer OEL 4:1 et ses 83 clips hors ligne. Le clip courant boucle ; le tap/clic bref passe au suivant, le bouton « Choisir » apparaît au survol souris ou au double tap tactile, et les sélecteurs web et natif filtrent par catégorie avec recherche. Décodage Kotlin natif adapté aux dimensions variables. CI Android à effectuer ; licence des clips non déterminée ; aucun matériel testé.
 
 - **LCH-11 livré** (Automotive PR #78, commit `53ae667`) : prototype navigateur de l’accueil et de la bibliothèque, avec trois dispositions, volets, lignes réglables et options d’apparence en aperçu. CI contract et Android API 28/36, puis contract post-fusion vertes ; revue visuelle 16:9 et 800×480. Aucune intégration Android ou qualification matérielle.
 
