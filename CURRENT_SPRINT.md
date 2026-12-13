@@ -128,9 +128,9 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] La maquette web (`apps/launcher/prototype/`) propose le même widget et le même comportement (INACTIF → STÉRÉO → MONO), animé par les vrais niveaux G/D du lecteur audio du dock.
 - [ ] Documentation, ADR, audit open source, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
 
-## LCH-21 — Sélecteur de widgets lisible et filtrable · ☐
+## LCH-21 — Sélecteur de widgets lisible et filtrable · ◐
 
-**Demande :** Eric, 14/12/2026 ; démarrage autorisé le 14/12/2026. **Branche prévue :** `lch-21-selecteur-widgets`, depuis `main`.
+**Demande :** Eric, 14/12/2026 ; démarrage autorisé le 14/12/2026. **Branche :** `lch-21-selecteur-widgets`, depuis `main`.
 **Dépend de :** LCH-13, LCH-16, LCH-17.
 **Périmètre :** sélecteur de la maquette de référence en fenêtre centrée à 96 % de l’écran ; barre de catégories fixée en haut (Tous, Données véhicule, Identité, Audio, Divers, Android) avec compteurs, dernier filtre mémorisé et catégories vides masquées ; tuiles de même taille (mini-vignette + libellé), largeur commune calée sur le libellé le plus long, grille à colonnes automatiques ; suppression de la mention répétée « Ajouter un widget » ; seconde ligne réservée aux états utiles ; widgets incompatibles avec la zone grisés avec leur raison. Le filtre Android de la maquette annonce « Disponible sur l’appareil uniquement » (hébergement réel dans LCH-22).
 **Frontières :** maquette web et copie Portal uniquement ; aucun changement Android natif, aucune donnée véhicule, aucun pont JavaScript.
