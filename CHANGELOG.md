@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **Planification de l'accueil Android** (13/12/2026) : ajout de LCH-18 (Launcher écran d'accueil Android), LCH-19 (écran de démarrage natif, sans pont ni JavaScript) et LCH-20 (veille, réveil et écran noir) dans un nouveau jalon LCH-J10 ; HOME-13 ajouté à la checklist. La roadmap et la README ne présentent plus « ne remplace pas l'accueil Android » comme un choix durable. Documentation seule.
+
 - **LCH-17 en cours** (13/12/2026) : widget vu-mètre stéréo à aiguilles, deux cadrans rétro ambrés G/D au format 4:1 à côté du widget OEL. Vraie stéréo par capture de la lecture audio sur Android 10+ après accord, repli Visualizer mono signalé ailleurs, état « inactif » sans autorisation. Niveaux calculés en mémoire, aucun son enregistré ni transmis. Modèle Kotlin pur qualifié sur JVM en CI. La maquette web propose le même widget, animé par les vrais niveaux gauche/droite de son lecteur audio. Le 0 VU est calé sur −12 dBFS pour la musique actuelle. Aucun appareil physique ni autoradio testé.
 
 - **Documentation bus VAN de la 307** (13/12/2026) : guide débutant et technique du bus VAN (architecture AEE2001, couche physique, trames, chaîne matérielle, connecteurs, protocoles internes, commandes au volant, alimentation) avec schémas Mermaid ; étude d'un récepteur VAN passif comparant VanLiveConnect/VanBus et PSAVanCanBridge ; glossaire des sigles avec équivalents français ; audit open source complété (VanBus, VanLiveConnect, esp32_rmt_van_rx). Aucun matériel acheté ni testé.
