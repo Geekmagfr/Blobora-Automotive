@@ -120,6 +120,16 @@ width, height = right - left, bottom - top
 if height <= 0 or abs(width / height - 4.0) > 0.05:
     raise SystemExit(f"OEL widget must have a 4:1 rectangle, got {width}x{height}")
 print(f"OEL widget rectangle qualified: {width}x{height}")
+meters = [node for node in ET.parse(sys.argv[1]).iter("node") if node.get("content-desc", "").startswith("Vu-mètre stéréo")]
+if len(meters) != 1:
+    raise SystemExit(f"Expected exactly one stereo VU meter widget, found {len(meters)}")
+if meters[0].get("content-desc") != "Vu-mètre stéréo · inactif":
+    raise SystemExit(f"Without audio permission the VU meter must be inactive, got {meters[0].get('content-desc')!r}")
+left, top, right, bottom = map(int, re.findall(r"\d+", meters[0].get("bounds", "")))
+width, height = right - left, bottom - top
+if height <= 0 or abs(width / height - 4.0) > 0.05:
+    raise SystemExit(f"VU meter widget must have a 4:1 rectangle, got {width}x{height}")
+print(f"Stereo VU meter rectangle qualified: {width}x{height}")
 PY
 if [[ "$api_version" == "36" ]]; then
   tap_accessible "Bibliothèque d’applications" "$RUNNER_TEMP/home.xml"

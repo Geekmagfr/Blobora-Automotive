@@ -33,6 +33,7 @@ class HomeActivity : Activity() {
     private var renderedAppsSignature = ""
     private val themeHandler = Handler(Looper.getMainLooper())
     private val themeTransition = Runnable { recreate() }
+    private val vuMeters = mutableListOf<StereoVuMeterView>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -178,6 +179,7 @@ class HomeActivity : Activity() {
 
     override fun onDestroy() {
         themeHandler.removeCallbacks(themeTransition)
+        vuMeters.clear()
         super.onDestroy()
     }
 
@@ -261,24 +263,76 @@ class HomeActivity : Activity() {
         return scroll
     }
 
-    private fun createOelWidgetGrid(): View = GridLayout(this).apply {
-        columnCount = 1
-        rowCount = 1
-        contentDescription = "Grille de widgets OEL"
+    /** Widget row: Pioneer OEL animation (LCH-16) and stereo VU meter (LCH-17), side by side. */
+    private fun createOelWidgetGrid(): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        contentDescription = "Grille de widgets"
         setBackgroundColor(android.graphics.Color.BLACK)
-        val slot = FrameLayout(this@HomeActivity).apply {
-            addView(PioneerOelWidgetView(this@HomeActivity), FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                Gravity.CENTER
-            ))
+        val vuMeter = StereoVuMeterView(this@HomeActivity, { requestVuActivation() }, { stopStereoCapture() })
+        vuMeters += vuMeter
+        listOf<View>(PioneerOelWidgetView(this@HomeActivity), vuMeter).forEach { widget ->
+            val slot = FrameLayout(this@HomeActivity).apply {
+                addView(widget, FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    Gravity.CENTER
+                ))
+            }
+            addView(slot, LinearLayout.LayoutParams(0, dp(144), 1f))
         }
-        addView(slot, GridLayout.LayoutParams().apply {
-            width = ViewGroup.LayoutParams.MATCH_PARENT
-            height = dp(144)
-            columnSpec = GridLayout.spec(0, 1f)
-            rowSpec = GridLayout.spec(0, 1f)
-        })
+    }
+
+    /** Tap on an idle meter: microphone-class permission first, then the Android 10+ capture consent. */
+    private fun requestVuActivation() {
+        if (!VuMeterAccess.audioPermissionGranted(this)) {
+            requestPermissions(arrayOf(VuMeterAccess.RECORD_AUDIO), REQUEST_VU_AUDIO)
+            return
+        }
+        if (!VuMeterAccess.stereoSupported()) {
+            Toast.makeText(this, "Mesure mono : la stéréo demande Android 10 ou plus récent", Toast.LENGTH_LONG).show()
+            notifyVuMeters()
+            return
+        }
+        val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as android.media.projection.MediaProjectionManager
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(manager.createScreenCaptureIntent(), REQUEST_VU_CAPTURE)
+        } catch (_: Exception) {
+            Toast.makeText(this, "Capture stéréo indisponible sur cet appareil : mesure mono", Toast.LENGTH_LONG).show()
+            notifyVuMeters()
+        }
+    }
+
+    private fun stopStereoCapture() {
+        VuCaptureService.stop(this)
+        Toast.makeText(this, "Mesure stéréo arrêtée", Toast.LENGTH_SHORT).show()
+        notifyVuMeters()
+    }
+
+    private fun notifyVuMeters() = vuMeters.forEach { it.sourcesChanged() }
+
+    @Suppress("OVERRIDE_DEPRECATION")
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQUEST_VU_AUDIO) return
+        if (grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestVuActivation()
+        } else {
+            Toast.makeText(this, "Autorisation audio refusée : le vu-mètre reste inactif", Toast.LENGTH_LONG).show()
+            notifyVuMeters()
+        }
+    }
+
+    @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != REQUEST_VU_CAPTURE) return
+        if (resultCode == RESULT_OK && data != null) {
+            VuCaptureService.start(this, resultCode, data)
+        } else {
+            Toast.makeText(this, "Capture stéréo refusée : mesure mono", Toast.LENGTH_LONG).show()
+        }
+        notifyVuMeters()
     }
 
     private fun addNativeAppLibrary(content: LinearLayout, foreground: Int, secondary: Int) {
@@ -416,5 +470,10 @@ class HomeActivity : Activity() {
         } catch (_: RuntimeException) {
             Toast.makeText(this, "Écran indisponible sur cet appareil", Toast.LENGTH_LONG).show()
         }
+    }
+
+    companion object {
+        private const val REQUEST_VU_AUDIO = 0x1717
+        private const val REQUEST_VU_CAPTURE = 0x1718
     }
 }

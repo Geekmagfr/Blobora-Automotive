@@ -31,6 +31,8 @@ jobs:
         run: bash tests/run_oel_decoder_kotlin.sh
       - name: Qualify shared Launcher gear advisor
         run: bash tests/run_gear_advisor_kotlin.sh
+      - name: Qualify stereo VU meter model
+        run: bash tests/run_vu_meter_kotlin.sh
       - name: Compile and sign ephemeral test APK
         run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
       - name: Build standalone diagnostic APK
