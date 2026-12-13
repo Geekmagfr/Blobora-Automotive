@@ -288,7 +288,9 @@ jobs:
               theme_auto_ready=1
               break
             fi
-            adb shell input swipe 160 430 160 130 300
+            # Selecting Automatic rebuilds the native settings page and may
+            # preserve its old scroll offset. Return toward the theme controls.
+            adb shell input swipe 160 130 160 430 300
             sleep 1
           done
           if [[ "$theme_auto_ready" != 1 ]]; then
