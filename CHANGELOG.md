@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-16 / ID-17 en cours** : ajout demandé d’un widget Android rectangulaire 4:1, animation seule, et des 83 clips Pioneer OEL hors ligne. Décodage Kotlin natif adapté aux dimensions variables ; CI et revue Android restent à effectuer. Le statut de licence des clips est documenté comme non déterminé ; aucun matériel testé.
+
 - **LCH-11 livré** (Automotive PR #78, commit `53ae667`) : prototype navigateur de l’accueil et de la bibliothèque, avec trois dispositions, volets, lignes réglables et options d’apparence en aperçu. CI contract et Android API 28/36, puis contract post-fusion vertes ; revue visuelle 16:9 et 800×480. Aucune intégration Android ou qualification matérielle.
 
 - **LCH-10 livré** (Automotive PR #76) : thèmes clair/sombre manuels et automatiques selon le soleil, checklist fonctionnelle complète des attentes connues du Launcher. CI PR Android API 28/36 et contract vertes, contrôle post-fusion contract vert ; aucun test sur autoradio réel. Le mode phares reste en repli solaire tant que la source Vehicle API n’est pas branchée.

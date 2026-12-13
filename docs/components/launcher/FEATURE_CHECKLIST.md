@@ -3,7 +3,7 @@
 **État de référence :** 12/12/2026
 
 **Périmètre :** exigences exprimées dans le cahier des charges, la maquette Launcher fournie et les demandes de personnalisation de l’IHM.  
-**Dernière mise à jour :** LCH-13 en revue dans la PR #89 ; les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
+**Dernière mise à jour :** LCH-13 en revue dans la PR #89 ; LCH-16 (ID-17) en cours sur la branche courante. Les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
 
 Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’implémentation, la qualification logicielle et la validation matérielle. Une case « implémenté » ne signifie pas que la fonction est validée sur autoradio. Les demandes ci-dessous sont celles connues à cette date ; les choix marqués « à préciser » devront être décidés avec le propriétaire du projet avant leur réalisation.
 
@@ -75,6 +75,7 @@ La maquette de référence est [`apps/launcher/prototype/index.html`](../../../a
 | WID-06 | Rappel d’entretien ou état de maintenance | ◐ | Carte illustrative « À renseigner » visible dans le prototype LCH-11 ; origine des intervalles et intégration restent à définir. |
 | WID-07 | Commandes rapides personnalisables (par exemple radio, égaliseur, véhicule, luminosité) | ◐ | Icônes de commandes visibles dans le prototype LCH-11 sans action réelle ; catalogue, personnalisation et APIs autorisées restent à définir. |
 | WID-08 | Conseil consultatif de changement de rapport | ☑ | Moteur Kotlin et simulateur Python validés par vecteurs synthétiques communs ; frais, validité, cohérence, provenance, temporisation, hystérésis et désactivation vérifiés. Widget facultatif désactivé par défaut, « indisponible » sans source qualifiée. CI PR #83 verte sur Android Emulator API 28/36 et contrat. Aucun accès véhicule, calibration ou test matériel. |
+| WID-09 / ID-17 | Widget Pioneer OEL rectangulaire affichant seulement l’animation, avec les 83 clips embarqués | ◐ | Implémentation Android native en cours : grille dédiée, ratio 4:1, décodage `.lkd` hors ligne à dimensions BMP variables et lecture en boucle. CI Kotlin/Android API 28/36 et revue du rendu restent à obtenir ; le statut de licence amont des clips est non déterminé. Aucun test autoradio. |
 
 ## 5. Véhicule et packs voiture
 
