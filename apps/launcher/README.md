@@ -59,3 +59,18 @@ Le Launcher reste local et hors ligne, JavaScript désactivé, sans pont natif n
 Le Launcher Android ajoute une grille native avec un emplacement Pioneer OEL au ratio 4:1. Au repos, le clip courant boucle sans passer seul au suivant. Un tap/clic bref passe au clip suivant ; le bouton « Choisir » apparaît au survol de la souris ou après un double tap tactile. Le sélecteur natif propose les catégories, la recherche par nom et la sélection directe. Après sélection, le clip choisi boucle et le passage manuel au suivant reste dans sa catégorie. Les 83 clips `.lkd` sont embarqués hors ligne ; le décodeur Kotlin lit leurs dimensions et nombre d’images BMP, préserve le ratio et désactive le lissage. Un seul clip est décodé à la fois et l’ancien est libéré avant le nouveau.
 
 La maquette web locale propose les mêmes gestes et le même sélecteur. Le WebView du Launcher reste script-free, hors ligne et sans pont natif. Le widget ne transmet aucun signal média ou véhicule. Le fallback natif API 28 contient la même grille. La provenance et l’état de licence non déterminé des clips sont consignés dans [`oel-clips/README.md`](oel-clips/README.md). Aucune validation sur autoradio n’est revendiquée.
+
+## LCH-17 — Vu-mètre stéréo à aiguilles
+
+La rangée de widgets place le vu-mètre à côté du widget OEL, au même format 4:1. Deux cadrans rétroéclairés ambre, gauche (L) et droite (R), suivent l’échelle VU classique −20…+3, linéaire en tension, avec 0 VU calé sur −12 dBFS RMS (plutôt que −18 dBFS en diffusion, pour que la musique actuelle, mixée fort, ne colle pas les aiguilles en butée), zone rouge et lampe PEAK (crête ≥ −2 dBFS, maintenue 0,4 s). L’aiguille suit un mouvement du second ordre : 99 % d’un échelon en ≈ 300 ms et léger dépassement (≈ 1 %). Le dessin est original ; il s’inspire de l’annuaire Audio Macross sans en reprendre le code ni les images.
+
+| État affiché | Source | Condition |
+|---|---|---|
+| INACTIF | aucune, aiguilles au repos | autorisation audio absente |
+| MONO | `Visualizer` du mixage global (session 0) : les deux aiguilles suivent le même niveau | autorisation donnée, Android < 10 ou capture stéréo refusée |
+| STÉRÉO | `AudioPlaybackCapture` en PCM 16 bits stéréo, niveaux G/D indépendants | Android 10+, accord de capture donné à ce démarrage |
+| INDISPONIBLE | aucune | le système refuse la mesure |
+
+Toucher le widget lance l’activation : autorisation audio, puis, sur Android 10+, la fenêtre système d’accord de capture. Toucher en stéréo arrête la capture, comme le bouton « Arrêter » de la notification du service au premier plan. Android ne permet pas de mémoriser l’accord de capture : il est redemandé après un redémarrage.
+
+Seuls des niveaux RMS et crête sont calculés en mémoire ; aucun son n’est enregistré, stocké ni transmis, et le micro n’est pas utilisé. Limites : les applications qui interdisent la capture, les flux hors lecture média (appels, tuner FM matériel de certains autoradios) et les firmwares qui bloquent le `Visualizer` global n’animent pas les aiguilles. Le modèle pur `VuMeterModel.kt` est qualifié sur JVM (`tests/run_vu_meter_kotlin.sh`) ; la CI émulateur vérifie la présence, l’état inactif et le ratio du widget. Aucun autoradio ni appareil physique n’a été testé.

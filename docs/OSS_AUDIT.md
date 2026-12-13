@@ -70,6 +70,11 @@ Intérêt : lecteur VAN pour ESP32 fondé sur le périphérique RMT, réception 
 
 Comparaison et recommandation : [récepteur VAN passif](adapters/psa-van-recepteur-passif.md). Ces décisions proposées attendent la revue d'Eric.
 
+### Audio Macross et PeppyMeter (référence visuelle LCH-17)
+https://audio.debucquoi.com/#collection · https://github.com/project-owner/PeppyMeter
+
+Intérêt : annuaire de vu-mètres libres consulté le 13/12/2026 pour le style des cadrans à aiguilles ; PeppyMeter y est publié sous **GPL-3.0**, les autres projets sous leurs licences d’origine. Décision : **INSPIRE** seulement. Le widget LCH-17 est dessiné en Canvas Kotlin, sans code, image ni police reprise.
+
 ## Méthode
 
 Pour chaque projet :

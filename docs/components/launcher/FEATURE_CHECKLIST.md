@@ -76,6 +76,7 @@ La maquette de référence est [`apps/launcher/prototype/index.html`](../../../a
 | WID-07 | Commandes rapides personnalisables (par exemple radio, égaliseur, véhicule, luminosité) | ◐ | Icônes de commandes visibles dans le prototype LCH-11 sans action réelle ; catalogue, personnalisation et APIs autorisées restent à définir. |
 | WID-08 | Conseil consultatif de changement de rapport | ☑ | Moteur Kotlin et simulateur Python validés par vecteurs synthétiques communs ; frais, validité, cohérence, provenance, temporisation, hystérésis et désactivation vérifiés. Widget facultatif désactivé par défaut, « indisponible » sans source qualifiée. CI PR #83 verte sur Android Emulator API 28/36 et contrat. Aucun accès véhicule, calibration ou test matériel. |
 | WID-09 / ID-17 | Widget Pioneer OEL rectangulaire affichant seulement l’animation, avec les 83 clips embarqués | ◐ | Implémentation Android native en cours : grille dédiée, ratio 4:1, décodage `.lkd` hors ligne à dimensions BMP variables et lecture en boucle. CI Kotlin/Android API 28/36 et revue du rendu restent à obtenir ; le statut de licence amont des clips est non déterminé. Aucun test autoradio. |
+| WID-10 / LCH-17 | Vu-mètre stéréo à aiguilles (cadrans G/D rétro ambrés) | ◐ | Widget natif 4:1 ; stéréo réelle par capture de lecture sur Android 10+ après accord, repli mono signalé, « inactif » sans autorisation. Modèle qualifié sur JVM ; CI Android API 28/36 et essai sur appareil Android 10+ à obtenir. Aucun test autoradio. |
 
 ## 5. Véhicule et packs voiture
 
