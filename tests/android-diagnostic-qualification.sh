@@ -36,6 +36,13 @@ tap_accessible() {
   adb shell input tap "$x" "$y"
   sleep 1
 }
+tap_last_accessible() {
+  local label="$1" hierarchy="$2"
+  read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; label=sys.argv[2]; nodes=[n for n in E.parse(sys.argv[1]).iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"]; node=nodes[-1]; a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,b+min(6,max(1,(d-b)//4)))' "$hierarchy" "$label")
+  printf "Tapping topmost %s at (%s,%s)\\n" "$label" "$x" "$y"
+  adb shell input tap "$x" "$y"
+  sleep 1
+}
 tap_clickable_ancestor() {
   local label="$1" hierarchy="$2"
   read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; root=E.parse(sys.argv[1]).getroot(); parents={child:parent for parent in root.iter() for child in parent}; label=sys.argv[2]; node=next(n for n in root.iter("node") if (n.get("text")==label or n.get("content-desc")==label) and n.get("bounds")!="[0,0][0,0]"); ancestors=lambda n: [n]+(ancestors(parents[n]) if n in parents else []); target=next((n for n in ancestors(node) if n.get("clickable")=="true"),node); a,b,c,d=map(int,re.findall(r"\d+",target.get("bounds"))); print((a+c)//2,b+min(6,max(1,(d-b)//4)))' "$hierarchy" "$label")
@@ -419,6 +426,18 @@ done
 if [[ "$advice_home_ready" != 1 ]]; then
   cat "$RUNNER_TEMP/home-advice.xml"
   exit 1
+fi
+if [[ "$api_version" == "36" ]]; then
+  qualification_phase=home-close-vehicle-panel
+  dump_ui "/sdcard/blobora-home-panel.xml" "$RUNNER_TEMP/home-panel.xml"
+  if node_visible 'Véhicule sélectionné' "$RUNNER_TEMP/home-panel.xml"; then
+    tap_last_accessible "Fermer" "$RUNNER_TEMP/home-panel.xml"
+    dump_ui "/sdcard/blobora-home-panel-closed.xml" "$RUNNER_TEMP/home-panel-closed.xml"
+    if node_visible 'Véhicule sélectionné' "$RUNNER_TEMP/home-panel-closed.xml"; then
+      cat "$RUNNER_TEMP/home-panel-closed.xml"
+      exit 1
+    fi
+  fi
 fi
 app_tile_ready=0
 for attempt in {1..8}; do
