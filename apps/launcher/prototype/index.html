@@ -152,14 +152,17 @@
     .dock-card { display: flex; align-items: center; min-width: 0; padding: 14px 18px; border-radius: 26px; }
     .time-card { display: block; align-content: center; font-size: clamp(1.8rem, 3vw, 3rem); font-variant-numeric: tabular-nums; font-weight: 650; }
     .time-card small { display: block; margin-top: 2px; color: var(--muted); font-size: .76rem; font-weight: 500; }
-    .media-card { gap: 14px; }
-    .media-cover { display: grid; place-items: center; width: 68px; height: 68px; flex: 0 0 68px; border-radius: 15px; background: linear-gradient(145deg, #ef54ad, #7a4dff); font-size: 1.8rem; }
-    .media-copy { min-width: 0; flex: 1; }
+    .media-card { gap: 12px; }
+    .media-cover { display: grid; place-items: center; width: 58px; height: 58px; flex: 0 0 58px; border: 0; border-radius: 15px; color: white; background: linear-gradient(145deg, #ef54ad, #7a4dff); font-size: 1.8rem; cursor: pointer; }
+    .media-cover:hover { filter: brightness(1.13); }
+    .media-copy { display: grid; align-content: center; gap: 3px; min-width: 0; flex: 1; }
     .media-copy strong { display: block; font-size: 1.08rem; }
-    .media-copy span { display: block; overflow: hidden; margin-top: 4px; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
-    .transport { display: flex; gap: 7px; }
-    .transport button { width: 42px; height: 42px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-    .transport .play { width: 54px; height: 54px; background: rgb(255 255 255 / 17%); font-size: 1.2rem; }
+    .media-copy span { display: block; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+    .media-progress { width: 100%; height: 4px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+    .media-times { display: flex; justify-content: space-between; color: var(--muted); font-size: .68rem; font-variant-numeric: tabular-nums; }
+    .transport { display: flex; align-items: center; gap: 2px; }
+    .transport button { width: 34px; height: 38px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+    .transport .play { width: 44px; height: 44px; background: rgb(255 255 255 / 17%); font-size: 1.1rem; }
     .quick-card { justify-content: space-around; gap: 8px; }
     .dock-action { display: grid; place-items: center; width: 60px; height: 60px; border: 0; border-radius: 18px; background: #fa931f; font-size: 1.35rem; cursor: pointer; }
     .dock-action:nth-child(2) { background: #9c4df1; }
@@ -196,7 +199,7 @@
     .compact .hero { padding: 16px; border-radius: 22px; }
     .compact .dock { grid-template-columns: minmax(115px, .7fr) minmax(180px, 1.4fr) minmax(150px, .8fr); gap: 7px; }
     .compact .dock-card { padding: 8px; border-radius: 18px; }
-    .compact .media-cover { width: 48px; height: 48px; flex-basis: 48px; }
+    .compact .media-cover { width: 44px; height: 44px; flex-basis: 44px; }
     .compact .dock-action { width: 42px; height: 42px; border-radius: 13px; }
     .compact .transport button { width: 32px; height: 36px; }
     .compact .transport .play { width: 42px; height: 42px; }
@@ -214,7 +217,7 @@
       .hero { padding: 16px; border-radius: 22px; }
       .dock { grid-template-columns: minmax(105px,.7fr) minmax(160px,1.3fr) minmax(125px,.8fr); gap: 7px; }
       .dock-card { padding: 8px; border-radius: 18px; }
-      .media-cover { width: 48px; height: 48px; flex-basis: 48px; }
+      .media-cover { width: 42px; height: 42px; flex-basis: 42px; }
       .dock-action { width: 42px; height: 42px; border-radius: 13px; }
       .transport button { width: 32px; height: 36px; }
       .transport .play { width: 42px; height: 42px; }
@@ -253,10 +256,10 @@
   </style>
 </head>
 <body>
-  <div class="system-bar" aria-label="État système simulé"><span>21:00</span><span>◉ Wi-Fi</span><span>▰ 82 %</span></div>
+  <div class="system-bar" aria-label="État système simulé"><time data-server-clock>--:--</time><span>◉ Wi-Fi</span><span>▰ 82 %</span></div>
   <div class="shell">
     <nav class="rail" aria-label="Navigation Launcher">
-      <div class="clock-mini">21:00</div><div class="wifi" aria-hidden="true">◉</div>
+      <time class="clock-mini" data-server-clock aria-label="Heure du serveur">--:--</time><div class="wifi" aria-hidden="true">◉</div>
       <button class="rail-button" aria-label="Musique" title="Musique">♫</button>
       <button class="rail-button active" aria-label="Bibliothèque d’applications" title="Bibliothèque" data-open="apps">▦</button>
       <button class="rail-button" aria-label="Photos" title="Photos">▣</button>
@@ -274,8 +277,22 @@
       </section>
 
       <section class="dock" aria-label="Widgets de l’accueil">
-        <div class="dock-card time-card"><time>21:00</time><small>Vendredi · mode nuit</small></div>
-        <div class="dock-card media-card"><div class="media-cover" aria-hidden="true">♫</div><div class="media-copy"><strong>Aucune lecture</strong><span>Touchez une source pour choisir</span></div><div class="transport" aria-label="Commandes média simulées"><button aria-label="Précédent">◀◀</button><button class="play" aria-label="Lecture">▶</button><button aria-label="Suivant">▶▶</button></div></div>
+        <div class="dock-card time-card"><time data-server-clock>--:--</time><small data-server-date>Synchronisation avec le serveur…</small></div>
+        <div class="dock-card media-card" role="group" aria-label="Lecteur audio">
+          <input type="file" accept="audio/*" multiple data-audio-files hidden>
+          <button type="button" class="media-cover" data-audio-pick aria-label="Ajouter des fichiers audio">♫</button>
+          <div class="media-copy">
+            <strong data-audio-title>Aucune lecture</strong>
+            <span data-audio-status aria-live="polite">Choisissez des fichiers audio pour commencer</span>
+            <input class="media-progress" type="range" min="0" max="1000" value="0" aria-label="Position de lecture" data-audio-progress disabled>
+            <div class="media-times"><time data-audio-current>0:00</time><span data-audio-count></span><time data-audio-duration>0:00</time></div>
+          </div>
+          <div class="transport" aria-label="Commandes du lecteur audio">
+            <button type="button" aria-label="Piste précédente" data-audio-previous>◀◀</button>
+            <button type="button" class="play" aria-label="Lecture" data-audio-toggle>▶</button>
+            <button type="button" aria-label="Piste suivante" data-audio-next>▶▶</button>
+          </div>
+        </div>
         <div class="dock-card quick-card" aria-label="Raccourcis"><button class="dock-action" aria-label="Radio">◉</button><button class="dock-action" aria-label="Égaliseur">☷</button><button class="dock-action" aria-label="Luminosité">☼</button><div class="tools-wrap"><button class="dock-action" type="button" aria-label="Outils" data-i18n-aria="tools" aria-haspopup="menu" aria-expanded="false" data-tools-toggle>🔧</button><div class="tools-menu" role="menu" aria-label="Outils du launcher" data-tools-menu hidden><button type="button" role="menuitem" data-open="layout"><span class="tools-menu-icon" aria-hidden="true">✎</span><span data-i18n="customize">Personnaliser</span></button><button type="button" role="menuitem" data-open="vehicle"><span class="tools-menu-icon" aria-hidden="true">🚘</span><span data-i18n="vehicle">Véhicule</span></button><button type="button" role="menuitem" data-open="diagnostic"><span class="tools-menu-icon" aria-hidden="true">▦</span><span data-i18n="diagnostics">Diagnostic</span></button><button type="button" role="menuitem" data-open="settings"><span class="tools-menu-icon" aria-hidden="true">⚙</span><span data-i18n="settings">Paramètres</span></button></div></div></div>
       </section>
     </main>
@@ -329,7 +346,37 @@
   </div>
 
   <script src="pioneer-oel.js"></script>
+  <script src="vendor/howler-2.2.4.min.js"></script>
   <script>
+    const serverClocks = document.querySelectorAll('[data-server-clock]');
+    const serverDate = document.querySelector('[data-server-date]');
+    let clockRefreshTimer = 0;
+
+    const refreshServerClock = async () => {
+      window.clearTimeout(clockRefreshTimer);
+      let nextRefreshMs = 5000;
+      try {
+        const response = await fetch('/api/clock', { cache: 'no-store', headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('Horloge serveur indisponible');
+        const clock = await response.json();
+        if (!/^\d{2}:\d{2}$/.test(clock.time) || typeof clock.date !== 'string' || !Number.isFinite(clock.nextRefreshMs)) {
+          throw new Error('Réponse horaire serveur invalide');
+        }
+        serverClocks.forEach(element => { element.textContent = clock.time; });
+        if (serverDate) serverDate.textContent = clock.date;
+        nextRefreshMs = Math.max(1000, Math.min(60000, clock.nextRefreshMs));
+      } catch {
+        serverClocks.forEach(element => { element.textContent = '--:--'; });
+        if (serverDate) serverDate.textContent = 'Horloge serveur indisponible';
+      } finally {
+        clockRefreshTimer = window.setTimeout(refreshServerClock, nextRefreshMs);
+      }
+    };
+    refreshServerClock();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshServerClock();
+    });
+
     const body = document.body;
     const backdrop = document.querySelector('.drawer-backdrop');
     const toolsMenu = document.querySelector('[data-tools-menu]');
@@ -447,6 +494,7 @@
       const units = document.querySelector('[data-launcher-unit-system]'); if (units) units.value = preferences.unitSystem;
       const language = document.querySelector('[data-launcher-language]'); if (language) language.value = preferences.language;
       if (lastVehicleState) actualiserWidgets(lastVehicleState);
+      if (window.syncAudioLabels) window.syncAudioLabels();
     };
     const queueActualisationWidgets = state => {
       pendingVehicleState = state;
@@ -464,6 +512,119 @@
     document.querySelector('[data-launcher-language]')?.addEventListener('change', savePreferences);
     window.addEventListener('storage', event => { if (event.key === preferenceKey) { preferences = readPreferences(); localise(); } });
     preferences = readPreferences();
+
+    const audioInput = document.querySelector('[data-audio-files]');
+    const audioTitle = document.querySelector('[data-audio-title]');
+    const audioStatus = document.querySelector('[data-audio-status]');
+    const audioProgress = document.querySelector('[data-audio-progress]');
+    const audioCurrent = document.querySelector('[data-audio-current]');
+    const audioDuration = document.querySelector('[data-audio-duration]');
+    const audioCount = document.querySelector('[data-audio-count]');
+    const audioToggle = document.querySelector('[data-audio-toggle]');
+    const audioLabels = {
+      fr: { empty: 'Aucune lecture', choose: 'Choisissez des fichiers audio pour commencer', ready: count => `${count} piste${count > 1 ? 's' : ''} dans la liste`, playing: 'Lecture en cours', paused: 'En pause', error: 'Ce fichier ne peut pas être lu dans le navigateur.', play: 'Lecture', pause: 'Mettre en pause', previous: 'Piste précédente', next: 'Piste suivante', pick: 'Ajouter des fichiers audio' },
+      en: { empty: 'Nothing playing', choose: 'Choose audio files to get started', ready: count => `${count} track${count > 1 ? 's' : ''} in playlist`, playing: 'Playing', paused: 'Paused', error: 'This file cannot be played in the browser.', play: 'Play', pause: 'Pause', previous: 'Previous track', next: 'Next track', pick: 'Add audio files' }
+    };
+    const audioQueue = [];
+    let audioIndex = -1;
+    let activeHowl = null;
+    let audioStatusKey = 'choose';
+    let progressFrame = 0;
+    const audioWords = () => audioLabels[preferences.language === 'en' ? 'en' : 'fr'];
+    const formatAudioTime = seconds => {
+      const value = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+      return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, '0')}`;
+    };
+    const syncAudioLabels = () => {
+      const words = audioWords();
+      if (audioIndex < 0) audioTitle.textContent = words.empty;
+      audioStatus.textContent = audioStatusKey === 'ready' ? words.ready(audioQueue.length) : words[audioStatusKey];
+      audioToggle.setAttribute('aria-label', activeHowl?.playing() ? words.pause : words.play);
+      audioToggle.textContent = activeHowl?.playing() ? 'Ⅱ' : '▶';
+      document.querySelector('[data-audio-previous]').setAttribute('aria-label', words.previous);
+      document.querySelector('[data-audio-next]').setAttribute('aria-label', words.next);
+      document.querySelector('[data-audio-pick]').setAttribute('aria-label', words.pick);
+    };
+    window.syncAudioLabels = syncAudioLabels;
+    const setAudioStatus = key => { audioStatusKey = key; syncAudioLabels(); };
+    const updateAudioProgress = () => {
+      if (!activeHowl) return;
+      const duration = activeHowl.duration();
+      const position = Number(activeHowl.seek()) || 0;
+      audioProgress.disabled = !Number.isFinite(duration) || duration <= 0;
+      audioProgress.value = audioProgress.disabled ? '0' : String(Math.round(position / duration * 1000));
+      audioCurrent.textContent = formatAudioTime(position);
+      audioDuration.textContent = formatAudioTime(duration);
+      if (activeHowl.playing()) progressFrame = requestAnimationFrame(updateAudioProgress);
+    };
+    const loadAudioTrack = (index, autoplay = false) => {
+      if (!audioQueue.length) return;
+      cancelAnimationFrame(progressFrame);
+      activeHowl?.unload();
+      audioIndex = (index + audioQueue.length) % audioQueue.length;
+      const track = audioQueue[audioIndex];
+      audioTitle.textContent = track.name;
+      audioCount.textContent = `${audioIndex + 1} / ${audioQueue.length}`;
+      audioCurrent.textContent = '0:00';
+      audioDuration.textContent = '0:00';
+      audioProgress.value = '0';
+      audioProgress.disabled = true;
+      setAudioStatus('ready');
+      const howl = new Howl({
+        src: [track.url], format: track.format ? [track.format] : undefined, html5: true,
+        onload: () => {
+          if (activeHowl !== howl) return;
+          updateAudioProgress();
+        },
+        onplay: () => { if (activeHowl === howl) { setAudioStatus('playing'); updateAudioProgress(); } },
+        onpause: () => { if (activeHowl === howl) { cancelAnimationFrame(progressFrame); setAudioStatus('paused'); updateAudioProgress(); } },
+        onend: () => { if (activeHowl === howl) loadAudioTrack(audioIndex + 1, true); },
+        onloaderror: () => { if (activeHowl === howl) { setAudioStatus('error'); audioProgress.disabled = true; } },
+        onplayerror: () => { if (activeHowl === howl) setAudioStatus('error'); }
+      });
+      activeHowl = howl;
+      if (autoplay) howl.play();
+      syncAudioLabels();
+    };
+    document.querySelector('[data-audio-pick]').addEventListener('click', () => audioInput.click());
+    audioInput.addEventListener('change', () => {
+      const files = Array.from(audioInput.files || []).filter(file => file.type.startsWith('audio/') || /\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|webm)$/i.test(file.name));
+      if (!files.length) { setAudioStatus('error'); audioInput.value = ''; return; }
+      const formatsByMime = { 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/wave': 'wav', 'audio/flac': 'flac', 'audio/ogg': 'ogg', 'audio/opus': 'opus', 'audio/mp4': 'm4a', 'audio/aac': 'aac', 'audio/webm': 'webm' };
+      files.forEach(file => {
+        const format = file.name.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase() || formatsByMime[file.type] || '';
+        audioQueue.push({ name: file.name.replace(/\.[^.]+$/, ''), format, url: URL.createObjectURL(file) });
+      });
+      if (audioIndex < 0) loadAudioTrack(0);
+      else { audioCount.textContent = `${audioIndex + 1} / ${audioQueue.length}`; if (!activeHowl?.playing()) setAudioStatus('ready'); }
+      audioInput.value = '';
+    });
+    audioToggle.addEventListener('click', () => {
+      if (!audioQueue.length) { audioInput.click(); return; }
+      if (!activeHowl) { loadAudioTrack(audioIndex < 0 ? 0 : audioIndex, true); return; }
+      if (activeHowl.playing()) activeHowl.pause(); else activeHowl.play();
+    });
+    document.querySelector('[data-audio-previous]').addEventListener('click', () => {
+      if (!audioQueue.length) { audioInput.click(); return; }
+      if (activeHowl && Number(activeHowl.seek()) > 3) { activeHowl.seek(0); updateAudioProgress(); return; }
+      loadAudioTrack(audioIndex - 1, true);
+    });
+    document.querySelector('[data-audio-next]').addEventListener('click', () => {
+      if (!audioQueue.length) { audioInput.click(); return; }
+      loadAudioTrack(audioIndex + 1, true);
+    });
+    audioProgress.addEventListener('input', () => {
+      if (!activeHowl || audioProgress.disabled) return;
+      activeHowl.seek(Number(audioProgress.value) / 1000 * activeHowl.duration());
+      audioCurrent.textContent = formatAudioTime(Number(activeHowl.seek()) || 0);
+    });
+    window.addEventListener('beforeunload', () => {
+      cancelAnimationFrame(progressFrame);
+      activeHowl?.unload();
+      audioQueue.forEach(track => URL.revokeObjectURL(track.url));
+    });
+    syncAudioLabels();
+
     const packetType = 'blobora.simulator.snapshot.v1';
     const afficheValeur = (selector, value, suffix = '') => {
       document.querySelectorAll(selector).forEach(output => { output.textContent = value == null ? '—' : `${value}${suffix}`; });
