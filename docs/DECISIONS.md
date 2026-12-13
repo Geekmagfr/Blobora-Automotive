@@ -115,3 +115,11 @@ Reporter le transport PSAVanCanBridge à BBX-01/03/04 jusqu'à audit d'une révi
 Le blocage matériel VAN/CAN ne bloque pas les contrats ou le simulateur synthétique Cloud/Launcher. Voir le [plan passerelle véhicule](hardware/vehicle-gateway-plan.md).
 
 **Raison :** un adaptateur OBD-II commercial traçable réduit le travail matériel initial et fournit une première voie de lecture standardisée, tandis que la passerelle VAN étudiée présente des incertitudes de sécurité, révision, disponibilité et validation. Les données de confort nécessitent toujours un chemin distinct. Aucun véhicule réel n'est accédé par CLD-04.
+
+## ADR-0017 — Mesure audio locale du vu-mètre stéréo
+
+**Statut :** accepté par Eric le 2026-12-13 (LCH-17).
+
+Le `Visualizer` Android sur le mixage global ne fournit qu’un niveau mono. La séparation gauche/droite exige `AudioPlaybackCapture` (Android 10+), donc la permission `RECORD_AUDIO`, un accord MediaProjection à chaque démarrage et un service au premier plan de type `mediaProjection`. Décision : stéréo réelle sur Android 10+ après accord, repli `Visualizer` mono affiché « MONO » ailleurs, aucun niveau simulé. Les échantillons PCM ne quittent pas la mémoire : seuls RMS et crête sont publiés au widget dans le processus du Launcher.
+
+**Raison :** ne jamais montrer une séparation G/D inventée, rester utilisable sur les autoradios anciens et limiter la donnée traitée au strict niveau. Les permissions ajoutées ne concernent pas le véhicule ; la lecture seule est inchangée.

@@ -108,3 +108,20 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] CI vérifie les 83 ressources, le décodeur, le build et l’affichage du widget sur API 28/36 ; limites matérielles consignées, aucun test autoradio revendiqué.
 - [ ] La maquette web et Android permettent de filtrer par catégorie, rechercher et choisir parmi les 83 clips ; le clip choisi boucle et un tap/clic bref passe au suivant dans cette catégorie.
 - [ ] La provenance de Carozerra est maintenue. Le statut de licence des clips est noté **non déterminé** dans `apps/launcher/oel-clips/README.md`.
+
+## LCH-17 — Widget vu-mètre stéréo à aiguilles · ◐
+
+**Demande :** Eric, 13/12/2026 (référence visuelle : annuaire Audio Macross, collection « Aiguilles »). **Branche :** `lch-17-vumetre-stereo`, depuis `main` (LCH-16 fusionné).
+**Choix d’Eric (13/12/2026) :** style rétro ambré ; format 4:1 comme le widget OEL ; vraie stéréo sur Android 10+, repli mono signalé ailleurs.
+**Dépend de :** LCH-03, LCH-12, LCH-16.
+**Périmètre :** un widget natif 4:1 placé à côté du widget OEL ; deux cadrans G/D −20…+3 VU, 0 VU = −18 dBFS, balistique VU, lampe PEAK, ligne d’état. Source : AudioPlaybackCapture (API 29+, accord de capture à chaque démarrage, service au premier plan `mediaProjection`), sinon Visualizer session 0 (mono). Toucher le widget active la mesure ou arrête la stéréo.
+**Frontières :** aucun enregistrement, stockage ni envoi audio ; seuls des niveaux RMS/crête sont calculés en mémoire. Aucun micro utilisé, aucun signal véhicule, aucun pont JavaScript. Pas de réemploi du code ni des images PeppyMeter (GPL-3.0) : dessin original.
+**Fichiers :** `apps/launcher/VuMeterModel.kt`, `VuMeterCapture.kt`, `StereoVuMeterView.kt`, `HomeActivity.kt`, `AndroidManifest.xml`, `apps/core/android-diagnostic/probe/build.sh`, `tests/kotlin/VuMeterQualification.kt`, `tests/run_vu_meter_kotlin.sh`, `tests/android-diagnostic-qualification.sh`, `.github/workflows/android-diagnostic.yml`, `docs/DECISIONS.md` (ADR-0017), `docs/OSS_AUDIT.md`, README, checklist, roadmaps, CHANGELOG.
+
+**Fini quand**
+
+- [ ] Le modèle Kotlin pur est qualifié sur JVM : échelle (0 VU à 70,8 %, +3 VU en butée), balistique (99 % d’un échelon en 250–350 ms, dépassement 0,5–2 %), lampe PEAK, analyse PCM stéréo G/D indépendante, fraîcheur des échantillons.
+- [ ] Le Launcher Android affiche le vu-mètre 4:1 à côté du widget OEL sur API 28 et 36 ; sans autorisation audio il est « inactif », aiguilles au repos, sans valeur inventée.
+- [ ] L’APK se construit avec les nouvelles permissions et le service `mediaProjection` ; la CI Android API 28/36 vérifie la présence, l’état inactif et le ratio du widget.
+- [ ] Revue manuelle sur un appareil Android 10+ : accord de capture, aiguilles G/D distinctes, arrêt par toucher et par la notification ; puis repli mono. Non réalisable en CI ; à faire par Eric.
+- [ ] Documentation, ADR, audit open source, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
