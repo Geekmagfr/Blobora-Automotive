@@ -27,6 +27,8 @@ jobs:
           python-version: '3.11'
       - name: Install contract validator
         run: python -m pip install -r requirements-contracts.txt
+      - name: Qualify all bundled Pioneer OEL clips
+        run: bash tests/run_oel_decoder_kotlin.sh
       - name: Qualify shared Launcher gear advisor
         run: bash tests/run_gear_advisor_kotlin.sh
       - name: Compile and sign ephemeral test APK
@@ -146,11 +148,13 @@ jobs:
                 && grep -q '307 SW' "$RUNNER_TEMP/home.xml" \
                 && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
                 && grep -q 'Profil léger' "$RUNNER_TEMP/home.xml" \
+                && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home.xml" \
                 && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
                 home_ready=1
               fi
             elif grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
               && grep -q 'Compatibilité Android 9' "$RUNNER_TEMP/home.xml" \
+              && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home.xml" \
               && grep -q 'Véhicule · Indisponible' "$RUNNER_TEMP/home.xml" \
               && grep -q 'Applications · 3 lignes' "$RUNNER_TEMP/home.xml" \
               && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
@@ -163,6 +167,17 @@ jobs:
             cat "$RUNNER_TEMP/home.xml"
             exit 1
           fi
+          python - "$RUNNER_TEMP/home.xml" <<'PY'
+          import re, sys, xml.etree.ElementTree as ET
+          nodes = [node for node in ET.parse(sys.argv[1]).iter("node") if node.get("content-desc") == "Animation Pioneer OEL"]
+          if len(nodes) != 1:
+              raise SystemExit(f"Expected exactly one OEL animation widget, found {len(nodes)}")
+          left, top, right, bottom = map(int, re.findall(r"\d+", nodes[0].get("bounds", "")))
+          width, height = right - left, bottom - top
+          if height <= 0 or abs(width / height - 4.0) > 0.05:
+              raise SystemExit(f"OEL widget must have a 4:1 rectangle, got {width}x{height}")
+          print(f"OEL widget rectangle qualified: {width}x{height}")
+          PY
           if [[ "${{ matrix.api }}" == "36" ]]; then
             tap_accessible "Bibliothèque d’applications" "$RUNNER_TEMP/home.xml"
             dump_ui "/sdcard/blobora-library.xml" "$RUNNER_TEMP/library.xml"

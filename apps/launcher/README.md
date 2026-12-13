@@ -53,3 +53,9 @@ Le prototype navigateur `apps/launcher/prototype/index.html` est l’unique réf
 Le prototype est la source visuelle ; Portal en reprend le fichier exact, tandis que l’APK embarque une adaptation sans script de même apparence pour respecter le garde-fou de build. Les applications Android sont injectées nativement et lançables ; le navigateur garde des applications illustratives. Les préférences initiales de disposition et de thème viennent des réglages Android. Les volets Android utilisent des ancres CSS et ouvrent les réglages persistants dans l’activité native.
 
 Le Launcher reste local et hors ligne, JavaScript désactivé, sans pont natif ni données véhicule synthétiques. Le simulateur Portal seul transmet ses snapshots à la maquette de même origine. Le fallback Android 9 conserve l’accessibilité native.
+
+## LCH-16 — Widget Pioneer OEL (ID-17)
+
+Le Launcher Android ajoute une grille native dédiée avec un seul emplacement noir au ratio 4:1. Cet emplacement lit automatiquement, hors ligne et en boucle alphabétique, les 83 clips `.lkd` intégrés. Le décodeur Kotlin lit les dimensions et le nombre d’images du BMP de chaque clip ; le ratio est préservé et le lissage est désactivé. Le clip précédent est libéré avant l’affichage du suivant.
+
+Le WebView reste script-free, sans réseau ni pont natif. Le widget n’affiche que l’animation et n’expose aucun contrôle ou signal média/véhicule. Le fallback natif API 28 contient la même grille. La provenance et l’état de licence non déterminé des clips sont consignés dans [`oel-clips/README.md`](oel-clips/README.md). La livraison n’est pas une validation sur autoradio.

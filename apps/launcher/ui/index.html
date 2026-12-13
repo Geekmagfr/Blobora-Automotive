@@ -7,6 +7,7 @@
   <title>Prototype Launcher — Blobora Automotive</title>
   <style>
     :root {
+      height: 100%;
       color-scheme: dark;
       --ink: #f7fafb;
       --muted: #c1ccd3;
@@ -19,8 +20,9 @@
       font-size: calc(16px * var(--scale));
     }
     * { box-sizing: border-box; }
+    html { height: 100%; }
     body {
-      margin: 0; min-height: 100vh; color: var(--ink);
+      margin: 0; height: 100%; min-height: 0; color: var(--ink);
       background:
         radial-gradient(ellipse at 60% 40%, rgb(78 114 142 / 70%), transparent 50%),
         linear-gradient(130deg, #10243a 0%, #30495c 47%, #111a26 100%);
@@ -30,7 +32,7 @@
     button { color: inherit; }
     button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .system-bar { position: absolute; z-index: 3; top: 0; right: 0; display: flex; gap: 16px; padding: 8px 18px; color: #eef7ff; font-size: .78rem; }
-    .shell { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 14px; height: 100dvh; padding: 14px; }
+    .shell { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 14px; height: 100%; padding: 14px; }
     .rail, .hero, .dock-card { border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 16px 40px rgb(0 0 0 / 22%); }
     .rail { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 10px; border-radius: 30px; }
     .clock-mini { width: 100%; text-align: center; font-size: 1.15rem; font-weight: 750; }

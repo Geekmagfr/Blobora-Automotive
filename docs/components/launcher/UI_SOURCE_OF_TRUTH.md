@@ -22,6 +22,10 @@ Toute modification visuelle part du prototype puis met à jour la copie Portal e
 
 Le WebView Android reste local et hors ligne, sans JavaScript ni pont natif ; le simulateur Portal utilise le JavaScript de la page prototype et envoie les snapshots synthétiques de sa session par postMessage v1, même origine. Le prototype rejette les messages d’une autre origine ou sans provenance SIMULATED. Aucun lien de simulation ne correspond à une source véhicule réelle.
 
+## Extension Android propre à ID-17
+
+Le widget d’animations Pioneer OEL est un emplacement natif dédié au-dessus de l’interface commune. Il ne modifie pas la composition partagée prototype/Portal : il lit les ressources embarquées dans l’APK sans JavaScript, réseau, pont natif, commande média ou donnée véhicule. Le fallback natif API 28 expose le même emplacement accessible. Cette extension est propre au Launcher Android et sa provenance/licence est documentée avec les clips.
+
 ## LCH-13 — Référence unique
 
 Cette tâche établit la maquette comme rendu visuel Android et Portal, archive l’ancien thème vert et versionne le lien entre dépôts. Les préférences Android alimentent les états initiaux de thème/disposition et les applications installées restent découvertes/lancées nativement.
