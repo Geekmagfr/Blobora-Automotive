@@ -63,7 +63,7 @@ jobs:
           export ANDROID_AVD_HOME="$RUNNER_TEMP/blobora-avd"
           "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx blobora-ci
           gpu_mode=swiftshader_indirect
-          if [[ "${{ matrix.api }}" == "36" ]]; then gpu_mode=swiftshader; fi
+          if [[ "${{ matrix.api }}" == "36" ]]; then gpu_mode=off; fi
           "$ANDROID_HOME/emulator/emulator" -avd blobora-ci -no-window -no-audio -no-snapshot -no-boot-anim -gpu "$gpu_mode" -port 5554 > "$RUNNER_TEMP/emulator.log" 2>&1 &
           pid=$!
           qualification_phase=emulator-startup
