@@ -457,7 +457,8 @@ jobs:
           app_tile_ready=0
           for attempt in {1..8}; do
             dump_ui "/sdcard/blobora-home-apps.xml" "$RUNNER_TEMP/home-apps.xml"
-            if grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/home-apps.xml"; then
+            if grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/home-apps.xml" \
+              && node_visible 'Blobora Diagnostic' "$RUNNER_TEMP/home-apps.xml"; then
               app_tile_ready=1
               break
             fi
