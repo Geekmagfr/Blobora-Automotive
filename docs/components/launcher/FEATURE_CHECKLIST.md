@@ -32,10 +32,11 @@ La maquette de référence est [`apps/launcher/prototype/index.html`](../../../a
 | HOME-06 | Raccourcis et ordre des destinations intégrées | ☑ | LCH-05 permet de réordonner les destinations intégrées ; CI Android API 28/36 documentée dans [ACCEPTANCE_TESTS.md](../../../ACCEPTANCE_TESTS.md). |
 | HOME-07 | Barre latérale/zone permanente d’accès rapide comme sur la maquette | ◐ | Une barre latérale est visible dans le prototype LCH-11 ; contenu, état de sélection et intégration Android restent à valider. |
 | HOME-08 | Heure, connectivité et informations d’état utiles sur l’accueil | ◐ | Heure et connectivité sont illustratives dans le prototype LCH-11 ; aucun état réel d’appareil n’y est branché. |
-| HOME-09 | Démarrage avec logo constructeur automatiquement choisi selon le véhicule | ☐ | À fournir par le pack véhicule sélectionné ; vérifier logo présent, inconnu, absent et temps d’affichage. |
+| HOME-09 | Démarrage avec logo constructeur automatiquement choisi selon le véhicule | ☐ | Planifié dans LCH-19 (écran de démarrage natif). Logo en très grand ; SVG en original, WebP sans perte de 2048 px avec transparence dans le Launcher, même fichier pour les widgets. À fournir par le pack véhicule sélectionné ; vérifier logo présent, inconnu, absent et temps d’affichage. |
 | HOME-10 | Choix manuel de la marque si la détection ne permet pas de choisir le pack | ☐ | Permettre le choix explicite, afficher la source du choix et conserver un comportement générique si inconnu. |
 | HOME-11 | Priorité de la marque déclarée dans le pack voiture JSON lorsqu’elle est fournie | ☐ | Définir le champ et sa validation dans le schéma du pack ; le pack peut forcer la marque affichée sans prétendre à une détection matérielle. |
 | HOME-12 | Accès directs « Personnaliser » et « Véhicule » de la maquette | ◐ | Les volets correspondants s’ouvrent dans le prototype LCH-11 ; les actions et leur intégration réelle restent à définir. |
+| HOME-13 | Launcher écran d’accueil Android, affiché dès le démarrage de l’autoradio | ☐ | Objectif fixé le 13/12/2026, planifié dans LCH-18 ; veille et réveil dans LCH-20. Aucune implémentation à ce jour. |
 
 ## 2. Dimensions, affichage et ergonomie
 
