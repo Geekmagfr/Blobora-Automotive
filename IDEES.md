@@ -26,6 +26,8 @@
 - ☐ **ID-03 — Visualisation 3D du véhicule**  
   Étudier une représentation 3D interactive du véhicule dont les états visuels sont alimentés uniquement par la Vehicle API sémantique. La 3D reste une extension facultative et ne doit pas être une dépendance du Core.
 
+- ☑ **ID-17 — Animations OEL Pioneer (.lkd) dans le Launcher** — Développement explicitement demandé par Eric le 13/12/2026, périmètre initial limité au widget rectangulaire d’animation seule, avec intégration des 83 clips. En cours sous [LCH-16](docs/components/launcher/ROADMAP.md) ; décisions et provenance dans le [cahier des charges](docs/ideas/pioneer-oel-lkd.md). Les clips sont présents avec un statut de licence amont non déterminé.
+
 ## Données, trajets et véhicule
 
 - ☐ **ID-04 — Rapports avancés de trajets et coûts**  

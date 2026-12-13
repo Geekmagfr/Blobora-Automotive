@@ -22,7 +22,7 @@ if [[ "$variant" == launcher ]]; then
     echo "Launcher UI assets must remain script-free and offline" >&2
     exit 1
   fi
-  extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/LauncherShortcuts.kt" "$launcher/LauncherTheme.kt" "$launcher/LauncherHomePreferences.kt" "$launcher/LauncherGearAdvicePreferences.kt" "$launcher/GearAdvisor.kt" "$launcher/HomeActivity.kt")
+  extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/LauncherShortcuts.kt" "$launcher/LauncherTheme.kt" "$launcher/LauncherHomePreferences.kt" "$launcher/LauncherGearAdvicePreferences.kt" "$launcher/GearAdvisor.kt" "$launcher/OelLkdDecoder.kt" "$launcher/PioneerOelWidgetView.kt" "$launcher/HomeActivity.kt")
 elif [[ "$variant" != probe ]]; then
   echo "Unknown variant: $variant" >&2; exit 1
 fi
@@ -35,10 +35,14 @@ kotlinc "$root/AndroidDiagnostic.kt" "$root/probe/DiagnosticActivity.kt" "$root/
 if [[ -n "$launcher_assets" ]]; then
   mkdir -p "$out/assets/launcher-ui"
   cp -R "$launcher_assets"/. "$out/assets/launcher-ui/"
-  (cd "$out" && zip -q -r unsigned.apk assets)
+  mkdir -p "$out/assets/oel-clips"
+  cp "$launcher"/oel-clips/*.lkd "$out/assets/oel-clips/"
+  (cd "$out" && zip -0 -q -r unsigned.apk assets)
   unzip -l "$out/unsigned.apk" > "$out/archive-list.txt"
   grep -Fq 'assets/launcher-ui/index.html' "$out/archive-list.txt"
   grep -Fq 'assets/launcher-ui/ui.css' "$out/archive-list.txt"
+  test "$(find "$out/assets/oel-clips" -type f -name '*.lkd' | wc -l | tr -d ' ')" = 83
+  test "$(grep -Ec 'assets/oel-clips/[^/]+\.lkd$' "$out/archive-list.txt")" = 83
 fi
 "$tools/zipalign" -f 4 "$out/unsigned.apk" "$out/aligned.apk"
 # Ephemeral local test key; never reused or published.

@@ -11,6 +11,7 @@ import android.os.Looper
 import android.view.ViewGroup
 import android.view.View
 import android.view.WindowInsets
+import android.view.Gravity
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -49,7 +50,7 @@ class HomeActivity : Activity() {
         try {
             val webView = WebView(this)
             val loadingView = createNativeFallback(startup, "Chargement de l’interface")
-            val root = FrameLayout(this).apply {
+            val webContent = FrameLayout(this).apply {
                 addView(webView, FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
@@ -57,6 +58,19 @@ class HomeActivity : Activity() {
                 addView(loadingView, FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
+                ))
+            }
+            val root = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(android.graphics.Color.BLACK)
+                addView(createOelWidgetGrid(), LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(144)
+                ))
+                addView(webContent, LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    0,
+                    1f
                 ))
             }
             setContentView(root)
@@ -71,7 +85,7 @@ class HomeActivity : Activity() {
                     allowUniversalAccessFromFileURLs = false
                 }
             }
-            webView.setBackgroundColor(if (LauncherTheme.isLight(this)) android.graphics.Color.rgb(242, 245, 242) else android.graphics.Color.rgb(10, 22, 18))
+            webView.setBackgroundColor(if (LauncherTheme.isLight(this)) android.graphics.Color.rgb(220, 234, 240) else android.graphics.Color.rgb(16, 36, 58))
             webView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             webView.webViewClient = object : WebViewClient() {
                 @Suppress("DEPRECATION")
@@ -94,22 +108,28 @@ class HomeActivity : Activity() {
                 }
             }
             if (Build.VERSION.SDK_INT >= 35) {
-                webView.setOnApplyWindowInsetsListener { view, insets ->
+                root.setOnApplyWindowInsetsListener { view, insets ->
                     val safe = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
                     view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
                     insets
                 }
+                root.requestApplyInsets()
             }
 
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
             val rows = LauncherHomePreferences.appRows(this)
             val html = reorderShortcutMarkup(template)
                 .replace("data-layout=\"showcase\"", "data-layout=\"${LauncherHomePreferences.layout(this)}\"")
+                .replace("{{layout-class}}", when (LauncherHomePreferences.layout(this)) {
+                    "apps" -> "layout-apps"
+                    "compact" -> "compact"
+                    else -> ""
+                })
                 .replace("style=\"--app-rows:3\"", "style=\"--app-rows:$rows\"")
                 .replace("{{app_rows}}", rows.toString())
                 .replace("<!-- launcher-home-apps:inject -->", renderAppTiles(apps.take(8)))
                 .replace("<!-- launcher-library-apps:inject -->", renderAppTiles(apps))
-                .replace("{{theme}}", if (LauncherTheme.isLight(this)) "light" else "dark")
+                .replace("{{theme}}", if (LauncherTheme.isLight(this)) "theme-light" else "")
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
                 .replace("{{detail}}", escapeHtml(startup.detail))
@@ -204,6 +224,10 @@ class HomeActivity : Activity() {
             isFillViewport = true
             addView(content)
         }
+        content.addView(createOelWidgetGrid(), LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(144)
+        ))
         content.addView(TextView(this).apply {
             text = "Blobora Launcher"
             textSize = 28f
@@ -235,6 +259,26 @@ class HomeActivity : Activity() {
         }
         if (LauncherHomePreferences.layout(this) != LauncherHomePreferences.APPS) addNativeAppLibrary(content, foreground, secondary)
         return scroll
+    }
+
+    private fun createOelWidgetGrid(): View = GridLayout(this).apply {
+        columnCount = 1
+        rowCount = 1
+        contentDescription = "Grille de widgets OEL"
+        setBackgroundColor(android.graphics.Color.BLACK)
+        val slot = FrameLayout(this@HomeActivity).apply {
+            addView(PioneerOelWidgetView(this@HomeActivity), FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            ))
+        }
+        addView(slot, GridLayout.LayoutParams().apply {
+            width = ViewGroup.LayoutParams.MATCH_PARENT
+            height = dp(144)
+            columnSpec = GridLayout.spec(0, 1f)
+            rowSpec = GridLayout.spec(0, 1f)
+        })
     }
 
     private fun addNativeAppLibrary(content: LinearLayout, foreground: Int, secondary: Int) {
@@ -300,7 +344,7 @@ class HomeActivity : Activity() {
             val packageName = app.activityInfo?.packageName ?: return@joinToString ""
             val label = app.loadLabel(packageManager).toString()
             val initial = label.trim().firstOrNull()?.toString()?.uppercase(Locale.getDefault()) ?: "•"
-            "<a class=\"app-tile\" href=\"blobora://open/app/${escapeHtml(packageName)}\"><span class=\"app-tile__icon\" aria-hidden=\"true\">${escapeHtml(initial)}</span><span class=\"app-tile__name\">${escapeHtml(label)}</span></a>"
+            "<a class=\"app-tile\" aria-label=\"${escapeHtml(label)}\" href=\"blobora://open/app/${escapeHtml(packageName)}\"><span class=\"app-tile__icon\" aria-hidden=\"true\">${escapeHtml(initial)}</span><span class=\"app-tile__name\">${escapeHtml(label)}</span></a>"
         }
     }
 
@@ -346,7 +390,7 @@ class HomeActivity : Activity() {
     private fun handleUiAction(url: String): Boolean {
         val uri = Uri.parse(url)
         if (uri.scheme == "file" && uri.path == "/android_asset/launcher-ui/" &&
-            uri.fragment in setOf("contenu", "app-library", "vehicle-panel")) {
+            uri.fragment in setOf("apps", "home", "vehicle")) {
             return false
         }
         if (uri.scheme != "blobora" || uri.host != "open") return true

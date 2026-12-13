@@ -78,3 +78,32 @@ CMP-02 est fusionné par la [PR #86](https://github.com/Geekmagfr/Blobora-Automo
 CMP-03 — Identité, appairage et autorisations dépend de CLD-01, CORE-04 et du contrat Cloud–Companion J2-01. Le contrat définit la session Portal same-origin, mais précise que l’API ressource authentifiée Portal n’est pas encore disponible. Le périmètre de la prochaine intervention (coordination d’une intégration Automotive + Portal ou prototype/contrat limité à Automotive) doit être confirmé avant de l’ajouter comme tâche active.
 
 ---
+
+## LCH-13 — Référence Launcher unique et UI alignée · ◐
+Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée le 12/12/2026.
+
+**Fichiers prévus** : `apps/launcher/prototype/index.html`, adaptation `apps/launcher/ui/`, archive `apps/launcher/themes/green/`, `docs/components/launcher/UI_SOURCE_OF_TRUTH.md`, `docs/components/launcher/ROADMAP.md`, `docs/components/launcher/FEATURE_CHECKLIST.md`, `apps/launcher/README.md`, `CURRENT_SPRINT.md`. La copie Portal et son suivi sont livrés dans la PR CLD-13 liée.
+
+**Fini quand**
+- [ ] `prototype/index.html` reste l’unique référence visuelle ; Portal en distribue une copie exacte et `ui/index.html` garde l’adaptation Android sans script de même composition. Automotive et Mode Autoradio restent visuellement alignés.
+- [ ] L’APK injecte les applis et réglages Android dans les marqueurs, garde les actions natives et le fallback accessibilité API 28.
+- [ ] Le WebView reste script-free, hors ligne, sans pont natif, conformément au contrôle de build Android.
+- [ ] Le simulateur Portal met à jour le même écran par snapshots synthétiques same-origin v1.
+- [ ] Le thème vert HTML/CSS et l’ancienne vue Portal sont archivés et documentés.
+- [ ] Roadmap, sprint, checklist et provenance inter-dépôts concordent ; CI Android API 28/36, Portal et revue navigateur réussissent. Aucune validation matérielle n’est revendiquée.
+
+## LCH-16 — Widget d’animations Pioneer OEL (ID-17) · ◐
+
+**Demande :** Eric, 13/12/2026. **Branche :** `feature/id17-pioneer-oel`, empilée sur `lch-13-canonical-launcher-interface`.
+**Dépend de :** LCH-03, LCH-04, LCH-12 ; l’alignement visuel LCH-13 est la base de cette branche. LCH-14/15 sont réservées dans le cadrage d’entretien en revue.
+**Périmètre :** une grille Android avec widget rectangulaire de ratio 4:1, qui affiche seulement l’animation et lit en boucle les 83 clips embarqués hors ligne. Les fichiers source varient de dimensions et de nombre d’images ; ceux-ci sont lus du BMP, sans supposer 256×64. Un clip est décodé à la fois et le ratio est préservé.
+**Frontières :** aucune façade Pioneer, horloge, texte, sélection, contrôle média/système, télémétrie, permission réseau/véhicule ou pont JavaScript/natif.
+**Fichiers prévus :** `apps/launcher/OelLkdDecoder.kt`, `PioneerOelWidgetView.kt`, `HomeActivity.kt`, `ui/index.html`, `oel-clips/`, `apps/core/android-diagnostic/probe/build.sh`, `tests/kotlin/OelLkdDecoderQualification.kt`, `tests/run_oel_decoder_kotlin.sh`, `.github/workflows/android-diagnostic.yml`, IDEES, documentation et roadmaps.
+
+**Fini quand**
+
+- [ ] Les 83 clips source sont présents dans l’APK de qualification et se décodent ; le décodeur rejette les conteneurs invalides et borne les tailles.
+- [ ] Le Launcher Android affiche un widget noir 4:1, animé uniquement, et passe automatiquement au clip suivant sans charger plusieurs clips en mémoire.
+- [ ] La grille reste utilisable sur API 28 et 36 ; aucun script, réseau, stockage, média système ou signal véhicule n’est ajouté.
+- [ ] CI vérifie les 83 ressources, le décodeur, le build et l’affichage du widget sur API 28/36 ; limites matérielles consignées, aucun test autoradio revendiqué.
+- [ ] La provenance de Carozerra est maintenue. Le statut de licence des clips est noté **non déterminé** dans `apps/launcher/oel-clips/README.md`.
