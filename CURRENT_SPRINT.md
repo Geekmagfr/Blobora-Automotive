@@ -73,6 +73,12 @@ CMP-02 est fusionné par la [PR #86](https://github.com/Geekmagfr/Blobora-Automo
 - La CI PR [#201](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48957023554) et post-fusion [#202](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48957139598) sont vertes, dont les smoke tests Chrome simulateur et Companion PWA.
 - La revue Safari desktop a contrôlé l’invitation, le report, l’aide et le repli sans invite native. Aucun appareil iOS/Android physique n’a été testé ; cette PWA n’est pas une intégration Cloud/véhicule.
 
+## Prochaine tâche envisagée
+
+CMP-03 — Identité, appairage et autorisations dépend de CLD-01, CORE-04 et du contrat Cloud–Companion J2-01. Le contrat définit la session Portal same-origin, mais précise que l’API ressource authentifiée Portal n’est pas encore disponible. Le périmètre de la prochaine intervention (coordination d’une intégration Automotive + Portal ou prototype/contrat limité à Automotive) doit être confirmé avant de l’ajouter comme tâche active.
+
+---
+
 ## LCH-13 — Référence Launcher unique et UI alignée · ◐
 Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée le 12/12/2026.
 
