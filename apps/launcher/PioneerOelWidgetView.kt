@@ -39,6 +39,9 @@ internal class PioneerOelWidgetView(context: Context) : View(context) {
 
     init {
         setBackgroundColor(Color.BLACK)
+        // Keep frame rasterization on the CPU. The widget is small and pixel art;
+        // avoiding GPU bitmap uploads also keeps older head units predictable.
+        setLayerType(View.LAYER_TYPE_SOFTWARE, null)
         contentDescription = "Animation Pioneer OEL"
         isFocusable = false
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
