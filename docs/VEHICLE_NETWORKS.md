@@ -125,5 +125,8 @@ CAN FD est une capacité distincte. Ne pas supposer qu'un adaptateur CAN classiq
 - [Vehicle API](VEHICLE_API.md)
 - [Profil Peugeot 307 SW 2004](vehicles/peugeot-307-2004-aee2001.md)
 - [Adaptateur PSAVanCanBridge](adapters/psa-vancanbridge.md)
+- [Récepteur VAN passif candidat](adapters/psa-van-recepteur-passif.md)
+- [Guide du bus VAN de la 307](hardware/peugeot-307-bus-van-guide.md)
+- [Glossaire des sigles](GLOSSAIRE.md)
 - [Architecture](ARCHITECTURE.md)
 - [Roadmap](ROADMAP.md)
