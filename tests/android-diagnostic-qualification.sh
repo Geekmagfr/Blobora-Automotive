@@ -429,14 +429,19 @@ if [[ "$advice_home_ready" != 1 ]]; then
 fi
 if [[ "$api_version" == "36" ]]; then
   qualification_phase=home-close-vehicle-panel
-  dump_ui "/sdcard/blobora-home-panel.xml" "$RUNNER_TEMP/home-panel.xml"
-  if node_visible 'Véhicule sélectionné' "$RUNNER_TEMP/home-panel.xml"; then
-    tap_last_accessible "Fermer" "$RUNNER_TEMP/home-panel.xml"
-    dump_ui "/sdcard/blobora-home-panel-closed.xml" "$RUNNER_TEMP/home-panel-closed.xml"
-    if node_visible 'Véhicule sélectionné' "$RUNNER_TEMP/home-panel-closed.xml"; then
-      cat "$RUNNER_TEMP/home-panel-closed.xml"
-      exit 1
+  for attempt in {1..3}; do
+    dump_ui "/sdcard/blobora-home-panel.xml" "$RUNNER_TEMP/home-panel.xml"
+    if ! node_visible 'Véhicule sélectionné' "$RUNNER_TEMP/home-panel.xml" \
+      && ! node_visible 'Bibliothèque d’applications' "$RUNNER_TEMP/home-panel.xml"; then
+      break
     fi
+    tap_last_accessible "Fermer" "$RUNNER_TEMP/home-panel.xml"
+  done
+  dump_ui "/sdcard/blobora-home-panel-closed.xml" "$RUNNER_TEMP/home-panel-closed.xml"
+  if node_visible 'Véhicule sélectionné' "$RUNNER_TEMP/home-panel-closed.xml" \
+    || node_visible 'Bibliothèque d’applications' "$RUNNER_TEMP/home-panel-closed.xml"; then
+    cat "$RUNNER_TEMP/home-panel-closed.xml"
+    exit 1
   fi
 fi
 app_tile_ready=0
