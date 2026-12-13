@@ -24,7 +24,7 @@ Le WebView Android reste local et hors ligne, sans JavaScript ni pont natif ; le
 
 ## Extension Android propre à ID-17
 
-Le widget d’animations Pioneer OEL est un emplacement natif dédié au-dessus de l’interface commune. Il ne modifie pas la composition partagée prototype/Portal : il lit les ressources embarquées dans l’APK sans JavaScript, réseau, pont natif, commande média ou donnée véhicule. Le fallback natif API 28 expose le même emplacement accessible. Cette extension est propre au Launcher Android et sa provenance/licence est documentée avec les clips.
+Le widget d’animations Pioneer OEL est un emplacement natif dédié au-dessus de l’interface commune. La maquette web locale propose le même sélecteur et les mêmes gestes, sans changer la copie Portal. Sur Android, le widget lit les ressources embarquées dans l’APK sans JavaScript, réseau, pont natif, commande média ou donnée véhicule ; un tap/clic bref passe au clip suivant, et le sélecteur apparaît au survol souris ou après double tap tactile. Le fallback natif API 28 expose le même emplacement accessible. La provenance et le statut de licence des clips sont documentés avec les ressources.
 
 ## LCH-13 — Référence unique
 

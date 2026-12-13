@@ -96,14 +96,15 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 
 **Demande :** Eric, 13/12/2026. **Branche :** `feature/id17-pioneer-oel`, empilée sur `lch-13-canonical-launcher-interface`.
 **Dépend de :** LCH-03, LCH-04, LCH-12 ; l’alignement visuel LCH-13 est la base de cette branche. LCH-14/15 sont réservées dans le cadrage d’entretien en revue.
-**Périmètre :** une grille Android avec widget rectangulaire de ratio 4:1, qui affiche seulement l’animation et lit en boucle les 83 clips embarqués hors ligne. Les fichiers source varient de dimensions et de nombre d’images ; ceux-ci sont lus du BMP, sans supposer 256×64. Un clip est décodé à la fois et le ratio est préservé.
-**Frontières :** aucune façade Pioneer, horloge, texte, sélection, contrôle média/système, télémétrie, permission réseau/véhicule ou pont JavaScript/natif.
-**Fichiers prévus :** `apps/launcher/OelLkdDecoder.kt`, `PioneerOelWidgetView.kt`, `HomeActivity.kt`, `ui/index.html`, `oel-clips/`, `apps/core/android-diagnostic/probe/build.sh`, `tests/kotlin/OelLkdDecoderQualification.kt`, `tests/run_oel_decoder_kotlin.sh`, `.github/workflows/android-diagnostic.yml`, IDEES, documentation et roadmaps.
+**Périmètre :** une grille Android avec widget rectangulaire de ratio 4:1, qui affiche seulement l’animation et lit en boucle les 83 clips embarqués hors ligne. Sur web et Android, le clip courant boucle sans changer seul ; un tap/clic bref passe au suivant, le survol souris ou le double tap tactile révèle le sélecteur. Celui-ci permet de choisir une catégorie, rechercher et lancer un clip ; l’avance manuelle reste dans la catégorie choisie. Les fichiers source varient de dimensions et de nombre d’images ; ceux-ci sont lus du BMP, sans supposer 256×64. Un clip est décodé à la fois et le ratio est préservé.
+**Frontières :** aucune façade Pioneer, horloge, contrôle média/système, télémétrie, permission réseau/véhicule ou pont JavaScript/natif. Le sélecteur et le passage manuel au clip suivant sont disponibles dans la maquette web et l’interface Android native.
+**Fichiers :** `apps/launcher/OelLkdDecoder.kt`, `PioneerOelWidgetView.kt`, `HomeActivity.kt`, `ui/index.html`, `oel-clips/`, `apps/launcher/prototype/index.html`, `pioneer-oel.js`, `pioneer-oel.css`, `pioneer-oel-clips.json`, `apps/core/android-diagnostic/probe/build.sh`, `tests/kotlin/OelLkdDecoderQualification.kt`, `tests/run_oel_decoder_kotlin.sh`, `.github/workflows/android-diagnostic.yml`, IDEES, documentation et roadmaps.
 
 **Fini quand**
 
 - [ ] Les 83 clips source sont présents dans l’APK de qualification et se décodent ; le décodeur rejette les conteneurs invalides et borne les tailles.
-- [ ] Le Launcher Android affiche un widget noir 4:1, animé uniquement, et passe automatiquement au clip suivant sans charger plusieurs clips en mémoire.
+- [ ] Le Launcher Android affiche un widget noir 4:1 qui boucle sur l’animation courante ; le tap/clic bref charge le clip suivant, le survol souris ou double tap tactile révèle le bouton, et le sélecteur natif permet catégorie, recherche et choix direct, sans charger plusieurs clips en mémoire.
 - [ ] La grille reste utilisable sur API 28 et 36 ; aucun script, réseau, stockage, média système ou signal véhicule n’est ajouté.
 - [ ] CI vérifie les 83 ressources, le décodeur, le build et l’affichage du widget sur API 28/36 ; limites matérielles consignées, aucun test autoradio revendiqué.
+- [ ] La maquette web et Android permettent de filtrer par catégorie, rechercher et choisir parmi les 83 clips ; le clip choisi boucle et un tap/clic bref passe au suivant dans cette catégorie.
 - [ ] La provenance de Carozerra est maintenue. Le statut de licence des clips est noté **non déterminé** dans `apps/launcher/oel-clips/README.md`.
