@@ -127,3 +127,20 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Revue manuelle sur un appareil Android 10+ : accord de capture, aiguilles G/D distinctes, arrêt par toucher et par la notification ; puis repli mono. Non réalisable en CI ; à faire par Eric.
 - [ ] La maquette web (`apps/launcher/prototype/`) propose le même widget et le même comportement (INACTIF → STÉRÉO → MONO), animé par les vrais niveaux G/D du lecteur audio du dock.
 - [ ] Documentation, ADR, audit open source, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
+
+## LCH-21 — Sélecteur de widgets lisible et filtrable · ☐
+
+**Demande :** Eric, 14/12/2026 ; démarrage autorisé le 14/12/2026. **Branche prévue :** `lch-21-selecteur-widgets`, depuis `main`.
+**Dépend de :** LCH-13, LCH-16, LCH-17.
+**Périmètre :** sélecteur de la maquette de référence en fenêtre centrée à 96 % de l’écran ; barre de catégories fixée en haut (Tous, Données véhicule, Identité, Audio, Divers, Android) avec compteurs, dernier filtre mémorisé et catégories vides masquées ; tuiles de même taille (mini-vignette + libellé), largeur commune calée sur le libellé le plus long, grille à colonnes automatiques ; suppression de la mention répétée « Ajouter un widget » ; seconde ligne réservée aux états utiles ; widgets incompatibles avec la zone grisés avec leur raison. Le filtre Android de la maquette annonce « Disponible sur l’appareil uniquement » (hébergement réel dans LCH-22).
+**Frontières :** maquette web et copie Portal uniquement ; aucun changement Android natif, aucune donnée véhicule, aucun pont JavaScript.
+**Fichiers :** `apps/launcher/prototype/index.html`, CSS de la maquette, `apps/launcher/prototype/README.md`, checklist, roadmaps, CHANGELOG ; dans Portal, `public/assets/cloud/launcher-prototype/` par une PR liée.
+
+**Fini quand**
+
+- [ ] Aucune tuile n’affiche « Ajouter un widget » ; seuls les états utiles apparaissent en seconde ligne.
+- [ ] Le volet occupe 96 % de la largeur et de la hauteur ; toutes les tuiles ont la largeur du libellé le plus long, en français et en anglais, et la grille passe sur plusieurs colonnes en grand format.
+- [ ] Les catégories filtrent les widgets, affichent leur nombre, masquent les catégories vides et rouvrent sur le dernier filtre.
+- [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé.
+- [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; copie Portal identique.
+- [ ] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.

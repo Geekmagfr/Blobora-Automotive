@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **Planification du sélecteur de widgets** (14/12/2026) : ajout de LCH-21 (sélecteur lisible et filtrable : volet à 96 %, tuiles de même largeur sur plusieurs colonnes, catégories, suppression de la mention répétée « Ajouter un widget ») et LCH-22 (widgets natifs Android dans un filtre dédié) dans un nouveau jalon LCH-J11 ; WID-11 et WID-12 ajoutés à la checklist. Documentation seule.
+
 - **Planification de l'accueil Android** (13/12/2026) : ajout de LCH-18 (Launcher écran d'accueil Android), LCH-19 (écran de démarrage natif, sans pont ni JavaScript) et LCH-20 (veille, réveil et écran noir) dans un nouveau jalon LCH-J10 ; HOME-13 ajouté à la checklist. Format des logos fixé pour LCH-19 : SVG en original, WebP sans perte de 2048 px avec transparence lu par le Launcher, même fichier pour l'écran de démarrage et les widgets. La roadmap et la README ne présentent plus « ne remplace pas l'accueil Android » comme un choix durable. Documentation seule.
 
 - **LCH-17 en cours** (13/12/2026) : widget vu-mètre stéréo à aiguilles, deux cadrans rétro ambrés G/D au format 4:1 à côté du widget OEL. Vraie stéréo par capture de la lecture audio sur Android 10+ après accord, repli Visualizer mono signalé ailleurs, état « inactif » sans autorisation. Niveaux calculés en mémoire, aucun son enregistré ni transmis. Modèle Kotlin pur qualifié sur JVM en CI. La maquette web propose le même widget, animé par les vrais niveaux gauche/droite de son lecteur audio. Le 0 VU est calé sur −12 dBFS pour la musique actuelle. Aucun appareil physique ni autoradio testé.
