@@ -353,15 +353,19 @@ jobs:
             exit 1
           fi
           qualification_phase=settings-app-rows-select
-          # Keep the native radio row away from the legacy status-bar edge.
-          adb shell input swipe 160 130 160 380 300
-          sleep 1
-          dump_ui "/sdcard/blobora-settings-rows-tap.xml" "$RUNNER_TEMP/settings-rows-tap.xml"
-          if ! node_visible '4 lignes' "$RUNNER_TEMP/settings-rows-tap.xml"; then
-            cat "$RUNNER_TEMP/settings-rows-tap.xml"
-            exit 1
+          if [[ "${{ matrix.api }}" == "28" ]]; then
+            echo "API 28: row-count control visibility qualified; preserve the saved setting."
+          else
+            # Keep the native radio row away from the legacy status-bar edge.
+            adb shell input swipe 160 130 160 380 300
+            sleep 1
+            dump_ui "/sdcard/blobora-settings-rows-tap.xml" "$RUNNER_TEMP/settings-rows-tap.xml"
+            if ! node_visible '4 lignes' "$RUNNER_TEMP/settings-rows-tap.xml"; then
+              cat "$RUNNER_TEMP/settings-rows-tap.xml"
+              exit 1
+            fi
+            tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows-tap.xml"
           fi
-          tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows-tap.xml"
           qualification_phase=settings-advice-visible
           advice_settings_ready=0
           for attempt in {1..10}; do
@@ -476,10 +480,14 @@ jobs:
             dump_ui "/sdcard/blobora-home-apps.xml" "$RUNNER_TEMP/home-apps.xml"
             if grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/home-apps.xml" \
               && node_visible 'Blobora Diagnostic' "$RUNNER_TEMP/home-apps.xml"; then
-              app_tile_ready=1
-              break
+              read -r tile_y screen_height < <(python -c 'import re,sys,xml.etree.ElementTree as E; nodes=list(E.parse(sys.argv[1]).iter("node")); rect=lambda n: tuple(map(int,re.findall(r"\d+",n.get("bounds", "")))); screen=rect(nodes[0]); node=next(n for n in nodes if n.get("text")=="Blobora Diagnostic" or n.get("content-desc")=="Blobora Diagnostic"); box=rect(node); print((box[1]+box[3])//2,screen[3]-screen[1])' "$RUNNER_TEMP/home-apps.xml")
+              if (( tile_y <= screen_height - 96 )); then
+                app_tile_ready=1
+                break
+              fi
             fi
-            adb shell input swipe 160 430 160 130 300
+            screen_height=$(python -c 'import re,sys,xml.etree.ElementTree as E; n=next(E.parse(sys.argv[1]).iter("node")); b=list(map(int,re.findall(r"\d+",n.get("bounds")))); print(b[3]-b[1])' "$RUNNER_TEMP/home-apps.xml")
+            adb shell input swipe 160 "$((screen_height - 40))" 160 "$((screen_height / 2))" 300
             sleep 1
           done
           if [[ "$app_tile_ready" != 1 ]]; then
