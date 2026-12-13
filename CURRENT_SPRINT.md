@@ -63,19 +63,15 @@ CMP-01 est fusionné par la [PR #84](https://github.com/Geekmagfr/Blobora-Automo
 - CI PR [#197](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48954203162) et post-fusion [#198](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48954379321) vertes. La CI Android ne couvre pas `apps/companion/`.
 - Aucune PWA, API, donnée véhicule, connexion Cloud, autoradio ou validation matérielle n’est livrée.
 
-## Tâche active
+## Résultat CMP-02
 
-### CMP-02 — Parcours d’installation PWA · ◐
+CMP-02 est fusionné par la [PR #86](https://github.com/Geekmagfr/Blobora-Automotive/pull/86), commit `7aba92965d57690c97cafc8c9b36bd979d959b2d`.
 
-- **Dépôt/branche :** Automotive · `cmp-02-pwa-install`
-- **Dépend de :** CMP-01 ☑.
-- **Périmètre :** rendre le shell Companion installable et documenter le parcours depuis Android et iOS, avec invitation non répétitive et accès permanent depuis Réglages.
-- **Frontières :** aucun compte, appel Cloud, stockage de données véhicule ou installation obligatoire. Le service worker ne met en cache que les fichiers statiques de l’interface ; aucune réponse API n’est conservée.
-- **Fichiers prévus :** `apps/companion/web/`, `apps/companion/README.md`, `docs/components/companion/README.md` et `ROADMAP.md`, `CURRENT_SPRINT.md`, `ACCEPTANCE_TESTS.md`, test navigateur PWA et CI.
-- **Fini quand :** manifestes/icônes valides, coquille statique disponible hors ligne après première visite, invitation avec « Installer » / « Rappeler plus tard », rappel différé et refus durable, instructions de plateforme accessibles à tout moment, tests Chrome et revue Safari réussis. Aucun test matériel.
-
----
-
+- Le manifeste, les icônes Android/iOS et le mode autonome sont présents ; le Companion reste utilisable dans le navigateur.
+- L’invitation d’installation permet « Installer » ou « Rappeler plus tard » ; le report expire après sept jours et un refus durable supprime les relances automatiques. L’aide reste accessible dans Réglages.
+- Le service worker met en cache la coquille et ses ressources statiques seulement ; aucune réponse API ou donnée véhicule n’est conservée. Le shell fonctionne hors ligne après son premier chargement.
+- La CI PR [#201](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48957023554) et post-fusion [#202](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48957139598) sont vertes, dont les smoke tests Chrome simulateur et Companion PWA.
+- La revue Safari desktop a contrôlé l’invitation, le report, l’aide et le repli sans invite native. Aucun appareil iOS/Android physique n’a été testé ; cette PWA n’est pas une intégration Cloud/véhicule.
 
 ## LCH-13 — Référence Launcher unique et UI alignée · ◐
 Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée le 12/12/2026.
