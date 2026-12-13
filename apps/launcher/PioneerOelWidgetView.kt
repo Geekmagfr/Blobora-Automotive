@@ -269,7 +269,7 @@ internal class PioneerOelWidgetView(context: Context) : View(context) {
     private fun showClipPicker(category: AnimationCategory) {
         val search = EditText(context).apply {
             hint = "Rechercher une animation…"
-            singleLine = true
+            setSingleLine(true)
             setPadding(dp(12), dp(8), dp(12), dp(8))
         }
         val list = ListView(context)
