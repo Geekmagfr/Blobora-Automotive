@@ -89,6 +89,7 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] L’APK injecte les applis et réglages Android dans les marqueurs, garde les actions natives et le fallback accessibilité API 28.
 - [ ] Le WebView reste script-free, hors ligne, sans pont natif, conformément au contrôle de build Android.
 - [ ] Le simulateur Portal met à jour le même écran par snapshots synthétiques same-origin v1.
+- [ ] En maquette web, la barre système, l’horloge latérale et le widget principal affichent l’heure locale du serveur via `/api/clock` et se resynchronisent au changement de minute et au retour dans l’onglet.
 - [ ] Le thème vert HTML/CSS et l’ancienne vue Portal sont archivés et documentés.
 - [ ] Roadmap, sprint, checklist et provenance inter-dépôts concordent ; CI Android API 28/36, Portal et revue navigateur réussissent. Aucune validation matérielle n’est revendiquée.
 

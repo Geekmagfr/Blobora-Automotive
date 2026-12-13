@@ -253,10 +253,10 @@
   </style>
 </head>
 <body>
-  <div class="system-bar" aria-label="État système simulé"><span>21:00</span><span>◉ Wi-Fi</span><span>▰ 82 %</span></div>
+  <div class="system-bar" aria-label="État système simulé"><time data-server-clock>--:--</time><span>◉ Wi-Fi</span><span>▰ 82 %</span></div>
   <div class="shell">
     <nav class="rail" aria-label="Navigation Launcher">
-      <div class="clock-mini">21:00</div><div class="wifi" aria-hidden="true">◉</div>
+      <time class="clock-mini" data-server-clock aria-label="Heure du serveur">--:--</time><div class="wifi" aria-hidden="true">◉</div>
       <button class="rail-button" aria-label="Musique" title="Musique">♫</button>
       <button class="rail-button active" aria-label="Bibliothèque d’applications" title="Bibliothèque" data-open="apps">▦</button>
       <button class="rail-button" aria-label="Photos" title="Photos">▣</button>
@@ -274,7 +274,7 @@
       </section>
 
       <section class="dock" aria-label="Widgets de l’accueil">
-        <div class="dock-card time-card"><time>21:00</time><small>Vendredi · mode nuit</small></div>
+        <div class="dock-card time-card"><time data-server-clock>--:--</time><small data-server-date>Synchronisation avec le serveur…</small></div>
         <div class="dock-card media-card"><div class="media-cover" aria-hidden="true">♫</div><div class="media-copy"><strong>Aucune lecture</strong><span>Touchez une source pour choisir</span></div><div class="transport" aria-label="Commandes média simulées"><button aria-label="Précédent">◀◀</button><button class="play" aria-label="Lecture">▶</button><button aria-label="Suivant">▶▶</button></div></div>
         <div class="dock-card quick-card" aria-label="Raccourcis"><button class="dock-action" aria-label="Radio">◉</button><button class="dock-action" aria-label="Égaliseur">☷</button><button class="dock-action" aria-label="Luminosité">☼</button><div class="tools-wrap"><button class="dock-action" type="button" aria-label="Outils" data-i18n-aria="tools" aria-haspopup="menu" aria-expanded="false" data-tools-toggle>🔧</button><div class="tools-menu" role="menu" aria-label="Outils du launcher" data-tools-menu hidden><button type="button" role="menuitem" data-open="layout"><span class="tools-menu-icon" aria-hidden="true">✎</span><span data-i18n="customize">Personnaliser</span></button><button type="button" role="menuitem" data-open="vehicle"><span class="tools-menu-icon" aria-hidden="true">🚘</span><span data-i18n="vehicle">Véhicule</span></button><button type="button" role="menuitem" data-open="diagnostic"><span class="tools-menu-icon" aria-hidden="true">▦</span><span data-i18n="diagnostics">Diagnostic</span></button><button type="button" role="menuitem" data-open="settings"><span class="tools-menu-icon" aria-hidden="true">⚙</span><span data-i18n="settings">Paramètres</span></button></div></div></div>
       </section>
@@ -330,6 +330,35 @@
 
   <script src="pioneer-oel.js"></script>
   <script>
+    const serverClocks = document.querySelectorAll('[data-server-clock]');
+    const serverDate = document.querySelector('[data-server-date]');
+    let clockRefreshTimer = 0;
+
+    const refreshServerClock = async () => {
+      window.clearTimeout(clockRefreshTimer);
+      let nextRefreshMs = 5000;
+      try {
+        const response = await fetch('/api/clock', { cache: 'no-store', headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('Horloge serveur indisponible');
+        const clock = await response.json();
+        if (!/^\d{2}:\d{2}$/.test(clock.time) || typeof clock.date !== 'string' || !Number.isFinite(clock.nextRefreshMs)) {
+          throw new Error('Réponse horaire serveur invalide');
+        }
+        serverClocks.forEach(element => { element.textContent = clock.time; });
+        if (serverDate) serverDate.textContent = clock.date;
+        nextRefreshMs = Math.max(1000, Math.min(60000, clock.nextRefreshMs));
+      } catch {
+        serverClocks.forEach(element => { element.textContent = '--:--'; });
+        if (serverDate) serverDate.textContent = 'Horloge serveur indisponible';
+      } finally {
+        clockRefreshTimer = window.setTimeout(refreshServerClock, nextRefreshMs);
+      }
+    };
+    refreshServerClock();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshServerClock();
+    });
+
     const body = document.body;
     const backdrop = document.querySelector('.drawer-backdrop');
     const toolsMenu = document.querySelector('[data-tools-menu]');
