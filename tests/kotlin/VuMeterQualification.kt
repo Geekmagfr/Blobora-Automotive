@@ -28,7 +28,7 @@ private fun qualifyScale() {
     near(VuScale.deflection(3.0), 1.0, 1e-9, "+3 VU is full scale")
     near(VuScale.deflection(0.0), 0.7079, 1e-3, "0 VU sits at 70.8 % of the arc")
     near(VuScale.deflection(-20.0), 0.0708, 1e-3, "-20 VU sits near the left end")
-    near(VuScale.vuFromDbfs(-18.0), 0.0, 1e-9, "0 VU is aligned on -18 dBFS")
+    near(VuScale.vuFromDbfs(-12.0), 0.0, 1e-9, "0 VU is aligned on -12 dBFS")
     near(VuScale.deflectionFromDbfs(VuScale.SILENCE_DBFS), 0.0, 1e-12, "silence rests on the peg")
     near(VuScale.deflection(Double.NaN), 0.0, 1e-12, "NaN never moves the needle")
     expect(VuScale.deflection(40.0) <= VuScale.MAX_DEFLECTION) { "over-range is pinned on the right peg" }

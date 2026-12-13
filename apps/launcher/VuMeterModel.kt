@@ -12,14 +12,17 @@ import kotlin.math.sqrt
  * scale, the needle ballistics and the PCM analysis are qualified on the JVM.
  */
 
-/** Classic VU dial: −20…+3 VU, linear in voltage, 0 VU aligned on −18 dBFS (EBU R68). */
+/**
+ * Classic VU dial: −20…+3 VU, linear in voltage. 0 VU sits at −12 dBFS RMS: the broadcast
+ * alignment (−18 dBFS) would keep the needles pinned with today's loud music masters.
+ */
 internal object VuScale {
     const val MIN_VU = -20.0
     const val MAX_VU = 3.0
-    const val REFERENCE_DBFS = -18.0
+    const val REFERENCE_DBFS = -12.0
     const val SILENCE_DBFS = -96.0
-    /** The needle may slightly pass +3 VU before hitting the right peg. */
-    const val MAX_DEFLECTION = 1.06
+    /** The needle may slightly pass +3 VU before hitting the right peg, and stays visible there. */
+    const val MAX_DEFLECTION = 1.03
     val MAJOR_MARKS: List<Int> = listOf(-20, -10, -7, -5, -3, -2, -1, 0, 1, 2, 3)
     val MINOR_MARKS: List<Double> = listOf(-15.0, -8.5, -6.0, -4.0, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5)
 
