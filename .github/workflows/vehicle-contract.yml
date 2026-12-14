@@ -31,3 +31,5 @@ jobs:
           node tests/browser/simulator.mjs
       - name: Companion PWA browser smoke (Chrome)
         run: node tests/browser/companion-pwa.mjs
+      - name: Launcher car widget browser smoke (Chrome)
+        run: node tests/browser/launcher-car-widget.mjs
