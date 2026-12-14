@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-23 en cours** (14/12/2026) : adaptation Android du tableau de bord bleu/verre de la maquette web. Bureaux, six grilles et widgets sont stockés localement ; ajout, déplacement et retrait passent par des interactions Android natives. Les états véhicule absents restent inconnus. Le sélecteur natif reprend les catégories et filtres de la maquette. WebView toujours hors ligne, script-free et sans pont ; OEL et vu-mètre restent natifs. Qualification Android à exécuter.
+
 - **LCH-21 en cours** (14/12/2026) : sélecteur de widgets de la maquette refait. Fenêtre à 96 % de l’écran, catégories filtrantes (Tous, Données véhicule, Identité, Audio, Divers, Android) avec compteurs et dernier filtre mémorisé, tuiles de même largeur calée sur le nom le plus long, grille à colonnes automatiques et vignettes. La mention répétée « Ajouter un widget » est remplacée par l’état « Déjà sur ce bureau » quand il s’applique. Revue navigateur en 800×480, 800×600 et 1600×900, en français et en anglais ; aucun test autoradio.
 
 - **Planification du sélecteur de widgets** (14/12/2026) : ajout de LCH-21 (sélecteur lisible et filtrable : volet à 96 %, tuiles de même largeur sur plusieurs colonnes, catégories, suppression de la mention répétée « Ajouter un widget ») et LCH-22 (widgets natifs Android dans un filtre dédié) dans un nouveau jalon LCH-J11 ; WID-11 et WID-12 ajoutés à la checklist. Documentation seule.

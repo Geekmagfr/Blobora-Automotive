@@ -144,3 +144,18 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé. *Sans objet pour les widgets actuels : l’OEL et le vu-mètre se réduisent dans toute zone (mesuré le 14/12/2026). Le grisage est reporté à LCH-22, où les widgets Android déclarent une taille minimale.*
 - [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; sélecteur reporté dans la copie Portal. *La copie Portal n’est plus identique (widget voiture et poste de travail CLD-14, 430 lignes d’écart au 14/12/2026) : le sélecteur y est reporté par une PR Portal liée, sans recopier le fichier entier.*
 - [ ] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
+
+## LCH-23 — Adaptation Android à la maquette Launcher · ◐
+
+**Demande :** Eric, 14/12/2026. **Branche :** `lch-23-android-web-parity`, depuis `main`.
+**Dépend de :** LCH-13 ; reprend côté Android les décisions visuelles de LCH-21 et de la maquette `apps/launcher/prototype/`.
+**Périmètre :** remplacer l’ancienne composition Android par le tableau de bord bleu/verre de la maquette : écran paysage 16:9, grille de widgets, jauges circulaires, identité véhicule et compteurs explicitement indisponibles, navigation par bureaux et choix des dispositions. Les actions d’édition restent natives Android ; WebView reste locale, hors ligne, script-free et sans pont JavaScript. Les vues OEL et vu-mètre restent natives.
+**Fichiers :** `apps/launcher/ui/`, `apps/launcher/HomeActivity.kt`, préférences de tableau de bord, paramètres natifs, scripts de qualification et documentation Launcher.
+
+**Fini quand**
+- [ ] L’adaptation Android reprend la composition, la palette, les widgets et la hiérarchie visuelle de la maquette actuelle en 16:9 et 800×480.
+- [ ] Les bureaux, les six formats de grille et les widgets visibles sont présentés selon l’état local ; les changements disponibles sont persistés sur l’appareil.
+- [ ] Les valeurs véhicule absentes restent inconnues (« — ») ; aucune donnée de démonstration web n’est présentée comme une mesure Android.
+- [ ] Les applications installées, raccourcis, réglages et vues natives OEL/vu-mètre restent fonctionnels.
+- [ ] Aucun JavaScript, réseau ou pont natif n’est ajouté au WebView ; le repli accessible API 28 reste utilisable.
+- [ ] Les qualifications Android disponibles passent et les vues 16:9/800×480 sont revues ; aucun test autoradio n’est revendiqué.

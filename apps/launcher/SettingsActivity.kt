@@ -56,7 +56,7 @@ class SettingsActivity : Activity() {
         content.addView(TextView(this).apply { text = "Blobora Launcher"; textSize = 28f })
         content.addView(TextView(this).apply { text = "Paramètres · Raccourcis"; textSize = 20f })
         content.addView(TextView(this).apply {
-            text = "Choisissez l’apparence de l’accueil et l’ordre des destinations."
+            text = "Choisissez l’apparence de l’accueil, la grille du bureau et l’ordre des destinations."
         })
         renderThemeSettings(content)
         renderHomeSettings(content)
@@ -201,27 +201,34 @@ class SettingsActivity : Activity() {
         })
 
         content.addView(TextView(this).apply {
-            text = "Disposition de l’accueil"
+            text = "Format de grille du bureau courant"
             textSize = 16f
         })
         val layoutGroup = RadioGroup(this).apply { orientation = RadioGroup.VERTICAL }
-        listOf(
-            LauncherHomePreferences.SHOWCASE to "Véhicule au centre",
-            LauncherHomePreferences.APPS to "Applications prioritaires",
-            LauncherHomePreferences.COMPACT to "Compacte"
-        ).forEach { (value, label) ->
+        val dashboard = LauncherDashboardPreferences.state(this)
+        val currentLayout = dashboard.pages[dashboard.activePage].layout
+        val layoutLabels = mapOf(
+            LauncherDashboardPreferences.LEFT_LARGE to "Grand widget à gauche + quatre petits",
+            LauncherDashboardPreferences.SINGLE to "Un widget plein écran",
+            LauncherDashboardPreferences.TWO_LARGE to "Deux grands widgets côte à côte",
+            LauncherDashboardPreferences.LEFT_STACKED_RIGHT_FOUR to "Deux zones empilées à gauche + quatre à droite",
+            LauncherDashboardPreferences.FOUR_RECTANGLES to "Quatre rectangles",
+            LauncherDashboardPreferences.EQUAL to "Huit zones égales"
+        )
+        LauncherDashboardPreferences.layouts.forEach { value ->
+            val label = layoutLabels[value] ?: value
             layoutGroup.addView(RadioButton(this).apply {
                 id = ViewIds.next()
                 tag = value
                 text = label
-                isChecked = value == LauncherHomePreferences.layout(this@SettingsActivity)
+                isChecked = value == currentLayout
                 minHeight = dp(48)
             })
         }
         content.addView(layoutGroup)
         layoutGroup.setOnCheckedChangeListener { group, checkedId ->
             val value = group.findViewById<RadioButton>(checkedId)?.tag as? String ?: return@setOnCheckedChangeListener
-            LauncherHomePreferences.setLayout(this, value)
+            LauncherDashboardPreferences.setLayout(this, value)
         }
 
         content.addView(TextView(this).apply {

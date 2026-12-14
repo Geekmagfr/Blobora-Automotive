@@ -3,7 +3,7 @@
 **État de référence :** 12/12/2026
 
 **Périmètre :** exigences exprimées dans le cahier des charges, la maquette Launcher fournie et les demandes de personnalisation de l’IHM.  
-**Dernière mise à jour :** LCH-13 en revue dans la PR #89 ; LCH-16 (ID-17) en cours sur la branche courante. Les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
+**Dernière mise à jour :** LCH-23 en cours ; l’adaptation Android du tableau de bord et ses interactions natives sont en qualification. Les états distinguent les fonctions explorées en navigateur de celles intégrées et qualifiées en émulateur.
 
 Ce document est l’inventaire vivant des fonctions attendues. Il sépare l’implémentation, la qualification logicielle et la validation matérielle. Une case « implémenté » ne signifie pas que la fonction est validée sur autoradio. Les demandes ci-dessous sont celles connues à cette date ; les choix marqués « à préciser » devront être décidés avec le propriétaire du projet avant leur réalisation.
 
@@ -24,7 +24,7 @@ La maquette de référence est [`apps/launcher/prototype/index.html`](../../../a
 
 | ID | Fonction attendue | État branche | Preuve / critère de validation |
 |---|---|---:|---|
-| HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | La même composition est intégrée au WebView moderne via le HTML script-free et à Portal via la page source ; revue ergonomique sur écran tactile, tailles/densités Android et autoradio encore à faire. La CI LCH-13 qualifiera le rendu logiciel, pas le matériel. |
+| HOME-01 | Écran d’accueil adapté à un autoradio paysage, lisible à distance et utilisable au toucher | ◐ | LCH-23 adapte le tableau de bord courant au WebView local script-free, avec bureaux et grille. Revue émulateur 16:9/800×480 à effectuer ; aucune validation autoradio. |
 | HOME-02 | Disposition personnalisable de l’accueil (zones, ordre et contenu) | ☑ | Trois dispositions sont intégrées et conservées localement. CI PR #80/#81 sur API 28/36 ; le parcours CI a exercé « applications prioritaires » et quatre lignes, pas chaque permutation de disposition. Pas de validation matérielle. |
 | HOME-03 | Volets ou panneaux dynamiques inspirés du launcher de référence | ◐ | Dans Android, Bibliothèque et Véhicule s’ouvrent par ancres CSS ; le bouton Personnaliser mène aux réglages natifs. Le prototype navigateur et Portal gardent les volets JavaScript. Le WebView reste script-free, hors ligne et sans pont natif ; le fallback natif API 28 reste maintenu. Le panneau Véhicule est présent dans l’interface, mais son interaction n’a pas été vérifiée séparément par la CI. |
 | HOME-04 | Bibliothèque/lanceur d’applications | ☑ | La bibliothèque découvre les activités `MAIN`/`LAUNCHER` visibles ; la CI lance Blobora Diagnostic depuis la grille. Aucun inventaire global. CI Android API 28/36 (PR #80/#81). |
@@ -78,7 +78,7 @@ La maquette de référence est [`apps/launcher/prototype/index.html`](../../../a
 | WID-08 | Conseil consultatif de changement de rapport | ☑ | Moteur Kotlin et simulateur Python validés par vecteurs synthétiques communs ; frais, validité, cohérence, provenance, temporisation, hystérésis et désactivation vérifiés. Widget facultatif désactivé par défaut, « indisponible » sans source qualifiée. CI PR #83 verte sur Android Emulator API 28/36 et contrat. Aucun accès véhicule, calibration ou test matériel. |
 | WID-09 / ID-17 | Widget Pioneer OEL rectangulaire affichant seulement l’animation, avec les 83 clips embarqués | ◐ | Implémentation Android native en cours : grille dédiée, ratio 4:1, décodage `.lkd` hors ligne à dimensions BMP variables et lecture en boucle. CI Kotlin/Android API 28/36 et revue du rendu restent à obtenir ; le statut de licence amont des clips est non déterminé. Aucun test autoradio. |
 | WID-10 / LCH-17 | Vu-mètre stéréo à aiguilles (cadrans G/D rétro ambrés) | ◐ | Widget natif 4:1 ; stéréo réelle par capture de lecture sur Android 10+ après accord, repli mono signalé, « inactif » sans autorisation. Modèle qualifié sur JVM ; CI Android API 28/36 et essai sur appareil Android 10+ à obtenir. Aucun test autoradio. |
-| WID-11 / LCH-21 | Sélecteur de widgets lisible : volet à 96 %, tuiles de même largeur sur plusieurs colonnes, catégories filtrantes | ◐ | En cours dans LCH-21 (maquette web et copie Portal). |
+| WID-11 / LCH-21 / LCH-23 | Sélecteur de widgets lisible : volet à 96 %, tuiles de même largeur sur plusieurs colonnes, catégories filtrantes | ◐ | Le prototype web et le sélecteur Android présentent catégories, compteurs, tuiles et filtre Android. Qualification visuelle et émulateur en attente ; les widgets Android restent planifiés dans LCH-22. |
 | WID-12 / LCH-22 | Widgets natifs Android dans un filtre dédié du sélecteur | ☐ | Planifié le 14/12/2026 dans LCH-22 (`AppWidgetHost`) ; non affichables dans la maquette web ni dans Portal. Aucune implémentation à ce jour. |
 
 ## 5. Véhicule et packs voiture

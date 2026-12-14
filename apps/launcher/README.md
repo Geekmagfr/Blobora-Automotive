@@ -54,6 +54,10 @@ Le prototype est la source visuelle ; Portal en reprend le fichier exact, tandis
 
 Le Launcher reste local et hors ligne, JavaScript désactivé, sans pont natif ni données véhicule synthétiques. Le simulateur Portal seul transmet ses snapshots à la maquette de même origine. Le fallback Android 9 conserve l’accessibilité native.
 
+## Adaptation Android de la maquette
+
+`ui/index.html` reprend la composition actuelle du tableau de bord bleu/verre de `prototype/index.html`. `HomeActivity` injecte les applications installées, les raccourcis et l’état local des bureaux. Les six formats de grille, les bureaux, la sélection, le déplacement et le retrait des widgets sont persistés localement ; ces actions passent par des écrans Android natifs, sans pont JavaScript. Les valeurs véhicule sans source restent inconnues (« — »). Les widgets Pioneer OEL et vu-mètre restent des vues Android natives.
+
 ## LCH-16 — Widget Pioneer OEL (ID-17)
 
 Le Launcher Android ajoute une grille native avec un emplacement Pioneer OEL au ratio 4:1. Au repos, le clip courant boucle sans passer seul au suivant. Un tap/clic bref passe au clip suivant ; le bouton « Choisir » apparaît au survol de la souris ou après un double tap tactile. Le sélecteur natif propose les catégories, la recherche par nom et la sélection directe. Après sélection, le clip choisi boucle et le passage manuel au suivant reste dans sa catégorie. Les 83 clips `.lkd` sont embarqués hors ligne ; le décodeur Kotlin lit leurs dimensions et nombre d’images BMP, préserve le ratio et désactive le lissage. Un seul clip est décodé à la fois et l’ancien est libéré avant le nouveau.
