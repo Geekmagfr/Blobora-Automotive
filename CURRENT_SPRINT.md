@@ -85,7 +85,7 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 **Fichiers prévus** : `apps/launcher/prototype/index.html`, adaptation `apps/launcher/ui/`, archive `apps/launcher/themes/green/`, `docs/components/launcher/UI_SOURCE_OF_TRUTH.md`, `docs/components/launcher/ROADMAP.md`, `docs/components/launcher/FEATURE_CHECKLIST.md`, `apps/launcher/README.md`, `CURRENT_SPRINT.md`. La copie Portal et son suivi sont livrés dans la PR CLD-13 liée.
 
 **Fini quand**
-- [ ] `prototype/index.html` reste l’unique référence visuelle ; Portal en distribue une copie exacte et `ui/index.html` garde l’adaptation Android sans script de même composition. Automotive et Mode Autoradio restent visuellement alignés.
+- [ ] `prototype/index.html` reste l’unique référence visuelle ; Portal en distribue une copie exacte et `ui/index.html` garde l’adaptation Android sans script de même composition. Automotive et Mode Autoradio restent visuellement alignés. *Remplacé le 14/12/2026 par l’ADR-0018 : la référence est la copie Portal ; l’alignement visuel reste exigé.*
 - [ ] L’APK injecte les applis et réglages Android dans les marqueurs, garde les actions natives et le fallback accessibilité API 28.
 - [ ] Le WebView reste script-free, hors ligne, sans pont natif, conformément au contrôle de build Android.
 - [ ] Le simulateur Portal met à jour le même écran par snapshots synthétiques same-origin v1.
@@ -128,34 +128,34 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] La maquette web (`apps/launcher/prototype/`) propose le même widget et le même comportement (INACTIF → STÉRÉO → MONO), animé par les vrais niveaux G/D du lecteur audio du dock.
 - [ ] Documentation, ADR, audit open source, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
 
-## LCH-21 — Sélecteur de widgets lisible et filtrable · ◐
+## LCH-23 — Widget Voiture dans la maquette locale du Launcher · ◐
 
-**Demande :** Eric, 14/12/2026 ; démarrage autorisé le 14/12/2026. **Branche :** `lch-21-selecteur-widgets`, depuis `main`.
-**Dépend de :** LCH-13, LCH-16, LCH-17.
-**Périmètre :** sélecteur de la maquette de référence en fenêtre centrée à 96 % de l’écran ; barre de catégories fixée en haut (Tous, Données véhicule, Identité, Audio, Divers, Android) avec compteurs, dernier filtre mémorisé et catégories vides masquées ; tuiles de même taille (mini-vignette + libellé), largeur commune calée sur le libellé le plus long, grille à colonnes automatiques ; suppression de la mention répétée « Ajouter un widget » ; seconde ligne réservée aux états utiles ; widgets incompatibles avec la zone grisés avec leur raison. Le filtre Android de la maquette annonce « Disponible sur l’appareil uniquement » (hébergement réel dans LCH-22).
-**Frontières :** maquette web et copie Portal uniquement ; aucun changement Android natif, aucune donnée véhicule, aucun pont JavaScript.
-**Fichiers :** `apps/launcher/prototype/index.html`, CSS de la maquette, `apps/launcher/prototype/README.md`, checklist, roadmaps, CHANGELOG ; dans Portal, `public/assets/cloud/launcher-prototype/` par une PR liée.
+**Demande :** Eric, 14/12/2026 (« assure-toi que la vraie version Android du Launcher reproduise le fonctionnement ») ; périmètre arbitré le 14/12/2026 : maquette d’abord, packs de vues WebP ; report depuis la référence Portal conformément à ADR-0018. **Branche :** `lch-23-widget-voiture`, depuis `main`.
+**Dépend de :** LCH-13, LCH-21 ; reprend CLD-21 et CLD-22 de Portal.
+**Périmètre :** widget Voiture dans `apps/launcher/prototype/` : import local du pack, rotation, figeage, mode déplacement, ouvrants prioritaires, orientation selon la vitesse synthétique, vue de conduite côte à côte avec compteur de vitesse, cadrage sans troncature.
+**Frontières :** maquette web uniquement ; aucun changement Android natif, aucune donnée véhicule réelle, aucun accès réseau ; le portage dans l’écran Android sera une tâche distincte.
+**Fichiers :** `apps/launcher/prototype/index.html`, `vehicle-model.js`, `vehicle-model.css`, `README.md` ; `tests/browser/launcher-car-widget.mjs`, `.github/workflows/vehicle-contract.yml` ; checklist, roadmaps, CHANGELOG.
 
 **Fini quand**
 
-- [ ] Aucune tuile n’affiche « Ajouter un widget » ; seuls les états utiles apparaissent en seconde ligne.
-- [ ] Le volet occupe 96 % de la largeur et de la hauteur ; toutes les tuiles ont la largeur du libellé le plus long, en français et en anglais, et la grille passe sur plusieurs colonnes en grand format.
-- [ ] Les catégories filtrent les widgets, affichent leur nombre, masquent les catégories vides et rouvrent sur le dernier filtre.
-- [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé. *Sans objet pour les widgets actuels : l’OEL et le vu-mètre se réduisent dans toute zone (mesuré le 14/12/2026). Le grisage est reporté à LCH-22, où les widgets Android déclarent une taille minimale.*
-- [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; sélecteur reporté dans la copie Portal. *La copie Portal n’est plus identique (widget voiture et poste de travail CLD-14, 430 lignes d’écart au 14/12/2026) : le sélecteur y est reporté par une PR Portal liée, sans recopier le fichier entier.*
-- [ ] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
+- [x] Le volet Véhicule importe un pack de vues WebP, le conserve dans IndexedDB et le recharge au démarrage ; « Voiture » apparaît dans la catégorie Identité du sélecteur. *Vérifié en navigateur avec un pack réel (Peugeot 307, non versionné) le 14/12/2026.*
+- [x] Orientation CLD-21 et vue de conduite côte à côte CLD-22 identiques à Portal (`vehicle-model.js` identique). *Test `tests/browser/launcher-car-widget.mjs` vert localement (Microsoft Edge, moteur Chromium) ; détecte une règle de largeur cassée.*
+- [x] Aucune vue tronquée dans les six dispositions en 800×480 et 1280×720 (26 emplacements mesurés) ; seule l’antenne peut l’être.
+- [x] Glissement = rotation, clic = figer, double-clic = mode déplacement, vérifiés à la souris ; toucher réel non testé.
+- [x] CI `validate-contract` verte avec le nouveau test Chrome (« Launcher car widget smoke test: OK », PR #100) ; qualification Android API 28/36 verte.
+- [x] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
 
-## LCH-23 — Adaptation Android à la maquette Launcher · ◐
+## LCH-24 — Adaptation Android à la maquette Launcher Cloud · ◐
 
-**Demande :** Eric, 14/12/2026. **Branche :** `lch-23-android-web-parity`, depuis `main`.
-**Dépend de :** LCH-13 ; reprend côté Android les décisions visuelles de LCH-21 et de la maquette `apps/launcher/prototype/`.
-**Périmètre :** remplacer l’ancienne composition Android par le tableau de bord bleu/verre de la maquette : écran paysage 16:9, grille de widgets, jauges circulaires, identité véhicule et compteurs explicitement indisponibles, navigation par bureaux et choix des dispositions. Les actions d’édition restent natives Android ; WebView reste locale, hors ligne, script-free et sans pont JavaScript. Les vues OEL et vu-mètre restent natives.
+**Demande :** Eric, 14/12/2026. **Branche :** `lch-23-android-web-parity` (identifiant de branche conservé pour la PR #103 ; tâche re-numérotée après l’arrivée de LCH-23).
+**Dépend de :** LCH-13, LCH-21, LCH-23 ; référence visuelle Portal selon ADR-0018.
+**Périmètre :** adapter l’accueil Android à la composition, la palette et la hiérarchie actuelles du Launcher Cloud ; bureaux, six formats de grille, widgets ajoutés/déplacés/retirés et sélecteur catégorisé persistés localement. Les actions d’édition restent natives Android ; WebView reste locale, hors ligne, script-free et sans pont JavaScript. Les vues Pioneer OEL et vu-mètre restent natives. Les états véhicule sans source Android restent inconnus.
 **Fichiers :** `apps/launcher/ui/`, `apps/launcher/HomeActivity.kt`, préférences de tableau de bord, paramètres natifs, scripts de qualification et documentation Launcher.
 
 **Fini quand**
-- [ ] L’adaptation Android reprend la composition, la palette, les widgets et la hiérarchie visuelle de la maquette actuelle en 16:9 et 800×480.
-- [ ] Les bureaux, les six formats de grille et les widgets visibles sont présentés selon l’état local ; les changements disponibles sont persistés sur l’appareil.
-- [ ] Les valeurs véhicule absentes restent inconnues (« — ») ; aucune donnée de démonstration web n’est présentée comme une mesure Android.
+- [ ] L’adaptation Android reprend la composition, la palette, les widgets et la hiérarchie de la référence Cloud actuelle en 16:9 et 800×480.
+- [ ] Les bureaux, les six formats de grille et les widgets visibles correspondent à l’état local ; les modifications disponibles sont persistées sur l’appareil.
+- [ ] Les valeurs véhicule absentes restent inconnues (« — ») ; aucun état du simulateur web n’est présenté comme mesure Android.
 - [ ] Les applications installées, raccourcis, réglages et vues natives OEL/vu-mètre restent fonctionnels.
-- [ ] Aucun JavaScript, réseau ou pont natif n’est ajouté au WebView ; le repli accessible API 28 reste utilisable.
+- [ ] Aucun JavaScript, réseau ni pont natif n’est ajouté au WebView ; le repli accessible API 28 reste utilisable.
 - [ ] Les qualifications Android disponibles passent et les vues 16:9/800×480 sont revues ; aucun test autoradio n’est revendiqué.
