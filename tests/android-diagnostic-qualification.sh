@@ -365,6 +365,8 @@ if [[ "$advice_enabled" != 1 ]]; then
   cat "$RUNNER_TEMP/settings-advice-enabled.xml"
   exit 1
 fi
+echo "Preference consultative après activation :"
+adb shell run-as org.blobora.automotive.launcher cat shared_prefs/launcher-gear-advice.xml || true
 qualification_phase=settings-return
 settings_return_ready=0
 if [[ "$api_version" == "28" ]]; then
@@ -391,6 +393,8 @@ if [[ "$api_version" == "36" ]]; then
   qualification_phase=home-restart
   adb shell am force-stop org.blobora.automotive.launcher
   adb shell am start -W -n org.blobora.automotive.launcher/.HomeActivity
+  echo "Preference consultative après redémarrage du processus :"
+  adb shell run-as org.blobora.automotive.launcher cat shared_prefs/launcher-gear-advice.xml || true
 fi
 qualification_phase=home-advice-visible
 home_rows_ready=0
