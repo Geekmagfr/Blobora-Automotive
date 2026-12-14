@@ -149,13 +149,14 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 
 **Demande :** Eric, 14/12/2026. **Branche :** `lch-23-android-web-parity` (identifiant de branche conservé pour la PR #103 ; tâche re-numérotée après l’arrivée de LCH-23).
 **Dépend de :** LCH-13, LCH-21, LCH-23 ; référence visuelle Portal selon ADR-0018.
-**Périmètre :** adapter l’accueil Android à la composition, la palette et la hiérarchie actuelles du Launcher Cloud ; bureaux, six formats de grille, widgets ajoutés/déplacés/retirés et sélecteur catégorisé persistés localement. Les actions d’édition restent natives Android ; WebView reste locale, hors ligne, script-free et sans pont JavaScript. Les vues Pioneer OEL et vu-mètre restent natives. Les états véhicule sans source Android restent inconnus.
+**Périmètre :** adapter l’accueil Android à la composition, la palette et la hiérarchie actuelles du Launcher Cloud ; bureaux, six formats de grille, widgets ajoutés/déplacés/retirés et sélecteur catégorisé persistés localement. L’écran doit être immersif et plein écran, sans rangée noire ni widget séparé au-dessus du tableau de bord. Les actions d’édition restent natives Android ; WebView reste locale, hors ligne, script-free et sans pont JavaScript. Les vues natives OEL et vu-mètre ne peuvent apparaître que dans les cellules du tableau de bord ; leur intégration reste à qualifier. Les états véhicule sans source Android restent inconnus.
 **Fichiers :** `apps/launcher/ui/`, `apps/launcher/HomeActivity.kt`, préférences de tableau de bord, paramètres natifs, scripts de qualification et documentation Launcher.
 
 **Fini quand**
 - [ ] L’adaptation Android reprend la composition, la palette, les widgets et la hiérarchie de la référence Cloud actuelle en 16:9 et 800×480.
+- [ ] Le WebView (ou le fallback API 28) remplit l’écran en mode immersif ; aucune rangée noire ni widget natif ne déborde au-dessus du cadre Cloud.
 - [ ] Les bureaux, les six formats de grille et les widgets visibles correspondent à l’état local ; les modifications disponibles sont persistées sur l’appareil.
 - [ ] Les valeurs véhicule absentes restent inconnues (« — ») ; aucun état du simulateur web n’est présenté comme mesure Android.
-- [ ] Les applications installées, raccourcis, réglages et vues natives OEL/vu-mètre restent fonctionnels.
+- [ ] Les applications installées, raccourcis et réglages restent fonctionnels ; les vues OEL/vu-mètre ne sont pas rendues hors des cellules du tableau de bord.
 - [ ] Aucun JavaScript, réseau ni pont natif n’est ajouté au WebView ; le repli accessible API 28 reste utilisable.
 - [ ] Les qualifications Android disponibles passent et les vues 16:9/800×480 sont revues ; aucun test autoradio n’est revendiqué.
