@@ -50,6 +50,19 @@ Repères en 5e : 80 km/h ≈ 1 725 tr/min · 90 km/h ≈ 1 940 · 110 km/h ≈ 2
 
 **Variante MCP6** (phase II seulement, fin de carrière, 110 ch FAP, boîte manuelle pilotée 6 rapports) : 6e ≈ 48,5 km/h à 1 000 tr/min (≈ 2 680 tr/min à 130 km/h). Non concernée par la voiture d'Eric (2004, boîte manuelle déclarée) ; seule la 6e est donnée, la variante n'est pas exploitable telle quelle.
 
+### Combiné d'instruments
+
+Relevé par lecture d'une image du combiné 307 fournie par Eric le 14/12/2026 (texture du modèle 3D, non versionnée ici ; provenance `documented`, lecture visuelle) :
+
+| Cadran | Graduation |
+|---|---|
+| Compteur de vitesse | 0 à **220 km/h** ; chiffres tous les 20 km/h (10, 30 … 210), graduations de 5 km/h, deux graduations après 210 |
+| Compte-tours | 0 à **6 000 tr/min** (« tr/min × 100 », chiffres 0 à 60) ; zone rouge d'environ 5 400 à 6 000 tr/min, début lu à une graduation près |
+| Température d'eau | chiffres 70 et 90 °C, zone rouge en fin d'échelle |
+| Carburant | 0, ½, 1 ; zone rouge sur la réserve |
+
+La zone rouge du cadran est au-delà de la coupure d'injection (4 800 tr/min) : le moteur ne l'atteint pas en fonctionnement normal. L'image doit correspondre au combiné réellement monté sur la voiture d'Eric (version Diesel) ; à confirmer d'un coup d'œil sur le véhicule.
+
 ## 4. Phase I et phase II
 
 D'après le second document d'Eric, le 1.6 HDi ne présente **aucune différence mécanique interne ni d'étagement de boîte** entre la phase I (2004 – 06/2005 pour ce moteur) et la phase II (07/2005 – 2008) : puissance, couple et régimes par rapport sont identiques. Le restylage de juin/juillet 2005 touche la dépollution, l'architecture électronique et l'offre de motorisations.
