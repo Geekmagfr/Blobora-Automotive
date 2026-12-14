@@ -159,5 +159,5 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [x] Orientation CLD-21 et vue de conduite côte à côte CLD-22 identiques à Portal (`vehicle-model.js` identique). *Test `tests/browser/launcher-car-widget.mjs` vert localement (Microsoft Edge, moteur Chromium) ; détecte une règle de largeur cassée.*
 - [x] Aucune vue tronquée dans les six dispositions en 800×480 et 1280×720 (26 emplacements mesurés) ; seule l’antenne peut l’être.
 - [x] Glissement = rotation, clic = figer, double-clic = mode déplacement, vérifiés à la souris ; toucher réel non testé.
-- [ ] CI `validate-contract` verte avec le nouveau test Chrome.
+- [x] CI `validate-contract` verte avec le nouveau test Chrome (« Launcher car widget smoke test: OK », PR #100) ; qualification Android API 28/36 verte.
 - [x] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
