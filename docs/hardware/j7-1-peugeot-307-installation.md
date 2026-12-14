@@ -48,6 +48,8 @@ Ne pas commander un faisceau de conversion complet ISO-Quadlock prévu pour un R
 
 Le wiki logiciel décrit un faisceau AEE2001 vers AEE2004 comprenant ISO femelle, Quadlock, connecteur d'afficheur 12 broches et JST XH6. Ce faisceau est destiné à une conversion d'équipements. Il ne doit pas être acheté tel quel pour notre simple acquisition télémétrique sans confirmer qu'il convient à l'autoradio Android conservé.
 
+Si un boîtier de commandes au volant du commerce (Connects2 `CTSPG006.2`, KARAA `SW1PSAV`) est installé, son faisceau ISO en T offre un point de piquage pour le VAN et un après-contact généré par le boîtier ; un faisceau propriétaire n'est toutefois pas à modifier sans nécessité. Voir [Commandes au volant de la 307 §3](peugeot-307-commandes-au-volant.md).
+
 ### 2.3 Mise au point
 
 - câble USB-C de données pour programmation et diagnostic sur établi ;

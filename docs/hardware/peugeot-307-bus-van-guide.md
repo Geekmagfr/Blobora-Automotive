@@ -101,6 +101,8 @@ Sur la 307 VAN, les touches de la commande radio sous le volant ne sont pas de s
 
 Avec la carte d'écoute, les appuis deviennent des événements que le Launcher peut transformer en actions : piste suivante, volume, etc. Le chemin exact de ces messages (directement sur le VAN Confort ou relayés par le BSI) et leur format sont **à confirmer par capture** sur le véhicule.
 
+Sans carte d'écoute, un **boîtier d'interface du commerce** (Connects2 `CTSPG006.2`, KARAA `SW1PSAV`) traduit ces messages en signal résistif pour `KEY1`/`KEY2` ; il ne transmet en revanche aucune donnée du VAN à Blobora. Références, câblage, apprentissage et comparaison avec une carte ESP32 : voir [Commandes au volant de la 307](peugeot-307-commandes-au-volant.md).
+
 ## 1.6 L'alimentation et l'allumage
 
 Un autoradio Android attend en général un fil **ACC** (« accessoires ») qui passe à 12 V quand on met le contact. Sur la 307 VAN, le connecteur radio ne fournit pas d'après-contact classique : la documentation amont décrit un fil **+VAN**, activé au **déverrouillage** et coupé après une temporisation.
@@ -110,6 +112,8 @@ Deux possibilités, à valider :
 - prendre un **après-contact (APC)** dans la boîte à fusibles : l'autoradio suit la clé.
 
 Dans les deux cas, la carte d'interface doit se mettre en **veille** quand le bus se tait, pour ne pas vider la batterie.
+
+Les boîtiers de commandes au volant du commerce génèrent eux-mêmes un après-contact pour l'autoradio ; une carte qui les remplace doit reprendre cette fonction ([Commandes au volant §4.3](peugeot-307-commandes-au-volant.md)).
 
 ## 1.7 Ce qui reste à vérifier sur la voiture
 
@@ -332,6 +336,8 @@ Côté Android, sans droits système :
 - **volume** : `AudioManager.adjustStreamVolume` ;
 - l'injection de touches système exige un autoradio rooté ou une application signée système, hors périmètre.
 
+Une autre voie, sans application, consiste à émuler une commande résistive sur `KEY1`/`KEY2` pour l'apprentissage du volant de l'autoradio : voir [Commandes au volant §4.2](peugeot-307-commandes-au-volant.md).
+
 **Limite de contrat :** la Vehicle API v1 ne définit pas d'événement « touche pressée ». Les commandes au volant demandent une extension de contrat, à traiter dans une tâche dédiée (piste [ID-05](../../IDEES.md)).
 
 ### États d'alimentation
@@ -374,6 +380,7 @@ La comparaison détaillée et la recommandation sont dans [Récepteur VAN passif
 ## 2.9 Références
 
 - [PSAVanCanBridge — README v3](https://github.com/morcibacsi/PSAVanCanBridge/blob/v3/readme.md)
+- [Commandes au volant de la 307 : boîtiers du commerce et carte ESP32](peugeot-307-commandes-au-volant.md)
 - [VanBus — README](https://github.com/0xCAFEDECAF/VanBus)
 - [VanLiveConnect — README](https://github.com/0xCAFEDECAF/VanLiveConnect)
 - [esp32_rmt_van_rx — README](https://github.com/morcibacsi/esp32_rmt_van_rx)

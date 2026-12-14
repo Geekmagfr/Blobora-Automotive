@@ -105,6 +105,7 @@ Ces tâches ne sont pas dans le sprint. Elles sont listées pour être planifié
 - [VanAnalyzer](https://github.com/morcibacsi/VanAnalyzer) — analyse Saleae (licence à vérifier)
 - [PSAVanCanBridge](https://github.com/morcibacsi/PSAVanCanBridge) et [PSAVanCanBridgeHW](https://github.com/morcibacsi/PSAVanCanBridgeHW)
 - [PSACANBridge](https://github.com/morcibacsi/PSACANBridge) — pont CAN → CAN pour véhicules AEE2004 et plus récents
+- [Commandes au volant de la 307](../hardware/peugeot-307-commandes-au-volant.md) — boîtiers du commerce (Connects2, KARAA) et remplacement par la carte
 - [PyPSADiag](https://github.com/Barracuda09/PyPSADiag) — télécodage et diagnostic PSA (hors périmètre lecture seule)
 
 Ces liens identifient des sources d'étude ; ils ne valent ni validation matérielle ni autorisation de réutilisation.
