@@ -33,7 +33,7 @@
 - ☐ **ID-04 — Rapports avancés de trajets et coûts**  
   Approfondir les analyses par trajet, plein, kilométrage, coût carburant/énergie et comparaison de périodes, en conservant la provenance des valeurs mesurées, calculées ou saisies.
 - ☐ **ID-05 — Commandes au volant**  
-  Étudier la détection et la prise en charge des commandes au volant selon les interfaces réellement présentes sur chaque autoradio et véhicule. Ne pas supposer qu'elles passent toutes par le CAN. Sur la 307 VAN, les appuis de la commande radio sous volant circulent en trames numériques : pistes dans le [guide du bus VAN §1.5 et §2.6](docs/hardware/peugeot-307-bus-van-guide.md).
+  Étudier la détection et la prise en charge des commandes au volant selon les interfaces réellement présentes sur chaque autoradio et véhicule. Ne pas supposer qu'elles passent toutes par le CAN. Sur la 307 VAN, les appuis de la commande radio sous volant circulent en trames numériques : pistes dans le [guide du bus VAN §1.5 et §2.6](docs/hardware/peugeot-307-bus-van-guide.md) ; solutions du commerce (Connects2 `CTSPG006.2`, KARAA `SW1PSAV`) et remplacement par une carte ESP32 dans [Commandes au volant de la 307](docs/hardware/peugeot-307-commandes-au-volant.md).
 - ☐ **ID-06 — Contrôle FM / DAB+**  
   Étudier les possibilités de contrôle radio selon le matériel et les API documentées de l'autoradio.
 - ☐ **ID-07 — Caméras et vision périphérique**  
