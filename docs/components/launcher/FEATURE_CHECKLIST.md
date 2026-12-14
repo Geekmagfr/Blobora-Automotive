@@ -48,7 +48,7 @@ La maquette de référence est [`apps/launcher/prototype/index.html`](../../../a
 | DISP-04 | Contraste, lisibilité et cibles tactiles adaptées à la conduite à l’arrêt | ◐ | CSS responsive et compatibilité d’accessibilité de base existent ; revue ergonomique sur écran réel et critères détaillés manquants. |
 | DISP-05 | Navigation clavier/focus et retour prévisible | ◐ | Navigation/retour de base présente ; qualification complète du parcours clavier à réaliser. |
 | DISP-06 | Maintien d’un mode léger pour les autoradios anciens | ◐ | Socle Android conserve un fallback API 28 et un profil léger ; mesures de mémoire, démarrage et fluidité sur appareils représentatifs à faire (LCH-07). |
-| DISP-07 | Véhicule représenté au centre de l’accueil, à partir du pack choisi | ☐ | Définir visuel 2D/3D, cadrage, disponibilité des modèles, attribution/licence des assets et repli pour les appareils peu puissants. |
+| DISP-07 | Véhicule représenté au centre de l’accueil, à partir du pack choisi | ◐ | Maquette (LCH-23) : widget Voiture en vues WebP, orientation selon la vitesse, vue de conduite côte à côte et cadrage sans troncature ; test navigateur en CI, Android non intégré. Restent : visuel 3D éventuel, cadrage, disponibilité des modèles, attribution/licence des assets et repli pour les appareils peu puissants. |
 
 ## 3. Personnalisation visuelle
 
@@ -86,7 +86,7 @@ La maquette de référence est [`apps/launcher/prototype/index.html`](../../../a
 | ID | Fonction attendue | État branche | Preuve / critère de validation |
 |---|---|---:|---|
 | CAR-01 | Détection automatique du véhicule/de la marque quand une source fiable existe | ☐ | Spécifier les sources et niveaux de confiance ; conserver le choix manuel si la détection est absente ou ambiguë. |
-| CAR-02 | Importer et sélectionner un pack voiture | ☐ | Définir le parcours local et, ultérieurement, le parcours signé ; prévisualiser le véhicule et ses capacités avant activation. |
+| CAR-02 | Importer et sélectionner un pack voiture | ◐ | Maquette (LCH-23) : import local d’un pack de vues WebP depuis le volet Véhicule, conservé dans IndexedDB ; Android non intégré. Définir le parcours local et, ultérieurement, le parcours signé ; prévisualiser le véhicule et ses capacités avant activation. |
 | CAR-03 | Aide pour importer un pack voiture | ☐ | Guide pas à pas, erreurs compréhensibles, validation avant application et retour arrière. |
 | CAR-04 | Aide pour construire un pack voiture | ☐ | Documenter le schéma, les champs obligatoires, provenance des données, assets/licences, exemples et validation hors matériel. |
 | CAR-05 | Pack inconnu/incomplet ou marque absente | ☐ | Interface générique, aucune marque inventée ; expliquer ce qui manque et permettre un choix manuel. |

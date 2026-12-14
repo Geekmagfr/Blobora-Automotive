@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-23 en revue** (14/12/2026) : widget Voiture ajouté à la maquette de référence du Launcher, repris de Portal (CLD-21, CLD-22). Import local d’un pack de vues WebP depuis le volet Véhicule, conservé dans IndexedDB ; widget « Voiture » dans la catégorie Identité du sélecteur. La voiture s’oriente selon la vitesse synthétique (arrière en roulant, profil à l’arrêt, tap pour figer, double-tap pour déplacer) ; dans un widget large, elle se range à gauche en roulant et le compteur de vitesse apparaît à droite ; elle n’est jamais tronquée. Test navigateur `tests/browser/launcher-car-widget.mjs` ajouté à la CI (pack synthétique). Revue navigateur en 800×480 et 1280×720 ; aucun test autoradio, aucun changement Android natif.
+
 - **LCH-21 en cours** (14/12/2026) : sélecteur de widgets de la maquette refait. Fenêtre à 96 % de l’écran, catégories filtrantes (Tous, Données véhicule, Identité, Audio, Divers, Android) avec compteurs et dernier filtre mémorisé, tuiles de même largeur calée sur le nom le plus long, grille à colonnes automatiques et vignettes. La mention répétée « Ajouter un widget » est remplacée par l’état « Déjà sur ce bureau » quand il s’applique. Revue navigateur en 800×480, 800×600 et 1600×900, en français et en anglais ; aucun test autoradio.
 
 - **Planification du sélecteur de widgets** (14/12/2026) : ajout de LCH-21 (sélecteur lisible et filtrable : volet à 96 %, tuiles de même largeur sur plusieurs colonnes, catégories, suppression de la mention répétée « Ajouter un widget ») et LCH-22 (widgets natifs Android dans un filtre dédié) dans un nouveau jalon LCH-J11 ; WID-11 et WID-12 ajoutés à la checklist. Documentation seule.

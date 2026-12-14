@@ -144,3 +144,20 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé. *Sans objet pour les widgets actuels : l’OEL et le vu-mètre se réduisent dans toute zone (mesuré le 14/12/2026). Le grisage est reporté à LCH-22, où les widgets Android déclarent une taille minimale.*
 - [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; sélecteur reporté dans la copie Portal. *La copie Portal n’est plus identique (widget voiture et poste de travail CLD-14, 430 lignes d’écart au 14/12/2026) : le sélecteur y est reporté par une PR Portal liée, sans recopier le fichier entier.*
 - [ ] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
+
+## LCH-23 — Widget Voiture dans la maquette de référence · ◐
+
+**Demande :** Eric, 14/12/2026 (« assure-toi que la vraie version Android du Launcher reproduise le fonctionnement ») ; périmètre arbitré le 14/12/2026 : maquette de référence d’abord, packs de vues WebP. **Branche :** `lch-23-widget-voiture`, depuis `main`.
+**Dépend de :** LCH-13, LCH-21 ; reprend CLD-21 et CLD-22 de Portal.
+**Périmètre :** widget Voiture dans `apps/launcher/prototype/` : import local du pack, rotation, figeage, mode déplacement, ouvrants prioritaires, orientation selon la vitesse synthétique, vue de conduite côte à côte avec compteur de vitesse, cadrage sans troncature.
+**Frontières :** maquette web uniquement ; aucun changement Android natif, aucune donnée véhicule réelle, aucun accès réseau ; le portage dans l’écran Android sera une tâche distincte.
+**Fichiers :** `apps/launcher/prototype/index.html`, `vehicle-model.js`, `vehicle-model.css`, `README.md` ; `tests/browser/launcher-car-widget.mjs`, `.github/workflows/vehicle-contract.yml` ; checklist, roadmaps, CHANGELOG.
+
+**Fini quand**
+
+- [x] Le volet Véhicule importe un pack de vues WebP, le conserve dans IndexedDB et le recharge au démarrage ; « Voiture » apparaît dans la catégorie Identité du sélecteur. *Vérifié en navigateur avec un pack réel (Peugeot 307, non versionné) le 14/12/2026.*
+- [x] Orientation CLD-21 et vue de conduite côte à côte CLD-22 identiques à Portal (`vehicle-model.js` identique). *Test `tests/browser/launcher-car-widget.mjs` vert localement (Microsoft Edge, moteur Chromium) ; détecte une règle de largeur cassée.*
+- [x] Aucune vue tronquée dans les six dispositions en 800×480 et 1280×720 (26 emplacements mesurés) ; seule l’antenne peut l’être.
+- [x] Glissement = rotation, clic = figer, double-clic = mode déplacement, vérifiés à la souris ; toucher réel non testé.
+- [ ] CI `validate-contract` verte avec le nouveau test Chrome.
+- [x] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
