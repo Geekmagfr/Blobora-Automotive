@@ -51,7 +51,6 @@ class HomeActivity : Activity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        applyImmersiveMode()
         val startup = (application as LauncherApplication).startup
         renderedShortcutOrder = LauncherShortcuts.ordered(this)
         renderedTheme = themeSignature()
@@ -85,6 +84,7 @@ class HomeActivity : Activity() {
                 ))
             }
             setContentView(root)
+            applyImmersiveMode()
             webView.settings.apply {
                 javaScriptEnabled = false
                 domStorageEnabled = false
@@ -287,6 +287,7 @@ class HomeActivity : Activity() {
 
     private fun showNativeFallback(startup: LauncherStartup, message: String) {
         setContentView(createNativeFallback(startup, message))
+        applyImmersiveMode()
     }
 
     private fun createNativeFallback(startup: LauncherStartup, message: String): View {
