@@ -90,14 +90,12 @@ for attempt in {1..10}; do
     if grep -q 'Navigation Launcher' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Inconnu' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
-      && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Diagnostic' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Personnaliser' "$RUNNER_TEMP/home.xml"; then
       home_ready=1
     fi
   elif grep -q 'Blobora Launcher' "$RUNNER_TEMP/home.xml" \
     && grep -q 'Compatibilité Android 9' "$RUNNER_TEMP/home.xml" \
-    && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home.xml" \
     && grep -q 'Véhicule · Indisponible' "$RUNNER_TEMP/home.xml" \
     && grep -q 'Applications · 3 lignes' "$RUNNER_TEMP/home.xml" \
     && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
@@ -110,26 +108,24 @@ if [[ "$home_ready" != 1 ]]; then
   cat "$RUNNER_TEMP/home.xml"
   exit 1
 fi
-python - "$RUNNER_TEMP/home.xml" <<'PY'
+if grep -Eq 'Grille de widgets|Animation Pioneer OEL|Vu-mètre stéréo' "$RUNNER_TEMP/home.xml"; then
+  echo "Les widgets audio ne doivent pas apparaître dans une rangée séparée de l’interface Launcher." >&2
+  cat "$RUNNER_TEMP/home.xml"
+  exit 1
+fi
+python - "$RUNNER_TEMP/home.xml" "$api_version" <<'PY'
 import re, sys, xml.etree.ElementTree as ET
-nodes = [node for node in ET.parse(sys.argv[1]).iter("node") if node.get("content-desc") == "Animation Pioneer OEL"]
-if len(nodes) != 1:
-    raise SystemExit(f"Expected exactly one OEL animation widget, found {len(nodes)}")
-left, top, right, bottom = map(int, re.findall(r"\d+", nodes[0].get("bounds", "")))
-width, height = right - left, bottom - top
-if height <= 0 or abs(width / height - 4.0) > 0.05:
-    raise SystemExit(f"OEL widget must have a 4:1 rectangle, got {width}x{height}")
-print(f"OEL widget rectangle qualified: {width}x{height}")
-meters = [node for node in ET.parse(sys.argv[1]).iter("node") if node.get("content-desc", "").startswith("Vu-mètre stéréo")]
-if len(meters) != 1:
-    raise SystemExit(f"Expected exactly one stereo VU meter widget, found {len(meters)}")
-if meters[0].get("content-desc") != "Vu-mètre stéréo · inactif":
-    raise SystemExit(f"Without audio permission the VU meter must be inactive, got {meters[0].get('content-desc')!r}")
-left, top, right, bottom = map(int, re.findall(r"\d+", meters[0].get("bounds", "")))
-width, height = right - left, bottom - top
-if height <= 0 or abs(width / height - 4.0) > 0.05:
-    raise SystemExit(f"VU meter widget must have a 4:1 rectangle, got {width}x{height}")
-print(f"Stereo VU meter rectangle qualified: {width}x{height}")
+nodes = list(ET.parse(sys.argv[1]).iter("node"))
+api = sys.argv[2]
+screen = tuple(map(int, re.findall(r"\d+", nodes[0].get("bounds", ""))))
+expected_class = "android.webkit.WebView" if api == "36" else "android.widget.ScrollView"
+views = [node for node in nodes if node.get("class") == expected_class]
+if not views:
+    raise SystemExit(f"Expected full-screen {expected_class} content")
+left, top, right, bottom = map(int, re.findall(r"\d+", views[0].get("bounds", "")))
+if left != screen[0] or top != screen[1] or right != screen[2] or bottom != screen[3]:
+    raise SystemExit(f"Launcher content must fill the screen {screen}, got {(left, top, right, bottom)}")
+print(f"Full-screen Launcher content qualified: {(left, top, right, bottom)}")
 PY
 if [[ "$api_version" == "36" ]]; then
   tap_accessible "Bibliothèque d’applications" "$RUNNER_TEMP/home.xml"
@@ -394,12 +390,12 @@ for attempt in {1..10}; do
   dump_ui "/sdcard/blobora-home-rows.xml" "$RUNNER_TEMP/home-rows.xml"
   if [[ "$api_version" == "36" ]] \
     && grep -q 'Inconnu' "$RUNNER_TEMP/home-rows.xml" \
-    && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home-rows.xml"; then
+    && grep -q 'Poste de conduite' "$RUNNER_TEMP/home-rows.xml"; then
     home_rows_ready=1
     break
   elif [[ "$api_version" == "28" ]]; then
     # API 28 returned to a saved native-scroll offset. The initial
-    # home snapshot already qualified the widget bounds and ratio.
+    # home snapshot already qualified the full-screen fallback.
     home_rows_ready=1
     break
   fi

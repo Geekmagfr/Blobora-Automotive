@@ -24,7 +24,7 @@ Le WebView Android reste local et hors ligne, sans JavaScript ni pont natif ; le
 
 ## Extension Android propre à ID-17
 
-Le widget d’animations Pioneer OEL est un emplacement natif dédié au-dessus de l’interface commune. La maquette web locale propose le même sélecteur et les mêmes gestes, sans changer la copie Portal. Sur Android, le widget lit les ressources embarquées dans l’APK sans JavaScript, réseau, pont natif, commande média ou donnée véhicule ; un tap/clic bref passe au clip suivant, et le sélecteur apparaît au survol souris ou après double tap tactile. Le fallback natif API 28 expose le même emplacement accessible. La provenance et le statut de licence des clips sont documentés avec les ressources.
+Les vues Android Pioneer OEL et vu-mètre ne doivent pas être placées dans une rangée séparée au-dessus de l’interface commune. L’accueil occupe l’écran entier et toute présentation de ces widgets doit rester dans la composition du tableau de bord Cloud. L’ancienne rangée noire et son fallback ont été retirés ; l’intégration des vues natives dans les cellules du tableau de bord reste à qualifier. La provenance et le statut de licence des clips sont documentés avec les ressources.
 
 ## LCH-13 — Référence unique
 
@@ -32,4 +32,4 @@ Le widget d’animations Pioneer OEL est un emplacement natif dédié au-dessus 
 
 ## Adaptation Android — LCH-24
 
-`HomeActivity` fournit les tuiles d’applications, les raccourcis, le bureau courant et les actions éditoriales natives. La persistance des bureaux et grilles reste sur l’appareil. Les données véhicule absentes apparaissent inconnues ; aucun état du simulateur Cloud n’est injecté dans l’APK. Les widgets OEL et vu-mètre conservent leurs vues Android natives. Toute différence visuelle avec la référence Portal reste à qualifier avant clôture de LCH-24.
+`HomeActivity` fournit les tuiles d’applications, les raccourcis, le bureau courant et les actions éditoriales natives. L’accueil est immersif et plein écran : le WebView ou le fallback API 28 occupe toute la surface, sans rangée noire ni widgets au-dessus de la maquette. La persistance des bureaux et grilles reste sur l’appareil. Les données véhicule absentes apparaissent inconnues ; aucun état du simulateur Cloud n’est injecté dans l’APK. Les vues natives OEL et vu-mètre restent dans le code, mais ne sont pas affichées tant qu’elles ne peuvent pas être intégrées aux cellules du tableau de bord sans pont JavaScript. Cette intégration et la revue visuelle restent à qualifier avant clôture de LCH-24.
