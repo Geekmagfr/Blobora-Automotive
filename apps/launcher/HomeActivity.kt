@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityEvent
 import android.view.View
 import android.view.WindowInsets
 import android.view.Gravity
@@ -118,6 +119,7 @@ class HomeActivity : Activity() {
                             view.isFocusable = true
                             view.isFocusableInTouchMode = true
                             view.requestFocus()
+                            view.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
                             if (Build.VERSION.SDK_INT >= 35) view.requestApplyInsets()
                         }
                     })
