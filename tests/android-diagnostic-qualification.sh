@@ -88,7 +88,7 @@ for attempt in {1..10}; do
   dump_ui "/sdcard/blobora-home.xml" "$RUNNER_TEMP/home.xml"
   if [[ "$api_version" == "36" ]]; then
     if grep -q 'Navigation Launcher' "$RUNNER_TEMP/home.xml" \
-      && grep -q '307 SW' "$RUNNER_TEMP/home.xml" \
+      && grep -q 'Inconnu' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Diagnostic' "$RUNNER_TEMP/home.xml" \
@@ -268,7 +268,7 @@ qualification_phase=settings-layout-visible
 settings_layout_ready=0
 for attempt in {1..12}; do
   dump_ui "/sdcard/blobora-settings-layout.xml" "$RUNNER_TEMP/settings-layout.xml"
-  if node_visible 'Applications prioritaires' "$RUNNER_TEMP/settings-layout.xml"; then
+  if node_visible 'Grand widget à gauche + quatre petits' "$RUNNER_TEMP/settings-layout.xml"; then
     settings_layout_ready=1
     break
   fi
@@ -283,7 +283,7 @@ qualification_phase=settings-layout-select
 if [[ "$api_version" == "28" ]]; then
   echo "API 28: layout choices visible; preserve the saved setting."
 else
-  tap_accessible "Applications prioritaires" "$RUNNER_TEMP/settings-layout.xml"
+  tap_accessible "Grand widget à gauche + quatre petits" "$RUNNER_TEMP/settings-layout.xml"
 fi
 qualification_phase=settings-app-rows
 settings_rows_ready=0
@@ -397,7 +397,7 @@ home_rows_ready=0
 for attempt in {1..10}; do
   dump_ui "/sdcard/blobora-home-rows.xml" "$RUNNER_TEMP/home-rows.xml"
   if [[ "$api_version" == "36" ]] \
-    && grep -q '307 SW' "$RUNNER_TEMP/home-rows.xml" \
+    && grep -q 'Inconnu' "$RUNNER_TEMP/home-rows.xml" \
     && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home-rows.xml"; then
     home_rows_ready=1
     break
