@@ -4,8 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-24 en revue** (14/12/2026) : adaptation Android de l’accueil à la maquette Launcher référencée dans Auto Cloud. Bureaux, six grilles et widgets sont stockés localement ; édition native, valeurs véhicule inconnues sans source. Le sélecteur reprend les catégories cloud sans activer de JavaScript ni de réseau dans le WebView. Qualification et revue visuelle Android à terminer.
 - **Fiche 307 1.6 HDi : phases I et II** (14/12/2026) : comparatif transmis par Eric ajouté (mécanique et étagement BE4R/5L identiques, différences de dépollution, d'EGR et de multiplexage VAN/CAN puis Full CAN, MCP6 en phase II seulement). Le point « phase I / phase II » devient une indication documentaire ; renvoi depuis l'hypothèse réseau du profil 307. Documentation seule.
-
 - **Fiche technique Peugeot 307 1.6 HDi** (14/12/2026) : caractéristiques constructeur transmises par Eric (moteurs DV6 90/110 ch, boîte BE4R/5L, pont 19 × 72, développements et vitesses par rapport aux régimes repères), intégrées comme données `documented` pour le futur pack véhicule et le simulateur. Points à vérifier relevés (source phase II pour une voiture phase I, note de vitesse maximale, circonférences). Renvois depuis le profil 307, les idées ID-11/12/13 et les index. Documentation seule ; simulateur inchangé.
 
 - **LCH-21 terminée** (14/12/2026) : sélecteur de widgets fusionné (PR #99) et reporté dans la maquette de référence Portal par CLD-23 (Portal PR #183, Cloud 0.8.0). LCH-21 et WID-11 passent à ☑, Launcher 10/23 ; critères archivés. Documentation seule.

@@ -1,6 +1,8 @@
 package org.blobora.automotive.launcher
 
 import android.app.Activity
+import android.app.AlertDialog
+import android.app.Dialog
 import android.content.Intent
 import android.content.pm.ResolveInfo
 import android.net.Uri
@@ -9,9 +11,11 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityEvent
 import android.view.View
 import android.view.WindowInsets
 import android.view.Gravity
+import android.view.MotionEvent
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -19,11 +23,14 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.GridLayout
 import android.widget.LinearLayout
+import android.widget.HorizontalScrollView
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import org.blobora.automotive.diagnostic.DiagnosticActivity
 import java.util.Locale
+import java.text.SimpleDateFormat
+import java.util.Date
 
 /** Local, offline host for the shared Launcher/Cloud UI. No JavaScript bridge or network access. */
 class HomeActivity : Activity() {
@@ -31,8 +38,16 @@ class HomeActivity : Activity() {
     private var renderedTheme = ""
     private var renderedHomeSettings = ""
     private var renderedAppsSignature = ""
+    private var renderedDashboardSignature = ""
+    private var dashboardHtmlTemplate: String? = null
+    private var dashboardWebView: WebView? = null
+    private var renderedClockSignature = ""
     private val themeHandler = Handler(Looper.getMainLooper())
     private val themeTransition = Runnable { recreate() }
+    private val clockTransition = Runnable {
+        refreshDashboardClock()
+        scheduleClockTransition()
+    }
     private val vuMeters = mutableListOf<StereoVuMeterView>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +56,7 @@ class HomeActivity : Activity() {
         renderedShortcutOrder = LauncherShortcuts.ordered(this)
         renderedTheme = themeSignature()
         renderedHomeSettings = homeSettingsSignature()
+        renderedDashboardSignature = dashboardSignature()
         val apps = launcherApps()
         renderedAppsSignature = appsSignature(apps)
         // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
@@ -66,7 +82,7 @@ class HomeActivity : Activity() {
                 setBackgroundColor(android.graphics.Color.BLACK)
                 addView(createOelWidgetGrid(), LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    dp(144)
+                    dp(92)
                 ))
                 addView(webContent, LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -103,9 +119,28 @@ class HomeActivity : Activity() {
                             view.isFocusable = true
                             view.isFocusableInTouchMode = true
                             view.requestFocus()
+                            view.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
                             if (Build.VERSION.SDK_INT >= 35) view.requestApplyInsets()
                         }
                     })
+                }
+            }
+            var downX = 0f
+            var downY = 0f
+            webView.setOnTouchListener { _, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> { downX = event.x; downY = event.y; false }
+                    MotionEvent.ACTION_UP -> {
+                        val deltaX = event.x - downX
+                        val deltaY = event.y - downY
+                        if (kotlin.math.abs(deltaX) > dp(80) && kotlin.math.abs(deltaY) < dp(48)) {
+                            val state = LauncherDashboardPreferences.state(this)
+                            LauncherDashboardPreferences.setActivePage(this, state.activePage + if (deltaX < 0) 1 else -1)
+                            recreate()
+                            true
+                        } else false
+                    }
+                    else -> false
                 }
             }
             if (Build.VERSION.SDK_INT >= 35) {
@@ -119,17 +154,21 @@ class HomeActivity : Activity() {
 
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
             val rows = LauncherHomePreferences.appRows(this)
+            val dashboard = LauncherDashboardPreferences.state(this)
+            val page = dashboard.pages[dashboard.activePage]
             val html = reorderShortcutMarkup(template)
-                .replace("data-layout=\"showcase\"", "data-layout=\"${LauncherHomePreferences.layout(this)}\"")
-                .replace("{{layout-class}}", when (LauncherHomePreferences.layout(this)) {
-                    "apps" -> "layout-apps"
-                    "compact" -> "compact"
-                    else -> ""
-                })
-                .replace("style=\"--app-rows:3\"", "style=\"--app-rows:$rows\"")
                 .replace("{{app_rows}}", rows.toString())
-                .replace("<!-- launcher-home-apps:inject -->", renderAppTiles(apps.take(8)))
-                .replace("<!-- launcher-library-apps:inject -->", renderAppTiles(apps))
+                .replace(Regex("(?s)<!-- launcher-library-apps:start -->.*?<!-- launcher-library-apps:end -->")) {
+                    "<!-- launcher-library-apps:start -->${renderAppTiles(apps)}<!-- launcher-library-apps:end -->"
+                }
+                .replace("data-zone-layout=\"left-large\"", "data-zone-layout=\"${page.layout}\"")
+                .replace("aria-label=\"Bureau 1\"", "aria-label=\"Bureau ${dashboard.activePage + 1}\"")
+                .replace(Regex("(?s)<!-- launcher-dashboard-widgets:start -->.*?<!-- launcher-dashboard-widgets:end -->"), "<!-- launcher-dashboard-widgets:start -->${renderDashboardWidgets(page)}<!-- launcher-dashboard-widgets:end -->")
+                .replace(Regex("(?s)<!-- launcher-dashboard-pages:start -->.*?<!-- launcher-dashboard-pages:end -->"), "<!-- launcher-dashboard-pages:start -->${renderDashboardPages(dashboard)}<!-- launcher-dashboard-pages:end -->")
+                .replace(Regex("(?s)<!-- launcher-shortcut-tiles:start -->.*?<!-- launcher-shortcut-tiles:end -->"), "<!-- launcher-shortcut-tiles:start -->${renderShortcutTiles()}<!-- launcher-shortcut-tiles:end -->")
+                .replace("{{connectivity}}", "Local")
+                .replace("{{battery}}", "Android")
+                .replace("{{profile_label}}", escapeHtml(startup.profile))
                 .replace("{{theme}}", if (LauncherTheme.isLight(this)) "theme-light" else "")
                 .replace("{{profile}}", escapeHtml(startup.profile))
                 .replace("{{status}}", escapeHtml(startup.status))
@@ -142,13 +181,9 @@ class HomeActivity : Activity() {
                 .replace("{{diagnostic_url}}", "blobora://open/diagnostic")
                 .replace("{{launcher_settings_url}}", "blobora://open/launcher-settings")
                 .replace("{{android_settings_url}}", "blobora://open/android-settings")
-            webView.loadDataWithBaseURL(
-                "file:///android_asset/launcher-ui/",
-                html,
-                "text/html",
-                "UTF-8",
-                null
-            )
+            dashboardHtmlTemplate = html
+            dashboardWebView = webView
+            renderDashboardHtml(webView)
         } catch (_: Exception) {
             showNativeFallback(startup, "Interface indisponible")
         } catch (_: LinkageError) {
@@ -165,27 +200,60 @@ class HomeActivity : Activity() {
         val apps = launcherApps()
         val appsChanged = renderedAppsSignature.isNotEmpty() && renderedAppsSignature != appsSignature(apps)
         if (shortcutsChanged || renderedTheme != themeSignature() ||
-            renderedHomeSettings != homeSettingsSignature() || appsChanged) {
+            renderedHomeSettings != homeSettingsSignature() || appsChanged ||
+            (renderedDashboardSignature.isNotEmpty() && renderedDashboardSignature != dashboardSignature())) {
             recreate()
         } else {
+            refreshDashboardClock()
             scheduleThemeTransition()
+            scheduleClockTransition()
         }
     }
 
     override fun onPause() {
         themeHandler.removeCallbacks(themeTransition)
+        themeHandler.removeCallbacks(clockTransition)
         super.onPause()
     }
 
     override fun onDestroy() {
         themeHandler.removeCallbacks(themeTransition)
+        themeHandler.removeCallbacks(clockTransition)
+        dashboardWebView = null
+        dashboardHtmlTemplate = null
         vuMeters.clear()
         super.onDestroy()
     }
 
     private fun themeSignature(): String = "${LauncherTheme.mode(this)}:${LauncherTheme.trigger(this)}:${LauncherTheme.isLight(this)}"
 
-    private fun homeSettingsSignature(): String = "${LauncherHomePreferences.layout(this)}:${LauncherHomePreferences.appRows(this)}:${LauncherGearAdvicePreferences.enabled(this)}"
+    private fun homeSettingsSignature(): String = "${LauncherHomePreferences.appRows(this)}:${LauncherGearAdvicePreferences.enabled(this)}"
+
+    private fun dashboardSignature(): String = LauncherDashboardPreferences.state(this).toString()
+
+    private fun clockSignature(): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date())
+
+    private fun refreshDashboardClock() {
+        if (renderedClockSignature == clockSignature()) return
+        dashboardWebView?.let(::renderDashboardHtml)
+    }
+
+    private fun renderDashboardHtml(webView: WebView) {
+        val template = dashboardHtmlTemplate ?: return
+        val now = Date()
+        val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(now)
+        val date = SimpleDateFormat("EEEE · d MMM", Locale.getDefault()).format(now)
+            .replaceFirstChar { it.uppercase(Locale.getDefault()) }
+        val html = template.replace("{{system_time}}", time).replace("{{date_label}}", date)
+        webView.loadDataWithBaseURL("file:///android_asset/launcher-ui/", html, "text/html", "UTF-8", null)
+        renderedClockSignature = clockSignature()
+    }
+
+    private fun scheduleClockTransition() {
+        themeHandler.removeCallbacks(clockTransition)
+        val delay = (60_000L - System.currentTimeMillis() % 60_000L + 250L).coerceAtLeast(1_000L)
+        themeHandler.postDelayed(clockTransition, delay)
+    }
 
     private fun gearAdviceStatus(): String =
         if (LauncherGearAdvicePreferences.enabled(this)) "Conseil indisponible" else "Conseil désactivé"
@@ -272,13 +340,13 @@ class HomeActivity : Activity() {
         vuMeters += vuMeter
         listOf<View>(PioneerOelWidgetView(this@HomeActivity), vuMeter).forEach { widget ->
             val slot = FrameLayout(this@HomeActivity).apply {
-                addView(widget, FrameLayout.LayoutParams(
+            addView(widget, FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT,
                     Gravity.CENTER
                 ))
             }
-            addView(slot, LinearLayout.LayoutParams(0, dp(144), 1f))
+            addView(slot, LinearLayout.LayoutParams(0, dp(92), 1f))
         }
     }
 
@@ -402,6 +470,197 @@ class HomeActivity : Activity() {
         }
     }
 
+    private fun renderDashboardWidgets(page: LauncherDashboardPreferences.Page): String {
+        return LauncherDashboardPreferences.zonesFor(page.layout).joinToString("\n") { zone ->
+            val widget = page.widgets.firstOrNull { it.zone == zone }
+            if (widget == null) {
+                "<a class=\"dashboard-zone\" data-zone=\"$zone\" href=\"blobora://open/dashboard/widget/add?zone=$zone\" aria-label=\"Zone vide, ajouter un widget\">+</a>"
+            } else {
+                renderDashboardWidget(widget.type, zone)
+            }
+        }
+    }
+
+    private fun renderDashboardWidget(type: String, zone: String): String {
+        val label = when (type) {
+            "speed" -> "Vitesse"
+            "rpm" -> "Compte-tours"
+            "fuel" -> "Carburant"
+            "temperature" -> "Température extérieure"
+            "vehicle" -> "Marque / Modèle"
+            "odometer" -> "Kilométrage total"
+            "trip" -> "Kilométrage trajet"
+            "brand" -> "Logo de marque"
+            else -> return ""
+        }
+        val value = when (type) {
+            "speed" -> "<span class=\"gauge\"><span class=\"gauge-reading\">—</span><span class=\"gauge-unit\">km/h</span></span>"
+            "rpm" -> "<span class=\"gauge\"><span class=\"gauge-reading\">—</span><span class=\"gauge-unit\">tr/min</span></span>"
+            "vehicle" -> "<span class=\"vehicle-identity\">Inconnu</span>"
+            "brand" -> "<span class=\"vehicle-identity\">◆</span>"
+            "fuel" -> "<span class=\"metric-value\">— %</span>"
+            "temperature" -> "<span class=\"metric-value\">— °C</span>"
+            else -> "<span class=\"metric-value\">— km</span>"
+        }
+        val detail = if (type in setOf("speed", "rpm", "fuel", "temperature", "odometer", "trip")) {
+            "<small>Indisponible · aucune source connectée</small>"
+        } else "<small>Valeur non configurée</small>"
+        return "<a class=\"vehicle-widget\" data-zone=\"$zone\" href=\"blobora://open/dashboard/widget/move?type=$type\" aria-label=\"$label, déplacer ou retirer\">$value<strong>$label</strong>$detail</a>"
+    }
+
+    private fun renderDashboardPages(state: LauncherDashboardPreferences.State): String {
+        val dots = state.pages.indices.joinToString("") { index ->
+            "<a class=\"page-button\" href=\"blobora://open/dashboard/page?index=$index\" aria-label=\"Bureau ${index + 1}\"${if (index == state.activePage) " aria-current=\"page\"" else ""}>${index + 1}</a>"
+        }
+        val remove = if (state.pages.size <= 1 || state.pages[state.activePage].widgets.isNotEmpty()) {
+            "<span class=\"page-button\" aria-disabled=\"true\" aria-label=\"Supprimer le bureau vide courant\">−</span>"
+        } else "<a class=\"page-button\" href=\"blobora://open/dashboard/page/remove\" aria-label=\"Supprimer le bureau vide courant\">−</a>"
+        return "$dots<a class=\"page-button\" href=\"blobora://open/dashboard/page/add\" aria-label=\"Ajouter un bureau\">+</a><a class=\"page-button\" href=\"blobora://open/dashboard/layout\" aria-label=\"Choisir le format de grille\">▦</a>$remove"
+    }
+
+    private fun renderShortcutTiles(): String = LauncherShortcuts.ordered(this).joinToString("") { id ->
+        val (icon, label, url) = when (id) {
+            LauncherShortcuts.DIAGNOSTIC -> Triple("▦", "Diagnostic", "blobora://open/diagnostic")
+            LauncherShortcuts.LAUNCHER_SETTINGS -> Triple("⚙", "Réglages", "blobora://open/launcher-settings")
+            else -> Triple("☼", "Android", "blobora://open/android-settings")
+        }
+        "<a class=\"dock-action\" href=\"$url\" aria-label=\"$label\">$icon</a>"
+    }
+
+    private fun showDashboardLayoutPicker() {
+        val labels = arrayOf(
+            "Grand widget à gauche + quatre petits",
+            "Un widget plein écran",
+            "Deux grands widgets côte à côte",
+            "Deux zones empilées à gauche + quatre à droite",
+            "Quatre rectangles",
+            "Huit zones égales"
+        )
+        AlertDialog.Builder(this)
+            .setTitle("Format de la grille")
+            .setItems(labels) { _, which ->
+                LauncherDashboardPreferences.setLayout(this, LauncherDashboardPreferences.layouts[which])
+                recreate()
+            }
+            .setNegativeButton("Annuler", null)
+            .show()
+    }
+
+    private fun showWidgetPicker(zone: String?) {
+        data class Item(val type: String?, val category: String, val label: String, val icon: String, val enabled: Boolean = true)
+        val items = listOf(
+            Item("speed", "vehicle", "Vitesse", "◔"), Item("rpm", "vehicle", "Compte-tours", "⟳"),
+            Item("fuel", "vehicle", "Carburant", "⛽"), Item("temperature", "vehicle", "Température extérieure", "°C"),
+            Item("odometer", "vehicle", "Kilométrage total", "Σ"), Item("trip", "vehicle", "Kilométrage trajet", "↦"),
+            Item("vehicle", "identity", "Marque / Modèle", "🚗"), Item("brand", "identity", "Logo de marque", "◆"),
+            Item(null, "audio", "Pioneer OEL", "▦", false), Item(null, "audio", "Vu-mètre stéréo", "◠", false)
+        )
+        val categories = listOf("all" to "Tous", "vehicle" to "Données véhicule", "identity" to "Identité", "audio" to "Audio", "android" to "Android")
+        val prefs = getSharedPreferences("launcher-dashboard", MODE_PRIVATE)
+        var selectedCategory = prefs.getString("picker-category", "all") ?: "all"
+        val dialog = Dialog(this)
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(12), dp(18), dp(14))
+            setBackgroundColor(android.graphics.Color.rgb(10, 19, 30))
+        }
+        val titleRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        titleRow.addView(TextView(this).apply { text = "Choisir un widget"; textSize = 21f; setTextColor(android.graphics.Color.WHITE) }, LinearLayout.LayoutParams(0, dp(52), 1f))
+        titleRow.addView(Button(this).apply { text = "×"; contentDescription = "Fermer"; setOnClickListener { dialog.dismiss() } })
+        panel.addView(titleRow)
+        panel.addView(TextView(this).apply {
+            text = "Sélection locale · données véhicule absentes affichées comme inconnues"
+            textSize = 13f; setTextColor(android.graphics.Color.LTGRAY); setPadding(0, 0, 0, dp(8))
+        })
+        val categoryScroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
+        val categoryRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        categoryScroll.addView(categoryRow)
+        panel.addView(categoryScroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(56)))
+        val optionScroll = ScrollView(this)
+        panel.addView(optionScroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        val widthPx = (resources.displayMetrics.widthPixels * .96f).toInt()
+        val columns = (widthPx / dp(170)).coerceAtLeast(2)
+        val optionGrid = GridLayout(this).apply { columnCount = columns; useDefaultMargins = true }
+        optionScroll.addView(optionGrid)
+        fun renderOptions() {
+            categoryRow.removeAllViews()
+            optionGrid.removeAllViews()
+            val visibleCategories = categories.filter { (category, _) ->
+                category == "all" || category == "android" || items.any { it.category == category }
+            }
+            visibleCategories.forEach { (category, label) ->
+                val count = when (category) {
+                    "all" -> items.size
+                    "android" -> 0
+                    else -> items.count { it.category == category }
+                }
+                categoryRow.addView(Button(this).apply {
+                    text = if (category == "android") label else "$label ($count)"
+                    minHeight = dp(48)
+                    isSelected = category == selectedCategory
+                    contentDescription = "$label, $count widgets${if (isSelected) ", sélectionné" else ""}"
+                    setOnClickListener {
+                        selectedCategory = category
+                        prefs.edit().putString("picker-category", category).apply()
+                        renderOptions()
+                    }
+                }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(48)).apply { marginEnd = dp(6) })
+            }
+            if (selectedCategory == "android") {
+                optionGrid.addView(TextView(this).apply {
+                    text = "Disponible sur l’appareil uniquement\nLes widgets d’applications Android seront proposés ici lorsqu’ils seront pris en charge."
+                    textSize = 16f; setTextColor(android.graphics.Color.WHITE); setPadding(dp(16), dp(18), dp(16), dp(18))
+                    contentDescription = text.toString()
+                }, GridLayout.LayoutParams().apply { columnSpec = GridLayout.spec(0, columns); width = widthPx })
+                return
+            }
+            val filtered = items.filter { selectedCategory == "all" || it.category == selectedCategory }
+            filtered.forEachIndexed { index, item ->
+                val button = Button(this).apply {
+                    text = "${item.icon}\n${item.label}${if (item.enabled) "" else "\nDéjà affiché"}"
+                    textSize = 14f; isAllCaps = false; minHeight = dp(76); isEnabled = item.enabled
+                    contentDescription = "${item.label}${if (item.enabled) "" else ", déjà affiché dans les widgets Android natifs"}"
+                    setOnClickListener {
+                        val type = item.type ?: return@setOnClickListener
+                        LauncherDashboardPreferences.addWidget(this@HomeActivity, type, zone ?: "")
+                        dialog.dismiss()
+                        recreate()
+                    }
+                }
+                optionGrid.addView(button, GridLayout.LayoutParams(
+                    GridLayout.spec(index / columns), GridLayout.spec(index % columns, 1f)
+                ).apply { width = (widthPx / columns) - dp(12); height = dp(100); setMargins(dp(4), dp(4), dp(4), dp(4)) })
+            }
+        }
+        dialog.setContentView(panel)
+        dialog.setOnShowListener {
+            dialog.window?.setLayout(widthPx, (resources.displayMetrics.heightPixels * .96f).toInt())
+            renderOptions()
+        }
+        dialog.show()
+        dialog.window?.setLayout(widthPx, (resources.displayMetrics.heightPixels * .96f).toInt())
+        renderOptions()
+    }
+
+    private fun showWidgetMovePicker(type: String) {
+        val state = LauncherDashboardPreferences.state(this)
+        val page = state.pages[state.activePage]
+        val zones = LauncherDashboardPreferences.zonesFor(page.layout)
+        val labels = zones.map { zone ->
+            val occupied = page.widgets.firstOrNull { it.zone == zone }
+            if (occupied == null) "Déplacer vers $zone" else "$zone · ${occupied.type}"
+        } + "Retirer du bureau"
+        AlertDialog.Builder(this)
+            .setTitle("Déplacer le widget")
+            .setItems(labels.toTypedArray()) { _, which ->
+                if (which == zones.size) LauncherDashboardPreferences.removeWidget(this, type)
+                else LauncherDashboardPreferences.moveWidget(this, type, zones[which])
+                recreate()
+            }
+            .setNegativeButton("Annuler", null)
+            .show()
+    }
+
     private fun launchPackage(packageName: String?) {
         if (packageName.isNullOrBlank() || launcherApps().none { it.activityInfo?.packageName == packageName }) return
         val intent = packageManager.getLaunchIntentForPackage(packageName)
@@ -453,6 +712,15 @@ class HomeActivity : Activity() {
             "/launcher-settings" -> startSafely(Intent(this, SettingsActivity::class.java))
             "/android-settings" -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
             "/app/${uri.pathSegments.getOrNull(1)}" -> launchPackage(uri.pathSegments.getOrNull(1))
+            "/dashboard/page" -> {
+                uri.getQueryParameter("index")?.toIntOrNull()?.let { LauncherDashboardPreferences.setActivePage(this, it) }
+                recreate()
+            }
+            "/dashboard/page/add" -> { LauncherDashboardPreferences.addPage(this); recreate() }
+            "/dashboard/page/remove" -> { LauncherDashboardPreferences.removeActivePage(this); recreate() }
+            "/dashboard/layout" -> showDashboardLayoutPicker()
+            "/dashboard/widget/add" -> showWidgetPicker(uri.getQueryParameter("zone"))
+            "/dashboard/widget/move" -> uri.getQueryParameter("type")?.let { showWidgetMovePicker(it) }
         }
         return true
     }

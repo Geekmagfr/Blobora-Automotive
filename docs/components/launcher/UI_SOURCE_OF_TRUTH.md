@@ -2,7 +2,7 @@
 
 **Référence active unique :** la copie Portal du Mode Autoradio, [`public/assets/cloud/launcher-prototype/index.html`](https://github.com/Geekmagfr/Blobora-Portal/blob/main/public/assets/cloud/launcher-prototype/index.html), avec ses scripts et feuilles de style ([ADR-0018](../../DECISIONS.md), décision d’Eric du 14/12/2026). Elle remplace la référence Automotive fixée par LCH-13.
 
-Le Mode Autoradio d’Auto Cloud, la maquette locale `apps/launcher/prototype/` et le Launcher Android partagent le même rendu visuel. L’APK utilise `apps/launcher/ui/index.html`, une adaptation sans script qui conserve la même composition, palette, illustrations et états initiaux ; les applications installées et actions Android y sont injectées nativement. Les panneaux Android utilisent des ancres CSS et ouvrent les réglages persistants dans l’activité native. Cette différence technique ne crée pas une deuxième maquette visuelle.
+Le Mode Autoradio d’Auto Cloud, la maquette locale `apps/launcher/prototype/` et le Launcher Android partagent la même référence visuelle. L’APK utilise `apps/launcher/ui/index.html`, une adaptation sans script qui reprend la composition, la palette et la hiérarchie de la référence ; les applications installées, bureaux et actions Android y sont injectés depuis l’état local. Les actions d’édition ouvrent les réglages et sélecteurs natifs. Cette différence technique ne crée pas une deuxième maquette visuelle.
 
 Toute modification visuelle part de Portal, puis est reportée dans la maquette locale et dans l’adaptation Android. Une évolution web d’Auto Cloud n’est jamais écrasée par une évolution du Launcher Android. La CI Android impose des fichiers d’interface script-free et hors ligne : ce garde-fou ne doit pas être retiré.
 
@@ -29,3 +29,7 @@ Le widget d’animations Pioneer OEL est un emplacement natif dédié au-dessus 
 ## LCH-13 — Référence unique
 
 *Règle de référence remplacée le 14/12/2026 par l’ADR-0018 : la référence est désormais dans Portal.* Cette tâche établit la maquette comme rendu visuel Android et Portal, archive l’ancien thème vert et versionne le lien entre dépôts. Les préférences Android alimentent les états initiaux de thème/disposition et les applications installées restent découvertes/lancées nativement.
+
+## Adaptation Android — LCH-24
+
+`HomeActivity` fournit les tuiles d’applications, les raccourcis, le bureau courant et les actions éditoriales natives. La persistance des bureaux et grilles reste sur l’appareil. Les données véhicule absentes apparaissent inconnues ; aucun état du simulateur Cloud n’est injecté dans l’APK. Les widgets OEL et vu-mètre conservent leurs vues Android natives. Toute différence visuelle avec la référence Portal reste à qualifier avant clôture de LCH-24.

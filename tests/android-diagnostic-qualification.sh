@@ -88,7 +88,7 @@ for attempt in {1..10}; do
   dump_ui "/sdcard/blobora-home.xml" "$RUNNER_TEMP/home.xml"
   if [[ "$api_version" == "36" ]]; then
     if grep -q 'Navigation Launcher' "$RUNNER_TEMP/home.xml" \
-      && grep -q '307 SW' "$RUNNER_TEMP/home.xml" \
+      && grep -q 'Inconnu' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Diagnostic' "$RUNNER_TEMP/home.xml" \
@@ -141,7 +141,7 @@ if [[ "$api_version" == "36" ]]; then
   home_nav_ready=0
   for attempt in {1..6}; do
     dump_ui "/sdcard/blobora-home-closed-library.xml" "$RUNNER_TEMP/home.xml"
-    if python -c 'import sys,xml.etree.ElementTree as E; target="Véhicule"; print(any((n.get("text")==target or n.get("content-desc")==target) and n.get("bounds")!="[0,0][0,0]" for n in E.parse(sys.argv[1]).iter("node")))' "$RUNNER_TEMP/home.xml" | grep -Fxq True; then
+    if python -c 'import sys,xml.etree.ElementTree as E; target="Poste de conduite"; print(any((n.get("text")==target or n.get("content-desc")==target) and n.get("bounds")!="[0,0][0,0]" for n in E.parse(sys.argv[1]).iter("node")))' "$RUNNER_TEMP/home.xml" | grep -Fxq True; then
       home_nav_ready=1
       break
     fi
@@ -152,12 +152,12 @@ if [[ "$api_version" == "36" ]]; then
     cat "$RUNNER_TEMP/home.xml"
     exit 1
   fi
-  grep -q 'Véhicule' "$RUNNER_TEMP/home.xml"
+  grep -q 'Poste de conduite' "$RUNNER_TEMP/home.xml"
   dump_ui "/sdcard/blobora-home-with-vehicle-panel.xml" "$RUNNER_TEMP/home.xml"
 fi
 sleep 1
 if [[ "$api_version" == "36" ]]; then
-  tap_accessible "Ouvrir les paramètres du Launcher" "$RUNNER_TEMP/home.xml"
+  tap_accessible "Paramètres du Launcher" "$RUNNER_TEMP/home.xml"
   dump_ui "/sdcard/blobora-settings-entry.xml" "$RUNNER_TEMP/settings-entry.xml"
   qualification_phase=settings-entry-diagnostic
   settings_entry_ready=0
@@ -268,7 +268,7 @@ qualification_phase=settings-layout-visible
 settings_layout_ready=0
 for attempt in {1..12}; do
   dump_ui "/sdcard/blobora-settings-layout.xml" "$RUNNER_TEMP/settings-layout.xml"
-  if node_visible 'Applications prioritaires' "$RUNNER_TEMP/settings-layout.xml"; then
+  if node_visible 'Grand widget à gauche + quatre petits' "$RUNNER_TEMP/settings-layout.xml"; then
     settings_layout_ready=1
     break
   fi
@@ -283,7 +283,7 @@ qualification_phase=settings-layout-select
 if [[ "$api_version" == "28" ]]; then
   echo "API 28: layout choices visible; preserve the saved setting."
 else
-  tap_accessible "Applications prioritaires" "$RUNNER_TEMP/settings-layout.xml"
+  tap_accessible "Grand widget à gauche + quatre petits" "$RUNNER_TEMP/settings-layout.xml"
 fi
 qualification_phase=settings-app-rows
 settings_rows_ready=0
@@ -304,15 +304,7 @@ qualification_phase=settings-app-rows-select
 if [[ "$api_version" == "28" ]]; then
   echo "API 28: row-count control visibility qualified; preserve the saved setting."
 else
-  # Keep the native radio row away from the legacy status-bar edge.
-  adb shell input swipe 160 130 160 380 300
-  sleep 1
-  dump_ui "/sdcard/blobora-settings-rows-tap.xml" "$RUNNER_TEMP/settings-rows-tap.xml"
-  if ! node_visible '4 lignes' "$RUNNER_TEMP/settings-rows-tap.xml"; then
-    cat "$RUNNER_TEMP/settings-rows-tap.xml"
-    exit 1
-  fi
-  tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows-tap.xml"
+  tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows.xml"
 fi
 qualification_phase=settings-advice-visible
 advice_settings_ready=0
@@ -365,6 +357,8 @@ if [[ "$advice_enabled" != 1 ]]; then
   cat "$RUNNER_TEMP/settings-advice-enabled.xml"
   exit 1
 fi
+echo "Preference consultative après activation :"
+adb shell run-as org.blobora.automotive.launcher cat shared_prefs/launcher-gear-advice.xml || true
 qualification_phase=settings-return
 settings_return_ready=0
 if [[ "$api_version" == "28" ]]; then
@@ -391,13 +385,15 @@ if [[ "$api_version" == "36" ]]; then
   qualification_phase=home-restart
   adb shell am force-stop org.blobora.automotive.launcher
   adb shell am start -W -n org.blobora.automotive.launcher/.HomeActivity
+  echo "Preference consultative après redémarrage du processus :"
+  adb shell run-as org.blobora.automotive.launcher cat shared_prefs/launcher-gear-advice.xml || true
 fi
 qualification_phase=home-advice-visible
 home_rows_ready=0
 for attempt in {1..10}; do
   dump_ui "/sdcard/blobora-home-rows.xml" "$RUNNER_TEMP/home-rows.xml"
   if [[ "$api_version" == "36" ]] \
-    && grep -q '307 SW' "$RUNNER_TEMP/home-rows.xml" \
+    && grep -q 'Inconnu' "$RUNNER_TEMP/home-rows.xml" \
     && grep -q 'Animation Pioneer OEL' "$RUNNER_TEMP/home-rows.xml"; then
     home_rows_ready=1
     break
