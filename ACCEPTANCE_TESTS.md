@@ -649,3 +649,16 @@ Fusion : [Automotive PR #76](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] CI PR #80 : [contrat véhicule](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48893657743) et [Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48893657750) vertes. CI PR #81 : [contrat véhicule](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48900062819) et [Android API 28/36](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48900062851) vertes.
 - [x] La [PR #80](https://github.com/Geekmagfr/Blobora-Automotive/pull/80) est fusionnée avec le commit `70c970772cc1d6b3c772fa8473684b14024c44db` ; la [PR #81](https://github.com/Geekmagfr/Blobora-Automotive/pull/81) avec le commit `10656ca2fc05dd8a74db22baaea2c02c95c0920d`. Le [contrôle contrat post-fusion #81](https://github.com/Geekmagfr/Blobora-Automotive/actions/runs/48901429493) est vert ; aucun run Android post-fusion distinct n’est revendiqué.
 - [x] Aucun appareil Android physique, autoradio ou véhicule réel n’a été testé ; cette validation matérielle reste à planifier.
+
+## LCH-21 — Sélecteur de widgets lisible et filtrable · ☑
+
+**Demande :** Eric, 14/12/2026. **Dépend de :** LCH-13, LCH-16 ☑, LCH-17 ☑.
+
+**Fini quand**
+- [x] Aucune tuile n’affiche « Ajouter un widget » ; seule la ligne « Déjà sur ce bureau » apparaît, quand elle s’applique.
+- [x] Le volet occupe 96 % de la largeur et de la hauteur (768×461 en 800×480, 1536×864 en 1600×900) ; toutes les tuiles ont la largeur du libellé le plus long, en français et en anglais ; 3 colonnes en 800×480, 6 en 1600×900.
+- [x] Les catégories filtrent les widgets, affichent leur nombre, masquent la catégorie vide « Divers » et rouvrent sur le dernier filtre.
+- [x] Grisage des widgets trop grands : sans objet pour les widgets actuels, l’OEL et le vu-mètre se réduisent dans toute zone (mesuré le 14/12/2026) ; reporté à LCH-22 (taille minimale des widgets Android).
+- [x] Revue dans le navigateur intégré en 800×480, 800×600 et 1600×900, à la souris et au clavier ; aucune erreur console. Les appuis longs ont été simulés par événements de pointeur ; aucun écran tactile réel.
+- [x] Sélecteur reporté dans la copie Portal par CLD-23 ([Portal PR #183](https://github.com/Geekmagfr/Blobora-Portal/pull/183), commit `42e72b7`, CI PHP 8.2/8.4 verte), dernière reprise Automotive → Portal (ADR-0018).
+- [x] [PR #99](https://github.com/Geekmagfr/Blobora-Automotive/pull/99) fusionnée (commit `d5783e3`) ; aucun test automatisé ne couvre la maquette. Aucun appareil Android, autoradio ni véhicule testé.

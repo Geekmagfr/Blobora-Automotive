@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-21 terminée** (14/12/2026) : sélecteur de widgets fusionné (PR #99) et reporté dans la maquette de référence Portal par CLD-23 (Portal PR #183, Cloud 0.8.0). LCH-21 et WID-11 passent à ☑, Launcher 10/23 ; critères archivés. Documentation seule.
+
 - **LCH-23 en revue** (14/12/2026) : widget Voiture reporté de Portal (CLD-21, CLD-22) dans la maquette locale du Launcher, conformément à ADR-0018. Import local d’un pack de vues WebP depuis le volet Véhicule, conservé dans IndexedDB ; widget « Voiture » dans la catégorie Identité du sélecteur. La voiture s’oriente selon la vitesse synthétique (arrière en roulant, profil à l’arrêt, tap pour figer, double-tap pour déplacer) ; dans un widget large, elle se range à gauche en roulant et le compteur de vitesse apparaît à droite ; elle n’est jamais tronquée. Test navigateur `tests/browser/launcher-car-widget.mjs` ajouté à la CI (pack synthétique). Revue navigateur en 800×480 et 1280×720 ; aucun test autoradio, aucun changement Android natif.
 
 - **Maquette de référence dans Portal** (14/12/2026, ADR-0018) : décision d’Eric, la référence visuelle de l’écran du Launcher est la copie Portal du Mode Autoradio. Les évolutions visuelles partent de Portal ; la synchronisation va de Portal vers Automotive, jamais l’inverse. Les exigences fonctionnelles restent ici. `UI_SOURCE_OF_TRUTH.md`, checklist, roadmap, sprint et README de la maquette alignés. Documentation seule.
