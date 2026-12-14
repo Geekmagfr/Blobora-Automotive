@@ -14,6 +14,7 @@ import android.view.ViewGroup
 import android.view.accessibility.AccessibilityEvent
 import android.view.View
 import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.view.Gravity
 import android.view.MotionEvent
 import android.webkit.WebResourceRequest
@@ -48,8 +49,6 @@ class HomeActivity : Activity() {
         refreshDashboardClock()
         scheduleClockTransition()
     }
-    private val vuMeters = mutableListOf<StereoVuMeterView>()
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val startup = (application as LauncherApplication).startup
@@ -77,20 +76,15 @@ class HomeActivity : Activity() {
                     ViewGroup.LayoutParams.MATCH_PARENT
                 ))
             }
-            val root = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setBackgroundColor(android.graphics.Color.BLACK)
-                addView(createOelWidgetGrid(), LinearLayout.LayoutParams(
+            val root = FrameLayout(this).apply {
+                setBackgroundColor(if (LauncherTheme.isLight(this@HomeActivity)) android.graphics.Color.rgb(220, 234, 240) else android.graphics.Color.rgb(16, 36, 58))
+                addView(webContent, FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    dp(92)
-                ))
-                addView(webContent, LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    0,
-                    1f
+                    ViewGroup.LayoutParams.MATCH_PARENT
                 ))
             }
             setContentView(root)
+            applyImmersiveMode()
             webView.settings.apply {
                 javaScriptEnabled = false
                 domStorageEnabled = false
@@ -143,15 +137,6 @@ class HomeActivity : Activity() {
                     else -> false
                 }
             }
-            if (Build.VERSION.SDK_INT >= 35) {
-                root.setOnApplyWindowInsetsListener { view, insets ->
-                    val safe = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-                    view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
-                    insets
-                }
-                root.requestApplyInsets()
-            }
-
             val template = assets.open("launcher-ui/index.html").bufferedReader().use { it.readText() }
             val rows = LauncherHomePreferences.appRows(this)
             val dashboard = LauncherDashboardPreferences.state(this)
@@ -193,6 +178,7 @@ class HomeActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        applyImmersiveMode()
         if (LauncherTheme.mode(this) == LauncherTheme.AUTOMATIC && LauncherTheme.trigger(this) == LauncherTheme.BY_SUN) {
             LauncherTheme.rememberLastLocation(this)
         }
@@ -221,8 +207,32 @@ class HomeActivity : Activity() {
         themeHandler.removeCallbacks(clockTransition)
         dashboardWebView = null
         dashboardHtmlTemplate = null
-        vuMeters.clear()
         super.onDestroy()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) applyImmersiveMode()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun applyImmersiveMode() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.setDecorFitsSystemWindows(false)
+            window.insetsController?.let { controller ->
+                controller.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.hide(WindowInsets.Type.systemBars())
+            }
+        } else {
+            window.decorView.systemUiVisibility = (
+                View.SYSTEM_UI_FLAG_FULLSCREEN
+                    or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                    or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                )
+        }
     }
 
     private fun themeSignature(): String = "${LauncherTheme.mode(this)}:${LauncherTheme.trigger(this)}:${LauncherTheme.isLight(this)}"
@@ -277,6 +287,7 @@ class HomeActivity : Activity() {
 
     private fun showNativeFallback(startup: LauncherStartup, message: String) {
         setContentView(createNativeFallback(startup, message))
+        applyImmersiveMode()
     }
 
     private fun createNativeFallback(startup: LauncherStartup, message: String): View {
@@ -294,10 +305,6 @@ class HomeActivity : Activity() {
             isFillViewport = true
             addView(content)
         }
-        content.addView(createOelWidgetGrid(), LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            dp(144)
-        ))
         content.addView(TextView(this).apply {
             text = "Blobora Launcher"
             textSize = 28f
@@ -329,78 +336,6 @@ class HomeActivity : Activity() {
         }
         if (LauncherHomePreferences.layout(this) != LauncherHomePreferences.APPS) addNativeAppLibrary(content, foreground, secondary)
         return scroll
-    }
-
-    /** Widget row: Pioneer OEL animation (LCH-16) and stereo VU meter (LCH-17), side by side. */
-    private fun createOelWidgetGrid(): View = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        contentDescription = "Grille de widgets"
-        setBackgroundColor(android.graphics.Color.BLACK)
-        val vuMeter = StereoVuMeterView(this@HomeActivity, { requestVuActivation() }, { stopStereoCapture() })
-        vuMeters += vuMeter
-        listOf<View>(PioneerOelWidgetView(this@HomeActivity), vuMeter).forEach { widget ->
-            val slot = FrameLayout(this@HomeActivity).apply {
-            addView(widget, FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.CENTER
-                ))
-            }
-            addView(slot, LinearLayout.LayoutParams(0, dp(92), 1f))
-        }
-    }
-
-    /** Tap on an idle meter: microphone-class permission first, then the Android 10+ capture consent. */
-    private fun requestVuActivation() {
-        if (!VuMeterAccess.audioPermissionGranted(this)) {
-            requestPermissions(arrayOf(VuMeterAccess.RECORD_AUDIO), REQUEST_VU_AUDIO)
-            return
-        }
-        if (!VuMeterAccess.stereoSupported()) {
-            Toast.makeText(this, "Mesure mono : la stéréo demande Android 10 ou plus récent", Toast.LENGTH_LONG).show()
-            notifyVuMeters()
-            return
-        }
-        val manager = getSystemService(MEDIA_PROJECTION_SERVICE) as android.media.projection.MediaProjectionManager
-        try {
-            @Suppress("DEPRECATION")
-            startActivityForResult(manager.createScreenCaptureIntent(), REQUEST_VU_CAPTURE)
-        } catch (_: Exception) {
-            Toast.makeText(this, "Capture stéréo indisponible sur cet appareil : mesure mono", Toast.LENGTH_LONG).show()
-            notifyVuMeters()
-        }
-    }
-
-    private fun stopStereoCapture() {
-        VuCaptureService.stop(this)
-        Toast.makeText(this, "Mesure stéréo arrêtée", Toast.LENGTH_SHORT).show()
-        notifyVuMeters()
-    }
-
-    private fun notifyVuMeters() = vuMeters.forEach { it.sourcesChanged() }
-
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode != REQUEST_VU_AUDIO) return
-        if (grantResults.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            requestVuActivation()
-        } else {
-            Toast.makeText(this, "Autorisation audio refusée : le vu-mètre reste inactif", Toast.LENGTH_LONG).show()
-            notifyVuMeters()
-        }
-    }
-
-    @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != REQUEST_VU_CAPTURE) return
-        if (resultCode == RESULT_OK && data != null) {
-            VuCaptureService.start(this, resultCode, data)
-        } else {
-            Toast.makeText(this, "Capture stéréo refusée : mesure mono", Toast.LENGTH_LONG).show()
-        }
-        notifyVuMeters()
     }
 
     private fun addNativeAppLibrary(content: LinearLayout, foreground: Int, secondary: Int) {
@@ -547,13 +482,21 @@ class HomeActivity : Activity() {
     }
 
     private fun showWidgetPicker(zone: String?) {
-        data class Item(val type: String?, val category: String, val label: String, val icon: String, val enabled: Boolean = true)
+        data class Item(
+            val type: String?,
+            val category: String,
+            val label: String,
+            val icon: String,
+            val enabled: Boolean = true,
+            val disabledReason: String? = null
+        )
         val items = listOf(
             Item("speed", "vehicle", "Vitesse", "◔"), Item("rpm", "vehicle", "Compte-tours", "⟳"),
             Item("fuel", "vehicle", "Carburant", "⛽"), Item("temperature", "vehicle", "Température extérieure", "°C"),
             Item("odometer", "vehicle", "Kilométrage total", "Σ"), Item("trip", "vehicle", "Kilométrage trajet", "↦"),
             Item("vehicle", "identity", "Marque / Modèle", "🚗"), Item("brand", "identity", "Logo de marque", "◆"),
-            Item(null, "audio", "Pioneer OEL", "▦", false), Item(null, "audio", "Vu-mètre stéréo", "◠", false)
+            Item(null, "audio", "Pioneer OEL", "▦", false, "À intégrer dans le tableau de bord"),
+            Item(null, "audio", "Vu-mètre stéréo", "◠", false, "À intégrer dans le tableau de bord")
         )
         val categories = listOf("all" to "Tous", "vehicle" to "Données véhicule", "identity" to "Identité", "audio" to "Audio", "android" to "Android")
         val prefs = getSharedPreferences("launcher-dashboard", MODE_PRIVATE)
@@ -617,9 +560,9 @@ class HomeActivity : Activity() {
             val filtered = items.filter { selectedCategory == "all" || it.category == selectedCategory }
             filtered.forEachIndexed { index, item ->
                 val button = Button(this).apply {
-                    text = "${item.icon}\n${item.label}${if (item.enabled) "" else "\nDéjà affiché"}"
+                    text = "${item.icon}\n${item.label}${item.disabledReason?.let { "\n$it" } ?: ""}"
                     textSize = 14f; isAllCaps = false; minHeight = dp(76); isEnabled = item.enabled
-                    contentDescription = "${item.label}${if (item.enabled) "" else ", déjà affiché dans les widgets Android natifs"}"
+                    contentDescription = "${item.label}${item.disabledReason?.let { ", indisponible : $it" } ?: ""}"
                     setOnClickListener {
                         val type = item.type ?: return@setOnClickListener
                         LauncherDashboardPreferences.addWidget(this@HomeActivity, type, zone ?: "")
@@ -740,8 +683,4 @@ class HomeActivity : Activity() {
         }
     }
 
-    companion object {
-        private const val REQUEST_VU_AUDIO = 0x1717
-        private const val REQUEST_VU_CAPTURE = 0x1718
-    }
 }

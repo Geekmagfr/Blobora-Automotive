@@ -56,7 +56,7 @@ Le Launcher reste local et hors ligne, JavaScript désactivé, sans pont natif n
 
 ## Adaptation Android de la maquette
 
-`ui/index.html` reprend la composition actuelle du tableau de bord bleu/verre de `prototype/index.html`. `HomeActivity` injecte les applications installées, les raccourcis et l’état local des bureaux. Les six formats de grille, les bureaux, la sélection, le déplacement et le retrait des widgets sont persistés localement ; ces actions passent par des écrans Android natifs, sans pont JavaScript. Les valeurs véhicule sans source restent inconnues (« — »). Les widgets Pioneer OEL et vu-mètre restent des vues Android natives.
+`ui/index.html` reprend la composition actuelle du tableau de bord bleu/verre de `prototype/index.html`. `HomeActivity` injecte les applications installées, les raccourcis et l’état local des bureaux. L’accueil est immersif et plein écran, sans rangée noire ni widget au-dessus de la maquette. Les six formats de grille, les bureaux, la sélection, le déplacement et le retrait des widgets sont persistés localement ; ces actions passent par des écrans Android natifs, sans pont JavaScript. Les valeurs véhicule sans source restent inconnues (« — »). Les vues natives Pioneer OEL et vu-mètre sont conservées dans le code, mais leur affichage dans les cellules du tableau de bord reste à intégrer sans JavaScript ni pont natif.
 
 ## LCH-16 — Widget Pioneer OEL (ID-17)
 
