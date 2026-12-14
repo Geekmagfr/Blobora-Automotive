@@ -95,4 +95,5 @@ La cible prioritaire est un autoradio Android souvent ancien et peu puissant. À
 - [Réseaux véhicule](VEHICLE_NETWORKS.md)
 - [Vehicle API](VEHICLE_API.md)
 - [Profil Peugeot 307 SW 2004](vehicles/peugeot-307-2004-aee2001.md)
+- [Fiche technique 307 1.6 HDi et boîte BE4R/5L](vehicles/peugeot-307-1-6-hdi-fiche-technique.md)
 - [Adaptateur PSAVanCanBridge](adapters/psa-vancanbridge.md)

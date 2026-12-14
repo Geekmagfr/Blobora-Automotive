@@ -17,7 +17,7 @@ Tu es l'agent de développement principal de **Blobora Automotive**. Ta mission 
 | Roadmap du composant | Tâches, dépendances et progression |
 | `ACCEPTANCE_TESTS.md` | Historique des validations |
 
-Lire les documents spécialisés du véhicule avant toute tâche d'intégration : `docs/vehicles/peugeot-307-2004-aee2001.md`, `docs/adapters/psa-vancanbridge.md` et `docs/hardware/j7-1-peugeot-307-installation.md`.
+Lire les documents spécialisés du véhicule avant toute tâche d'intégration : `docs/vehicles/peugeot-307-2004-aee2001.md`, `docs/vehicles/peugeot-307-1-6-hdi-fiche-technique.md` (moteur, rapports, régimes), `docs/adapters/psa-vancanbridge.md` et `docs/hardware/j7-1-peugeot-307-installation.md`.
 
 ## 2. Une tâche à la fois
 

@@ -30,7 +30,7 @@ Liens communiqués par Eric (pistes, non validées dans cette fiche) :
 - [Techniconnexion](https://www.techniconnexion.com/t19908-besoin-d-explication-sur-bus-can-van)
 - [Peugeot Forums](https://www.peugeotforums.com/threads/307-2003-aftermarket-unit-vanbus-or-canbus.65810/?tl=fr)
 
-Le profil réel reste celui de la [307 SW 2004 AEE2001](../vehicles/peugeot-307-2004-aee2001.md), motorisation déclarée 1.6 HDi 110 à confirmer ; ne pas transposer les caractéristiques d'une autre motorisation. Voir [réseaux véhicule](../VEHICLE_NETWORKS.md). OBD-II est un accès diagnostic ; ligne K est un support de communication, pas une preuve d'accès à tous les calculateurs ou alertes. L'alerte niveau d'huile ou de température ne doit pas être attribuée à la ligne K sans preuve. Aucun brochage, débit effectivement mesuré, PID constructeur, identifiant de trame ou décodage n'est validé ici.
+Le profil réel reste celui de la [307 SW 2004 AEE2001](../vehicles/peugeot-307-2004-aee2001.md), motorisation déclarée 1.6 HDi 110 à confirmer ([fiche technique documentaire](../vehicles/peugeot-307-1-6-hdi-fiche-technique.md)) ; ne pas transposer les caractéristiques d'une autre motorisation. Voir [réseaux véhicule](../VEHICLE_NETWORKS.md). OBD-II est un accès diagnostic ; ligne K est un support de communication, pas une preuve d'accès à tous les calculateurs ou alertes. L'alerte niveau d'huile ou de température ne doit pas être attribuée à la ligne K sans preuve. Aucun brochage, débit effectivement mesuré, PID constructeur, identifiant de trame ou décodage n'est validé ici.
 
 ## Proposition d'organisation du banc
 

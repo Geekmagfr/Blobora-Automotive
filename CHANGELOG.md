@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **Fiche technique Peugeot 307 1.6 HDi** (14/12/2026) : caractéristiques constructeur transmises par Eric (moteurs DV6 90/110 ch, boîte BE4R/5L, pont 19 × 72, développements et vitesses par rapport aux régimes repères), intégrées comme données `documented` pour le futur pack véhicule et le simulateur. Points à vérifier relevés (source phase II pour une voiture phase I, note de vitesse maximale, circonférences). Renvois depuis le profil 307, les idées ID-11/12/13 et les index. Documentation seule ; simulateur inchangé.
+
 - **LCH-21 terminée** (14/12/2026) : sélecteur de widgets fusionné (PR #99) et reporté dans la maquette de référence Portal par CLD-23 (Portal PR #183, Cloud 0.8.0). LCH-21 et WID-11 passent à ☑, Launcher 10/23 ; critères archivés. Documentation seule.
 
 - **LCH-23 en revue** (14/12/2026) : widget Voiture reporté de Portal (CLD-21, CLD-22) dans la maquette locale du Launcher, conformément à ADR-0018. Import local d’un pack de vues WebP depuis le volet Véhicule, conservé dans IndexedDB ; widget « Voiture » dans la catégorie Identité du sélecteur. La voiture s’oriente selon la vitesse synthétique (arrière en roulant, profil à l’arrêt, tap pour figer, double-tap pour déplacer) ; dans un widget large, elle se range à gauche en roulant et le compteur de vitesse apparaît à droite ; elle n’est jamais tronquée. Test navigateur `tests/browser/launcher-car-widget.mjs` ajouté à la CI (pack synthétique). Revue navigateur en 800×480 et 1280×720 ; aucun test autoradio, aucun changement Android natif.

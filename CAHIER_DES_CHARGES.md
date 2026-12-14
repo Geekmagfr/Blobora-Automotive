@@ -185,5 +185,6 @@ Le projet doit fonctionner sur Android ancien compatible, diagnostiquer son envi
 - [Vehicle API](docs/VEHICLE_API.md)
 - [Réseaux véhicule](docs/VEHICLE_NETWORKS.md)
 - [Profil Peugeot 307 SW 2004](docs/vehicles/peugeot-307-2004-aee2001.md)
+- [Fiche technique 307 1.6 HDi et boîte BE4R/5L](docs/vehicles/peugeot-307-1-6-hdi-fiche-technique.md)
 - [Adaptateur PSAVanCanBridge](docs/adapters/psa-vancanbridge.md)
 - [Roadmap](docs/ROADMAP.md)
