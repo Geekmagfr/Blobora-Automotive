@@ -85,7 +85,7 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 **Fichiers prévus** : `apps/launcher/prototype/index.html`, adaptation `apps/launcher/ui/`, archive `apps/launcher/themes/green/`, `docs/components/launcher/UI_SOURCE_OF_TRUTH.md`, `docs/components/launcher/ROADMAP.md`, `docs/components/launcher/FEATURE_CHECKLIST.md`, `apps/launcher/README.md`, `CURRENT_SPRINT.md`. La copie Portal et son suivi sont livrés dans la PR CLD-13 liée.
 
 **Fini quand**
-- [ ] `prototype/index.html` reste l’unique référence visuelle ; Portal en distribue une copie exacte et `ui/index.html` garde l’adaptation Android sans script de même composition. Automotive et Mode Autoradio restent visuellement alignés.
+- [ ] `prototype/index.html` reste l’unique référence visuelle ; Portal en distribue une copie exacte et `ui/index.html` garde l’adaptation Android sans script de même composition. Automotive et Mode Autoradio restent visuellement alignés. *Remplacé le 14/12/2026 par l’ADR-0018 : la référence est la copie Portal ; l’alignement visuel reste exigé.*
 - [ ] L’APK injecte les applis et réglages Android dans les marqueurs, garde les actions natives et le fallback accessibilité API 28.
 - [ ] Le WebView reste script-free, hors ligne, sans pont natif, conformément au contrôle de build Android.
 - [ ] Le simulateur Portal met à jour le même écran par snapshots synthétiques same-origin v1.
@@ -142,12 +142,12 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Le volet occupe 96 % de la largeur et de la hauteur ; toutes les tuiles ont la largeur du libellé le plus long, en français et en anglais, et la grille passe sur plusieurs colonnes en grand format.
 - [ ] Les catégories filtrent les widgets, affichent leur nombre, masquent les catégories vides et rouvrent sur le dernier filtre.
 - [ ] Un widget trop grand pour la zone est grisé avec sa raison et ne peut pas y être placé. *Sans objet pour les widgets actuels : l’OEL et le vu-mètre se réduisent dans toute zone (mesuré le 14/12/2026). Le grisage est reporté à LCH-22, où les widgets Android déclarent une taille minimale.*
-- [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; sélecteur reporté dans la copie Portal. *La copie Portal n’est plus identique (widget voiture et poste de travail CLD-14, 430 lignes d’écart au 14/12/2026) : le sélecteur y est reporté par une PR Portal liée, sans recopier le fichier entier.*
+- [ ] Revue navigateur en 16:9 et 800×480, au toucher, à la souris et au clavier ; sélecteur reporté dans la copie Portal. *La copie Portal n’est plus identique (widget voiture et poste de travail CLD-14, 430 lignes d’écart au 14/12/2026) : le sélecteur y est reporté par une PR Portal liée, sans recopier le fichier entier. C’est la dernière reprise dans ce sens : depuis l’ADR-0018 (14/12/2026), la référence est dans Portal.*
 - [ ] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
 
-## LCH-23 — Widget Voiture dans la maquette de référence · ◐
+## LCH-23 — Widget Voiture dans la maquette locale du Launcher · ◐
 
-**Demande :** Eric, 14/12/2026 (« assure-toi que la vraie version Android du Launcher reproduise le fonctionnement ») ; périmètre arbitré le 14/12/2026 : maquette de référence d’abord, packs de vues WebP. **Branche :** `lch-23-widget-voiture`, depuis `main`.
+**Demande :** Eric, 14/12/2026 (« assure-toi que la vraie version Android du Launcher reproduise le fonctionnement ») ; périmètre arbitré le 14/12/2026 : maquette d’abord, packs de vues WebP ; report depuis la référence Portal conformément à ADR-0018. **Branche :** `lch-23-widget-voiture`, depuis `main`.
 **Dépend de :** LCH-13, LCH-21 ; reprend CLD-21 et CLD-22 de Portal.
 **Périmètre :** widget Voiture dans `apps/launcher/prototype/` : import local du pack, rotation, figeage, mode déplacement, ouvrants prioritaires, orientation selon la vitesse synthétique, vue de conduite côte à côte avec compteur de vitesse, cadrage sans troncature.
 **Frontières :** maquette web uniquement ; aucun changement Android natif, aucune donnée véhicule réelle, aucun accès réseau ; le portage dans l’écran Android sera une tâche distincte.

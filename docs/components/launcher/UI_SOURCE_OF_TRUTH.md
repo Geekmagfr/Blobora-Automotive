@@ -1,10 +1,10 @@
 # Référence visuelle et thèmes du Launcher
 
-**Référence active unique :** le prototype apps/launcher/prototype/index.html.
+**Référence active unique :** la copie Portal du Mode Autoradio, [`public/assets/cloud/launcher-prototype/index.html`](https://github.com/Geekmagfr/Blobora-Portal/blob/main/public/assets/cloud/launcher-prototype/index.html), avec ses scripts et feuilles de style ([ADR-0018](../../DECISIONS.md), décision d’Eric du 14/12/2026). Elle remplace la référence Automotive fixée par LCH-13.
 
-Automotive Launcher et Mode Autoradio Portal partagent le même rendu visuel. Portal distribue exactement le prototype sous public/assets/cloud/launcher-prototype/index.html. L’APK utilise apps/launcher/ui/index.html, une adaptation sans script qui conserve la même composition, palette, illustrations et états initiaux ; les applications installées et actions Android y sont injectées nativement. Les panneaux Android utilisent des ancres CSS et ouvrent les réglages persistants dans l’activité native. Cette différence technique ne crée pas une deuxième maquette visuelle.
+Le Mode Autoradio d’Auto Cloud, la maquette locale `apps/launcher/prototype/` et le Launcher Android partagent le même rendu visuel. L’APK utilise `apps/launcher/ui/index.html`, une adaptation sans script qui conserve la même composition, palette, illustrations et états initiaux ; les applications installées et actions Android y sont injectées nativement. Les panneaux Android utilisent des ancres CSS et ouvrent les réglages persistants dans l’activité native. Cette différence technique ne crée pas une deuxième maquette visuelle.
 
-Toute modification visuelle part du prototype puis met à jour la copie Portal et l’adaptation Android dans le même lot de livraison. La CI Android impose des fichiers d’interface script-free et hors ligne : ce garde-fou ne doit pas être retiré. La provenance Portal conserve le commit Automotive exact.
+Toute modification visuelle part de Portal, puis est reportée dans la maquette locale et dans l’adaptation Android. Une évolution web d’Auto Cloud n’est jamais écrasée par une évolution du Launcher Android. La CI Android impose des fichiers d’interface script-free et hors ligne : ce garde-fou ne doit pas être retiré.
 
 ## Archives
 
@@ -14,11 +14,11 @@ Toute modification visuelle part du prototype puis met à jour la copie Portal e
 
 ## Intégration et synchronisation
 
-1. Modifier et relire le prototype Automotive.
-2. Reporter ses évolutions visuelles dans l’adaptation script-free apps/launcher/ui/index.html.
-3. Copier exactement le prototype dans Blobora-Portal/public/assets/cloud/launcher-prototype/index.html.
-4. Mettre à jour la provenance Portal avec le commit Automotive exact et le contrat simulateur.
-5. Contrôler que les vues Android et Portal sont visuellement alignées et que les PR Automotive/Portal sont liées.
+1. Concevoir et relire l’évolution dans Portal (tâche CLD), sur le portail local.
+2. Reporter les évolutions communes dans la maquette locale `apps/launcher/prototype/` par fusion à trois voies (`git merge-file`), en gardant ce qui est propre à Automotive : serveur local, `/api/clock`, clips embarqués.
+3. Reporter les évolutions visuelles dans l’adaptation script-free `apps/launcher/ui/index.html` et dans les vues natives (tâche LCH).
+4. Noter dans la PR Automotive le commit Portal repris et lier les PR des deux dépôts.
+5. Ne jamais recopier un fichier d’Automotive sur la copie Portal ; restent propres à Portal l’adaptateur du simulateur, le widget Voiture, les imports dans IndexedDB et la route d’horloge.
 
 Le WebView Android reste local et hors ligne, sans JavaScript ni pont natif ; le simulateur Portal utilise le JavaScript de la page prototype et envoie les snapshots synthétiques de sa session par postMessage v1, même origine. Le prototype rejette les messages d’une autre origine ou sans provenance SIMULATED. Aucun lien de simulation ne correspond à une source véhicule réelle.
 
@@ -28,4 +28,4 @@ Le widget d’animations Pioneer OEL est un emplacement natif dédié au-dessus 
 
 ## LCH-13 — Référence unique
 
-Cette tâche établit la maquette comme rendu visuel Android et Portal, archive l’ancien thème vert et versionne le lien entre dépôts. Les préférences Android alimentent les états initiaux de thème/disposition et les applications installées restent découvertes/lancées nativement.
+*Règle de référence remplacée le 14/12/2026 par l’ADR-0018 : la référence est désormais dans Portal.* Cette tâche établit la maquette comme rendu visuel Android et Portal, archive l’ancien thème vert et versionne le lien entre dépôts. Les préférences Android alimentent les états initiaux de thème/disposition et les applications installées restent découvertes/lancées nativement.

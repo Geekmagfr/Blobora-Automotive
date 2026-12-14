@@ -1,4 +1,4 @@
-/* Widget Voiture (LCH-23) : repris de Blobora Portal (CLD-21, CLD-22), source commune de la copie Auto Cloud. */
+/* Widget Voiture (LCH-23) : repris de Blobora Portal (CLD-21, CLD-22), copie de la référence Portal (ADR-0018), ne pas modifier ici en premier. */
 blobora-vehicle-model { display: block; --vm-accent: #54d6bd; }
 .vm-shell { overflow: hidden; border: 1px solid #29323e; border-radius: 22px; background: radial-gradient(ellipse at 50% 40%, #242b34 0%, #171c23 54%, #12161c 100%); }
 .vm-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 0; }
