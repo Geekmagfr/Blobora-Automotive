@@ -86,6 +86,10 @@ qualification_phase=home-startup
 home_ready=0
 for attempt in {1..10}; do
   dump_ui "/sdcard/blobora-home.xml" "$RUNNER_TEMP/home.xml"
+  if grep -q 'com.android.systemui:id/immersive_cling_title' "$RUNNER_TEMP/home.xml"; then
+    tap_accessible "Got it" "$RUNNER_TEMP/home.xml"
+    continue
+  fi
   if [[ "$api_version" == "36" ]]; then
     if grep -q 'Navigation Launcher' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Inconnu' "$RUNNER_TEMP/home.xml" \
