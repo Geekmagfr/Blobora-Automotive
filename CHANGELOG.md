@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **Maquette de référence dans Portal** (14/12/2026, ADR-0018) : décision d’Eric, la référence visuelle de l’écran du Launcher est la copie Portal du Mode Autoradio. Les évolutions visuelles partent de Portal ; la synchronisation va de Portal vers Automotive, jamais l’inverse. Les exigences fonctionnelles restent ici. `UI_SOURCE_OF_TRUTH.md`, checklist, roadmap, sprint et README de la maquette alignés. Documentation seule.
+
 - **LCH-21 en cours** (14/12/2026) : sélecteur de widgets de la maquette refait. Fenêtre à 96 % de l’écran, catégories filtrantes (Tous, Données véhicule, Identité, Audio, Divers, Android) avec compteurs et dernier filtre mémorisé, tuiles de même largeur calée sur le nom le plus long, grille à colonnes automatiques et vignettes. La mention répétée « Ajouter un widget » est remplacée par l’état « Déjà sur ce bureau » quand il s’applique. Revue navigateur en 800×480, 800×600 et 1600×900, en français et en anglais ; aucun test autoradio.
 
 - **Planification du sélecteur de widgets** (14/12/2026) : ajout de LCH-21 (sélecteur lisible et filtrable : volet à 96 %, tuiles de même largeur sur plusieurs colonnes, catégories, suppression de la mention répétée « Ajouter un widget ») et LCH-22 (widgets natifs Android dans un filtre dédié) dans un nouveau jalon LCH-J11 ; WID-11 et WID-12 ajoutés à la checklist. Documentation seule.
