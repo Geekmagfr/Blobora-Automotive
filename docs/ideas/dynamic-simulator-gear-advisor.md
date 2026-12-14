@@ -12,6 +12,8 @@ Le Powertrain Profile décrit moteur, transmission, rapports, courbe de couple �
 
 La [fiche km77 de la 307 SW 2.0 HDi 110 FAP](https://www.km77.com/coches/peugeot/307/2002/sw/estandar/307-sw-20-hdi-110-fapesp-clim/datos), consultée le 10 décembre 2026, publie les développements suivants (km/h pour 1000 tr/min, monte 205/55 R16) : 1re 9,1 ; 2e 16,8 ; 3e 27,3 ; 4e 38,1 ; 5e 47,5. Référence documentaire secondaire, pas mesure de la voiture d'Eric. À 90 km/h en 5e cela donne environ 1895 tr/min. La [fiche Autotitre](https://www.autotitre.com/fiche-technique/Peugeot/307/2.0_HDI_110) indique couple maximal à 1750 tr/min et puissance maximale à 4000 tr/min ; la plage 1750–2500 tr/min évoquée par Eric est indicative, non un seuil universel.
 
+Pour le **1.6 HDi** de la voiture d'Eric, la [fiche technique 1.6 HDi](../vehicles/peugeot-307-1-6-hdi-fiche-technique.md) (14/12/2026, d'après la RTA B707.5 et la documentation PSA) donne les développements documentaires de la boîte BE4R/5L : 1re 8,85 ; 2e 16,35 ; 3e 26,62 ; 4e 37,18 ; 5e 46,35 km/h à 1000 tr/min, ralenti ≈ 800, couple maxi 1750, puissance maxi 4000, coupure 4800 tr/min. Ces valeurs sont `documented`, pas mesurées ; leur ajout comme profil mécanique du simulateur reste à planifier.
+
 Régime théorique = vitesse × 1000 / développement du rapport, lorsque l'embrayage est couplé et sans patinage. À l'arrêt, point mort, embrayage ouvert, passage de rapport ou calage, traiter le régime séparément. Ne pas extrapoler une courbe de couple, consommation ou limite mécanique précise à partir de deux points. Toute valeur estimée doit être étiquetée ; aucune donnée de simulation n'est une mesure réelle.
 
 ## Indicateur consultatif

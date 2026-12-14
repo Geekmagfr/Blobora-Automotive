@@ -27,7 +27,7 @@ Importer depuis archive locale hors ligne ou catalogue optionnel ; inspecter ide
 
 ### Variantes et confiance
 
-Le profil [Peugeot 307 SW 2004](../vehicles/peugeot-307-2004-aee2001.md) déclare un 1.6 HDi 110 à confirmer ; les exemples de [simulation](dynamic-simulator-gear-advisor.md) utilisent un 2.0 HDi 110 FAP de référence. Ne pas les confondre ni appliquer les rapports du 2.0 au 1.6 sans preuve. La compatibilité d'un pack dépend aussi du calculateur, du BSI, de la boîte, des équipements et de la passerelle. Distinguer documenté, estimé, mesuré, simulé et vérifié ; une validation communautaire sur une variante ne prouve pas une compatibilité universelle.
+Le profil [Peugeot 307 SW 2004](../vehicles/peugeot-307-2004-aee2001.md) déclare un 1.6 HDi 110 à confirmer ; les exemples de [simulation](dynamic-simulator-gear-advisor.md) utilisent un 2.0 HDi 110 FAP de référence. Ne pas les confondre ni appliquer les rapports du 2.0 au 1.6 sans preuve. Depuis le 14/12/2026, la [fiche technique 1.6 HDi](../vehicles/peugeot-307-1-6-hdi-fiche-technique.md) fournit les données documentaires du 1.6 (moteur, boîte BE4R/5L, développements, régimes) destinées aux sections `technical` et `powertrain` du premier pack 307. La compatibilité d'un pack dépend aussi du calculateur, du BSI, de la boîte, des équipements et de la passerelle. Distinguer documenté, estimé, mesuré, simulé et vérifié ; une validation communautaire sur une variante ne prouve pas une compatibilité universelle.
 
 ### Sécurité et communauté
 
