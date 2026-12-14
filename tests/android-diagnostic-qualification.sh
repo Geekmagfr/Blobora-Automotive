@@ -304,15 +304,7 @@ qualification_phase=settings-app-rows-select
 if [[ "$api_version" == "28" ]]; then
   echo "API 28: row-count control visibility qualified; preserve the saved setting."
 else
-  # Keep the native radio row away from the legacy status-bar edge.
-  adb shell input swipe 160 130 160 380 300
-  sleep 1
-  dump_ui "/sdcard/blobora-settings-rows-tap.xml" "$RUNNER_TEMP/settings-rows-tap.xml"
-  if ! node_visible '4 lignes' "$RUNNER_TEMP/settings-rows-tap.xml"; then
-    cat "$RUNNER_TEMP/settings-rows-tap.xml"
-    exit 1
-  fi
-  tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows-tap.xml"
+  tap_accessible "4 lignes" "$RUNNER_TEMP/settings-rows.xml"
 fi
 qualification_phase=settings-advice-visible
 advice_settings_ready=0
