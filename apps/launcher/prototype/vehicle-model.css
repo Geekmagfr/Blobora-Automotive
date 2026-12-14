@@ -1,0 +1,54 @@
+/* Widget Voiture (LCH-23) : repris de Blobora Portal (CLD-21, CLD-22), copie de la référence Portal (ADR-0018), ne pas modifier ici en premier. */
+blobora-vehicle-model { display: block; --vm-accent: #54d6bd; }
+.vm-shell { overflow: hidden; border: 1px solid #29323e; border-radius: 22px; background: radial-gradient(ellipse at 50% 40%, #242b34 0%, #171c23 54%, #12161c 100%); }
+.vm-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 0; }
+.vm-name { margin: 0; overflow: hidden; color: #f3f6fa; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.vm-attribution { margin: 2px 18px 0; color: #8d9aaa; font-size: 11px; }
+.vm-attribution[hidden] { display: none; }
+.vm-state { padding: 5px 9px; border-radius: 999px; background: #263d3b; color: var(--vm-accent); font-size: 12px; white-space: nowrap; }
+.vm-stage { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 250px; height: min(52vw, 480px); place-items: center; touch-action: pan-y; user-select: none; }
+.vm-image { display: block; width: min(96%, 720px); max-height: 100%; object-fit: contain; -webkit-user-drag: none; pointer-events: none; transform: translateX(0) scale(var(--vm-fit, 1)); transition: transform .6s ease .2s; }
+/* CLD-22 : voiture rangée à gauche et zone de widget intérieure à droite. */
+.vm-shell[data-docked] .vm-image { transform: translateX(var(--vm-dock-shift, 0px)) scale(var(--vm-fit, 1)); transition-delay: 0s; }
+.vm-inset { position: absolute; top: 0; bottom: 0; left: var(--vm-inset-left, 60%); width: var(--vm-inset-width, 35%); display: grid; place-items: center; container-type: size; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
+.vm-shell[data-docked] .vm-inset { opacity: 1; visibility: visible; transition: opacity .35s ease .45s, visibility 0s; }
+.vm-top { position: relative; display: none; width: min(95%, 544px); aspect-ratio: 544 / 600; }
+.vm-top[data-layout="landscape"] { width: min(95%, 600px); aspect-ratio: 528 / 425; }
+.vm-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.vm-cockpit { position: relative; display: none; width: 100%; height: 100%; min-height: 0; overflow: hidden; place-items: stretch; background: #080b0f; }
+.vm-cockpit-image, .vm-cockpit-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.vm-cockpit-video { z-index: 1; opacity: 1; transition: opacity .25s ease; }
+.vm-cockpit-video.is-finished { opacity: 0; pointer-events: none; }
+.vm-controls { display: flex; justify-content: center; gap: 10px; padding: 0 16px 16px; }
+.vm-controls button { min-width: 46px; min-height: 46px; }
+.vm-hint { padding: 0 16px 12px; color: #9aa8b8; font-size: 12px; text-align: center; }
+.vm-doors { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 16px 16px; }
+.vm-chip { padding: 5px 9px; border: 1px solid #36414e; border-radius: 999px; color: #c3ccd7; font-size: 12px; }
+.vm-chip[data-open="true"] { border-color: #efb75b; color: #ffd794; }
+.vm-error { margin: 0; padding: 18px; color: #ffcb8d; }
+.vm-pin { position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; background: rgb(10 16 24 / 72%); color: #f3f6fa; font-size: 12px; font-weight: 600; pointer-events: none; }
+.vm-pin[hidden] { display: none; }
+.vm-controls button[data-action="pin"] { display: inline-flex; align-items: center; gap: 5px; padding: 0 12px; }
+.vm-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vm-shell[data-view="top"] .vm-image, .vm-shell[data-view="cockpit"] .vm-image { display: none; }
+.vm-shell[data-view="top"] .vm-top { display: block; }
+.vm-shell[data-view="cockpit"] .vm-cockpit { display: grid; }
+.vm-preview-controls[hidden] { display: none; }
+@media (max-width: 540px) { .vm-stage { min-height: 210px; height: 60vw; } .vm-heading { padding: 12px 12px 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* Dans le Launcher, la voiture est un widget de rendu et de rotation uniquement. */
+.vehicle-widget--car { display: block; min-height: 0; overflow: hidden; padding: 0; cursor: grab; touch-action: auto; }
+.vehicle-widget--car:active { cursor: grabbing; }
+.vehicle-widget--car blobora-vehicle-model { display: block; width: 100%; height: 100%; min-width: 0; --vm-accent: #55c8fa; }
+.vehicle-widget--car .vm-shell { width: 100%; height: 100%; border: 0; border-radius: 16px; background: transparent; }
+.vehicle-widget--car .vm-heading, .vehicle-widget--car .vm-attribution, .vehicle-widget--car .vm-controls, .vehicle-widget--car .vm-hint, .vehicle-widget--car .vm-doors { display: none !important; }
+.vehicle-widget--car .vm-stage { width: 100%; height: 100%; min-height: 0; touch-action: pan-y; cursor: grab; }
+.vehicle-widget--car .vm-image { width: 94%; max-height: 94%; }
+.vehicle-widget--car .vm-pin { top: 6px; right: 6px; padding: 3px 7px; font-size: 11px; }
+.vehicle-widget--car .vm-cockpit { width: 100%; height: 100%; }
+.vehicle-widget--car .vm-inset-speed { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqh; width: 100%; height: 100%; color: var(--muted, #9aa8b8); font-size: clamp(.7rem, 5cqh, 1.05rem); }
+.vehicle-widget--car .vm-inset .gauge { width: min(80cqw, 66cqh); }
+.vehicle-widget--car .vm-inset .gauge-reading { font-size: clamp(1.1rem, 12cqh, 3.2rem); }
+.vehicle-widget--car .vm-inset .gauge-unit { font-size: clamp(.63rem, 4cqh, 1rem); }
+.vehicle-widget--car .vm-cockpit-image, .vehicle-widget--car .vm-cockpit-video { object-fit: contain; }
