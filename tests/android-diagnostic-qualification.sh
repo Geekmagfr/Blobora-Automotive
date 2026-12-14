@@ -157,7 +157,7 @@ if [[ "$api_version" == "36" ]]; then
 fi
 sleep 1
 if [[ "$api_version" == "36" ]]; then
-  tap_accessible "Ouvrir les paramètres du Launcher" "$RUNNER_TEMP/home.xml"
+  tap_accessible "Paramètres du Launcher" "$RUNNER_TEMP/home.xml"
   dump_ui "/sdcard/blobora-settings-entry.xml" "$RUNNER_TEMP/settings-entry.xml"
   qualification_phase=settings-entry-diagnostic
   settings_entry_ready=0
