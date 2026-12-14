@@ -38,8 +38,15 @@ class HomeActivity : Activity() {
     private var renderedHomeSettings = ""
     private var renderedAppsSignature = ""
     private var renderedDashboardSignature = ""
+    private var dashboardHtmlTemplate: String? = null
+    private var dashboardWebView: WebView? = null
+    private var renderedClockSignature = ""
     private val themeHandler = Handler(Looper.getMainLooper())
     private val themeTransition = Runnable { recreate() }
+    private val clockTransition = Runnable {
+        refreshDashboardClock()
+        scheduleClockTransition()
+    }
     private val vuMeters = mutableListOf<StereoVuMeterView>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -147,17 +154,16 @@ class HomeActivity : Activity() {
             val rows = LauncherHomePreferences.appRows(this)
             val dashboard = LauncherDashboardPreferences.state(this)
             val page = dashboard.pages[dashboard.activePage]
-            val systemTime = SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date())
             val html = reorderShortcutMarkup(template)
                 .replace("{{app_rows}}", rows.toString())
-                .replace(Regex("(?s)<!-- launcher-library-apps:start -->.*?<!-- launcher-library-apps:end -->"), "<!-- launcher-library-apps:start -->${renderAppTiles(apps)}<!-- launcher-library-apps:end -->")
+                .replace(Regex("(?s)<!-- launcher-library-apps:start -->.*?<!-- launcher-library-apps:end -->")) {
+                    "<!-- launcher-library-apps:start -->${renderAppTiles(apps)}<!-- launcher-library-apps:end -->"
+                }
                 .replace("data-zone-layout=\"left-large\"", "data-zone-layout=\"${page.layout}\"")
                 .replace("aria-label=\"Bureau 1\"", "aria-label=\"Bureau ${dashboard.activePage + 1}\"")
                 .replace(Regex("(?s)<!-- launcher-dashboard-widgets:start -->.*?<!-- launcher-dashboard-widgets:end -->"), "<!-- launcher-dashboard-widgets:start -->${renderDashboardWidgets(page)}<!-- launcher-dashboard-widgets:end -->")
                 .replace(Regex("(?s)<!-- launcher-dashboard-pages:start -->.*?<!-- launcher-dashboard-pages:end -->"), "<!-- launcher-dashboard-pages:start -->${renderDashboardPages(dashboard)}<!-- launcher-dashboard-pages:end -->")
                 .replace(Regex("(?s)<!-- launcher-shortcut-tiles:start -->.*?<!-- launcher-shortcut-tiles:end -->"), "<!-- launcher-shortcut-tiles:start -->${renderShortcutTiles()}<!-- launcher-shortcut-tiles:end -->")
-                .replace("{{system_time}}", systemTime)
-                .replace("{{date_label}}", SimpleDateFormat("EEEE · d MMM", Locale.getDefault()).format(Date()).replaceFirstChar { it.uppercase(Locale.getDefault()) })
                 .replace("{{connectivity}}", "Local")
                 .replace("{{battery}}", "Android")
                 .replace("{{profile_label}}", escapeHtml(startup.profile))
@@ -173,13 +179,9 @@ class HomeActivity : Activity() {
                 .replace("{{diagnostic_url}}", "blobora://open/diagnostic")
                 .replace("{{launcher_settings_url}}", "blobora://open/launcher-settings")
                 .replace("{{android_settings_url}}", "blobora://open/android-settings")
-            webView.loadDataWithBaseURL(
-                "file:///android_asset/launcher-ui/",
-                html,
-                "text/html",
-                "UTF-8",
-                null
-            )
+            dashboardHtmlTemplate = html
+            dashboardWebView = webView
+            renderDashboardHtml(webView)
         } catch (_: Exception) {
             showNativeFallback(startup, "Interface indisponible")
         } catch (_: LinkageError) {
@@ -200,17 +202,23 @@ class HomeActivity : Activity() {
             (renderedDashboardSignature.isNotEmpty() && renderedDashboardSignature != dashboardSignature())) {
             recreate()
         } else {
+            refreshDashboardClock()
             scheduleThemeTransition()
+            scheduleClockTransition()
         }
     }
 
     override fun onPause() {
         themeHandler.removeCallbacks(themeTransition)
+        themeHandler.removeCallbacks(clockTransition)
         super.onPause()
     }
 
     override fun onDestroy() {
         themeHandler.removeCallbacks(themeTransition)
+        themeHandler.removeCallbacks(clockTransition)
+        dashboardWebView = null
+        dashboardHtmlTemplate = null
         vuMeters.clear()
         super.onDestroy()
     }
@@ -220,6 +228,30 @@ class HomeActivity : Activity() {
     private fun homeSettingsSignature(): String = "${LauncherHomePreferences.appRows(this)}:${LauncherGearAdvicePreferences.enabled(this)}"
 
     private fun dashboardSignature(): String = LauncherDashboardPreferences.state(this).toString()
+
+    private fun clockSignature(): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date())
+
+    private fun refreshDashboardClock() {
+        if (renderedClockSignature == clockSignature()) return
+        dashboardWebView?.let(::renderDashboardHtml)
+    }
+
+    private fun renderDashboardHtml(webView: WebView) {
+        val template = dashboardHtmlTemplate ?: return
+        val now = Date()
+        val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(now)
+        val date = SimpleDateFormat("EEEE · d MMM", Locale.getDefault()).format(now)
+            .replaceFirstChar { it.uppercase(Locale.getDefault()) }
+        val html = template.replace("{{system_time}}", time).replace("{{date_label}}", date)
+        webView.loadDataWithBaseURL("file:///android_asset/launcher-ui/", html, "text/html", "UTF-8", null)
+        renderedClockSignature = clockSignature()
+    }
+
+    private fun scheduleClockTransition() {
+        themeHandler.removeCallbacks(clockTransition)
+        val delay = (60_000L - System.currentTimeMillis() % 60_000L + 250L).coerceAtLeast(1_000L)
+        themeHandler.postDelayed(clockTransition, delay)
+    }
 
     private fun gearAdviceStatus(): String =
         if (LauncherGearAdvicePreferences.enabled(this)) "Conseil indisponible" else "Conseil désactivé"
@@ -440,7 +472,7 @@ class HomeActivity : Activity() {
         return LauncherDashboardPreferences.zonesFor(page.layout).joinToString("\n") { zone ->
             val widget = page.widgets.firstOrNull { it.zone == zone }
             if (widget == null) {
-                "<a class=\"dashboard-zone\" href=\"blobora://open/dashboard/widget/add?zone=$zone\" aria-label=\"Zone vide, ajouter un widget\">+</a>"
+                "<a class=\"dashboard-zone\" data-zone=\"$zone\" href=\"blobora://open/dashboard/widget/add?zone=$zone\" aria-label=\"Zone vide, ajouter un widget\">+</a>"
             } else {
                 renderDashboardWidget(widget.type, zone)
             }
