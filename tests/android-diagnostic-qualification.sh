@@ -141,7 +141,7 @@ if [[ "$api_version" == "36" ]]; then
   home_nav_ready=0
   for attempt in {1..6}; do
     dump_ui "/sdcard/blobora-home-closed-library.xml" "$RUNNER_TEMP/home.xml"
-    if python -c 'import sys,xml.etree.ElementTree as E; target="Véhicule"; print(any((n.get("text")==target or n.get("content-desc")==target) and n.get("bounds")!="[0,0][0,0]" for n in E.parse(sys.argv[1]).iter("node")))' "$RUNNER_TEMP/home.xml" | grep -Fxq True; then
+    if python -c 'import sys,xml.etree.ElementTree as E; target="Poste de conduite"; print(any((n.get("text")==target or n.get("content-desc")==target) and n.get("bounds")!="[0,0][0,0]" for n in E.parse(sys.argv[1]).iter("node")))' "$RUNNER_TEMP/home.xml" | grep -Fxq True; then
       home_nav_ready=1
       break
     fi
@@ -152,7 +152,7 @@ if [[ "$api_version" == "36" ]]; then
     cat "$RUNNER_TEMP/home.xml"
     exit 1
   fi
-  grep -q 'Véhicule' "$RUNNER_TEMP/home.xml"
+  grep -q 'Poste de conduite' "$RUNNER_TEMP/home.xml"
   dump_ui "/sdcard/blobora-home-with-vehicle-panel.xml" "$RUNNER_TEMP/home.xml"
 fi
 sleep 1
