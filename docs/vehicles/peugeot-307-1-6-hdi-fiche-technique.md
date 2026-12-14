@@ -1,6 +1,6 @@
-# Fiche technique — Peugeot 307 1.6 HDi 90/110 et boîte BE4R/5L
+# Fiche technique — Peugeot 307 1.6 HDi 90/110 et boîte BE4R/5L (phases I et II)
 
-**Provenance : `documented`.** Données transmises par Eric le 14/12/2026 (document de travail « Caractéristiques Peugeot 307 Phase 1 »), d'après la documentation d'atelier PSA et la Revue Technique Automobile ETAI RTA B707.5. Ce sont des **caractéristiques constructeur**, pas des mesures de la voiture d'Eric : elles servent de base de travail au futur pack véhicule ([ID-13](../ideas/vehicle-profile-packs.md)) et au simulateur ([ID-11/12](../ideas/dynamic-simulator-gear-advisor.md)).
+**Provenance : `documented`.** Données transmises par Eric le 14/12/2026 (documents de travail « Caractéristiques Peugeot 307 Phase 1 », puis « Spécifications et comparatif phase 1 & 2 »), d'après la documentation d'atelier PSA et la Revue Technique Automobile ETAI RTA B707.5. Ce sont des **caractéristiques constructeur**, pas des mesures de la voiture d'Eric : elles servent de base de travail au futur pack véhicule ([ID-13](../ideas/vehicle-profile-packs.md)) et au simulateur ([ID-11/12](../ideas/dynamic-simulator-gear-advisor.md)).
 
 Cette fiche complète le [profil Peugeot 307 SW 2004](peugeot-307-2004-aee2001.md), qui reste la référence pour l'identification de l'exemplaire, les réseaux et la validation. La règle de ce profil s'applique : **le code moteur, la boîte et la monte pneumatique de la voiture d'Eric restent à relever sur l'exemplaire** ; la désignation commerciale « 1.6 HDi 110 » ne suffit pas à les figer.
 
@@ -48,20 +48,55 @@ Seuils du bloc DV6 : 1 000 tr/min (reprise, sous la plage efficace du turbo), 1 
 
 Repères en 5e : 80 km/h ≈ 1 725 tr/min · 90 km/h ≈ 1 940 · 110 km/h ≈ 2 375 · 130 km/h ≈ 2 805.
 
-**Variante MCP6** (fin de carrière, 110 ch, boîte manuelle pilotée 6 rapports) : 6e ≈ 48,5 km/h à 1 000 tr/min (≈ 2 680 tr/min à 130 km/h). Non concernée par la voiture d'Eric (2004, boîte manuelle déclarée) ; seule la 6e est donnée, la variante n'est pas exploitable telle quelle.
+**Variante MCP6** (phase II seulement, fin de carrière, 110 ch FAP, boîte manuelle pilotée 6 rapports) : 6e ≈ 48,5 km/h à 1 000 tr/min (≈ 2 680 tr/min à 130 km/h). Non concernée par la voiture d'Eric (2004, boîte manuelle déclarée) ; seule la 6e est donnée, la variante n'est pas exploitable telle quelle.
 
-## 4. Points à vérifier
+### Combiné d'instruments
+
+Relevé par lecture d'une image du combiné 307 fournie par Eric le 14/12/2026 (texture du modèle 3D, non versionnée ici ; provenance `documented`, lecture visuelle) :
+
+| Cadran | Graduation |
+|---|---|
+| Compteur de vitesse | 0 à **220 km/h** ; chiffres tous les 20 km/h (10, 30 … 210), graduations de 5 km/h, deux graduations après 210 |
+| Compte-tours | 0 à **6 000 tr/min** (« tr/min × 100 », chiffres 0 à 60) ; zone rouge d'environ 5 400 à 6 000 tr/min, début lu à une graduation près |
+| Température d'eau | chiffres 70 et 90 °C, zone rouge en fin d'échelle |
+| Carburant | 0, ½, 1 ; zone rouge sur la réserve |
+
+La zone rouge du cadran est au-delà de la coupure d'injection (4 800 tr/min) : le moteur ne l'atteint pas en fonctionnement normal. L'image doit correspondre au combiné réellement monté sur la voiture d'Eric (version Diesel) ; à confirmer d'un coup d'œil sur le véhicule.
+
+## 4. Phase I et phase II
+
+D'après le second document d'Eric, le 1.6 HDi ne présente **aucune différence mécanique interne ni d'étagement de boîte** entre la phase I (2004 – 06/2005 pour ce moteur) et la phase II (07/2005 – 2008) : puissance, couple et régimes par rapport sont identiques. Le restylage de juin/juillet 2005 touche la dépollution, l'architecture électronique et l'offre de motorisations.
+
+| Élément | 307 phase I (2004 – 06/2005) | 307 phase II (07/2005 – 2008) |
+|---|---|---|
+| Moteur | `DV6TED4` (110 ch) ; `DV6ATED4` (90 ch) en fin de série | `DV6ATED4` (90 ch) ; `DV6TED4` (110 ch) |
+| Puissance, couple, régimes | identiques (90 ch / 215 Nm ; 110 ch / 240–260 Nm) | identiques |
+| Boîte manuelle 5 rapports | BE4R/5L, pont 19 × 72, étagement identique | BE4R/5L, pont 19 × 72, étagement identique |
+| Boîte pilotée | non disponible | MCP6 (6 rapports, fin de carrière, 110 ch FAP) |
+| Dépollution | Euro 3 / Euro 4 selon la source ; 110 ch `9HY` sans FAP ou `9HZ` avec FAP | Euro 4 ; 110 ch `9HZ` FAP généralisé ; 90 ch `9HX` sans FAP ou `9HV` (`DV6TED4BU`) avec FAP |
+| EGR et admission | vanne EGR électrique simple | vanne EGR électrique avec recopie de position, double doseur d'air (régénération FAP) |
+| Calculateur moteur | Bosch EDC16C34, rampe commune 1 600 bar | Bosch EDC16C34, faisceau et brochage spécifiques |
+| Multiplexage | **VAN / CAN** | **Full CAN** (BSI, ABS/ESP Bosch 8.0) |
+| Revue technique | RTA 411 / RTA 678.1 selon la source (bloc DV6 détaillé dans la B707.5) | RTA B707.5 |
+
+Conséquences pour Blobora :
+- **Pack et simulateur** : un seul profil de transmission 1.6 HDi BVM5 couvre les deux phases. La variante MCP6 serait un profil distinct (six rapports, seule la 6e est connue).
+- **Réseaux** : la phase sépare deux profils électroniques incompatibles (faisceaux, brochages, stratégies BSI). Un pack « 307 1.6 HDi » doit donc distinguer la phase pour la section `networks` et l'apprentissage des commandes, pas pour `powertrain`. Cela conforte l'hypothèse VAN/CAN du [profil de la voiture d'Eric](peugeot-307-2004-aee2001.md), à confirmer sur l'exemplaire (autoradio RD3 ou RD4, BSI).
+- **Identification** : sur une 307 de mi-2004, la présence d'un FAP (`9HY` ou `9HZ`) se relève sur l'exemplaire ; elle ne change pas l'étagement.
+
+## 5. Points à vérifier
 
 Relevés lors de l'intégration ; à trancher avant de figer un pack ou un profil du simulateur.
 
-1. **Phase I / phase II.** Le document est intitulé « Phase 1 », mais la RTA citée (B707.5) couvre la **307 phase II** (depuis 07/2005). La voiture d'Eric (19/07/2004) est une phase I. Le 1.6 HDi existe en phase I depuis 2004 ; il faut confirmer que la boîte BE4R/5L, le pont 19 × 72 et l'étagement sont identiques sur la phase I (RTA phase I ou Service Box par VIN).
+1. **Phase I / phase II.** Le comparatif (§4) affirme que boîte, pont et étagement sont identiques sur les deux phases, ce qui rend ces données applicables à la voiture d'Eric (phase I, 19/07/2004). Sa source principale reste la RTA B707.5, consacrée à la phase II ; les RTA 411 et 678.1 citées pour la phase I n'ont pas été consultées. Confirmation souhaitable par l'étiquette de boîte, le Service Box (VIN) ou un relevé vitesse/régime (LCH-09).
 2. **Note de vitesse maximale.** 188 km/h en 5e correspondent à ≈ 4 056 tr/min, donc légèrement au-delà de 4 000 et non « juste avant » ; 179 km/h donnent ≈ 3 862 tr/min. Cohérent à l'arrondi près, formulation à corriger dans la source.
 3. **Circonférences de roulement.** 1 935 et 1 930 mm sont des circonférences de roulement (pneu chargé) ; les circonférences géométriques sont ≈ 1 993 et ≈ 1 985 mm. Utiliser la valeur de roulement pour le calcul vitesse/régime, et la remplacer par une calibration mesurée (LCH-09).
 4. **Monte réelle.** La monte de série dépend de la finition (15" en 90 ch, 16" en 110 ch selon la fiche) ; relever la monte effectivement installée.
 5. **Coupure à 4 800 tr/min.** Valeur constructeur de régulation ; le profil synthétique actuel du simulateur coupe l'accélération à 4 500 tr/min et gradue le compte-tours à 6 000.
 6. **Code moteur.** `DV6TED4` / `9HY`-`9HZ` reste l'hypothèse documentaire du 110 ch ; à confirmer sur la plaque ou par diagnostic, conformément au profil véhicule.
+7. **Points secondaires du comparatif.** « Euro 3 » en phase I est à vérifier (le DV6 est en principe homologué Euro 4 dès son lancement en 2004) ; la disponibilité réelle de la MCP6 sur la 307 et la correspondance `9HV` / `DV6TED4BU` ne sont pas recoupées ; aucune incidence sur la voiture d'Eric.
 
-## 5. Usage dans Blobora Automotive
+## 6. Usage dans Blobora Automotive
 
 ### Pack véhicule (CORE-10, ID-13)
 
@@ -81,10 +116,11 @@ Les schémas métier de ces sections ne sont pas encore définis : aucune struct
 - Les régimes repères (1 750 et 2 500 tr/min) sont des bornes candidates pour la politique de conseil de changement de rapport, à arbitrer dans la tâche concernée.
 - L'ajout de ce profil au code du simulateur est une tâche à planifier (préfixe SIM), non réalisée par cette documentation.
 
-## 6. Références
+## 7. Références
 
 - Revue Technique Automobile ETAI **RTA B707.5** — *Peugeot 307 phase II Diesel (depuis 07/2005), 1.6 16V HDi 90/110 ch et 2.0 16V HDi 136 ch* — ISBN 978-2-7268-7075-4 : [catalogue RTA Peugeot 307](https://fr-rta.haynes.com/collections/rta-peugeot-307), [fiche B707.5](https://www.ma-revue-technique.com/fr/307/1394-307-ii-die-05-revue-technique-peugeot-9782726870754.html).
 - Documentation constructeur : [Stellantis Service Box Peugeot](https://public.servicebox.peugeot.com/) (schémas, couples de serrage et références par VIN ; accès restreint).
 - Documentation d'atelier PSA (carnets de poche constructeur), citée par la source sans référence précise.
+- RTA 411 et RTA 678.1, citées pour la phase I par le second document, sans titre ni ISBN.
 
 Sources citées par le document d'Eric ; non consultées lors de l'intégration.
