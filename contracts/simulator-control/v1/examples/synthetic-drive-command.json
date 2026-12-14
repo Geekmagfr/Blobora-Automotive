@@ -1,0 +1,14 @@
+{
+  "protocolVersion": 1,
+  "sessionId": "sim_synthetic_session_2026",
+  "commandId": "7d0f2a51-3c3e-4a5b-9a2e-6f1b8c4d2e90",
+  "baseRevision": 0,
+  "type": "setDrive",
+  "value": {
+    "speedKph": 16,
+    "rpm": 1745,
+    "gear": "R",
+    "gearMode": "manual",
+    "driveStatus": "coupled"
+  }
+}

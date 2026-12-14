@@ -32,6 +32,26 @@ Les deux versions partagent l'étagement long `5L` et le pont 19/72 = 0,2639. L'
 
 Formule : km/h à 1 000 tr/min = démultiplication totale × circonférence de roulement (m) × 60. Les valeurs du tableau correspondent à la circonférence de 1 930 mm (monte 16") ; avec 1 935 mm on obtient 8,87 / 16,39 / 26,68 / 37,26 / 46,45.
 
+### Marche arrière
+
+Données transmises par Eric le 14/12/2026 (document « Spécifications de la marche arrière — Peugeot 307 1.6 HDi (boîte BE4R/5L) »), mêmes sources que le reste de la fiche (RTA B707.5, documentation d'atelier PSA), pour les deux boîtes `20DM75` (90 ch) et `20DM69` (110 ch).
+
+| Paramètre | Valeur |
+|---|---|
+| Type | rapport **non synchronisé**, à denture droite, avec pignon intermédiaire inverseur |
+| Pignons (menant × intermédiaire × mené) | **12 × 31 × 40** ; l'inverseur change le sens de rotation, pas le rapport |
+| Rapport de boîte (12 / 40) | 0,3000 |
+| Démultiplication totale (× pont 0,2639) | 0,0792 |
+| km/h à 1 000 tr/min | **9,17** (montes 15" et 16") |
+
+La marche arrière tire très légèrement plus long que la 1re (8,85 km/h à 1 000 tr/min). Le calcul à partir des pignons (12/40 × 19/72 × 1,930 m × 60 = 9,17) retrouve la valeur annoncée.
+
+| Régime | 800 *(ralenti)* | 1 000 | 1 500 | 1 750 *(couple maxi)* | 2 500 | 4 000 *(puissance maxi)* | 4 800 *(coupure)* |
+|---|---|---|---|---|---|---|---|
+| Vitesse en marche arrière | 7,3 km/h | 9,2 | 13,8 | 16,0 | 22,9 | 36,7 | **44,0** *(théorique)* |
+
+Repères d'utilisation : 7,3 km/h correspond à une manœuvre au ralenti sans accélérer ; 13,8 km/h est déjà une manœuvre rapide.
+
 ## 3. Régimes repères et vitesses par rapport
 
 Seuils du bloc DV6 : 1 000 tr/min (reprise, sous la plage efficace du turbo), 1 750 (couple maximal), 2 500 (croisière autoroutière), 4 000 (puissance maximale), 4 800 (coupure d'injection).
@@ -95,6 +115,7 @@ Relevés lors de l'intégration ; à trancher avant de figer un pack ou un profi
 5. **Coupure à 4 800 tr/min.** Valeur constructeur de régulation ; le profil synthétique actuel du simulateur coupe l'accélération à 4 500 tr/min et gradue le compte-tours à 6 000.
 6. **Code moteur.** `DV6TED4` / `9HY`-`9HZ` reste l'hypothèse documentaire du 110 ch ; à confirmer sur la plaque ou par diagnostic, conformément au profil véhicule.
 7. **Points secondaires du comparatif.** « Euro 3 » en phase I est à vérifier (le DV6 est en principe homologué Euro 4 dès son lancement en 2004) ; la disponibilité réelle de la MCP6 sur la 307 et la correspondance `9HV` / `DV6TED4BU` ne sont pas recoupées ; aucune incidence sur la voiture d'Eric.
+8. **Marche arrière.** Les pignons 12 × 31 × 40 viennent, comme l'étagement avant, de la RTA B707.5 (phase II) ; ils s'appliquent à la phase I sous la même réserve que le point 1. Les 44 km/h à la coupure sont théoriques : dans la pratique, une manœuvre en recul reste bien en dessous.
 
 ## 6. Usage dans Blobora Automotive
 
@@ -115,6 +136,12 @@ Les schémas métier de ces sections ne sont pas encore définis : aucune struct
 - Paramètres candidats pour un futur profil mécanique « 307 1.6 HDi 110 (documentaire) » : ralenti 800, couple maxi 1 750, puissance maxi 4 000, coupure 4 800 tr/min. Le modèle reste synthétique pour l'accélération, le freinage et la traînée : la fiche ne fournit ni courbe de couple ni masse.
 - Les régimes repères (1 750 et 2 500 tr/min) sont des bornes candidates pour la politique de conseil de changement de rapport, à arbitrer dans la tâche concernée.
 - L'ajout de ce profil au code du simulateur est une tâche à planifier (préfixe SIM), non réalisée par cette documentation.
+- **Marche arrière** : le simulateur Auto Cloud de Portal (CLD-24, Cloud 0.9.0) applique déjà ces valeurs à partir du `powertrain.json` de son pack 307 (décisions d'Eric du 14/12/2026).
+  - Sous 7,3 km/h : régime au ralenti, embrayage patiné.
+  - Au-delà : régime = vitesse × 1 000 / 9,17.
+  - Plafond : vitesse limitée à 44 km/h par la coupure d'injection, sans plafond propre.
+  - Rapport non synchronisé : en mode lié, R ne s'engage qu'à l'arrêt, et on ne le quitte vers un rapport avant qu'à l'arrêt.
+  - Ces états sont transmis au Mode Autoradio par les champs facultatifs `gear`, `gearMode` et `driveStatus` du [canal de télécommande du simulateur v1](../../contracts/simulator-control/v1/README.md). Un simulateur Automotive qui reprendra ce profil devra appliquer les mêmes règles.
 
 ## 7. Références
 
@@ -123,4 +150,4 @@ Les schémas métier de ces sections ne sont pas encore définis : aucune struct
 - Documentation d'atelier PSA (carnets de poche constructeur), citée par la source sans référence précise.
 - RTA 411 et RTA 678.1, citées pour la phase I par le second document, sans titre ni ISBN.
 
-Sources citées par le document d'Eric ; non consultées lors de l'intégration.
+Sources citées par les documents d'Eric (dont la fiche marche arrière, qui reprend la RTA B707.5 et les carnets PSA) ; non consultées lors de l'intégration.

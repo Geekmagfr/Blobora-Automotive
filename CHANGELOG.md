@@ -4,6 +4,12 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **Marche arrière de la 307 et état de conduite du simulateur** (14/12/2026, accompagne Portal CLD-24, PR #185) :
+  - la fiche 307 1.6 HDi reçoit la marche arrière BE4R/5L : rapport non synchronisé, pignons 12 × 31 × 40, 9,17 km/h à 1 000 tr/min, vitesses aux régimes repères, coupure théorique à 44 km/h ;
+  - elle décrit aussi les règles appliquées par le simulateur Auto Cloud ;
+  - le contrat `simulator-control` v1 gagne, sans rupture, la commande `setDrive` et les champs facultatifs `gear`, `gearMode` et `driveStatus` ; le régime peut valoir `null` (inconnu) ;
+  - tests de contrat étendus.
+
 - **LCH-24 en revue** (14/12/2026) : adaptation Android de l’accueil à la maquette Launcher référencée dans Auto Cloud. Bureaux, six grilles et widgets sont stockés localement ; édition native, valeurs véhicule inconnues sans source. Le sélecteur reprend les catégories cloud sans activer de JavaScript ni de réseau dans le WebView. Qualification et revue visuelle Android à terminer.
 - **Fiche 307 1.6 HDi : phases I et II** (14/12/2026) : comparatif transmis par Eric ajouté (mécanique et étagement BE4R/5L identiques, différences de dépollution, d'EGR et de multiplexage VAN/CAN puis Full CAN, MCP6 en phase II seulement). Le point « phase I / phase II » devient une indication documentaire ; renvoi depuis l'hypothèse réseau du profil 307. Documentation seule.
 - **Fiche technique Peugeot 307 1.6 HDi** (14/12/2026) : caractéristiques constructeur transmises par Eric (moteurs DV6 90/110 ch, boîte BE4R/5L, pont 19 × 72, développements et vitesses par rapport aux régimes repères), intégrées comme données `documented` pour le futur pack véhicule et le simulateur. Points à vérifier relevés (source phase II pour une voiture phase I, note de vitesse maximale, circonférences). Renvois depuis le profil 307, les idées ID-11/12/13 et les index. Documentation seule ; simulateur inchangé.
