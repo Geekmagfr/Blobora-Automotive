@@ -1,6 +1,6 @@
 # Prototype navigateur — Launcher
 
-Cette maquette web locale sert à explorer l’ergonomie de l’accueil sans autoradio. Elle n’est pas incluse dans l’APK et ne se connecte ni aux applications installées, ni au véhicule, ni à un service externe ; ses ressources et l’heure du serveur passent par le serveur local.
+Cette maquette web locale sert à explorer l’ergonomie de l’accueil sans autoradio. Depuis l’ADR-0018 (14/12/2026), la maquette de référence est la [copie Portal du Mode Autoradio](https://github.com/Geekmagfr/Blobora-Portal/blob/main/public/assets/cloud/launcher-prototype/index.html) : celle-ci en reprend les évolutions communes et n’est jamais recopiée sur Portal. Elle n’est pas incluse dans l’APK et ne se connecte ni aux applications installées, ni au véhicule, ni à un service externe ; ses ressources et l’heure du serveur passent par le serveur local.
 
 Depuis la racine du dépôt, lancer `python3 apps/launcher/prototype/server.py`, puis ouvrir `http://127.0.0.1:8765/apps/launcher/prototype/`. Le lecteur Pioneer charge les `.lkd` depuis le même serveur ; un accès direct en `file://` ne permet pas de récupérer les clips. Les horloges de la barre système, de la colonne et du widget principal utilisent l’heure locale du serveur via `/api/clock`, avec synchronisation au changement de minute et au retour dans l’onglet. Pour un accès depuis un autre appareil du réseau, ajouter `--host 0.0.0.0` et ouvrir l’adresse de cet ordinateur.
 
