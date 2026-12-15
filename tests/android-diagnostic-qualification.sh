@@ -96,15 +96,15 @@ python apps/core/android-diagnostic/qualification/validate_report.py "$RUNNER_TE
 adb install "$RUNNER_TEMP/probe/blobora-diagnostic.apk"
 adb shell am start -W -n org.blobora.automotive.diagnostic.probe/org.blobora.automotive.diagnostic.DiagnosticActivity
 dump_ui "/sdcard/blobora-probe.xml" "$RUNNER_TEMP/probe-ui.xml"
-grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/probe-ui.xml"
+grep -q 'À propos de votre autoradio' "$RUNNER_TEMP/probe-ui.xml"
 mkdir -p "$RUNNER_TEMP/diagnostic-ui"
 adb exec-out screencap -p > "$RUNNER_TEMP/diagnostic-ui/probe-dark.png"
-check_diagnostic_controls "$RUNNER_TEMP/probe-ui.xml" 'Lancer le diagnostic' 'Exporter JSON' 'Importer info-perso.json' 'Envoyer par mail' 'Copier le rapport JSON'
+check_diagnostic_controls "$RUNNER_TEMP/probe-ui.xml" 'Version réelle de votre Android' 'Voir les détails techniques et options'
 # Standalone uses the same native view and accepts the palette passed by the Launcher.
 adb shell am force-stop org.blobora.automotive.diagnostic.probe
 adb shell am start -W -n org.blobora.automotive.diagnostic.probe/org.blobora.automotive.diagnostic.DiagnosticActivity --ez org.blobora.automotive.diagnostic.light true
 dump_ui "/sdcard/blobora-probe-light.xml" "$RUNNER_TEMP/probe-light.xml"
-grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/probe-light.xml"
+grep -q 'À propos de votre autoradio' "$RUNNER_TEMP/probe-light.xml"
 adb exec-out screencap -p > "$RUNNER_TEMP/diagnostic-ui/probe-light.png"
 cmp -s "$RUNNER_TEMP/diagnostic-ui/probe-dark.png" "$RUNNER_TEMP/diagnostic-ui/probe-light.png" && { echo "Diagnostic light/dark screenshots are identical"; exit 1; } || true
 adb install "$RUNNER_TEMP/launcher/blobora-launcher.apk"
@@ -164,7 +164,7 @@ if [[ "$api_version" == "36" ]]; then
   dump_ui "/sdcard/blobora-library.xml" "$RUNNER_TEMP/library.xml"
   grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/library.xml"
   grep -q 'Fermer' "$RUNNER_TEMP/library.xml"
-  grep -q 'Aucune application lançable' "$RUNNER_TEMP/library.xml" || grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/library.xml"
+  grep -q 'Aucune application lançable' "$RUNNER_TEMP/library.xml" || grep -q 'À propos de votre autoradio' "$RUNNER_TEMP/library.xml"
   tap_accessible "Fermer" "$RUNNER_TEMP/library.xml"
   home_nav_ready=0
   for attempt in {1..6}; do
@@ -207,9 +207,9 @@ else
   tap_accessible "Diagnostic Android" "$RUNNER_TEMP/home.xml"
 fi
 dump_ui "/sdcard/blobora-launcher-ui.xml" "$RUNNER_TEMP/launcher-ui.xml"
-grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/launcher-ui.xml"
+grep -q 'À propos de votre autoradio' "$RUNNER_TEMP/launcher-ui.xml"
 adb exec-out screencap -p > "$RUNNER_TEMP/diagnostic-ui/launcher-diagnostic.png"
-check_diagnostic_controls "$RUNNER_TEMP/launcher-ui.xml" 'Lancer le diagnostic' 'Exporter JSON'
+check_diagnostic_controls "$RUNNER_TEMP/launcher-ui.xml" 'Version réelle de votre Android' 'Voir les détails techniques et options'
 adb shell input keyevent KEYCODE_BACK
 dump_ui "/sdcard/blobora-back.xml" "$RUNNER_TEMP/back.xml"
 if [[ "$api_version" == "36" ]]; then
@@ -237,7 +237,7 @@ fi
 read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings.xml")
 adb shell input tap "$x" "$y"
 dump_ui "/sdcard/blobora-settings-diagnostic.xml" "$RUNNER_TEMP/settings-diagnostic.xml"
-grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/settings-diagnostic.xml"
+grep -q 'À propos de votre autoradio' "$RUNNER_TEMP/settings-diagnostic.xml"
 adb shell input keyevent KEYCODE_BACK
 dump_ui "/sdcard/blobora-settings-back.xml" "$RUNNER_TEMP/settings-back.xml"
 grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings-back.xml"
