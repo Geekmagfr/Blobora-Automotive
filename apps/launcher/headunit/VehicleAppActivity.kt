@@ -47,6 +47,7 @@ class VehicleAppActivity : LearningScreen() {
             return
         }
         content.addView(style.text("Choisissez l’application", 20f), style.spaced(20))
+        content.addView(style.text("Vos gestes seront rejoués à chaque lecture : ouvrez seulement des pages, ne touchez aucun bouton qui commande la voiture.", 16f, style.alert), style.spaced())
         val all = packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
             .filter { it.activityInfo.packageName != packageName }
             .map { it.activityInfo.packageName to it.loadLabel(packageManager).toString() }.distinctBy { it.first }.sortedBy { it.second.lowercase() }

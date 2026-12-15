@@ -149,3 +149,11 @@ adb shell pm grant org.blobora.automotive.launcher android.permission.READ_LOGS
 - **Ordinateur de bord sans application** : les nombres recopiés sont cherchés dans les messages et textes publiés, selon des écritures courantes (1 à 4 octets, deux ordres, échelles usuelles). « Probable » devient « Trouvé » après un second relevé de valeur différente ; seul « Trouvé » est affiché sur l’accueil.
 
 Pendant ces écrans seulement, toutes les propriétés et tous les réglages système sont comparés en mémoire, sauf ceux qui portent un nom d’identifiant ou de compte. Seules les adresses retenues sont enregistrées, dans `vehicle-profile.json`, sur l’autoradio.
+
+## LCH-27 — Ordinateur de bord de l’application véhicule
+
+Pour les autoradios qui affichent l’ordinateur de bord dans une application sans publier ses valeurs. L’utilisateur active le service d’accessibilité « Blobora — application véhicule », choisit l’application, va jusqu’à la page et touche « Capturer ». Ses gestes sont notés puis rejoués (Android 7 minimum) ; « Main libre » suspend cette notation. Chaque valeur est ensuite confirmée ou corrigée.
+
+À la relecture, un écran d’attente couvre l’application ; le toucher l’arrête. Une valeur est retrouvée par son libellé, sinon par son identifiant ; par son rang seulement si elle n’a ni l’un ni l’autre. Une page dessinée comme une image n’est pas lisible. Les miles et degrés Fahrenheit ne sont pas proposés comme valeurs métriques.
+
+Les gestes sont rejoués dans l’application véhicule, pas sur le véhicule : choisissez un chemin qui ouvre des pages, jamais un bouton qui commande quelque chose.

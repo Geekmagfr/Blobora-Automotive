@@ -71,4 +71,4 @@ Demandé par Eric le 15/12/2026 : le Launcher récupère et interprète ce que l
 
 - ◐ **LCH-25 — Lecture des données de l’autoradio** : modèle de signaux avec priorité, fraîcheur et source ; lecture des propriétés système, du service FYT, de TopWay, des diffusions et du journal si autorisé ; affichage sur l’accueil et dans « Mon véhicule ». Dépend de : LCH-24.
 - ◐ **LCH-26 — Apprendre les portes et retrouver l’ordinateur de bord** : parcours guidé « Apprendre ma voiture » (portes, coffre, capot, marche arrière, feux) et recherche des valeurs lues au tableau de bord, menus dans le Launcher. Dépend de : LCH-25, CLD-28.
-- ☐ **LCH-27 — Apprendre l’ordinateur de bord depuis l’application véhicule** : capture par service d’accessibilité limité à l’application choisie, correspondance confirmée par l’utilisateur, relecture périodique. Dépend de : LCH-26.
+- ◐ **LCH-27 — Apprendre l’ordinateur de bord depuis l’application véhicule** : capture par service d’accessibilité limité à l’application choisie, correspondance confirmée par l’utilisateur, relecture périodique. Dépend de : LCH-26.

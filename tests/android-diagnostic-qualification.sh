@@ -436,3 +436,5 @@ qualification_phase=vehicle-reading
 bash tests/launcher-vehicle-qualification.sh "$api_version"
 qualification_phase=vehicle-learning
 bash tests/launcher-learning-qualification.sh "$api_version"
+qualification_phase=vehicle-application
+bash tests/launcher-application-qualification.sh "$api_version"
