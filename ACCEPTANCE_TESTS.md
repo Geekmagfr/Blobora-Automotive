@@ -662,3 +662,16 @@ Fusion : [Automotive PR #76](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Revue dans le navigateur intégré en 800×480, 800×600 et 1600×900, à la souris et au clavier ; aucune erreur console. Les appuis longs ont été simulés par événements de pointeur ; aucun écran tactile réel.
 - [x] Sélecteur reporté dans la copie Portal par CLD-23 ([Portal PR #183](https://github.com/Geekmagfr/Blobora-Portal/pull/183), commit `42e72b7`, CI PHP 8.2/8.4 verte), dernière reprise Automotive → Portal (ADR-0018).
 - [x] [PR #99](https://github.com/Geekmagfr/Blobora-Automotive/pull/99) fusionnée (commit `d5783e3`) ; aucun test automatisé ne couvre la maquette. Aucun appareil Android, autoradio ni véhicule testé.
+
+## LCH-24 — Adaptation Android à la maquette Launcher Cloud · ☑
+
+**Demande :** Eric, 14/12/2026 ; clôture demandée par Eric le 15/12/2026. **Dépend de :** LCH-13, LCH-21 ☑, LCH-23.
+
+**Fini quand**
+- [x] L’adaptation Android reprend la composition, la palette, les widgets et la hiérarchie de la référence Cloud. Clôture sur décision d’Eric ; aucune capture 16:9 ou 800×480 de l’APK n’est archivée.
+- [x] Le WebView (API 36) ou le fallback natif (API 28) remplit l’écran en mode immersif ; la CI contrôle ses limites et l’absence de rangée native hors cadre.
+- [x] Bureaux, six formats de grille et widgets suivent l’état local et sont persistés sur l’appareil. La CI vérifie la présence des choix de grille, pas chaque déplacement de widget.
+- [x] Les valeurs véhicule absentes restent inconnues (« — ») ; aucun état du simulateur web n’est injecté dans l’APK.
+- [x] Applications installées, raccourcis et réglages restent fonctionnels ; les vues OEL et vu-mètre ne sont pas affichées hors des cellules. Leur intégration dans les cellules n’est pas livrée : elle reste suivie par LCH-16 et LCH-17.
+- [x] Aucun JavaScript, réseau ni pont natif ajouté au WebView ; repli accessible API 28 conservé.
+- [x] [PR #103](https://github.com/Geekmagfr/Blobora-Automotive/pull/103) (`9b29adb`) et [PR #106](https://github.com/Geekmagfr/Blobora-Automotive/pull/106) (`2bc5c64`) fusionnées ; CI `validate-contract` et Android API 28/36 vertes. Aucun autoradio testé.
