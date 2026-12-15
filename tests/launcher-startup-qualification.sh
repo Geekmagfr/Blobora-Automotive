@@ -33,7 +33,8 @@ stop_launcher() {
   done
   fail "web engine still running after the Launcher was stopped"
 }
-journal_count() { adb shell "grep -c ' démarrage : ' $journal 2>/dev/null || true" | tr -d '\r'; }
+# Counts lines rather than matching accented text with the device's own grep.
+journal_count() { adb shell "if [ -f $journal ]; then wc -l < $journal; else echo 0; fi" | tr -d ' \r'; }
 wait_journal() {
   local before="$1" attempt now
   for ((attempt = 0; attempt < 40; attempt++)); do
