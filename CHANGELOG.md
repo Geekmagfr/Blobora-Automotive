@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-25 en revue** (15/12/2026) : le Launcher lit, en lecture seule, ce que le boîtier CAN et l’autoradio ont déjà décodé (propriétés système, service FYT, classe TopWay, diffusions des applications véhicule, journal si autorisé). Vitesse, régime, carburant, température extérieure, kilométrage et ouvrants s’affichent sur l’accueil et dans le nouvel écran « Mon véhicule », avec leur source ; une valeur absente ou périmée reste inconnue. ADR-0019. Qualification par valeurs synthétiques et émulateur ; aucun autoradio ni véhicule testé. LCH-26 et LCH-27 (apprentissages) planifiées.
+
 - **Documentation commandes au volant de la 307** (15/12/2026) : nouveau document `docs/hardware/peugeot-307-commandes-au-volant.md`. Boîtiers du commerce pour la 307 VAN (Connects2 `CTSPG006.2` + `CTMULTILEAD.2`, alternative KARAA `SW1PSAV`) avec liens revendeurs, câblage `KEY1`/`KEY2`/`GND` sur l'autoradio `ac8257` et apprentissage ; limites (aucune donnée VAN transmise) ; faisceau du boîtier comme point de piquage d'une carte VAN ; remplacement par une carte ESP32 (USB vers le Launcher ou sortie résistive émulée) et gestion de l'après-contact. Renvois ajoutés dans le guide du bus VAN, J7.1, le profil 307, le récepteur passif et ID-05. Documentation seule ; aucun matériel acheté ni testé.
 
 - **LCH-18 et LCH-19 terminées** (15/12/2026) : fusion des PR #110 et #111 validée par Eric. Launcher 13/24 ; critères archivés. Le choix automatique du logo selon le véhicule reste à livrer (HOME-09), la veille et le réveil relèvent de LCH-20. Documentation seule.

@@ -28,6 +28,7 @@
     .vehicle-caption { margin:3px 0 0; color:var(--muted); font-size:.7rem; }
     .head-actions { display:flex; gap:6px; }
     .pill { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 11px; border:1px solid var(--line); border-radius:999px; background:rgb(255 255 255 / 9%); font-size:.75rem; text-decoration:none; white-space:nowrap; }
+    .vehicle-link { display:inline-block; padding:4px 0; color:var(--ink); }
     .vehicle-dashboard { display:grid; min-width:0; min-height:0; }
     .dashboard-page { display:grid; min-width:0; min-height:0; gap:8px; }
     .dashboard-page[data-zone-layout="single"] { grid-template:1fr / 1fr; }
@@ -115,7 +116,7 @@
     <main class="screen" id="home">
       <section class="hero" aria-label="Tableau de bord véhicule">
         <header class="hero-head">
-          <div><h1 class="vehicle-name">Poste de conduite</h1><p class="vehicle-caption">Données véhicule indisponibles · aucune source connectée<br><span>Conseil de rapport · {{gear_advice_status}} — {{gear_advice_detail}}</span></p></div>
+          <div><h1 class="vehicle-name">Poste de conduite</h1><p class="vehicle-caption"><a class="vehicle-link" href="blobora://open/vehicle">{{vehicle_summary}}</a><br><span>Conseil de rapport · {{gear_advice_status}} — {{gear_advice_detail}}</span></p></div>
           <div class="head-actions"><a class="pill" href="blobora://open/dashboard/layout">▦ &nbsp;Grille</a><a class="pill" href="{{diagnostic_url}}">Diagnostic</a><a class="pill" href="{{launcher_settings_url}}" aria-label="Personnaliser le Launcher">Personnaliser</a></div>
         </header>
         <div class="vehicle-dashboard"><section class="dashboard-page" data-zone-layout="left-large" aria-label="Bureau 1"><!-- launcher-dashboard-widgets:start -->

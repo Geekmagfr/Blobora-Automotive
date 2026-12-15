@@ -16,6 +16,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import org.blobora.automotive.diagnostic.DiagnosticActivity
+import org.blobora.automotive.launcher.headunit.VehicleActivity
 
 /** Local Launcher preferences and navigation; it shows the Android home choice but never changes it. */
 class SettingsActivity : Activity() {
@@ -70,6 +71,16 @@ class SettingsActivity : Activity() {
         renderStartupSettings(content)
         renderHomeSettings(content)
         renderGearAdviceSettings(content)
+        content.addView(TextView(this).apply {
+            text = "Véhicule"
+            textSize = 20f
+            setPadding(0, dp(24), 0, dp(4))
+        })
+        content.addView(Button(this).apply {
+            text = "Portes et ordinateur de bord"
+            minHeight = dp(56)
+            setOnClickListener { startActivity(Intent(this@SettingsActivity, VehicleActivity::class.java)) }
+        })
         content.addView(TextView(this).apply {
             text = "Raccourcis de l’accueil"
             textSize = 20f

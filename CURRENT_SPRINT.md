@@ -144,3 +144,17 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [x] Glissement = rotation, clic = figer, double-clic = mode déplacement, vérifiés à la souris ; toucher réel non testé.
 - [x] CI `validate-contract` verte avec le nouveau test Chrome (« Launcher car widget smoke test: OK », PR #100) ; qualification Android API 28/36 verte.
 - [x] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
+
+## LCH-25 — Lecture des données de l’autoradio · ◐
+
+**Demande :** Eric, 15/12/2026. **Branche :** `lch-25-donnees-autoradio`, depuis `main`. **Dépend de :** LCH-24. LCH-26 et LCH-27 suivent dans des PR séparées, demandées dans le même message.
+
+**Fichiers :** `apps/launcher/headunit/`, `HomeActivity.kt`, `LauncherApplication.kt`, `SettingsActivity.kt`, `AndroidManifest.xml`, `ui/index.html`, `probe/build.sh`, tests, workflow Android, ADR-0019 et documentation.
+
+**Fini quand**
+
+- [ ] Les décodeurs refusent toute trame, valeur ou forme inconnue et sont vérifiés sur JVM par des données synthétiques.
+- [ ] Une valeur périmée, une source perdue ou l’absence de source redonnent « inconnu », jamais zéro ni « fermé ».
+- [ ] Une diffusion reçue s’affiche sur l’accueil et dans « Mon véhicule », avec sa source, sur API 28 et 36.
+- [ ] Aucune commande n’est envoyée au poste, au boîtier ou au véhicule ; la lecture peut être coupée.
+- [ ] CI verte ; limites matérielles consignées, aucun essai sur autoradio revendiqué.

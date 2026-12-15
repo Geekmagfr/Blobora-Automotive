@@ -432,3 +432,5 @@ qualification_phase=android-home
 bash tests/launcher-home-qualification.sh "$api_version"
 qualification_phase=startup-screen
 bash tests/launcher-startup-qualification.sh "$api_version"
+qualification_phase=vehicle-reading
+bash tests/launcher-vehicle-qualification.sh "$api_version"

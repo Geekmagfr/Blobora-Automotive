@@ -6,7 +6,11 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+    <!-- LCH-25: optional, granted once from a computer; reads the journal line of the CAN box only. -->
+    <uses-permission android:name="android.permission.READ_LOGS"/>
     <queries>
+        <!-- LCH-25: main service of FYT head units, read only. -->
+        <package android:name="com.syu.ms"/>
         <intent><action android:name="android.intent.action.SENDTO"/><data android:scheme="mailto"/></intent>
         <intent><action android:name="android.intent.action.SEND"/><data android:mimeType="application/json"/></intent>
         <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
@@ -17,6 +21,7 @@
         <provider android:name="org.blobora.automotive.diagnostic.ReportProvider" android:authorities="org.blobora.automotive.launcher.reports" android:exported="false" android:grantUriPermissions="true"/>
         <activity android:name="org.blobora.automotive.diagnostic.DiagnosticActivity" android:exported="false"/>
         <activity android:name="org.blobora.automotive.launcher.SettingsActivity" android:exported="false"/>
+        <activity android:name="org.blobora.automotive.launcher.headunit.VehicleActivity" android:exported="false"/>
         <service android:name="org.blobora.automotive.launcher.VuCaptureService" android:exported="false" android:foregroundServiceType="mediaProjection"/>
         <!-- LCH-18: Android home screen. The user chooses it in the Android settings; nothing is imposed. -->
         <activity android:name="org.blobora.automotive.launcher.HomeActivity" android:exported="true" android:theme="@style/BloboraHome" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true">
