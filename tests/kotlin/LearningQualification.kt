@@ -147,4 +147,7 @@ private fun qualifyValues() {
     val multiplexed = mapOf("L:41" to listOf(byteArrayOf(1, 0, 9, 9), byteArrayOf(2, 1, 0xF4.toByte(), 9)))
     val range = ValueFinder.search(VehicleSignal.RANGE, 500.0, emptyMap(), multiplexed, null)
     same(range.encodings.first().address, RawAddress("L:41", 2, 1), "value in a sub-message")
+    val moving = mapOf("Y:F/50" to listOf(byteArrayOf(2, -1, -1), byteArrayOf(3, 0, 0)))
+    val large = ValueFinder.search(VehicleSignal.ODOMETER, 196_608.0, emptyMap(), moving, null)
+    same(large.encodings.first().address, RawAddress("Y:F/50", null, 0), "first byte that belongs to the value")
 }

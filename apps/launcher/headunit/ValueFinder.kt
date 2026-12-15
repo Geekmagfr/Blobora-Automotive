@@ -59,6 +59,7 @@ object ValueFinder {
     )
     private val textFactors = listOf(1.0, 0.1, 0.01, 0.001)
 
+    /** [messages]: the variants known for each key, the current one last. */
     fun search(
         signal: VehicleSignal, typed: Double, texts: Map<String, String>, messages: Map<String, Collection<ByteArray>>, previous: ValueSearch?
     ): ValueSearch {
@@ -96,10 +97,11 @@ object ValueFinder {
             }
         }
         messages.forEach { (key, variants) ->
-            val multiplexed = variants.size > 1
-            variants.forEach { data ->
-                val sub = if (multiplexed) data[0].toInt() and 0xFF else null
-                for (scale in scales[signal].orEmpty()) for (start in (if (multiplexed) 1 else 0)..data.size - scale.size) {
+            // Several first bytes: either a message number, or a value that moves. Both readings are kept.
+            val readings = variants.filter { variants.size > 1 }.map { it to (it[0].toInt() and 0xFF) } +
+                listOfNotNull(variants.lastOrNull()?.let { it to null })
+            readings.forEach { (data, sub) ->
+                for (scale in scales[signal].orEmpty()) for (start in (if (sub != null) 1 else 0)..data.size - scale.size) {
                     for (little in if (scale.size == 1) listOf(false) else listOf(false, true)) {
                         val encoding = ValueEncoding(RawAddress(key, sub, start), scale.size, little, scale.signed, scale.factor, scale.shift)
                         if (matches(signal, typed, encoding.decode(data))) found += encoding
@@ -107,8 +109,8 @@ object ValueFinder {
                 }
             }
         }
-        // Plain scales first, then the widest field.
-        return found.sortedWith(compareBy({ if (it.factor == 1.0) 0 else 1 }, { -it.size })).take(MAX_CANDIDATES)
+        // A field tied to its message number is safer: it goes silent rather than wrong. Then plain scales, then the widest field.
+        return found.sortedWith(compareBy({ if (it.address.sub == null && (messages[it.address.key]?.size ?: 0) > 1) 1 else 0 }, { if (it.factor == 1.0) 0 else 1 }, { -it.size })).take(MAX_CANDIDATES)
     }
 
     private fun matches(signal: VehicleSignal, typed: Double, value: Double?): Boolean {
