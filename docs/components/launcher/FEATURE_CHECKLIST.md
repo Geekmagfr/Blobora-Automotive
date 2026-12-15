@@ -36,7 +36,7 @@ La maquette de référence est la copie Portal du Mode Autoradio, [`public/asset
 | HOME-10 | Choix manuel de la marque si la détection ne permet pas de choisir le pack | ☐ | Permettre le choix explicite, afficher la source du choix et conserver un comportement générique si inconnu. |
 | HOME-11 | Priorité de la marque déclarée dans le pack voiture JSON lorsqu’elle est fournie | ☐ | Définir le champ et sa validation dans le schéma du pack ; le pack peut forcer la marque affichée sans prétendre à une détection matérielle. |
 | HOME-12 | Accès directs « Personnaliser » et « Véhicule » de la maquette | ◐ | Les volets correspondants s’ouvrent dans le prototype LCH-11 ; les actions et leur intégration réelle restent à définir. |
-| HOME-13 | Launcher écran d’accueil Android, affiché dès le démarrage de l’autoradio | ☐ | Objectif fixé le 13/12/2026, planifié dans LCH-18 ; veille et réveil dans LCH-20. Aucune implémentation à ce jour. |
+| HOME-13 | Launcher écran d’accueil Android, affiché dès le démarrage de l’autoradio | ◐ | LCH-18 en revue : choix guidé dans les Paramètres, touches Accueil et Retour, reprise après arrêt du moteur web ; qualification en émulation API 28/36. Veille et réveil dans LCH-20. Aucun autoradio réel testé. |
 | HOME-14 / LCH-24 | Accueil Android aligné sur la référence Launcher actuelle d’Auto Cloud | ☑ | Bureaux, six grilles, widgets locaux et sélecteur catégorisé livrés par les PR #103 et #106 ; accueil en immersif plein écran, sans rangée native hors cadre, qualifié en CI Android API 28/36. Clôturé le 15/12/2026 sur décision d’Eric ; l’intégration OEL/vu-mètre dans les cellules reste suivie par LCH-16 et LCH-17. Le WebView reste hors ligne, sans script ni pont ; aucun test autoradio. |
 
 ## 2. Dimensions, affichage et ergonomie

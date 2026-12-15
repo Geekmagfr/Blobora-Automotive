@@ -33,6 +33,8 @@ jobs:
         run: bash tests/run_gear_advisor_kotlin.sh
       - name: Qualify stereo VU meter model
         run: bash tests/run_vu_meter_kotlin.sh
+      - name: Qualify web engine recovery budget
+        run: bash tests/run_web_engine_recovery_kotlin.sh
       - name: Compile and sign ephemeral test APK
         run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
       - name: Build standalone diagnostic APK

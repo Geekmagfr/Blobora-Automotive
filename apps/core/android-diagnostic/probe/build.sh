@@ -22,7 +22,7 @@ if [[ "$variant" == launcher ]]; then
     echo "Launcher UI assets must remain script-free and offline" >&2
     exit 1
   fi
-  extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/LauncherShortcuts.kt" "$launcher/LauncherTheme.kt" "$launcher/LauncherHomePreferences.kt" "$launcher/LauncherDashboardPreferences.kt" "$launcher/LauncherGearAdvicePreferences.kt" "$launcher/GearAdvisor.kt" "$launcher/OelLkdDecoder.kt" "$launcher/PioneerOelWidgetView.kt" "$launcher/VuMeterModel.kt" "$launcher/VuMeterCapture.kt" "$launcher/StereoVuMeterView.kt" "$launcher/HomeActivity.kt")
+  extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/LauncherShortcuts.kt" "$launcher/LauncherTheme.kt" "$launcher/LauncherHomePreferences.kt" "$launcher/LauncherDashboardPreferences.kt" "$launcher/LauncherGearAdvicePreferences.kt" "$launcher/GearAdvisor.kt" "$launcher/OelLkdDecoder.kt" "$launcher/PioneerOelWidgetView.kt" "$launcher/VuMeterModel.kt" "$launcher/VuMeterCapture.kt" "$launcher/StereoVuMeterView.kt" "$launcher/WebEngineRecovery.kt" "$launcher/LauncherHomeRole.kt" "$launcher/HomeActivity.kt")
 elif [[ "$variant" != probe ]]; then
   echo "Unknown variant: $variant" >&2; exit 1
 fi
