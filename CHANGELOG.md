@@ -8,7 +8,7 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - **LCH-19 en revue** (15/12/2026) : écran de démarrage natif, affiché dès la première image avec le logo et l’étape réelle en cours, au fond du thème choisi. Il disparaît à la première image de l’accueil, au toucher, si le moteur web s’arrête ou après 10 s. Les Paramètres permettent de choisir un logo et affichent la durée du dernier démarrage, notée dans un journal local. Le diagnostic ne retarde plus l’affichage. Aucun autoradio testé.
 
-- **LCH-18 en revue** (15/12/2026) : le Launcher peut être choisi comme écran d’accueil Android et s’affiche alors au démarrage. Les Paramètres indiquent l’accueil actuel et ouvrent le réglage Android. La touche Accueil ramène au tableau de bord, la touche Retour ne quitte plus l’accueil. Si le moteur web s’arrête, l’accueil est reconstruit, trois fois au plus en cinq minutes, puis l’écran natif reste disponible. Aucune permission ajoutée ; aucun autoradio testé.
+- **LCH-18 en revue** (15/12/2026) : le Launcher peut être choisi comme écran d’accueil Android et s’affiche alors au démarrage. Les Paramètres indiquent l’accueil actuel et ouvrent le réglage Android. La touche Accueil ramène au tableau de bord, la touche Retour ne quitte plus l’accueil. Le changement de minute ne referme plus la bibliothèque ouverte. Si le moteur web s’arrête, l’accueil est reconstruit, trois fois au plus en cinq minutes, puis l’écran natif reste disponible. Aucune permission ajoutée ; aucun autoradio testé.
 
 - **LCH-24 terminée** (15/12/2026) : clôture demandée par Eric après fusion des PR #103 et #106. Launcher 11/24 ; critères archivés. L’intégration des vues OEL et vu-mètre dans les cellules reste suivie par LCH-16 et LCH-17. Documentation seule.
 

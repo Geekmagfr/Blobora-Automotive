@@ -102,6 +102,10 @@ if [[ "$api_version" == 36 ]]; then
   tap_text 'Bibliothèque d’applications'
   dump
   visible 'Fermer' || fail "library not opened"
+  # The clock changes every minute and must not close the panel.
+  sleep $((65 - 10#$(adb shell date +%S | tr -d '\r')))
+  dump
+  visible 'Fermer' || fail "library closed by the clock"
   adb shell input keyevent KEYCODE_BACK
   closed=0
   for attempt in {1..10}; do
