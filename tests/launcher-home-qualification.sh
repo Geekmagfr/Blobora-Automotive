@@ -44,6 +44,10 @@ wait_home_ui() {
 visible() {
   python -c 'import sys,xml.etree.ElementTree as E; sys.exit(0 if any(sys.argv[2] in (n.get("text"),n.get("content-desc")) and n.get("bounds")!="[0,0][0,0]" for n in E.parse(sys.argv[1]).iter("node")) else 1)' "$work/ui.xml" "$1"
 }
+# Clear of the bottom edge, where Android 16 also reads a tap as a navigation gesture.
+reachable() {
+  python -c 'import re,sys,xml.etree.ElementTree as E; nodes=list(E.parse(sys.argv[1]).iter("node")); rect=lambda n: list(map(int,re.findall(r"\d+",n.get("bounds")))); height=rect(nodes[0])[3]; sys.exit(0 if any(sys.argv[2] in (n.get("text"),n.get("content-desc")) and 0 < rect(n)[3] <= height*0.85 for n in nodes) else 1)' "$work/ui.xml" "$1"
+}
 tap_text() {
   local x y
   read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; n=next(n for n in E.parse(sys.argv[1]).iter("node") if sys.argv[2] in (n.get("text"),n.get("content-desc")) and n.get("bounds")!="[0,0][0,0]"); a,b,c,d=map(int,re.findall(r"\d+",n.get("bounds"))); print((a+c)//2,(b+d)//2)' "$work/ui.xml" "$1")
@@ -71,8 +75,8 @@ wait_resumed SettingsActivity || fail "Launcher settings not opened"
 found=0
 for attempt in {1..14}; do
   dump
-  if visible 'Choisir l’application d’accueil'; then found=1; break; fi
-  adb shell input swipe 10 420 10 260 300; sleep 1
+  if reachable 'Choisir l’application d’accueil'; then found=1; break; fi
+  adb shell input swipe 160 400 160 280 500; sleep 1
 done
 [[ "$found" == 1 ]] || fail "home application setting not found"
 grep -Eq 'État : (l’écran d’accueil Android est|aucun écran d’accueil)' "$work/ui.xml" || { cat "$work/ui.xml"; fail "current home not described"; }
