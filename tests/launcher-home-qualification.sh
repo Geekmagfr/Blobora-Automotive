@@ -128,6 +128,9 @@ if [[ "$api_version" == 36 ]]; then
 fi
 
 echo "LCH-18: displayed after a restart"
+# Android writes the chosen home application to storage about 10 s later, and "adb reboot" skips
+# the orderly shutdown: restarting at once would lose the choice, not test the Launcher.
+sleep 20
 adb reboot
 sleep 15
 timeout 120 adb wait-for-device
