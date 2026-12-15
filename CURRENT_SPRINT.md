@@ -161,3 +161,20 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Les Paramètres indiquent l’accueil Android actuel et ouvrent le réglage Android correspondant.
 - [ ] L’arrêt forcé du moteur web ne ferme pas le Launcher : l’accueil est reconstruit (API 36) ; au-delà de trois arrêts en cinq minutes, l’écran natif reste affiché avec « Relancer l’interface » (budget qualifié sur JVM).
 - [ ] Aucun accès réseau ou véhicule ajouté ; documentation à jour. Validation sur autoradio réel à documenter séparément.
+
+## LCH-19 — Écran de démarrage natif · ◐
+
+**Demande :** Eric, 13/12/2026 (cadrage) et 15/12/2026 (démarrage). **Branche :** `lch-19-ecran-demarrage`, empilée sur `lch-18-accueil-android` (PR #110).
+**Dépend de :** LCH-18 ◐, LCH-10 ☑.
+**Périmètre :** écran natif (logo et étape en cours) affiché dès la première image, au fond du thème choisi ; diagnostic de démarrage en arrière-plan ; moteur web créé après l’affichage ; quatre sûretés (toucher, 10 s, arrêt du moteur web, écran natif) ; durée et raison de fin dans un journal local ; choix d’un logo PNG, WebP ou JPEG dans les Paramètres.
+**Frontières :** étapes réelles uniquement, sans progression simulée ; aucune permission, aucun JavaScript, aucun réseau, aucune bibliothèque ajoutée ; aucun logo de constructeur livré avec l’APK. Le choix automatique du logo selon le véhicule attend l’import des packs véhicule dans le Launcher Android ; l’outil qui convertira les SVG des packs reste à choisir.
+**Fichiers :** `apps/launcher/StartupScreen.kt`, `StartupTrace.kt`, `StartupLogo.kt`, `LauncherJournal.kt`, `LauncherApplication.kt`, `HomeActivity.kt`, `SettingsActivity.kt`, `LauncherTheme.kt`, `AndroidManifest.xml`, `res/`, `startup/`, `tools/build_startup_logo.py`, `apps/core/android-diagnostic/probe/build.sh`, `tests/launcher-startup-qualification.sh`, `tests/run_startup_trace_kotlin.sh`, `tests/kotlin/StartupTraceQualification.kt`, `.github/workflows/android-diagnostic.yml`, documentation.
+
+**Fini quand**
+
+- [ ] En émulation API 28/36, aucune image blanche ou de couleur incohérente n’est relevée entre le lancement et l’accueil ; le fond suit le thème clair ou sombre.
+- [ ] Le logo est net et sans fond rectangulaire sur les deux thèmes ; logo choisi, illisible ou absent traités.
+- [ ] Chaque sûreté est vérifiée : toucher, délai de 10 s, arrêt du moteur web (API 36), écran natif (API 28).
+- [ ] Le journal local contient les étapes, la durée et la raison de fin.
+- [ ] Un logo importé depuis les Paramètres est conservé sans perte et affiché au démarrage suivant. Sélecteur de fichiers à vérifier à la main par Eric.
+- [ ] Documentation à jour ; durées sur autoradio réel relevées dans LCH-07.
