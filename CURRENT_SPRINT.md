@@ -158,3 +158,17 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Une diffusion reçue s’affiche sur l’accueil et dans « Mon véhicule », avec sa source, sur API 28 et 36.
 - [ ] Aucune commande n’est envoyée au poste, au boîtier ou au véhicule ; la lecture peut être coupée.
 - [ ] CI verte ; limites matérielles consignées, aucun essai sur autoradio revendiqué.
+
+## LCH-26 — Apprendre les portes et retrouver l’ordinateur de bord · ◐
+
+**Demande :** Eric, 15/12/2026. **Branche :** `lch-26-apprentissage-portes`, empilée sur LCH-25. **Dépend de :** LCH-25 ; écrans présentés dans la maquette de référence par CLD-28.
+
+**Fichiers :** `GuidedLearning.kt`, `ValueFinder.kt`, `VehicleProfile.kt`, `LearningActivities.kt`, `HeadUnitMonitor.kt`, `VehicleActivity.kt`, manifeste, tests, documentation.
+
+**Fini quand**
+
+- [ ] Un élément n’est appris que si sa valeur change à l’ouverture, revient à la fermeture et le distingue des autres ; sinon il est annoncé « non reconnu ».
+- [ ] Une valeur du tableau de bord n’est affichée qu’après confirmation par un second relevé différent (ou un kilométrage exact).
+- [ ] Le parcours complet depuis le menu, l’enregistrement et la relecture après redémarrage passent sur API 28 et 36.
+- [ ] L’apprentissage refuse de démarrer si la voiture roule ; rien n’est enregistré sans validation de l’utilisateur.
+- [ ] CI verte ; aucun essai dans une voiture revendiqué.
