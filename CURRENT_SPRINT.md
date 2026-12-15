@@ -186,3 +186,16 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] La relecture ne démarre que si le Launcher est affiché, jamais en marche arrière, et s’arrête au toucher.
 - [ ] La capture d’une page revient dans le Launcher sur API 28 et 36.
 - [ ] CI verte ; aucun essai sur un autoradio revendiqué.
+
+
+## LCH-28 — Harmonisation du diagnostic Android · ◐
+
+**Demande :** Eric le 15/12/2026. **Branche :** `lch-28-diagnostic-design`, depuis main.
+
+**Fichiers** : DiagnosticActivity, HomeActivity, SettingsActivity, qualification Android, documentation Launcher.
+
+**Fini quand**
+- [ ] Diagnostic natif avec palette claire/sombre du Launcher, surfaces de même forme, boutons et champs tactile/clavier accessibles, sans nouveau WebView.
+- [ ] Collecte, export, partage, configuration privée et navigation inchangés ; aucune nouvelle permission.
+- [ ] CI API 28/36 verte et captures sombre/claire disponibles ; validation sur autoradio réel distincte.
+- [ ] La simulation web suivante reprend ces surfaces et n’invente aucune mesure.

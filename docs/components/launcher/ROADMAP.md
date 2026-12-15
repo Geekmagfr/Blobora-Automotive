@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 13/27
+**Préfixe :** LCH · **Progression :** 13/28
 
 La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
@@ -20,6 +20,7 @@ La liste des attentes IHM, leur état d'intégration et les validations restante
 | LCH-J12 | Widget Voiture | LCH-23 | 0/1 |
 | LCH-J13 | Adaptation Android à la référence Cloud | LCH-24 | 1/1 |
 | LCH-J14 | Données de l’autoradio et apprentissage | LCH-25 à LCH-27 | 0/3 |
+| LCH-J15 | Diagnostic harmonisé | LCH-28 | 0/1 |
 
 ## Tâches
 
@@ -72,3 +73,6 @@ Demandé par Eric le 15/12/2026 : le Launcher récupère et interprète ce que l
 - ◐ **LCH-25 — Lecture des données de l’autoradio** : modèle de signaux avec priorité, fraîcheur et source ; lecture des propriétés système, du service FYT, de TopWay, des diffusions et du journal si autorisé ; affichage sur l’accueil et dans « Mon véhicule ». Dépend de : LCH-24.
 - ◐ **LCH-26 — Apprendre les portes et retrouver l’ordinateur de bord** : parcours guidé « Apprendre ma voiture » (portes, coffre, capot, marche arrière, feux) et recherche des valeurs lues au tableau de bord, menus dans le Launcher. Dépend de : LCH-25, CLD-28.
 - ◐ **LCH-27 — Apprendre l’ordinateur de bord depuis l’application véhicule** : capture par service d’accessibilité limité à l’application choisie, correspondance confirmée par l’utilisateur, relecture périodique. Dépend de : LCH-26.
+
+
+- ◐ **LCH-28 — Harmonisation visuelle du diagnostic Android** : reprend la palette claire/sombre, les surfaces, boutons arrondis, états focus/pression/désactivation et champ de saisie du Launcher natif. Aucun changement de collecte, de rapport, de permissions ou de partage. Les parcours existants depuis l’accueil et les paramètres passent la qualification API 28/36 ; captures de référence. Demandé par Eric le 15/12/2026. Dépend de LCH-01, LCH-24 ; suivi de la maquette web dans Portal (CLD-30).

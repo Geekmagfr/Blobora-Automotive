@@ -61,6 +61,27 @@ dump_ui() {
   echo "Unable to collect UI hierarchy from $device_path" >&2
   return 1
 }
+# LCH-28: controls may be below the fold on a high-density 800×480 screen.
+# Check every requested label across a bounded scroll; keep the last hierarchy for failures.
+check_diagnostic_controls() {
+  local xml="$1"; shift
+  local label attempt missing all
+  local width height
+  read -r width height < <(adb shell wm size | tail -1 | tr -d '\r' | sed -E 's/.* ([0-9]+)x([0-9]+)/\1 \2/')
+  local seen=""
+  for attempt in {1..12}; do
+    seen+="$(cat "$xml")"
+    all=1
+    for label in "$@"; do
+      if ! grep -Fq "$label" <<< "$seen"; then all=0; break; fi
+    done
+    if [[ "$all" == 1 ]]; then return 0; fi
+    adb shell input swipe $((width / 2)) $((height * 3 / 4)) $((width / 2)) $((height / 4)) 400
+    dump_ui "/sdcard/blobora-diagnostic-controls.xml" "$xml"
+  done
+  printf '%s\n' "$seen"
+  return 1
+}
 for attempt in {1..48}; do
   kill -0 "$pid" || exit 1
   if adb get-state 2>/dev/null | grep -Fxq device; then break; fi
@@ -76,9 +97,16 @@ adb install "$RUNNER_TEMP/probe/blobora-diagnostic.apk"
 adb shell am start -W -n org.blobora.automotive.diagnostic.probe/org.blobora.automotive.diagnostic.DiagnosticActivity
 dump_ui "/sdcard/blobora-probe.xml" "$RUNNER_TEMP/probe-ui.xml"
 grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/probe-ui.xml"
-grep -q 'Exporter JSON' "$RUNNER_TEMP/probe-ui.xml"
-grep -q 'Importer info-perso.json' "$RUNNER_TEMP/probe-ui.xml"
-grep -q 'Envoyer par mail' "$RUNNER_TEMP/probe-ui.xml"
+mkdir -p "$RUNNER_TEMP/diagnostic-ui"
+adb exec-out screencap -p > "$RUNNER_TEMP/diagnostic-ui/probe-dark.png"
+check_diagnostic_controls "$RUNNER_TEMP/probe-ui.xml" 'Lancer le diagnostic' 'Exporter JSON' 'Importer info-perso.json' 'Envoyer par mail' 'Copier le rapport JSON'
+# Standalone uses the same native view and accepts the palette passed by the Launcher.
+adb shell am force-stop org.blobora.automotive.diagnostic.probe
+adb shell am start -W -n org.blobora.automotive.diagnostic.probe/org.blobora.automotive.diagnostic.DiagnosticActivity --ez org.blobora.automotive.diagnostic.light true
+dump_ui "/sdcard/blobora-probe-light.xml" "$RUNNER_TEMP/probe-light.xml"
+grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/probe-light.xml"
+adb exec-out screencap -p > "$RUNNER_TEMP/diagnostic-ui/probe-light.png"
+cmp -s "$RUNNER_TEMP/diagnostic-ui/probe-dark.png" "$RUNNER_TEMP/diagnostic-ui/probe-light.png" && { echo "Diagnostic light/dark screenshots are identical"; exit 1; } || true
 adb install "$RUNNER_TEMP/launcher/blobora-launcher.apk"
 adb shell pm grant org.blobora.automotive.launcher android.permission.ACCESS_COARSE_LOCATION
 adb shell am start -W -n org.blobora.automotive.launcher/org.blobora.automotive.launcher.HomeActivity
@@ -180,7 +208,8 @@ else
 fi
 dump_ui "/sdcard/blobora-launcher-ui.xml" "$RUNNER_TEMP/launcher-ui.xml"
 grep -q 'Blobora Diagnostic' "$RUNNER_TEMP/launcher-ui.xml"
-grep -q 'Exporter JSON' "$RUNNER_TEMP/launcher-ui.xml"
+adb exec-out screencap -p > "$RUNNER_TEMP/diagnostic-ui/launcher-diagnostic.png"
+check_diagnostic_controls "$RUNNER_TEMP/launcher-ui.xml" 'Lancer le diagnostic' 'Exporter JSON'
 adb shell input keyevent KEYCODE_BACK
 dump_ui "/sdcard/blobora-back.xml" "$RUNNER_TEMP/back.xml"
 if [[ "$api_version" == "36" ]]; then
@@ -422,10 +451,6 @@ for attempt in {1..8}; do
 done
 if [[ "$advice_home_ready" != 1 ]]; then
   cat "$RUNNER_TEMP/home-advice.xml"
-  exit 1
-fi
-if ! grep -q 'Exporter JSON' "$RUNNER_TEMP/launcher-ui.xml"; then
-  cat "$RUNNER_TEMP/launcher-ui.xml"
   exit 1
 fi
 qualification_phase=android-home

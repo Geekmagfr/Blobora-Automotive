@@ -33,3 +33,8 @@ Les vues Android Pioneer OEL et vu-mètre ne doivent pas être placées dans une
 ## Adaptation Android — LCH-24
 
 `HomeActivity` fournit les tuiles d’applications, les raccourcis, le bureau courant et les actions éditoriales natives. L’accueil est immersif et plein écran : le WebView ou le fallback API 28 occupe toute la surface, sans rangée noire ni widgets au-dessus de la maquette. La persistance des bureaux et grilles reste sur l’appareil. Les données véhicule absentes apparaissent inconnues ; aucun état du simulateur Cloud n’est injecté dans l’APK. Les vues natives OEL et vu-mètre restent dans le code, mais ne sont pas affichées tant qu’elles ne peuvent pas être intégrées aux cellules du tableau de bord sans pont JavaScript. LCH-24 est clôturée (15/12/2026) ; cette intégration reste suivie par LCH-16 et LCH-17.
+
+
+## LCH-28 — Diagnostic natif
+
+Le diagnostic reprend les couleurs et rayons de l’accueil Android et la préférence de thème calculée par le Launcher au moment de l’ouverture. L’APK autonome utilise le thème sombre par défaut. Aucun changement au rapport ou aux sondes ; les captures d’émulateur portent uniquement sur l’interface. Le volet web CLD-30 suivra ce parcours sans appel aux sondes.

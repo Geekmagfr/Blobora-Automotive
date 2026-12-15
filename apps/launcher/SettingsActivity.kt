@@ -125,7 +125,7 @@ class SettingsActivity : Activity() {
         }
         content.addView(Button(this).apply {
             text = "Diagnostic Android"
-            setOnClickListener { startActivity(Intent(this@SettingsActivity, DiagnosticActivity::class.java)) }
+            setOnClickListener { startActivity(DiagnosticActivity.intent(this@SettingsActivity, LauncherTheme.isLight(this@SettingsActivity))) }
         })
         content.addView(Button(this).apply {
             text = "Retour au Launcher"
@@ -436,7 +436,7 @@ class SettingsActivity : Activity() {
 
     private fun openShortcut(id: String) {
         when (id) {
-            LauncherShortcuts.DIAGNOSTIC -> startSafely(Intent(this, DiagnosticActivity::class.java))
+            LauncherShortcuts.DIAGNOSTIC -> startSafely(DiagnosticActivity.intent(this, LauncherTheme.isLight(this)))
             LauncherShortcuts.LAUNCHER_SETTINGS -> finish()
             LauncherShortcuts.ANDROID_SETTINGS -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }

@@ -15,3 +15,8 @@ Placer un fichier info-perso.json (voir l'exemple) sur la clé USB ou stockage a
 ## 0.3-test — Compatibilité moderne
 
 minSdk technique inchangé (19), targetSdk et compileSdk 36. Gestion des marges système Android 15+, visibilité limitée aux clients de partage et messagerie. CI sur API 28 et 36 ; les deux jobs compilent et signent indépendamment, seul l'APK qualifié API 36 est publié. Installation, partage, USB et fluidité restent à vérifier sur matériel ; Play Protect peut toujours signaler un APK de test sideloadé.
+
+
+## LCH-28 — Apparence du diagnostic
+
+Le diagnostic natif reprend la palette de l’accueil, les surfaces arrondies, les boutons et le champ de saisie. Depuis le Launcher, la préférence de thème résolue est transmise à l’activité ; l’APK autonome démarre en sombre. Les commandes sont en deux colonnes lorsque l’écran le permet, sinon empilées et accessibles par défilement. Les sondes, le rapport JSON, les exports et la configuration privée restent inchangés. Les captures sombre/claire sont jointes à la qualification Android ; aucun essai autoradio n’est revendiqué.

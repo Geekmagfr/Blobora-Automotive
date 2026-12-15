@@ -4,6 +4,14 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
+import android.content.res.ColorStateList
+import android.view.Gravity
+import android.view.View
 import android.net.Uri
 import java.io.File
 import java.util.UUID
@@ -22,6 +30,50 @@ import org.json.JSONObject
 
 /** Standalone qualification UI; no network, identifiers or vehicle permissions. */
 class DiagnosticActivity : Activity() {
+    companion object {
+        private const val EXTRA_LIGHT = "org.blobora.automotive.diagnostic.light"
+        /** Launcher resolves its own offline theme; standalone qualification defaults to dark. */
+        fun intent(context: Context, light: Boolean): Intent =
+            Intent(context, DiagnosticActivity::class.java).putExtra(EXTRA_LIGHT, light)
+    }
+
+    // Same palette and rounded surfaces as launcher/ui/index.html; no WebView or new dependency.
+    private val light: Boolean get() = intent.getBooleanExtra(EXTRA_LIGHT, false)
+    private val ink: Int get() = Color.parseColor(if (light) "#172633" else "#F7FAFB")
+    private val muted: Int get() = Color.parseColor(if (light) "#506575" else "#C1CCD3")
+    private val line: Int get() = Color.parseColor(if (light) "#380E1F2D" else "#38FFFFFF")
+    private val panel: Int get() = Color.parseColor(if (light) "#F9FCFD" else "#0A131E")
+    private val accent: Int get() = Color.parseColor("#55C8FA")
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
+    private fun surface(fill: Int, radius: Int, border: Int = line): GradientDrawable =
+        GradientDrawable().apply {
+            setColor(fill); cornerRadius = dp(radius).toFloat(); setStroke(dp(1), border)
+        }
+    private fun control(primary: Boolean = false): StateListDrawable {
+        val normal = if (primary) Color.parseColor(if (light) "#D5F1FC" else "#234E64")
+            else Color.parseColor(if (light) "#E5EDF1" else "#202A35")
+        return StateListDrawable().apply {
+            addState(intArrayOf(-android.R.attr.state_enabled), surface(panel, 13))
+            addState(intArrayOf(android.R.attr.state_pressed), surface(normal, 13, accent))
+            addState(intArrayOf(android.R.attr.state_focused), surface(normal, 13, accent))
+            addState(intArrayOf(), surface(normal, 13, if (primary) accent else line))
+        }
+    }
+    private fun styleButton(button: Button, primary: Boolean = false) = button.apply {
+        setAllCaps(false)
+        textSize = 15f
+        setTextColor(ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()), intArrayOf(muted, ink)))
+        background = control(primary)
+        minHeight = dp(48)
+        minimumHeight = dp(48)
+        setPadding(dp(12), dp(8), dp(12), dp(8))
+        gravity = Gravity.CENTER
+    }
+    private fun gapParams(): LinearLayout.LayoutParams =
+        LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            bottomMargin = dp(8)
+        }
+
     private lateinit var declared: EditText
     private lateinit var result: TextView
     private var report: JSONObject? = null
@@ -33,37 +85,68 @@ class DiagnosticActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val scroll = ScrollView(this)
+        window.setBackgroundDrawable(ColorDrawable(panel))
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                if (light) intArrayOf(Color.parseColor("#DCEAF0"), Color.parseColor("#839BAB"), Color.parseColor("#506576"))
+                else intArrayOf(Color.parseColor("#10243A"), Color.parseColor("#30495C"), Color.parseColor("#111A26")))
+            setPadding(dp(10), dp(10), dp(10), dp(10))
+            clipToPadding = false
+        }
         val layout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            val p = (16 * resources.displayMetrics.density).toInt()
-            setPadding(p,p,p,p)
+            background = surface(panel, 22)
+            isFocusableInTouchMode = true
+            setPadding(dp(16), dp(16), dp(16), dp(16))
         }
-        scroll.addView(layout)
+        scroll.addView(layout, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         setContentView(scroll)
+        layout.requestFocus()
         // Android 15+ enforces edge-to-edge for this target; keep controls clear of bars and cutouts.
         if (Build.VERSION.SDK_INT >= 35) {
             scroll.setOnApplyWindowInsetsListener { view, insets ->
                 val safe = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
-                view.setPadding(safe.left, safe.top, safe.right, safe.bottom)
+                view.setPadding(safe.left + dp(10), safe.top + dp(10), safe.right + dp(10), safe.bottom + dp(10))
                 insets
             }
             scroll.requestApplyInsets()
         }
         fun text(value: String, size: Float = 16f) = TextView(this).apply {
-            text = value; textSize = size; layout.addView(this)
+            text = value
+            textSize = size
+            setTextColor(if (size >= 20f) ink else muted)
+            if (size >= 20f) typeface = Typeface.DEFAULT_BOLD
+            setLineSpacing(dp(2).toFloat(), 1f)
+            layout.addView(this, gapParams())
         }
-        fun button(label: String, action: () -> Unit): Button = Button(this).apply {
-            text = label; setOnClickListener { action() }; layout.addView(this)
+        fun section(value: String) {
+            layout.addView(View(this).apply { setBackgroundColor(line) },
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)).apply {
+                    topMargin = dp(8); bottomMargin = dp(12)
+                })
+            text(value, 20f)
         }
-        fun pair(first: String, firstAction: () -> Unit, second: String, secondAction: () -> Unit): Pair<Button, Button> {
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            layout.addView(row)
-            fun cell(label: String, action: () -> Unit) = Button(this).apply {
-                text = label; setOnClickListener { action() }
-                row.addView(this, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        fun button(label: String, primary: Boolean = false, action: () -> Unit): Button =
+            styleButton(Button(this), primary).apply {
+                text = label; setOnClickListener { action() }; layout.addView(this, gapParams())
             }
-            return Pair(cell(first, firstAction), cell(second, secondAction))
+        fun pair(first: String, firstAction: () -> Unit, second: String, secondAction: () -> Unit): Pair<Button, Button> {
+            // Narrow portrait devices stack actions; head units retain two columns.
+            val wide = resources.configuration.screenWidthDp >= 480
+            val row = LinearLayout(this).apply {
+                orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+            }
+            layout.addView(row, gapParams())
+            fun cell(label: String, action: () -> Unit, firstCell: Boolean) = styleButton(Button(this)).apply {
+                text = label
+                setOnClickListener { action() }
+                val params = if (wide) LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                    else LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                if (firstCell) { if (wide) params.rightMargin = dp(8) else params.bottomMargin = dp(8) }
+                row.addView(this, params)
+            }
+            return Pair(cell(first, firstAction, true), cell(second, secondAction, false))
         }
         text("Blobora Diagnostic", 26f)
         text("Qualification Android — autoradio, smartphone ou Blobbox ; aucune connexion véhicule.")
@@ -78,15 +161,20 @@ class DiagnosticActivity : Activity() {
         declared = EditText(this).apply {
             hint = "Version affichée, ex. 13"
             isSingleLine = true
+            setTextColor(ink)
+            setHintTextColor(muted)
+            background = control()
+            minHeight = dp(48)
+            setPadding(dp(12), dp(8), dp(12), dp(8))
             setText(savedInstanceState?.getString("declared") ?: "")
-            layout.addView(this, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            layout.addView(this, gapParams())
         }
-        button("Lancer le diagnostic") { refresh() }
-        text("Configuration privée", 20f)
+        button("Lancer le diagnostic", primary = true) { refresh() }
+        section("Configuration privée")
         contact = text("")
         email = savedInstanceState?.getString("email")
         pair("Importer info-perso.json", { importPersonal() }, "Effacer", { email = null; showContact() })
-        text("Rapport et partage", 20f)
+        section("Rapport et partage")
         mailButton = pair("Exporter JSON", { refresh(); exportReport() }, "Envoyer par mail", { sendMail() }).second
         pair("Capturer écran", { captureScreen() }, "Partager JSON", { refresh(); shareReport(null) })
         showContact()
@@ -96,8 +184,8 @@ class DiagnosticActivity : Activity() {
                 ClipData.newPlainText("Blobora diagnostic", report.toString()))
             toast("Rapport copié")
         }
-        text("2. Résultats", 20f)
-        result = text("")
+        section("2. Résultats")
+        result = text("").apply { setTextColor(ink); background = surface(if (light) Color.parseColor("#E5EDF1") else Color.parseColor("#202A35"), 13); setPadding(dp(12), dp(12), dp(12), dp(12); setTextIsSelectable(true) }
         pendingExport = savedInstanceState?.getString("pendingExport")
         pendingCapture = savedInstanceState?.getString("pendingCapture")
         refresh()
