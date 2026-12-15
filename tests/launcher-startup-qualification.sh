@@ -62,9 +62,10 @@ print(*raw[start + (y * width + x) * 4:][:3])
 PY
 }
 near() { python -c 'import sys; a=list(map(int,sys.argv[1].split())); b=list(map(int,sys.argv[2].split())); sys.exit(0 if max(abs(x-y) for x,y in zip(a,b))<=6 else 1)' "$1" "$2"; }
-# Stops the web engine as soon as it exists: the startup screen stays until a safety removes it.
+# Stops the web engine as soon as its main thread runs: the startup screen stays until a safety removes it.
+# Any earlier, Android has not attached the process yet and replaces it after its own 10 s limit.
 start_frozen() {
-  adb shell "for i in \$(seq 1 1500); do p=\$(pgrep -f '[s]andboxed_process'); if [ -n \"\$p\" ]; then kill -STOP \$p; echo \$p; break; fi; sleep 0.01; done" > "$work/frozen.txt" &
+  adb shell "for i in \$(seq 1 1500); do p=\$(pgrep -f '[s]andboxed_process'); if [ -n \"\$p\" ] && grep -q CrRendererMain /proc/\$p/task/*/comm 2>/dev/null; then kill -STOP \$p; echo \$p; break; fi; sleep 0.01; done" > "$work/frozen.txt" &
   local watcher=$!
   adb shell am start -W -n "$home" >/dev/null
   wait "$watcher"
