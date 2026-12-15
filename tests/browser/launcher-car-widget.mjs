@@ -116,6 +116,18 @@ try {
     if (response.exceptionDetails) throw Error(JSON.stringify(response.exceptionDetails));
     return response.result.value;
   };
+  // Runtime.evaluate can briefly lose its execution context during a Page.navigate/reload.
+  // Retry only read-only document readiness, never actions or the widget assertions.
+  const waitForDocument = (expression, description) => until(async () => {
+    try {
+      return await evaluate(expression);
+    } catch (error) {
+      if (ws.readyState === WebSocket.OPEN &&
+          (error.message === '{"code":-32000,"message":"Inspected target navigated or closed"}' ||
+           error.message === '{"code":-32000,"message":"Execution context was destroyed."}')) return false;
+      throw error;
+    }
+  }, description);
   const viewport = (width, height) => call("Emulation.setDeviceMetricsOverride", {width, height, deviceScaleFactor:1, mobile:false});
   const speed = kph => evaluate(`window.postMessage({type:'blobora.simulator.snapshot.v1', protocolVersion:1, state:{origin:'SIMULATED', speedKph:${kph === null ? "null" : kph}}}, location.origin)`);
   const state = () => evaluate(STATE);
@@ -124,11 +136,12 @@ try {
   await call("Page.enable");
   await viewport(1280, 720);
   await call("Page.navigate", {url:base});
-  await until(() => evaluate("document.readyState === 'complete' && Boolean(customElements.get('blobora-vehicle-model'))"), "prototype loaded");
+  await waitForDocument(`location.href === ${JSON.stringify(base)} && document.readyState === 'complete' && Boolean(customElements.get('blobora-vehicle-model'))`, "prototype loaded");
   // Car widget alone on a full-screen desktop.
   await evaluate(`localStorage.setItem('blobora.launcher.dashboardLayout', JSON.stringify({layout:'single', activePage:0, pages:[{layout:'single', widgets:[{id:'car-1', type:'carModel', zone:'full'}]}]}))`);
+  const previousDocument = await evaluate("performance.timeOrigin");
   await call("Page.reload");
-  await until(() => evaluate("document.readyState === 'complete' && Boolean(document.querySelector('[data-launcher-vehicle-pack]'))"), "reload");
+  await waitForDocument(`performance.timeOrigin !== ${previousDocument} && document.readyState === 'complete' && Boolean(document.querySelector('[data-launcher-vehicle-pack]'))`, "reload");
   await evaluate(SYNTHETIC_PACK);
   await until(() => evaluate("document.querySelector('[data-launcher-car-pack-status]').textContent.includes('pack conservé')"), "pack import");
   await until(() => state(), "silhouettes measured");

@@ -157,3 +157,8 @@ Pour les autoradios qui affichent l’ordinateur de bord dans une application sa
 À la relecture, un écran d’attente couvre l’application ; le toucher l’arrête. Une valeur est retrouvée par son identifiant, sinon par son libellé ; par son rang seulement si elle n’a ni l’un ni l’autre. Au moindre doute, elle reste inconnue. Une page dessinée comme une image n’est pas lisible. Les miles, mph et degrés Fahrenheit sont convertis ; une signification dont l’unité ne correspond pas est refusée. Si une autre application passe devant pendant la lecture, celle-ci s’arrête et la laisse en place.
 
 Les gestes sont rejoués dans l’application véhicule, pas sur le véhicule : choisissez un chemin qui ouvre des pages, jamais un bouton qui commande quelque chose.
+
+
+## LCH-28 — Apparence du diagnostic
+
+Le diagnostic natif reprend la palette de l’accueil, les surfaces arrondies, les boutons et le champ de saisie. Depuis le Launcher, la préférence de thème résolue est transmise à l’activité ; l’APK autonome démarre en sombre. Les commandes sont en deux colonnes lorsque l’écran le permet, sinon empilées et accessibles par défilement. Les sondes, le rapport JSON, les exports et la configuration privée restent inchangés. Les captures sombre/claire sont jointes à la qualification Android ; aucun essai autoradio n’est revendiqué.

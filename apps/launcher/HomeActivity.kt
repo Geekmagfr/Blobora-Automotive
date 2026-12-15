@@ -854,7 +854,7 @@ class HomeActivity : Activity() {
 
     private fun openShortcut(id: String) {
         when (id) {
-            LauncherShortcuts.DIAGNOSTIC -> startSafely(Intent(this, DiagnosticActivity::class.java))
+            LauncherShortcuts.DIAGNOSTIC -> startSafely(DiagnosticActivity.intent(this, LauncherTheme.isLight(this)))
             LauncherShortcuts.LAUNCHER_SETTINGS -> startSafely(Intent(this, SettingsActivity::class.java))
             LauncherShortcuts.ANDROID_SETTINGS -> openAndroidSettings()
         }
@@ -889,7 +889,7 @@ class HomeActivity : Activity() {
                 panelOpen = false
                 dashboardWebView?.let(::renderDashboardHtml)
             }
-            "/diagnostic" -> startSafely(Intent(this, DiagnosticActivity::class.java))
+            "/diagnostic" -> startSafely(DiagnosticActivity.intent(this, LauncherTheme.isLight(this)))
             "/vehicle" -> startSafely(Intent(this, VehicleActivity::class.java))
             "/launcher-settings" -> startSafely(Intent(this, SettingsActivity::class.java))
             "/android-settings" -> openAndroidSettings()

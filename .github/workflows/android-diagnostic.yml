@@ -87,6 +87,7 @@ jobs:
           path: |
             ${{ runner.temp }}/launcher-startup/*.png
             ${{ runner.temp }}/launcher-vehicle/*.png
+            ${{ runner.temp }}/diagnostic-ui/*.png
             ${{ runner.temp }}/launcher/blobora-launcher.apk
             ${{ runner.temp }}/launcher/SHA256SUMS
           if-no-files-found: error

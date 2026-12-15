@@ -129,6 +129,13 @@ La maquette de référence est la copie Portal du Mode Autoradio, [`public/asset
 | HU-02 / LCH-26 | Apprendre portes, coffre, capot, marche arrière et feux ; retrouver l’ordinateur de bord sans application | ◐ | En revue ; menus dans « Mon véhicule », essai dans une voiture à faire. |
 | HU-03 / LCH-27 | Apprendre l’ordinateur de bord depuis l’application véhicule | ◐ | En revue ; Android 7 minimum ; essai avec une vraie application de boîtier CAN à faire. |
 
+
+### Diagnostic Android
+
+| Besoin | Fonction | État | Validation |
+|---|---|---|---|
+| LCH-28 | Diagnostic harmonisé au Launcher, clair/sombre, contrôles et saisie | ◐ | Qualification API 28/36 et captures prévues ; rapport et partage inchangés. |
+
 ## Thèmes d’interface complets (15/12/2026)
 
 | Réf. | Attente | État | Suite |
