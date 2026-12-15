@@ -209,3 +209,21 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 **Fini quand**
 - [x] Rôles d'Origin et Horizon, contrat de widgets, contraintes Android, catalogue futur et critères web documentés ; analyse de l'existant et licence OpenLauncher non déclarée.
 - [ ] Relecture et fusion de la PR documentaire ; CLD-31 à valider visuellement séparément.
+
+## LCH-34 — Historique des pleins et coûts dans le Launcher virtuel · ◐
+
+**Demande :** Eric, 16/12/2026. **Branche :** `lch-34-fuel-history`, créée depuis `main`.
+**Dépend de :** maquette de référence du Launcher ; données synthétiques uniquement.
+**Périmètre :** icône pompe ouvrant le panneau ; formulaire de plein/recharge, modification, filtres et résumés ; kilométrage prérempli lorsqu’un snapshot le fournit, saisie manuelle sinon ; remontée stable du niveau synthétique créant une ligne incomplète et une alerte non bloquante ; enregistrement facultatif des coordonnées GPS sans affichage, avec consentement de géolocalisation navigateur. Les entrées restent dans le stockage local.
+**Frontières :** prototype web uniquement ; aucune connexion au bus réel, aucune modification du contrat simulateur, aucune adaptation Android ou copie Portal dans cette tâche. Les données synthétiques sont explicitement signalées.
+**Fichiers prévus :** `apps/launcher/prototype/index.html`, `refuel-history.js`, `refuel-history.css`, README du prototype et du Launcher, `docs/components/launcher/ROADMAP.md`, `CURRENT_SPRINT.md`, `CHANGELOG.md`.
+
+**Fini quand**
+
+- [ ] L’icône pompe ouvre et ferme le panneau au tactile, à la souris et au clavier.
+- [ ] Un plein se saisit, calcule son coût, se conserve après rechargement et peut être corrigé.
+- [ ] Les filtres et résumés séparent les énergies et unités ; les entrées incomplètes restent exclues des calculs.
+- [ ] Une hausse stable de niveau dans les snapshots `SIMULATED` crée une entrée à compléter ; aucun flux véhicule réel n’est revendiqué.
+- [ ] L’odomètre est prérempli uniquement lorsqu’il existe dans le snapshot ; sinon il reste manuel.
+- [ ] Les coordonnées GPS sont enregistrées seulement si permission/position disponibles et ne sont jamais rendues dans l’interface.
+- [ ] Revue navigateur en grand format et 800×480 ; documentation et limites mises à jour ; aucun test matériel revendiqué.

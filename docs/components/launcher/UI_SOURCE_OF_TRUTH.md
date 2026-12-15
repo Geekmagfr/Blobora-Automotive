@@ -10,6 +10,10 @@ Toute modification visuelle part de Portal, puis est reportée dans la maquette 
 
 La référence unique Portal devient multi-thèmes : **Blobora Origin** désigne l'interface active historique (et non l'archive verte), **Blobora Horizon** la première alternative. Les thèmes partagent les mêmes widgets et préférences métier ; ils ne changent pas la direction Portal → Automotive ni les garde-fous Android. Voir [THEME_ENGINE.md](THEME_ENGINE.md).
 
+### Exception de périmètre — LCH-34
+
+Le panneau carburant de LCH-34 est un prototype web interactif demandé pour le Launcher virtuel. Il reste dans `apps/launcher/prototype/` et n’est pas livré dans l’adaptation Android ni dans Portal : ces interfaces script-free et la source Cloud ont des cycles de livraison distincts. Aucune valeur véhicule réelle n’est connectée.
+
 ## Archives
 
 - L’ancienne interface verte utilisée par l’APK et sa feuille CSS sont conservées sous apps/launcher/themes/green/ comme thème alternatif futur. Elles sont retirées du rendu courant et ne font plus l’objet de développement.

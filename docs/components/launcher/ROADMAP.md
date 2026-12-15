@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 13/33
+**Préfixe :** LCH · **Progression :** 13/35
 
 La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
@@ -22,6 +22,7 @@ La liste des attentes IHM, leur état d'intégration et les validations restante
 | LCH-J14 | Données de l’autoradio et apprentissage | LCH-25 à LCH-27 | 0/3 |
 | LCH-J15 | Thèmes d’interface et widgets universels | LCH-29 à LCH-33 | 0/5 |
 | LCH-J16 | Diagnostic harmonisé | LCH-28 | 0/1 |
+| LCH-J17 | Historique des pleins et coût du trajet | LCH-34 à LCH-35 | 0/2 |
 
 ## Tâches
 
@@ -85,3 +86,5 @@ Demandé par Eric le 15/12/2026 : le Launcher récupère et interprète ce que l
 - ☐ **LCH-31 — Thèmes d’interface Android** : moteur déclaratif local script-free, Origin/Horizon, repli, widgets communs, qualification API 28/36. Dépend de : LCH-30, LCH-24.
 - ☐ **LCH-32 — Variantes, performance et thèmes futurs** : compact/standard/étendu, profils adaptatifs selon diagnostic et surfaces, Pulse/Heritage/Touring/Vision ; valider par incréments. Dépend de : LCH-31, CORE-05, LCH-07.
 - ☐ **LCH-33 — Theme SDK et catalogue** : manifeste versionné, intégrité, compatibilité, licences et documentation, voie communautaire Auto Cloud ; pas de code non fiable dans l’APK. Dépend de : LCH-32, CLD-05/06.
+
+- ◐ **LCH-34 — Historique des pleins et coûts dans le Launcher virtuel** : icône pompe et panneau prototype avec saisie/correction, filtres par période, véhicule et énergie, totaux et prix moyen par énergie, évolution mensuelle, kilométrage prérempli si fourni, capture GPS locale masquée et création d’une entrée incomplète après hausse stable du niveau simulé. Le stockage reste local au navigateur ; aucune connexion au bus réel ni adaptation Android/Portal dans ce périmètre. Critères dans `CURRENT_SPRINT.md`.

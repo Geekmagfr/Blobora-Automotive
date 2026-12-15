@@ -7,6 +7,7 @@ Le Launcher consomme des états sémantiques depuis la Vehicle API et des contra
 - Cadrage fonctionnel : [documentation du Launcher](../../docs/components/launcher/README.md)
 - Architecture : [architecture](../../docs/ARCHITECTURE.md)
 - Contrats : [répertoire partagé](../../contracts/README.md)
+- Prototype de navigation : [historique des pleins et coûts](prototype/README.md#historique-des-pleins-et-coûts-lch-34)
 
 La cible prioritaire est un autoradio sous Android. À terme, le Launcher pourrait être porté sur un système dédié tournant sur la Blobbox, dont le matériel pourrait être un ordinateur de type Raspberry Pi sous Android AOSP ou une distribution GNU/Linux. Le choix technique et la séparation des couches portables restent à étudier.
 

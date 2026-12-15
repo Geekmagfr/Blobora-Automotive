@@ -7,6 +7,7 @@
   <title>Prototype Launcher — Blobora Automotive</title>
   <link rel="stylesheet" href="pioneer-oel.css">
   <link rel="stylesheet" href="stereo-vu-meter.css">
+  <link rel="stylesheet" href="refuel-history.css">
   <style>
     :root {
       color-scheme: dark;
@@ -281,6 +282,7 @@
       <button class="rail-button" aria-label="Musique" title="Musique">♫</button>
       <button class="rail-button active" aria-label="Bibliothèque d’applications" title="Bibliothèque" data-open="apps">▦</button>
       <button class="rail-button" aria-label="Photos" title="Photos">▣</button>
+      <button class="rail-button" aria-label="Historique des pleins et coûts" title="Historique des pleins et coûts" data-open="fuel-history">⛽</button>
       <button class="rail-button" aria-label="Luminosité" title="Luminosité">☼</button>
       <div class="rail-spacer"></div>
     </nav>
@@ -356,6 +358,38 @@
 
     <div class="setting"><label>Thème</label><div class="choices"><button class="choice" data-theme-choice="dark" aria-pressed="true">Sombre</button><button class="choice" data-theme-choice="light" aria-pressed="false">Clair</button></div></div>
   </aside>
+  <aside class="drawer fuel-history-drawer" id="fuel-history" role="dialog" aria-modal="true" aria-labelledby="fuel-history-title" hidden>
+    <div class="drawer-head"><h2 id="fuel-history-title" data-fuel-i18n="title">Historique des pleins et coûts</h2><button class="close-button" aria-label="Fermer">×</button></div>
+    <p class="drawer-intro" data-fuel-i18n="intro">Suivez les ravitaillements et recharges de votre véhicule.</p>
+    <div class="fuel-detection-note" role="status" data-fuel-detection-note><span aria-hidden="true">⛽</span><span data-fuel-i18n="detectionReady">La maquette crée une ligne à compléter après une hausse stable du niveau simulé. Aucun bus réel n’est connecté.</span></div>
+    <div class="fuel-toolbar"><div class="fuel-filters"><label><span data-fuel-i18n="fromDate">Du</span><input type="date" data-fuel-filter-from></label><label><span data-fuel-i18n="toDate">Au</span><input type="date" data-fuel-filter-to></label><label><span data-fuel-i18n="vehicle">Véhicule</span><select data-fuel-filter-vehicle><option value="all" data-fuel-i18n="allVehicles">Tous</option></select></label><label><span data-fuel-i18n="energy">Énergie</span><select data-fuel-filter-energy><option value="all" data-fuel-i18n="allEnergies">Toutes</option><option value="fuel" data-fuel-i18n="fuelOnly">Carburants</option><option value="electricity" data-fuel-i18n="electricity">Électricité</option></select></label></div><button class="choice fuel-add-button" type="button" data-fuel-add><span aria-hidden="true">＋</span> <span data-fuel-i18n="add">Ajouter un plein</span></button></div>
+    <div class="fuel-summary" aria-live="polite">
+      <article><span data-fuel-i18n="totalCost">Coût total</span><strong data-fuel-total-cost>0,00 €</strong></article>
+      <article><span data-fuel-i18n="totalQuantity">Quantités enregistrées</span><strong data-fuel-total-quantity>—</strong></article>
+      <article><span data-fuel-i18n="averagePrice">Prix moyen pondéré</span><strong data-fuel-average-price>—</strong></article>
+    </div>
+    <section class="fuel-chart-section" aria-labelledby="fuel-chart-title"><h3 id="fuel-chart-title" data-fuel-i18n="costTrend">Évolution des coûts</h3><div class="fuel-chart" data-fuel-chart role="img" aria-label="Coût des opérations au cours des six derniers mois"></div><p class="fuel-chart-empty" data-fuel-chart-empty data-fuel-i18n="chartEmpty" hidden>Aucune opération complète sur cette période.</p></section>
+    <form class="fuel-form" data-fuel-form hidden>
+      <div class="fuel-form-heading"><h3 data-fuel-form-title data-fuel-i18n="newEntry">Nouveau ravitaillement</h3><button class="choice" type="button" data-fuel-cancel data-fuel-i18n="cancel">Annuler</button></div>
+      <div class="fuel-form-grid">
+        <label><span data-fuel-i18n="date">Date et heure</span><input name="date" type="datetime-local" required></label>
+        <label><span data-fuel-i18n="vehicle">Véhicule</span><input name="vehicle" type="text" placeholder="Véhicule sélectionné"></label>
+        <label><span data-fuel-i18n="energyType">Énergie</span><select name="energy" required><option value="" data-fuel-energy-choice>Choisir une énergie</option><option value="sp95" data-fuel-energy="sp95">Essence SP95-E10</option><option value="sp98" data-fuel-energy="sp98">Essence SP98</option><option value="diesel" data-fuel-energy="diesel">Gazole</option><option value="lpg" data-fuel-energy="lpg">GPL</option><option value="cng" data-fuel-energy="cng">GNV</option><option value="hydrogen" data-fuel-energy="hydrogen">Hydrogène</option><option value="electricity" data-fuel-energy="electricity">Électricité</option></select></label>
+        <label><span data-fuel-i18n="quantity">Quantité</span><span class="fuel-input-unit"><input name="quantity" type="number" min="0.01" step="0.01" required><small data-fuel-unit>L</small></span></label>
+        <label><span data-fuel-i18n="unitPrice">Prix unitaire</span><span class="fuel-input-unit"><input name="unitPrice" type="number" min="0" step="0.001" placeholder="0,000" required><small data-fuel-price-unit>€/L</small></span></label>
+        <label><span data-fuel-i18n="total">Coût total calculé</span><output data-fuel-form-total>0,00 €</output></label>
+        <label><span data-fuel-i18n="odometer">Kilométrage</span><span class="fuel-input-unit"><input name="odometer" type="number" min="0" step="1" inputmode="numeric"><small data-fuel-distance-unit>km</small></span><small class="fuel-field-note" data-fuel-odometer-note data-fuel-i18n="odometerManual">Pas de relevé véhicule disponible · saisie manuelle</small></label>
+        <label class="fuel-comment-field"><span data-fuel-i18n="comment">Commentaire ou justificatif (facultatif)</span><input name="comment" type="text" maxlength="240"></label>
+      </div>
+      <label class="fuel-location-choice"><input name="saveLocation" type="checkbox" checked><span data-fuel-i18n="saveLocation">Enregistrer les coordonnées GPS de cette opération (elles ne seront pas affichées)</span></label>
+      <p class="fuel-location-note" data-fuel-i18n="locationNote">La position est enregistrée uniquement si le navigateur l’autorise. Elle reste stockée dans cette maquette sur cet appareil.</p>
+      <div class="fuel-form-actions"><button class="choice fuel-save-button" type="submit" data-fuel-save data-fuel-i18n="save">Enregistrer</button></div>
+    </form>
+    <div class="fuel-list-heading"><h3 data-fuel-i18n="history">Opérations</h3><span data-fuel-entry-count>0</span></div>
+    <div class="fuel-empty" data-fuel-empty><span aria-hidden="true">⛽</span><strong data-fuel-i18n="emptyTitle">Aucun plein enregistré</strong><small data-fuel-i18n="emptyHint">Ajoutez une opération pour commencer votre historique.</small></div>
+    <div class="fuel-entry-list" data-fuel-entry-list></div>
+    <p class="fuel-data-note" data-fuel-i18n="prototypeNote">Les données de cette maquette restent dans le stockage local du navigateur. Les signaux véhicule réels ne sont pas connectés.</p>
+  </aside>
   <aside class="drawer widget-picker" id="widget-picker" role="dialog" aria-modal="true" aria-labelledby="widget-picker-title" hidden data-widget-picker>
     <div class="drawer-head"><h2 id="widget-picker-title" data-i18n="widgetPicker">Choisir un widget</h2><button class="close-button" aria-label="Fermer">×</button></div>
     <p class="drawer-intro" data-i18n="widgetPickerIntro">Ajoutez un widget dans cette zone. Vous pouvez ajouter plusieurs exemplaires sur vos bureaux.</p>
@@ -370,6 +404,7 @@
   <script src="pioneer-oel.js"></script>
   <script src="stereo-vu-meter.js"></script>
   <script src="vendor/howler-2.2.4.min.js"></script>
+  <script src="refuel-history.js"></script>
   <script>
     const serverClocks = document.querySelectorAll('[data-server-clock]');
     const serverDate = document.querySelector('[data-server-date]');
@@ -592,6 +627,7 @@
       if (lastVehicleState) actualiserWidgets(lastVehicleState);
       if (window.syncAudioLabels) window.syncAudioLabels();
       window.BloboraVuMeter?.relabel();
+      window.BloboraFuelHistory?.relabel();
       window.BloboraWidgetPicker?.relabel();
     };
     const queueActualisationWidgets = state => {
@@ -765,6 +801,10 @@
     const actualiserWidgets = state => {
       if (!state || state.origin !== 'SIMULATED') return;
       lastVehicleState = state;
+      window.bloboraLatestVehicleState = state;
+      window.dispatchEvent(new CustomEvent('blobora:vehicle-state', { detail: state }));
+      window.bloboraLatestVehicleState = state;
+      window.dispatchEvent(new CustomEvent('blobora:vehicle-state', { detail: state }));
       const limits = limitsFor(state);
       const speed = Number.isFinite(state.speedKph) ? Math.max(0, Math.min(limits.speedKph, state.speedKph)) : null;
       const rpm = Number.isFinite(state.rpm) ? Math.max(0, Math.min(limits.rpm, state.rpm)) : null;
