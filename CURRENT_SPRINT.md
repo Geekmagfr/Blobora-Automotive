@@ -155,6 +155,7 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 
 **Fini quand**
 
+<<<<<<< HEAD
 - [ ] En émulation API 28 et 36, le Launcher est proposé comme application d’accueil et peut être choisi.
 - [ ] Il s’affiche après le redémarrage de l’émulateur et revient au premier plan par la touche Accueil depuis une autre application.
 - [ ] La touche Retour ne quitte jamais l’accueil ; elle ferme la bibliothèque d’applications quand elle est ouverte (API 36).
@@ -172,9 +173,17 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 
 **Fini quand**
 
-- [ ] En émulation API 28/36, aucune image blanche ou de couleur incohérente n’est relevée entre le lancement et l’accueil ; le fond suit le thème clair ou sombre.
-- [ ] Le logo est net et sans fond rectangulaire sur les deux thèmes ; logo choisi, illisible ou absent traités.
-- [ ] Chaque sûreté est vérifiée : toucher, délai de 10 s, arrêt du moteur web (API 36), écran natif (API 28).
-- [ ] Le journal local contient les étapes, la durée et la raison de fin.
+- [ ] En émulation API 28/36, aucune image blanche ou de couleur incohérente n’est relevée entre le lancement et l’accueil ; le fond suit le thème clair ou sombre. *Constat du 15/12/2026 : fond exact une fois l’écran affiché, aucune image blanche ; des teintes intermédiaires sont relevées pendant le passage depuis l’application précédente, origine non vérifiée. À juger à l’œil par Eric.*
+- [x] Le logo est net et sans fond rectangulaire sur les deux thèmes ; logo choisi, illisible ou absent traités.
+- [x] Chaque sûreté est vérifiée : toucher, délai de 10 s, arrêt du moteur web (API 36), écran natif (API 28).
+- [x] Le journal local contient les étapes, la durée et la raison de fin.
 - [ ] Un logo importé depuis les Paramètres est conservé sans perte et affiché au démarrage suivant. Sélecteur de fichiers à vérifier à la main par Eric.
-- [ ] Documentation à jour ; durées sur autoradio réel relevées dans LCH-07.
+- [x] Documentation à jour ; durées sur autoradio réel relevées dans LCH-07.
+=======
+- [x] En émulation API 28 et 36, le Launcher est proposé comme application d’accueil et peut être choisi.
+- [x] Il s’affiche après le redémarrage de l’émulateur et revient au premier plan par la touche Accueil depuis une autre application.
+- [x] La touche Retour ne quitte jamais l’accueil ; elle ferme la bibliothèque d’applications quand elle est ouverte (API 36).
+- [x] Les Paramètres indiquent l’accueil Android actuel et ouvrent le réglage Android correspondant.
+- [x] L’arrêt forcé du moteur web ne ferme pas le Launcher : l’accueil est reconstruit (API 36) ; au-delà de trois arrêts en cinq minutes, l’écran natif reste affiché avec « Relancer l’interface » (budget qualifié sur JVM).
+- [x] Aucun accès réseau ou véhicule ajouté ; documentation à jour. Validation sur autoradio réel à documenter séparément.
+>>>>>>> lch-18-accueil-android
