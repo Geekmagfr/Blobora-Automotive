@@ -17,9 +17,10 @@ import android.widget.TextView
 import android.widget.Toast
 import org.blobora.automotive.diagnostic.DiagnosticActivity
 
-/** Local Launcher preferences and navigation; this activity never replaces Android HOME. */
+/** Local Launcher preferences and navigation; it shows the Android home choice but never changes it. */
 class SettingsActivity : Activity() {
     private var settingsContent: LinearLayout? = null
+    private var homeStatus: TextView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +44,12 @@ class SettingsActivity : Activity() {
         renderShortcuts(content)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // The choice is made in an Android screen: read it again when coming back.
+        refreshHomeStatus()
+    }
+
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == LOCATION_PERMISSION_REQUEST && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
@@ -59,6 +66,7 @@ class SettingsActivity : Activity() {
             text = "Choisissez l’apparence de l’accueil, la grille du bureau et l’ordre des destinations."
         })
         renderThemeSettings(content)
+        renderHomeRoleSettings(content)
         renderHomeSettings(content)
         renderGearAdviceSettings(content)
         content.addView(TextView(this).apply {
@@ -189,6 +197,46 @@ class SettingsActivity : Activity() {
         }
     }
 
+    private fun renderHomeRoleSettings(content: LinearLayout) {
+        content.addView(TextView(this).apply {
+            text = "Écran d’accueil Android"
+            textSize = 20f
+            setPadding(0, dp(24), 0, dp(4))
+        })
+        content.addView(TextView(this).apply {
+            text = "Pour afficher Blobora dès le démarrage, ouvrez le réglage Android puis choisissez « Blobora Launcher » comme application d’accueil. Le même réglage permet de revenir à l’accueil d’origine."
+            setPadding(0, 0, 0, dp(6))
+        })
+        homeStatus = TextView(this).apply { setPadding(dp(8), 0, dp(8), dp(4)) }
+        content.addView(homeStatus)
+        refreshHomeStatus()
+        content.addView(Button(this).apply {
+            text = "Choisir l’application d’accueil"
+            minHeight = dp(48)
+            setOnClickListener { openHomeRoleSettings() }
+        })
+    }
+
+    private fun refreshHomeStatus() {
+        homeStatus?.text = LauncherHomeRole.description(LauncherHomeRole.status(this))
+    }
+
+    private fun openHomeRoleSettings() {
+        val opened = LauncherHomeRole.settingsIntents().any { intent ->
+            try {
+                startActivity(intent)
+                true
+            } catch (_: RuntimeException) {
+                false
+            }
+        }
+        if (!opened) Toast.makeText(
+            this,
+            "Réglage indisponible sur cet appareil. Appuyez sur la touche Accueil pour choisir Blobora Launcher.",
+            Toast.LENGTH_LONG
+        ).show()
+    }
+
     private fun renderHomeSettings(content: LinearLayout) {
         content.addView(TextView(this).apply {
             text = "Accueil et bibliothèque d’applications"
@@ -314,7 +362,7 @@ class SettingsActivity : Activity() {
         when (id) {
             LauncherShortcuts.DIAGNOSTIC -> startSafely(Intent(this, DiagnosticActivity::class.java))
             LauncherShortcuts.LAUNCHER_SETTINGS -> finish()
-            LauncherShortcuts.ANDROID_SETTINGS -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
+            LauncherShortcuts.ANDROID_SETTINGS -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }
 

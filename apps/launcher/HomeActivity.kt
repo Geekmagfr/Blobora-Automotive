@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityEvent
 import android.view.View
@@ -17,6 +18,7 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.Gravity
 import android.view.MotionEvent
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -28,12 +30,16 @@ import android.widget.HorizontalScrollView
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import android.window.OnBackInvokedDispatcher
 import org.blobora.automotive.diagnostic.DiagnosticActivity
 import java.util.Locale
 import java.text.SimpleDateFormat
 import java.util.Date
 
-/** Local, offline host for the shared Launcher/Cloud UI. No JavaScript bridge or network access. */
+/**
+ * Local, offline host for the shared Launcher/Cloud UI. No JavaScript bridge or network access.
+ * Declared as an Android home screen: it must always leave a usable screen behind.
+ */
 class HomeActivity : Activity() {
     private var renderedShortcutOrder: List<String> = emptyList()
     private var renderedTheme = ""
@@ -43,6 +49,10 @@ class HomeActivity : Activity() {
     private var dashboardHtmlTemplate: String? = null
     private var dashboardWebView: WebView? = null
     private var renderedClockSignature = ""
+    private var panelOpen = false
+    private var isInForeground = false
+    private var webEngineLost = false
+    private var openDialog: Dialog? = null
     private val themeHandler = Handler(Looper.getMainLooper())
     private val themeTransition = Runnable { recreate() }
     private val clockTransition = Runnable {
@@ -51,6 +61,10 @@ class HomeActivity : Activity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Android 16 no longer calls onBackPressed() for applications targeting API 36.
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { returnToDashboard() }
+        }
         val startup = (application as LauncherApplication).startup
         renderedShortcutOrder = LauncherShortcuts.ordered(this)
         renderedTheme = themeSignature()
@@ -104,6 +118,15 @@ class HomeActivity : Activity() {
 
                 override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean =
                     handleUiAction(request.url.toString())
+
+                override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
+                    panelOpen = url != null && Uri.parse(url).fragment in setOf("apps", "vehicle")
+                }
+
+                override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
+                    if (view != null) handleWebEngineGone(view, startup)
+                    return true
+                }
 
                 override fun onPageFinished(view: WebView?, url: String?) {
                     if (view == null) return
@@ -176,9 +199,56 @@ class HomeActivity : Activity() {
         }
     }
 
+    /** Home key while the Launcher is already the home screen: back to the plain dashboard. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        returnToDashboard()
+    }
+
+    @Deprecated("Still used below API 33; newer versions use the callback registered in onCreate.")
+    @Suppress("DEPRECATION")
+    override fun onBackPressed() {
+        // A home screen has nothing behind it: Back closes a panel, never the Launcher.
+        returnToDashboard()
+    }
+
+    private fun returnToDashboard() {
+        openDialog?.dismiss()
+        openDialog = null
+        if (!panelOpen) return
+        panelOpen = false
+        dashboardWebView?.let(::renderDashboardHtml)
+    }
+
+    private fun handleWebEngineGone(webView: WebView, startup: LauncherStartup) {
+        if (webView !== dashboardWebView) {
+            (webView.parent as? ViewGroup)?.removeView(webView)
+            webView.destroy()
+            return
+        }
+        dashboardWebView = null
+        panelOpen = false
+        // Keep a native, usable home screen while the engine is replaced.
+        showNativeFallback(startup, "Redémarrage de l’interface")
+        (webView.parent as? ViewGroup)?.removeView(webView)
+        webView.destroy()
+        if (isInForeground) recoverWebEngine(startup) else webEngineLost = true
+    }
+
+    private fun recoverWebEngine(startup: LauncherStartup) {
+        webEngineLost = false
+        if (WebEngineRecovery.home.tryRestart(SystemClock.elapsedRealtime())) recreate()
+        else showNativeFallback(startup, "Interface web arrêtée", allowRetry = true)
+    }
+
     override fun onResume() {
         super.onResume()
+        isInForeground = true
         applyImmersiveMode()
+        if (webEngineLost) {
+            recoverWebEngine((application as LauncherApplication).startup)
+            return
+        }
         if (LauncherTheme.mode(this) == LauncherTheme.AUTOMATIC && LauncherTheme.trigger(this) == LauncherTheme.BY_SUN) {
             LauncherTheme.rememberLastLocation(this)
         }
@@ -197,6 +267,7 @@ class HomeActivity : Activity() {
     }
 
     override fun onPause() {
+        isInForeground = false
         themeHandler.removeCallbacks(themeTransition)
         themeHandler.removeCallbacks(clockTransition)
         super.onPause()
@@ -205,6 +276,8 @@ class HomeActivity : Activity() {
     override fun onDestroy() {
         themeHandler.removeCallbacks(themeTransition)
         themeHandler.removeCallbacks(clockTransition)
+        openDialog?.dismiss()
+        openDialog = null
         dashboardWebView = null
         dashboardHtmlTemplate = null
         super.onDestroy()
@@ -285,12 +358,12 @@ class HomeActivity : Activity() {
         themeHandler.postDelayed(themeTransition, delay)
     }
 
-    private fun showNativeFallback(startup: LauncherStartup, message: String) {
-        setContentView(createNativeFallback(startup, message))
+    private fun showNativeFallback(startup: LauncherStartup, message: String, allowRetry: Boolean = false) {
+        setContentView(createNativeFallback(startup, message, allowRetry))
         applyImmersiveMode()
     }
 
-    private fun createNativeFallback(startup: LauncherStartup, message: String): View {
+    private fun createNativeFallback(startup: LauncherStartup, message: String, allowRetry: Boolean = false): View {
         val compact = LauncherHomePreferences.layout(this) == LauncherHomePreferences.COMPACT
         val padding = dp(if (compact) 14 else 24)
         val light = LauncherTheme.isLight(this)
@@ -314,6 +387,15 @@ class HomeActivity : Activity() {
             text = "$message · Profil ${startup.profile} · ${startup.status}"
             textSize = if (compact) 14f else 16f
             setTextColor(secondary)
+        })
+        if (allowRetry) content.addView(Button(this).apply {
+            text = "Relancer l’interface"
+            minHeight = dp(56)
+            setTextColor(foreground)
+            setOnClickListener {
+                WebEngineRecovery.home.reset()
+                recreate()
+            }
         })
         if (LauncherHomePreferences.layout(this) == LauncherHomePreferences.APPS) addNativeAppLibrary(content, foreground, secondary)
         content.addView(TextView(this).apply {
@@ -471,7 +553,7 @@ class HomeActivity : Activity() {
             "Quatre rectangles",
             "Huit zones égales"
         )
-        AlertDialog.Builder(this)
+        openDialog = AlertDialog.Builder(this)
             .setTitle("Format de la grille")
             .setItems(labels) { _, which ->
                 LauncherDashboardPreferences.setLayout(this, LauncherDashboardPreferences.layouts[which])
@@ -502,6 +584,7 @@ class HomeActivity : Activity() {
         val prefs = getSharedPreferences("launcher-dashboard", MODE_PRIVATE)
         var selectedCategory = prefs.getString("picker-category", "all") ?: "all"
         val dialog = Dialog(this)
+        openDialog = dialog
         val panel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(12), dp(18), dp(14))
@@ -593,7 +676,7 @@ class HomeActivity : Activity() {
             val occupied = page.widgets.firstOrNull { it.zone == zone }
             if (occupied == null) "Déplacer vers $zone" else "$zone · ${occupied.type}"
         } + "Retirer du bureau"
-        AlertDialog.Builder(this)
+        openDialog = AlertDialog.Builder(this)
             .setTitle("Déplacer le widget")
             .setItems(labels.toTypedArray()) { _, which ->
                 if (which == zones.size) LauncherDashboardPreferences.removeWidget(this, type)
@@ -626,9 +709,13 @@ class HomeActivity : Activity() {
         when (id) {
             LauncherShortcuts.DIAGNOSTIC -> startSafely(Intent(this, DiagnosticActivity::class.java))
             LauncherShortcuts.LAUNCHER_SETTINGS -> startSafely(Intent(this, SettingsActivity::class.java))
-            LauncherShortcuts.ANDROID_SETTINGS -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
+            LauncherShortcuts.ANDROID_SETTINGS -> openAndroidSettings()
         }
     }
+
+    /** Other applications get their own task: they must not pile up on the home task. */
+    private fun openAndroidSettings() =
+        startSafely(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 
     private fun reorderShortcutMarkup(template: String): String {
         val sectionPattern = Regex("(?s)(<!-- launcher-shortcuts:start -->)(.*?)(<!-- launcher-shortcuts:end -->)")
@@ -653,7 +740,7 @@ class HomeActivity : Activity() {
         when (uri.path) {
             "/diagnostic" -> startSafely(Intent(this, DiagnosticActivity::class.java))
             "/launcher-settings" -> startSafely(Intent(this, SettingsActivity::class.java))
-            "/android-settings" -> startSafely(Intent(android.provider.Settings.ACTION_SETTINGS))
+            "/android-settings" -> openAndroidSettings()
             "/app/${uri.pathSegments.getOrNull(1)}" -> launchPackage(uri.pathSegments.getOrNull(1))
             "/dashboard/page" -> {
                 uri.getQueryParameter("index")?.toIntOrNull()?.let { LauncherDashboardPreferences.setActivePage(this, it) }

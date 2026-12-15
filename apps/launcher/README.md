@@ -12,11 +12,11 @@ La cible prioritaire est un autoradio sous Android. À terme, le Launcher pourra
 
 ## LCH-01 — Prototype de paramètres
 
-Le Launcher de qualification ouvre une page Paramètres, puis le même écran diagnostic et le même collecteur que l'APK autonome. Aucun code de collecte dupliqué. Le fournisseur de rapports utilise une autorité propre à chaque application ; aucune permission réseau, véhicule ou stockage étendue. Ne remplace pas l'accueil Android. Build : `bash apps/core/android-diagnostic/probe/build.sh /tmp/blobora-launcher launcher`. CI API 28/36 : installation, navigation aller-retour et présence des actions ; export et matériel à vérifier manuellement. Aucun minSdk produit définitif.
+Le Launcher de qualification ouvre une page Paramètres, puis le même écran diagnostic et le même collecteur que l'APK autonome. Aucun code de collecte dupliqué. Le fournisseur de rapports utilise une autorité propre à chaque application ; aucune permission réseau, véhicule ou stockage étendue. Le choix de l'accueil Android est décrit dans LCH-18. Build : `bash apps/core/android-diagnostic/probe/build.sh /tmp/blobora-launcher launcher`. CI API 28/36 : installation, navigation aller-retour et présence des actions ; export et matériel à vérifier manuellement. Aucun minSdk produit définitif.
 
 ## LCH-02 — Socle et démarrage
 
-`LCH-02` a livré l'accueil minimal ; depuis `LCH-03`, `HomeActivity` héberge l'interface locale décrite ci-dessous. `LauncherApplication` collecte les capacités locales avec CORE-06 avant l'affichage. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau, véhicule ou remplacement de HOME Android n'est activé à ce stade ; devenir l'accueil Android dès le démarrage est l'objectif planifié dans LCH-18 à LCH-20.
+`LCH-02` a livré l'accueil minimal ; depuis `LCH-03`, `HomeActivity` héberge l'interface locale décrite ci-dessous. `LauncherApplication` collecte les capacités locales avec CORE-06 avant l'affichage. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau ou véhicule n'est activé. Le Launcher peut être l'accueil Android depuis LCH-18.
 
 ## Conseil de rapport (LCH-08)
 
@@ -78,3 +78,18 @@ La rangée de widgets place le vu-mètre à côté du widget OEL, au même forma
 Toucher le widget lance l’activation : autorisation audio, puis, sur Android 10+, la fenêtre système d’accord de capture. Toucher en stéréo arrête la capture, comme le bouton « Arrêter » de la notification du service au premier plan. Android ne permet pas de mémoriser l’accord de capture : il est redemandé après un redémarrage.
 
 Seuls des niveaux RMS et crête sont calculés en mémoire ; aucun son n’est enregistré, stocké ni transmis, et le micro n’est pas utilisé. Limites : les applications qui interdisent la capture, les flux hors lecture média (appels, tuner FM matériel de certains autoradios) et les firmwares qui bloquent le `Visualizer` global n’animent pas les aiguilles. Le modèle pur `VuMeterModel.kt` est qualifié sur JVM (`tests/run_vu_meter_kotlin.sh`) ; la CI émulateur vérifie la présence, l’état inactif et le ratio du widget. Aucun autoradio ni appareil physique n’a été testé.
+
+## LCH-18 — Écran d’accueil Android
+
+`HomeActivity` se déclare comme application d’accueil (`HOME` et `DEFAULT`) tout en gardant son icône. Rien n’est imposé : l’utilisateur choisit dans **Paramètres du Launcher → Écran d’accueil Android → Choisir l’application d’accueil**, qui ouvre le réglage Android. Le même réglage permet de revenir à l’accueil d’origine. Si le firmware a retiré cet écran, le Launcher essaie les applications par défaut, puis les Paramètres Android.
+
+| Situation | Comportement |
+|---|---|
+| Démarrage de l’appareil | Android affiche le Launcher, une fois l’appareil déverrouillé s’il a un code |
+| Touche Accueil | Retour au tableau de bord ; les fenêtres de choix et les panneaux ouverts se ferment |
+| Touche Retour | Ferme le panneau ouvert ; ne quitte jamais l’accueil |
+| Arrêt du moteur web (`onRenderProcessGone`) | Écran natif utilisable, puis reconstruction de l’accueil |
+| Plus de trois arrêts en cinq minutes | L’écran natif reste affiché, avec le bouton « Relancer l’interface » |
+| Moteur web absent | Écran natif, comme sur Android 9 |
+
+La requête de visibilité `MAIN`/`HOME` du manifeste sert uniquement à nommer l’accueil actuel. Aucune permission n’est ajoutée. Qualification : `tests/launcher-home-qualification.sh` (émulateur API 28/36) et `tests/run_web_engine_recovery_kotlin.sh` (JVM). Aucun autoradio réel n’a été testé ; la veille et le réveil relèvent de LCH-20.
