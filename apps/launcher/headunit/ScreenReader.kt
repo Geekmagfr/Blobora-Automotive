@@ -11,7 +11,7 @@ data class ScreenText(val text: String, val id: String, val left: Int, val top: 
 /** A number on the page with its unit and the words that name it. [order] is its rank on the page. */
 data class ScreenValue(val value: Double, val unit: String, val label: String, val id: String, val order: Int)
 
-/** How a taught value is found again: by its words, else by its identifier, else by its rank. */
+/** How a taught value is found again: by its identifier if it had one, else by its words, else by its rank. */
 data class ScreenField(val signal: VehicleSignal, val page: Int, val label: String, val id: String, val order: Int, val unit: String)
 
 object ScreenReader {
@@ -33,10 +33,21 @@ object ScreenReader {
             val unit = unitOf(after, false) ?: nearestUnit(item, ordered) ?: ""
             val before = item.text.substring(0, match.range.first).trim(' ', ':', '-')
             val label = before.ifEmpty { nearestLabel(item, words)?.text?.trim().orEmpty() }
-            result += ScreenValue(value, unit, label, item.id, result.size)
+            val (metric, metricUnit) = toMetric(value, unit)
+            result += ScreenValue(metric, metricUnit, label, item.id, result.size)
         }
         return result
     }
+
+    private fun toMetric(value: Double, unit: String): Pair<Double, String> = when (unit) {
+        "mph" -> value * 1.609344 to "km/h"
+        "mi" -> value * 1.609344 to "km"
+        "°F" -> (value - 32) * 5 / 9 to "°C"
+        else -> value to unit
+    }
+
+    /** A value read in litres cannot be taken for volts; without a unit, the user decides. */
+    fun compatible(signal: VehicleSignal, unit: String): Boolean = unit.isEmpty() || unit == signal.unit
 
     /** Most likely meaning, offered to the user, who confirms or corrects it. */
     fun guess(value: ScreenValue): VehicleSignal? {
@@ -60,23 +71,23 @@ object ScreenReader {
                 has("batter", "电压") -> VehicleSignal.BATTERY
                 else -> null
             }
-            else -> null // miles and °F: never shown as if they were metric
+            else -> null
         }
         return signal?.takeIf { it.accepts(value.value) }
     }
 
+    /** Null as soon as the original value cannot be told from another one. */
     fun find(field: ScreenField, values: List<ScreenValue>): Double? {
-        fun List<ScreenValue>.same() = filter { it.unit == field.unit }
-        val named = if (field.label.isEmpty()) emptyList() else values.filter { it.label == field.label }.same()
-        val identified = if (field.id.isEmpty()) emptyList() else values.filter { it.id == field.id }.same()
-        val ranked = values.filter { it.order == field.order }.same()
+        if (!compatible(field.signal, field.unit)) return null
+        val alike = values.filter { it.unit == field.unit }
         val match = when {
-            named.size == 1 -> named[0]
-            named.size > 1 -> named.firstOrNull { it.order == field.order }
-            identified.size == 1 -> identified[0]
-            // A rank alone is only trusted when nothing better was ever known.
-            field.label.isEmpty() && field.id.isEmpty() -> ranked.singleOrNull()
-            else -> null
+            field.id.isNotEmpty() -> {
+                val identified = alike.filter { it.id == field.id }
+                // Rows of a list share one identifier: their words tell them apart.
+                identified.singleOrNull { it.label == field.label } ?: identified.singleOrNull()?.takeIf { values.count { other -> other.id == field.id } == 1 }
+            }
+            field.label.isNotEmpty() -> alike.singleOrNull { it.label == field.label }
+            else -> alike.singleOrNull { it.order == field.order && it.label.isEmpty() && it.id.isEmpty() }
         }
         return match?.value?.takeIf(field.signal::accepts)
     }

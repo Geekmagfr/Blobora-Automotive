@@ -154,6 +154,6 @@ Pendant ces écrans seulement, toutes les propriétés et tous les réglages sys
 
 Pour les autoradios qui affichent l’ordinateur de bord dans une application sans publier ses valeurs. L’utilisateur active le service d’accessibilité « Blobora — application véhicule », choisit l’application, va jusqu’à la page et touche « Capturer ». Ses gestes sont notés puis rejoués (Android 7 minimum) ; « Main libre » suspend cette notation. Chaque valeur est ensuite confirmée ou corrigée.
 
-À la relecture, un écran d’attente couvre l’application ; le toucher l’arrête. Une valeur est retrouvée par son libellé, sinon par son identifiant ; par son rang seulement si elle n’a ni l’un ni l’autre. Une page dessinée comme une image n’est pas lisible. Les miles et degrés Fahrenheit ne sont pas proposés comme valeurs métriques.
+À la relecture, un écran d’attente couvre l’application ; le toucher l’arrête. Une valeur est retrouvée par son identifiant, sinon par son libellé ; par son rang seulement si elle n’a ni l’un ni l’autre. Au moindre doute, elle reste inconnue. Une page dessinée comme une image n’est pas lisible. Les miles, mph et degrés Fahrenheit sont convertis ; une signification dont l’unité ne correspond pas est refusée. Si une autre application passe devant pendant la lecture, celle-ci s’arrête et la laisse en place.
 
 Les gestes sont rejoués dans l’application véhicule, pas sur le véhicule : choisissez un chemin qui ouvre des pages, jamais un bouton qui commande quelque chose.

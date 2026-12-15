@@ -59,6 +59,8 @@ class VehicleAppActivity : LearningScreen() {
         if (!showAll) content.addView(style.button("Voir toutes les applications") { showAll = true; introduce() }, style.spaced())
     }
 
+    private fun shown(value: ScreenValue) = java.text.DecimalFormat("0.##", java.text.DecimalFormatSymbols(java.util.Locale.FRANCE)).format(value.value)
+
     private fun showKnown(profile: VehicleAppProfile) {
         content.addView(style.text("Appris : ${profile.label}, ${profile.fields.size} valeur(s).", 18f), style.spaced(16))
         content.addView(CheckBox(this).apply {
@@ -100,7 +102,7 @@ class VehicleAppActivity : LearningScreen() {
                         listOf("Ignorer") + meanings.map { "${it.label} (${it.unit})" })
                     setBackgroundColor(android.graphics.Color.WHITE)
                     minimumHeight = style.dp(56)
-                    contentDescription = "Signification de ${value.value} ${value.unit}"
+                    contentDescription = "Signification de ${shown(value)} ${value.unit}"
                     val guess = ScreenReader.guess(value)?.takeIf(taken::add)
                     setSelection(if (guess == null) 0 else meanings.indexOf(guess) + 1)
                 }
@@ -109,7 +111,7 @@ class VehicleAppActivity : LearningScreen() {
                     background = style.card()
                     setPadding(style.dp(16), style.dp(8), style.dp(16), style.dp(8))
                     addView(style.column().apply {
-                        addView(style.text("${value.value.toString().removeSuffix(".0").replace('.', ',')} ${value.unit}", 20f))
+                        addView(style.text("${shown(value)} ${value.unit}", 20f))
                         addView(style.text(value.label.ifEmpty { "Sans libellé" }, 14f, style.muted))
                     }, style.share())
                     addView(spinner, style.share(12))
@@ -124,8 +126,12 @@ class VehicleAppActivity : LearningScreen() {
                     ScreenField(meanings[spinner.selectedItemPosition - 1], page, value.label, value.id, value.order, value.unit)
                 }
                 val twice = fields.groupBy { it.signal }.filterValues { it.size > 1 }.keys
+                val wrong = fields.filter { !ScreenReader.compatible(it.signal, it.unit) }
+                val lost = fields.filter { ScreenReader.find(it, captured.pages[it.page]) == null }
                 val problem = when {
                     fields.isEmpty() -> "Gardez au moins une valeur."
+                    wrong.isNotEmpty() -> "L’unité ne correspond pas : ${wrong.joinToString(", ") { it.signal.label }}."
+                    lost.isNotEmpty() -> "Impossible à distinguer d’une autre valeur de la page, à ignorer : ${lost.joinToString(", ") { it.signal.label }}."
                     twice.isNotEmpty() -> "Choisie deux fois : ${twice.joinToString(", ") { it.label }}."
                     !VehicleAppProfile(captured.packageName, captured.label, captured.steps, fields).save(this@VehicleAppActivity) -> "L’enregistrement a échoué. Vérifiez l’espace libre."
                     else -> null

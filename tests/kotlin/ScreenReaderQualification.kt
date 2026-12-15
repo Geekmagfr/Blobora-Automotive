@@ -26,7 +26,9 @@ fun main() {
     same(guessed[VehicleSignal.BATTERY], 14.2, "volts")
     same(guessed[VehicleSignal.CONSUMPTION], 5.6, "consumption is not litres")
     same(values.size, 6, "the clock is not a value")
-    same(ScreenReader.values(listOf(at("60 mph", 0, 0))).mapNotNull(ScreenReader::guess).size, 0, "miles are not kilometres")
+    val miles = ScreenReader.values(listOf(at("100 mph", 0, 0), at("212 °F", 0, 50)))
+    same(miles.map { Math.round(it.value).toInt() to it.unit }, listOf(161 to "km/h", 100 to "°C"), "imperial units are converted")
+    same(ScreenReader.compatible(VehicleSignal.BATTERY, "L"), false, "litres are not volts")
 
     val range = values.first { it.value == 512.0 }
     val field = ScreenField(VehicleSignal.RANGE, 0, range.label, range.id, range.order, range.unit)
@@ -35,5 +37,10 @@ fun main() {
     same(ScreenReader.find(field.copy(label = "Absent"), ScreenReader.values(later)), 498.0, "found by its identifier")
     same(ScreenReader.find(field.copy(label = "Absent", id = ""), ScreenReader.values(later)), null, "never replaced by another number")
     same(ScreenReader.find(field, emptyList()), null, "empty page")
+    val twins = ScreenReader.values(listOf(at("Température", 0, 0), at("20 °C", 200, 0, "app:id/in"), at("Température", 0, 50), at("5 °C", 200, 50, "app:id/out")))
+    val outside = twins.first { it.id == "app:id/out" }.let { ScreenField(VehicleSignal.OUTSIDE, 0, it.label, it.id, it.order, it.unit) }
+    same(ScreenReader.find(outside, twins), 5.0, "same words, told apart by the identifier")
+    same(ScreenReader.find(outside, twins.filter { it.id == "app:id/in" }), null, "the other temperature never replaces it")
+    same(ScreenReader.find(outside.copy(id = ""), twins), null, "ambiguous words give nothing")
     println("Vehicle application reading qualified: $checks checks")
 }

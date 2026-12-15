@@ -316,6 +316,12 @@ class VehicleAppService : AccessibilityService() {
         replay = null
         if (done.values.isNotEmpty()) HeadUnitMonitor.publish(done.values, HeadUnitSource.VEHICLE_APP)
         LauncherJournal.append(this, "véhicule", "lecture de l’application véhicule : " + (problem ?: "${done.values.size} valeur(s) sur ${done.profile.fields.size}"))
+        // Something else came in front (call, reversing camera, another application): leave it there.
+        val front = rootInActiveWindow?.packageName?.toString()
+        if (front != null && front != done.profile.packageName && front != packageName) {
+            removeOverlay()
+            return
+        }
         backTo(HomeActivity::class.java)
         handler.postDelayed({ if (replay == null && capture == null) removeOverlay() }, 600L)
     }
