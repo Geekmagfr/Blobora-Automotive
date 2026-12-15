@@ -2,8 +2,6 @@ package org.blobora.automotive.diagnostic
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
@@ -21,7 +19,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.widget.*
@@ -74,11 +71,11 @@ class DiagnosticActivity : Activity() {
             bottomMargin = dp(8)
         }
 
-    private lateinit var declared: EditText
+    private lateinit var versionSummary: TextView
+    private lateinit var versionWarning: TextView
     private lateinit var result: TextView
     private var report: JSONObject? = null
     private var pendingExport: String? = null
-    private var pendingCapture: String? = null
     private var email: String? = null
     private lateinit var contact: TextView
     private lateinit var mailButton: Button
@@ -112,16 +109,17 @@ class DiagnosticActivity : Activity() {
             }
             scroll.requestApplyInsets()
         }
+        var target = layout
         fun text(value: String, size: Float = 16f) = TextView(this).apply {
             text = value
             textSize = size
             setTextColor(if (size >= 20f) ink else muted)
             if (size >= 20f) typeface = Typeface.DEFAULT_BOLD
             setLineSpacing(dp(2).toFloat(), 1f)
-            layout.addView(this, gapParams())
+            target.addView(this, gapParams())
         }
         fun section(value: String) {
-            layout.addView(View(this).apply { setBackgroundColor(line) },
+            target.addView(View(this).apply { setBackgroundColor(line) },
                 LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)).apply {
                     topMargin = dp(8); bottomMargin = dp(12)
                 })
@@ -137,7 +135,7 @@ class DiagnosticActivity : Activity() {
             val row = LinearLayout(this).apply {
                 orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
             }
-            layout.addView(row, gapParams())
+            target.addView(row, gapParams())
             fun cell(label: String, action: () -> Unit, firstCell: Boolean) = styleButton(Button(this)).apply {
                 text = label
                 setOnClickListener { action() }
@@ -148,40 +146,44 @@ class DiagnosticActivity : Activity() {
             }
             return Pair(cell(first, firstAction, true), cell(second, secondAction, false))
         }
-        text("Blobora Diagnostic", 26f)
-        text("Qualification Android — autoradio, smartphone ou Blobbox ; aucune connexion véhicule.")
-        text("1. Consultez la version Android dans les paramètres, puis saisissez exactement la valeur affichée (facultatif).")
-        button("Ouvrir les paramètres Android") {
-            try { startActivity(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)) }
-            catch (_: RuntimeException) {
-                try { startActivity(Intent(Settings.ACTION_SETTINGS)) }
-                catch (_: RuntimeException) { toast("Paramètres indisponibles") }
-            }
+        text("À propos de votre autoradio", 26f)
+        text("Cet écran détecte automatiquement la version Android installée sur l’autoradio.")
+        section("Version réelle de votre Android")
+        versionSummary = text("Lecture en cours…", 23f).apply { setTextColor(ink) }
+        versionWarning = text("").apply { setTextColor(muted); visibility = View.GONE }
+        val detailsButton = button("Voir les détails techniques et options") { }
+        val technical = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = surface(if (light) Color.parseColor("#E5EDF1") else Color.parseColor("#202A35"), 13)
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            visibility = View.GONE
         }
-        declared = EditText(this).apply {
-            hint = "Version affichée, ex. 13"
-            isSingleLine = true
-            setTextColor(ink)
-            setHintTextColor(muted)
-            background = control()
-            minHeight = dp(48)
-            setPadding(dp(12), dp(8), dp(12), dp(8))
-            setText(savedInstanceState?.getString("declared") ?: "")
-            layout.addView(this, gapParams())
+        layout.addView(technical, gapParams())
+        detailsButton.setOnClickListener {
+            val expanded = technical.visibility != View.VISIBLE
+            technical.visibility = if (expanded) View.VISIBLE else View.GONE
+            detailsButton.text = if (expanded) "Masquer les détails techniques" else "Voir les détails techniques et options"
         }
-        button("Lancer le diagnostic", primary = true) { refresh() }
-        section("Configuration privée")
+        target = technical
+        section("Détails techniques")
+        text("Les informations affichées ici sont lues automatiquement par Android et par les vérifications du Launcher.")
+        result = text("").apply { setTextColor(ink); setTextIsSelectable(true) }
+        section("Options et partage")
         contact = text("")
         email = savedInstanceState?.getString("email")
         pair("Importer info-perso.json", { importPersonal() }, "Effacer", { email = null; showContact() })
-        section("Rapport et partage")
         mailButton = pair("Exporter JSON", { refresh(); exportReport() }, "Envoyer par mail", { sendMail() }).second
-        pair("Capturer écran", { captureScreen() }, "Partager JSON", { refresh(); shareReport(null) })
-        showContact()
-        button("Copier le rapport JSON") {
+        pair("Partager JSON", { refresh(); shareReport(null) }, "Copier le rapport", {
             refresh()
             (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(
-                ClipData.newPlainText("Blobora diagnostic", report.toString()))
+                ClipData.newPlainText("Info autoradio", report.toString()))
+            toast("Rapport copié")
+        })
+        showContact()
+        pendingExport = savedInstanceState?.getString("pendingExport")
+        refresh()
+            (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(
+                ClipData.newPlainText("Info autoradio", report.toString()))
             toast("Rapport copié")
         }
         section("2. Résultats")
@@ -193,16 +195,14 @@ class DiagnosticActivity : Activity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putString("declared", declared.text.toString())
         outState.putString("pendingExport", pendingExport)
-        outState.putString("pendingCapture", pendingCapture)
         outState.putString("email", email)
     }
 
     private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
 
     private fun refresh() {
-        val core = AndroidDiagnostic.collect(this, declared.text.toString())
+        val core = AndroidDiagnostic.collect(this)
         val caps = core.getJSONObject("capabilities")
         val sdk = caps.getJSONObject("sdk").optInt("value", -1)
         val probes = ApiProbes.run()
@@ -220,49 +220,49 @@ class DiagnosticActivity : Activity() {
         }
         val buildRelease = caps.getJSONObject("release").optString("value", "")
         fun matches(value: String, family: String): Boolean = value == family || value.startsWith(family + ".")
-        val entered = declared.text.toString().trim()
-        val sdkReleaseConsistency = if (sdkRelease == null || buildRelease.isBlank() || buildRelease == "null") "unknown"
-            else if (matches(buildRelease,sdkRelease)) "consistent" else "inconsistent"
-        val displayedSdkConsistency = if (sdkRelease == null || entered.isBlank()) "unknown"
-            else if (matches(entered,sdkRelease)) "consistent" else "inconsistent"
-        report = JSONObject().put("probeVersion",1).put("diagnostic",core)
-            .put("sdkExpectedRelease",sdkRelease ?: JSONObject.NULL)
-            .put("sdkReleaseConsistency",sdkReleaseConsistency)
-            .put("displayedSdkConsistency",displayedSdkConsistency)
-            .put("apiProbes",probes).put("apiSdkConflicts",conflicts)
-        val names = linkedMapOf("sdk" to "SDK/API annoncé", "release" to "Version système RELEASE",
+        val consistency = if (sdkRelease == null || buildRelease.isBlank() || buildRelease == "null") "unknown"
+            else if (matches(buildRelease, sdkRelease)) "consistent" else "inconsistent"
+        report = JSONObject().put("probeVersion", 1).put("diagnostic", core)
+            .put("sdkExpectedRelease", sdkRelease ?: JSONObject.NULL)
+            .put("sdkReleaseConsistency", consistency)
+            .put("apiProbes", probes).put("apiSdkConflicts", conflicts)
+        versionSummary.text = if (sdkRelease == null || sdk <= 0) {
+            "Version Android non reconnue (niveau API ${if (sdk > 0) sdk else "indisponible"})"
+        } else "Android $sdkRelease"
+        if (consistency == "inconsistent") {
+            versionWarning.text = "Version annoncée à vérifier : le système indique Android $buildRelease, mais les informations techniques correspondent à Android $sdkRelease. Une version intermédiaire ou une personnalisation du constructeur peut expliquer cette différence ; elle ne prouve pas une falsification."
+            versionWarning.visibility = View.VISIBLE
+        } else {
+            versionWarning.text = ""
+            versionWarning.visibility = View.GONE
+        }
+        val names = linkedMapOf("sdk" to "Niveau API système", "release" to "Version annoncée par Android",
             "manufacturer" to "Fabricant", "model" to "Modèle", "hardware" to "Matériel", "board" to "Carte",
-            "abis" to "ABI", "ramBytes" to "RAM accessible (octets)", "storageBytes" to "Stockage applicatif (octets)",
+            "abis" to "Architecture", "ramBytes" to "Mémoire vive (octets)", "storageBytes" to "Stockage applicatif (octets)",
             "widthPx" to "Largeur (px)", "heightPx" to "Hauteur (px)", "densityDpi" to "Densité (dpi)",
             "webViewVersion" to "WebView", "glEsVersion" to "OpenGL ES")
-        fun status(s:String) = when(s) { "consistent" -> "cohérent"; "inconsistent" -> "incohérence"; else -> "inconnu" }
         result.text = buildString {
-            append("Version saisie : ").append(if(entered.isBlank()) "non renseignée" else entered).append('\n')
-            append("Version attendue d'après SDK : ").append(sdkRelease ?: "inconnue").append('\n')
-            append("Saisie / RELEASE : ").append(status(core.getString("releaseConsistency"))).append('\n')
-            append("Saisie / SDK : ").append(status(displayedSdkConsistency)).append('\n')
-            append("RELEASE / SDK : ").append(status(sdkReleaseConsistency)).append("\n\n")
-            for ((key,label) in names) {
+            append("Version annoncée par Android : ").append(if (buildRelease.isBlank() || buildRelease == "null") "indisponible" else buildRelease).append('\n')
+            append("Niveau API Android : ").append(if (sdk > 0) sdk else "indisponible").append("\n\n")
+            for ((key, label) in names) {
                 val field = caps.getJSONObject(key)
                 append(label).append(" : ").append(if (field.isNull("value")) "indisponible" else field.get("value")).append('\n')
-                append("  Nature : ").append(when(field.optString("status")) {
-                    "reported" -> "déclarée par le système"
-                    "observed" -> "observée via API"
-                    else -> "inconnue"
-                }).append(" · ").append(field.optString("method"))
-                    .append(" · confiance : ").append(field.optString("confidence")).append('\n')
+                append("  Origine : ").append(when (field.optString("status")) {
+                    "reported" -> "valeur fournie par Android"
+                    "observed" -> "mesure lue par une fonction Android"
+                    else -> "indisponible"
+                }).append('\n')
             }
-            append("\nTests d'API (exécution réelle, sans action matérielle)\n")
+            append("\nVérifications de fonctions Android (automatiques)\n")
             for (i in 0 until probes.length()) {
-                val p=probes.getJSONObject(i)
-                append("API ").append(p.getInt("introducedApi")).append(" — ").append(p.getString("name"))
-                    .append(" : ").append(when(p.getString("status")) {"success" -> "réussi"; "missing" -> "absent"; else -> "erreur"}).append('\n')
+                val p = probes.getJSONObject(i)
+                append("Fonction Android ${p.getInt("introducedApi")} — ${p.getString("name")} : ")
+                    .append(when (p.getString("status")) { "success" -> "disponible"; "missing" -> "absente"; else -> "erreur" }).append('\n')
             }
-            append("Contradictions API / SDK : ").append(conflicts.length()).append("\n\n")
-            append("Les métadonnées peuvent être modifiées par le firmware. Les sondes vérifient des capacités, pas une version exacte ni une certification de compatibilité.")
+            append("Écarts trouvés par les vérifications : ").append(conflicts.length()).append("\n\n")
+            append("Ces vérifications contrôlent quelques fonctions Android. Elles ne certifient pas la compatibilité complète de l’autoradio.")
         }
     }
-
     private fun showContact() {
         contact.text = email?.let { "Destinataire : " + it } ?: "Aucun destinataire importé"
         mailButton.isEnabled = email != null
@@ -306,7 +306,7 @@ class DiagnosticActivity : Activity() {
             val uri = Uri.parse("content://" + packageName + ".reports/" + token)
             base.apply {
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "Blobora Diagnostic — rapport Android")
+                putExtra(Intent.EXTRA_SUBJECT, "Info autoradio — rapport Android")
                 if (recipient != null) putExtra(Intent.EXTRA_EMAIL, arrayOf(recipient))
                 clipData = ClipData.newRawUri("Rapport JSON", uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -320,35 +320,13 @@ class DiagnosticActivity : Activity() {
         } catch (_: Exception) { toast("Partage indisponible : utilisez Exporter JSON.") }
     }
 
-    private fun captureScreen() {
-        var bitmap: Bitmap? = null
-        try {
-            val view = window.decorView
-            if (view.width <= 0 || view.height <= 0 || view.width.toLong() * view.height > 8_000_000L)
-                error("Capture incompatible")
-            val image = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-            bitmap = image
-            view.draw(Canvas(image))
-            val file = File(cacheDir, "diagnostic-capture.png")
-            file.outputStream().use { if (!image.compress(Bitmap.CompressFormat.PNG, 100, it)) error("PNG") }
-            pendingCapture = file.name
-            startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "image/png"
-                putExtra(Intent.EXTRA_TITLE, "blobora-diagnostic.png")
-            }, 103)
-        } catch (_: Exception) { pendingCapture = null; toast("Capture indisponible") }
-        catch (_: OutOfMemoryError) { pendingCapture = null; toast("Mémoire insuffisante pour capturer") }
-        finally { bitmap?.recycle() }
-    }
-
     private fun exportReport() {
         pendingExport = report?.toString(2)
         try {
             startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
                 type = "application/json"
-                putExtra(Intent.EXTRA_TITLE, "blobora-android-diagnostic.json")
+                putExtra(Intent.EXTRA_TITLE, "blobora-info-autoradio.json")
             }, 101)
         } catch (_: RuntimeException) { pendingExport = null; toast("Gestionnaire de fichiers indisponible : utilisez Copier le rapport JSON.") }
     }
@@ -365,21 +343,6 @@ class DiagnosticActivity : Activity() {
                 showContact()
                 toast("Destinataire importé")
             } catch (_: Exception) { toast("Fichier info-perso.json invalide ; configuration conservée") }
-            return
-        }
-        if (requestCode == 103) {
-            val name = pendingCapture
-            pendingCapture = null
-            val file = File(cacheDir, "diagnostic-capture.png")
-            try {
-                if (resultCode == RESULT_OK && name == file.name) {
-                    val uri = data?.data ?: error("No destination")
-                    val stream = contentResolver.openOutputStream(uri) ?: error("No stream")
-                    stream.use { out -> file.inputStream().use { it.copyTo(out) } }
-                    toast("Capture PNG enregistrée")
-                }
-            } catch (_: Exception) { toast("Échec de l'export PNG") }
-            finally { file.delete() }
             return
         }
         if (requestCode != 101) return
