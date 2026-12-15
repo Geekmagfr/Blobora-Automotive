@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LCH-27: captures one page of an application chosen in the Launcher, here the Blobora diagnostic, through
+# LCH-27: captures one page of an application chosen in the Launcher, here the Info autoradio screen, through
 # the accessibility service. Runs on the emulator; it does not qualify a real vehicle application.
 api_version="${1:?API version required}"
 set -euo pipefail
@@ -44,10 +44,10 @@ reach 'Ordinateur de bord de l’application véhicule' || fail "application men
 tap 'Ordinateur de bord de l’application véhicule'
 reach 'Voir toutes les applications' || fail "the service is not recognised as enabled"
 tap 'Voir toutes les applications'
-reach 'Blobora Diagnostic' || fail "application missing from the list"
+reach 'Info autoradio' || fail "application missing from the list"
 # uiautomator disconnects the other accessibility services while it dumps: let ours come back.
 sleep 5
-tap 'Blobora Diagnostic'
+tap 'Info autoradio'
 sleep 8
 adb exec-out screencap -p > "$work/capture-api$api_version.png"
 bar=$((height - 44 * density / 160))
