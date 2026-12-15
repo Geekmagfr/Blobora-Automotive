@@ -120,7 +120,10 @@ class HomeActivity : Activity() {
                     handleUiAction(request.url.toString())
 
                 override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
+                    val wasOpen = panelOpen
                     panelOpen = url != null && Uri.parse(url).fragment in setOf("apps", "vehicle")
+                    // The clock waited while the panel was open: catch up once it is closed.
+                    if (wasOpen && !panelOpen) themeHandler.post { refreshDashboardClock() }
                 }
 
                 override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
@@ -317,7 +320,8 @@ class HomeActivity : Activity() {
     private fun clockSignature(): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date())
 
     private fun refreshDashboardClock() {
-        if (renderedClockSignature == clockSignature()) return
+        // Refreshing the clock reloads the page, which would close the open panel under the finger.
+        if (panelOpen || renderedClockSignature == clockSignature()) return
         dashboardWebView?.let(::renderDashboardHtml)
     }
 
