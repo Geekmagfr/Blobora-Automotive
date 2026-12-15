@@ -330,7 +330,12 @@ object HeadUnitMonitor {
             return
         }
         rawMessage("Y:$module/$code", ByteArray(ints.size * 4) { (ints[it / 4] shr (24 - 8 * (it % 4))).toByte() })
-        publish(fytOpenings.update(code, ints[0]), HeadUnitSource.FYT)
+        val openings = fytOpenings.update(code, ints[0])
+        if (fytOpenings.disproved) {
+            store.forget(HeadUnitSource.FYT)
+            changed()
+        }
+        publish(openings, HeadUnitSource.FYT)
     }
 
     /* ---- TopWay ---- */
