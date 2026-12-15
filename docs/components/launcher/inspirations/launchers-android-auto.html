@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide des Launchers Android Auto & Autoradio Android</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #131a2a;
+            --bg-card: #192236;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-purple: #818cf8;
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background: radial-gradient(circle at top center, #1e293b 0%, var(--bg-primary) 75%);
+            padding: 4.5rem 1.5rem 3.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .badge-top {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 9999px;
+            margin-bottom: 1.25rem;
+        }
+
+        header h1 {
+            font-size: clamp(1.9rem, 4vw, 2.85rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            max-width: 820px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem 5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .dot-popular {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            box-shadow: 0 0 12px var(--accent-blue);
+        }
+
+        .dot-oss {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-emerald);
+            box-shadow: 0 0 12px var(--accent-emerald);
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .screenshot-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #070a11;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .screenshot-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .screenshot-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .tag-license {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            padding: 0.25rem 0.65rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: 6px;
+            backdrop-filter: blur(8px);
+        }
+
+        .tag-commercial {
+            background: rgba(15, 23, 42, 0.78);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .tag-opensource {
+            background: rgba(6, 78, 59, 0.85);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-pill {
+            font-size: 0.75rem;
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .links-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            flex: 1 1 auto;
+        }
+
+        .btn-store {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-store:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-git {
+            background-color: #059669;
+            color: #ffffff;
+        }
+
+        .btn-git:hover {
+            background-color: #047857;
+        }
+
+        .btn-site {
+            background-color: rgba(255, 255, 255, 0.07);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-site:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .info-banner {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 12px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 3rem;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+        }
+
+        .info-banner strong {
+            color: var(--accent-blue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge-top">Infodivertissement & Autoradios Android</div>
+        <h1>Les Meilleurs Launchers pour Voiture</h1>
+        <p>Sélection des interfaces les plus populaires sur Google Play et des projets open source communautaires avec captures d'écran réelles et liens officiels.</p>
+    </header>
+
+    <main class="container">
+
+        <div class="info-banner">
+            <strong>Note technique :</strong> L'interface native d'Android Auto ne permet pas de remplacer son écran d'accueil par un lanceur tiers. Les applications ci-dessous s'installent sur un <strong>autoradio Android</strong> (head unit) ou une tablette dédiée dans le véhicule. Des solutions comme <em>Open Headunit</em> permettent ensuite d'afficher Android Auto directement sur cet écran.
+        </div>
+
+        <!-- SECTION 1 : POPULAIRES -->
+        <div class="section-header">
+            <h2 class="section-title"><span class="dot-popular"></span> Launchers Android Voiture Populaires</h2>
+            <span class="section-subtitle">Disponibles sur Google Play Store</span>
+        </div>
+
+        <div class="grid">
+            <!-- AGAMA -->
+            <article class="card">
+                <div class="screenshot-wrapper">
+                    <img src="https://play-lh.googleusercontent.com/_KULWy4zMmlL7bZTVjEXQazLm-uqBoO9tACE5PhWg7-Yh2O6UYsCigAZqAFYMxbbstc5IYQxnVVbgtEfOf_EsTU=w1052-h592-rw" alt="Capture d'écran officielle AGAMA Car Launcher" loading="lazy">
+                    <span class="tag-license tag-commercial">Freemium / Pro</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">AGAMA Car Launcher</h3>
+                    <p class="card-desc">Interface ergonomique organisée autour d'un compteur central (vitesse GPS ou données OBD2) et de 6 grands raccourcis latéraux personnalisables, pensée pour une lisibilité optimale au volant.</p>
+                    <div class="features">
+                        <span class="feature-pill">Compteur OBD2 / GPS</span>
+                        <span class="feature-pill">6 raccourcis rapides</span>
+                        <span class="feature-pill">Lecteur audio intégré</span>
+                    </div>
+                    <div class="links-group">
+                        <a href="https://play.google.com/store/apps/details?id=altergames.carlauncher" target="_blank" rel="noopener noreferrer" class="btn btn-store">
+                            <svg viewBox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+                            Google Play
+                        </a>
+                        <a href="https://altergames.ru/agama/" target="_blank" rel="noopener noreferrer" class="btn btn-site">
+                            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,19.93C7.05,19.44 4,16.08 4,12C4,11.38 4.08,10.78 4.21,10.21L9,15V16A1,1 0 0,0 10,17M17.9,17.39C17.64,16.58 16.9,16 16,16H15V13A1,1 0 0,0 14,12H8V10H10A1,1 0 0,0 11,9V7H13A2,2 0 0,0 15,5V4.59C17.93,5.77 20,8.64 20,12C20,14.08 19.2,15.97 17.9,17.39Z"/></svg>
+                            Site officiel
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CarWebGuru -->
+            <article class="card">
+                <div class="screenshot-wrapper">
+                    <img src="https://play-lh.googleusercontent.com/wpJCb_ywLTQq60RUuKFqMuyx1E-3SLlXSBIvYAFb98UUM7ZIG8BZC4jfpqk25bhKCA_4NaubO5h6LuQzXHkttw=w1052-h592-rw" alt="Capture d'écran officielle CarWebGuru Car Launcher" loading="lazy">
+                    <span class="tag-license tag-commercial">Freemium / Thèmes</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">CarWebGuru Car Launcher</h3>
+                    <p class="card-desc">Réputé pour sa vaste bibliothèque de thèmes (cadrans analogiques, tableaux de bord numériques, véhicules 3D) ainsi que ses widgets de suivi GPS et d'analyse de trajets.</p>
+                    <div class="features">
+                        <span class="feature-pill">Thèmes 3D & Analogiques</span>
+                        <span class="feature-pill">Widgets système</span>
+                        <span class="feature-pill">Statistiques GPS</span>
+                    </div>
+                    <div class="links-group">
+                        <a href="https://play.google.com/store/apps/details?id=com.softartstudio.carwebguru" target="_blank" rel="noopener noreferrer" class="btn btn-store">
+                            <svg viewBox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+                            Google Play
+                        </a>
+                        <a href="https://carwebguru.com/" target="_blank" rel="noopener noreferrer" class="btn btn-site">
+                            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,19.93C7.05,19.44 4,16.08 4,12C4,11.38 4.08,10.78 4.21,10.21L9,15V16A1,1 0 0,0 10,17M17.9,17.39C17.64,16.58 16.9,16 16,16H15V13A1,1 0 0,0 14,12H8V10H10A1,1 0 0,0 11,9V7H13A2,2 0 0,0 15,5V4.59C17.93,5.77 20,8.64 20,12C20,14.08 19.2,15.97 17.9,17.39Z"/></svg>
+                            Site officiel
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Car Launcher (Apps LabDev) -->
+            <article class="card">
+                <div class="screenshot-wrapper">
+                    <img src="https://i.ytimg.com/vi/KV1VXaN_AEw/hqdefault.jpg" alt="Capture d'écran Car Launcher par Apps LabDev" loading="lazy">
+                    <span class="tag-license tag-commercial">Gratuit / Pro</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Car Launcher (Apps LabDev)</h3>
+                    <p class="card-desc">Véritable ordinateur de bord complet intégrant compteur de vitesse circulaire, odomètres multiples (ODO, Trip A/B), tests d'accélération et affichage simultané de la carte GPS.</p>
+                    <div class="features">
+                        <span class="feature-pill">Ordinateur de bord</span>
+                        <span class="feature-pill">Carte intégrée</span>
+                        <span class="feature-pill">Mesures 0-100 km/h</span>
+                    </div>
+                    <div class="links-group">
+                        <a href="https://play.google.com/store/apps/details?id=com.autolauncher.motorcar.free" target="_blank" rel="noopener noreferrer" class="btn btn-store">
+                            <svg viewBox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+                            Google Play (Gratuit)
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=com.autolauncher.motorcar" target="_blank" rel="noopener noreferrer" class="btn btn-site">
+                            Version Pro
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Car Nebula -->
+            <article class="card">
+                <div class="screenshot-wrapper">
+                    <img src="https://carnebula.com/assets/car-nebula-car-launcher-home-screen.webp" alt="Capture d'écran Car Nebula Car Launcher" loading="lazy">
+                    <span class="tag-license tag-commercial">Freemium</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Car Nebula</h3>
+                    <p class="card-desc">Interface moderne divisée en trois panneaux : télémétrie et régime moteur à gauche, visualisation du véhicule (température moteur, batterie, éco-conduite) au centre et carte à droite.</p>
+                    <div class="features">
+                        <span class="feature-pill">Télémétrie OBD2</span>
+                        <span class="feature-pill">Score éco-conduite</span>
+                        <span class="feature-pill">Split-screen natif</span>
+                    </div>
+                    <div class="links-group">
+                        <a href="https://play.google.com/store/apps/details?id=com.carnebula.launcher" target="_blank" rel="noopener noreferrer" class="btn btn-store">
+                            <svg viewBox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+                            Google Play
+                        </a>
+                        <a href="https://carnebula.com/" target="_blank" rel="noopener noreferrer" class="btn btn-site">
+                            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,19.93C7.05,19.44 4,16.08 4,12C4,11.38 4.08,10.78 4.21,10.21L9,15V16A1,1 0 0,0 10,17M17.9,17.39C17.64,16.58 16.9,16 16,16H15V13A1,1 0 0,0 14,12H8V10H10A1,1 0 0,0 11,9V7H13A2,2 0 0,0 15,5V4.59C17.93,5.77 20,8.64 20,12C20,14.08 19.2,15.97 17.9,17.39Z"/></svg>
+                            Site officiel
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <!-- SECTION 2 : OPEN SOURCE -->
+        <div class="section-header">
+            <h2 class="section-title"><span class="dot-oss"></span> Projets & Launchers Open Source</h2>
+            <span class="section-subtitle">Code source ouvert sur GitHub & Releases APK</span>
+        </div>
+
+        <div class="grid">
+            <!-- OpenLauncher -->
+            <article class="card">
+                <div class="screenshot-wrapper">
+                    <img src="https://i.redd.it/anzf9kxwta8h1.png" alt="Capture d'écran réelle OpenLauncher" loading="lazy">
+                    <span class="tag-license tag-opensource">Open Source (GitHub)</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">OpenLauncher (dw2lam)</h3>
+                    <p class="card-desc">Lanceur open source léger conçu pour les autoradios Android de seconde monte. Fonctionne hors ligne par défaut avec barre latérale, carte centrale, météo adaptative, boussole et lecteur multimédia.</p>
+                    <div class="features">
+                        <span class="feature-pill">Offline-first</span>
+                        <span class="feature-pill">Sans pistage / léger</span>
+                        <span class="feature-pill">APK GitHub Releases</span>
+                    </div>
+                    <div class="links-group">
+                        <a href="https://github.com/dw2lam/openlauncher" target="_blank" rel="noopener noreferrer" class="btn btn-git">
+                            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg>
+                            Dépôt GitHub
+                        </a>
+                        <a href="https://github.com/dw2lam/openlauncher/releases" target="_blank" rel="noopener noreferrer" class="btn btn-site">
+                            Télécharger l'APK
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Open Headunit -->
+            <article class="card">
+                <div class="screenshot-wrapper">
+                    <img src="https://play-lh.googleusercontent.com/G6sd5Ahic_a9O70YkyaWj4IRGN-4FZG5TYMRoQM2FUvyhaALlR1YZrI8vuGy9RlqSzKYbdhC3ZZJVMmdo5ch5g=w1052-h592-rw" alt="Capture d'écran Open Headunit Android Auto" loading="lazy">
+                    <span class="tag-license tag-opensource">Open Source (GPL-3.0)</span>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">Open Headunit</h3>
+                    <p class="card-desc">Récepteur open source (Head Unit) permettant de projeter la véritable interface Android Auto (filaire ou sans fil) sur n'importe quel écran Android ou tablette embarquée.</p>
+                    <div class="features">
+                        <span class="feature-pill">Projection Android Auto</span>
+                        <span class="feature-pill">USB & Wi-Fi</span>
+                        <span class="feature-pill">Play Store + GitHub</span>
+                    </div>
+                    <div class="links-group">
+                        <a href="https://play.google.com/store/apps/details?id=com.andrerinas.headunitrevived" target="_blank" rel="noopener noreferrer" class="btn btn-store">
+                            <svg viewBox="0 0 24 24"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
+                            Google Play
+                        </a>
+                        <a href="https://github.com/andreknieriem/open-headunit" target="_blank" rel="noopener noreferrer" class="btn btn-git">
+                            <svg viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg>
+                            Dépôt GitHub
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+    </main>
+
+    <footer>
+        Page générée avec les captures d'écran officielles et liens de téléchargement directs.
+    </footer>
+
+</body>
+</html>

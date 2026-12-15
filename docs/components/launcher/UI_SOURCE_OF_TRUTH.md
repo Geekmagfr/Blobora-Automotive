@@ -6,6 +6,10 @@ Le Mode Autoradio d’Auto Cloud, la maquette locale `apps/launcher/prototype/` 
 
 Toute modification visuelle part de Portal, puis est reportée dans la maquette locale et dans l’adaptation Android. Une évolution web d’Auto Cloud n’est jamais écrasée par une évolution du Launcher Android. La CI Android impose des fichiers d’interface script-free et hors ligne : ce garde-fou ne doit pas être retiré.
 
+## Thèmes d’interface
+
+La référence unique Portal devient multi-thèmes : **Blobora Origin** désigne l'interface active historique (et non l'archive verte), **Blobora Horizon** la première alternative. Les thèmes partagent les mêmes widgets et préférences métier ; ils ne changent pas la direction Portal → Automotive ni les garde-fous Android. Voir [THEME_ENGINE.md](THEME_ENGINE.md).
+
 ## Archives
 
 - L’ancienne interface verte utilisée par l’APK et sa feuille CSS sont conservées sous apps/launcher/themes/green/ comme thème alternatif futur. Elles sont retirées du rendu courant et ne font plus l’objet de développement.

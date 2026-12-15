@@ -141,3 +141,11 @@ Sur beaucoup d’autoradios Android, le boîtier CAN vendu avec le poste décode
 Règles : une valeur absente ou périmée reste inconnue ; chaque valeur affiche sa source ; l’ordre de priorité est fixe (apprentissage, services structurés, propriétés, journal, diffusions, écran de l’application véhicule) ; les diffusions ne sont recherchées que dans les applications véhicule préinstallées et tout sujet personnel (téléphone, messages, contacts, position…) est exclu. Les signaux hors Vehicle API v1 (température extérieure, batterie, litres, moyennes) restent internes au Launcher : le contrat n’est pas élargi.
 
 **Raison :** cette voie donne portes et ordinateur de bord sans matériel supplémentaire, y compris les états que l’OBD-II ne couvre pas. Elle ne vaut que si un boîtier CAN compatible est branché : une voiture VAN comme la 307 n’est pas couverte et garde le chemin BBX. Les interfaces sont des observations sur quelques postes, non documentées par leurs fabricants ; elles peuvent changer.
+
+## ADR-0020 — Thèmes d’interface et widgets universels
+
+**Statut :** décision produit acceptée par Eric le 15/12/2026 ; portage et SDK à qualifier. Complète ADR-0018 et LCH-10, ne les remplace pas.
+
+Un registre de thèmes détermine structure, zones et présentation, sans dupliquer widgets, services ou données. Origin est le défaut/repli ; Horizon est le premier rendu alternatif original. Le choix du thème est indépendant de la palette et des profils matériels. La référence reste Auto Cloud (Portal), puis report local et Android script-free. Les thèmes communautaires seront déclaratifs, validés et désactivables ; aucun code tiers arbitraire. Voir [contrat Theme Engine](components/launcher/THEME_ENGINE.md).
+
+**Raison :** rendre l'interface entièrement personnalisable et extensible sans reproduire les implémentations ni les états métier ; permettre une expérience légère et des rendus modernes selon capacités.

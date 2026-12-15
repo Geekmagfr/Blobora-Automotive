@@ -135,3 +135,14 @@ La maquette de référence est la copie Portal du Mode Autoradio, [`public/asset
 | Besoin | Fonction | État | Validation |
 |---|---|---|---|
 | LCH-28 | Diagnostic harmonisé au Launcher, clair/sombre, contrôles et saisie | ◐ | Qualification API 28/36 et captures prévues ; rapport et partage inchangés. |
+
+## Thèmes d’interface complets (15/12/2026)
+
+| Réf. | Attente | État | Suite |
+|---|---|:---:|---|
+| THM-01 | Origin historique, défaut et repli ; Horizon première alternative | ◐ | LCH-29 / CLD-31, validation Auto Cloud |
+| THM-02 | Widgets, gestes, données et réglages indépendants du thème | ◐ | CLD-31, LCH-30/31 ; aucune intégration Android revendiquée |
+| THM-03 | Rendus adaptés, profils de performance et autres thèmes | ☐ | LCH-32 |
+| THM-04 | SDK et catalogue communautaire contrôlé | ☐ | LCH-33 |
+
+Voir [Theme Engine](THEME_ENGINE.md).

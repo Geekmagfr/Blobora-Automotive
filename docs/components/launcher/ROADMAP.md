@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 13/28
+**Préfixe :** LCH · **Progression :** 13/33
 
 La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
@@ -20,7 +20,8 @@ La liste des attentes IHM, leur état d'intégration et les validations restante
 | LCH-J12 | Widget Voiture | LCH-23 | 0/1 |
 | LCH-J13 | Adaptation Android à la référence Cloud | LCH-24 | 1/1 |
 | LCH-J14 | Données de l’autoradio et apprentissage | LCH-25 à LCH-27 | 0/3 |
-| LCH-J15 | Diagnostic harmonisé | LCH-28 | 0/1 |
+| LCH-J15 | Thèmes d’interface et widgets universels | LCH-29 à LCH-33 | 0/5 |
+| LCH-J16 | Diagnostic harmonisé | LCH-28 | 0/1 |
 
 ## Tâches
 
@@ -76,3 +77,11 @@ Demandé par Eric le 15/12/2026 : le Launcher récupère et interprète ce que l
 
 
 - ◐ **LCH-28 — Harmonisation visuelle du diagnostic Android** : reprend la palette claire/sombre, les surfaces, boutons arrondis, états focus/pression/désactivation et champ de saisie du Launcher natif. Aucun changement de collecte, de rapport, de permissions ou de partage. Les parcours existants depuis l’accueil et les paramètres passent la qualification API 28/36 ; captures de référence. Demandé par Eric le 15/12/2026. Dépend de LCH-01, LCH-24 ; suivi de la maquette web dans Portal (CLD-30).
+
+## Launcher Theme Engine & Universal Widgets (15/12/2026)
+
+- ◐ **LCH-29 — Cadrage des thèmes et widgets universels** : spécification, inspirations et audit OpenLauncher, Origin/Horizon, ADR-0020, coordination CLD-31. [Spécification](THEME_ENGINE.md). Dépend de : ADR-0018.
+- ☐ **LCH-30 — Synchronisation de la maquette web Automotive** : report depuis Portal après validation CLD-31, tests navigateur et provenance. Dépend de : CLD-31.
+- ☐ **LCH-31 — Thèmes d’interface Android** : moteur déclaratif local script-free, Origin/Horizon, repli, widgets communs, qualification API 28/36. Dépend de : LCH-30, LCH-24.
+- ☐ **LCH-32 — Variantes, performance et thèmes futurs** : compact/standard/étendu, profils adaptatifs selon diagnostic et surfaces, Pulse/Heritage/Touring/Vision ; valider par incréments. Dépend de : LCH-31, CORE-05, LCH-07.
+- ☐ **LCH-33 — Theme SDK et catalogue** : manifeste versionné, intégrité, compatibilité, licences et documentation, voie communautaire Auto Cloud ; pas de code non fiable dans l’APK. Dépend de : LCH-32, CLD-05/06.

@@ -30,7 +30,7 @@ Intérêt : abstraction générique des données véhicule. Licence précédemme
 
 ### OpenLauncher
 https://github.com/dw2lam/openlauncher  
-Intérêt : launcher aftermarket et simplicité.
+Intérêt : launcher aftermarket et simplicité. Vérification le 15/12/2026 : métadonnées GitHub sans licence et aucun LICENSE à la racine ; décision INSPIRE (Horizon), aucun code, asset ni reproduction d’écran. [Inventaire et contrat des thèmes](components/launcher/THEME_ENGINE.md).
 
 ### Kesh Car Launcher
 https://github.com/Kesh-2k/kesh-car-launcher  
