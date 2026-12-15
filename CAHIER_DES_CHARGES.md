@@ -146,7 +146,7 @@ Objectifs : lisible, grandes zones tactiles, faible latence, peu d'animations, t
 
 Une extension déclare son identifiant, nom, version, version API, licence, prérequis et permissions. Elle peut être installée, activée, désactivée, mise à jour et supprimée lorsque possible.
 
-Les extensions web HTML/CSS/JS/TypeScript utilisent un bridge natif strictement contrôlé. Les thèmes modifient l'apparence, jamais la logique métier.
+Les extensions web HTML/CSS/JS/TypeScript utilisent un bridge natif strictement contrôlé. Les thèmes modifient l'apparence, jamais la logique métier. Un thème peut transformer toute l'interface et sa composition ; le catalogue universel des widgets, leurs identifiants, services et réglages restent indépendants. Blobora Origin est le thème par défaut et de repli ; Blobora Horizon est la première alternative. Voir [Theme Engine & Universal Widgets](docs/components/launcher/THEME_ENGINE.md). Le mode clair/sombre, la disposition de bureau et le profil matériel restent distincts.
 
 ## 13. Trips / carburant / coûts
 

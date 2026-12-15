@@ -23,3 +23,7 @@ Le Launcher consomme des états sémantiques depuis la Vehicle API et les adapta
 Écrans et parcours, personnalisation, widgets, permissions, sources véhicule exactes, compatibilité Android, fonctionnement au démarrage, modes dégradés, critères d'acceptation et tests.
 
 La cible exacte doit préciser si « Android Auto » désigne un autoradio sous Android, la projection Android Auto depuis un téléphone ou Android Automotive OS.
+
+## Interfaces interchangeables
+
+La proposition validée le 15/12/2026 est détaillée dans [Theme Engine & Universal Widgets](THEME_ENGINE.md). Origin est le thème historique par défaut ; Horizon constitue la première alternative. Le web Auto Cloud est la première cible de réalisation, suivie du report local puis Android après validation ergonomique.
