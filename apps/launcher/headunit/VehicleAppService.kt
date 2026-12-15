@@ -33,7 +33,7 @@ import kotlin.math.abs
 class VehicleAppService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
     private val windows by lazy { getSystemService(Context.WINDOW_SERVICE) as WindowManager }
-    private var overlay: View? = null
+    private var cover: View? = null
     private var capture: Capture? = null
     private var replay: Replay? = null
     private var lastRead = 0L
@@ -178,7 +178,7 @@ class VehicleAppService : AccessibilityService() {
                     current.free = !current.free
                     touches.visibility = if (current.free) View.GONE else View.VISIBLE
                     // The window must shrink to the bar, or it would still hold the touches.
-                    overlay?.let { windows.updateViewLayout(it, parameters(if (current.free) WindowManager.LayoutParams.WRAP_CONTENT else WindowManager.LayoutParams.MATCH_PARENT)) }
+                    cover?.let { windows.updateViewLayout(it, parameters(if (current.free) WindowManager.LayoutParams.WRAP_CONTENT else WindowManager.LayoutParams.MATCH_PARENT)) }
                     message.text = if (current.free) "Main libre : vos gestes ne sont plus notés. Touchez de nouveau « Main libre » pour reprendre." else "Vos gestes sont notés."
                 }, style.share(8))
             }, style.spaced(4))
@@ -221,7 +221,7 @@ class VehicleAppService : AccessibilityService() {
         }
 
         private fun letThrough(on: Boolean) {
-            val view = overlay ?: return
+            val view = cover ?: return
             windows.updateViewLayout(view, parameters(WindowManager.LayoutParams.MATCH_PARENT, touchable = !on))
         }
     }
@@ -308,7 +308,7 @@ class VehicleAppService : AccessibilityService() {
     }
 
     private fun letGestureThrough(on: Boolean) {
-        overlay?.let { windows.updateViewLayout(it, parameters(WindowManager.LayoutParams.MATCH_PARENT, touchable = !on)) }
+        cover?.let { windows.updateViewLayout(it, parameters(WindowManager.LayoutParams.MATCH_PARENT, touchable = !on)) }
     }
 
     private fun endReplay(problem: String?) {
@@ -333,12 +333,12 @@ class VehicleAppService : AccessibilityService() {
     private fun show(view: View, height: Int) {
         removeOverlay()
         windows.addView(view, parameters(height))
-        overlay = view
+        cover = view
     }
 
     private fun removeOverlay() {
-        overlay?.let { try { windows.removeView(it) } catch (_: IllegalArgumentException) { } }
-        overlay = null
+        cover?.let { try { windows.removeView(it) } catch (_: IllegalArgumentException) { } }
+        cover = null
     }
 
     companion object {
