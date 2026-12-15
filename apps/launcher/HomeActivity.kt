@@ -684,7 +684,7 @@ class HomeActivity : Activity() {
 
     private fun renderShortcutTiles(): String = LauncherShortcuts.ordered(this).joinToString("") { id ->
         val (icon, label, url) = when (id) {
-            LauncherShortcuts.DIAGNOSTIC -> Triple("▦", "Diagnostic", "blobora://open/diagnostic")
+            LauncherShortcuts.DIAGNOSTIC -> Triple("▣", "Info autoradio", "blobora://open/diagnostic")
             LauncherShortcuts.LAUNCHER_SETTINGS -> Triple("⚙", "Réglages", "blobora://open/launcher-settings")
             else -> Triple("☼", "Android", "blobora://open/android-settings")
         }
@@ -847,7 +847,7 @@ class HomeActivity : Activity() {
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     private fun shortcutLabel(id: String): String = when (id) {
-        LauncherShortcuts.DIAGNOSTIC -> "Diagnostic Android"
+        LauncherShortcuts.DIAGNOSTIC -> "Info autoradio"
         LauncherShortcuts.LAUNCHER_SETTINGS -> "Paramètres du Launcher"
         else -> "Paramètres Android"
     }
