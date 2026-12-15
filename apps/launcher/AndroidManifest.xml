@@ -24,6 +24,14 @@
         <activity android:name="org.blobora.automotive.launcher.headunit.VehicleActivity" android:exported="false"/>
         <activity android:name="org.blobora.automotive.launcher.headunit.DoorLearningActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden"/>
         <activity android:name="org.blobora.automotive.launcher.headunit.TripComputerActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <activity android:name="org.blobora.automotive.launcher.headunit.VehicleAppActivity" android:exported="false" android:launchMode="singleTop"/>
+        <!-- LCH-27: off until the user enables it in the Android accessibility settings. -->
+        <service android:name="org.blobora.automotive.launcher.headunit.VehicleAppService" android:exported="true" android:label="@string/vehicle_app_service_label" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/vehicle_app_service"/>
+        </service>
         <service android:name="org.blobora.automotive.launcher.VuCaptureService" android:exported="false" android:foregroundServiceType="mediaProjection"/>
         <!-- LCH-18: Android home screen. The user chooses it in the Android settings; nothing is imposed. -->
         <activity android:name="org.blobora.automotive.launcher.HomeActivity" android:exported="true" android:theme="@style/BloboraHome" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true">

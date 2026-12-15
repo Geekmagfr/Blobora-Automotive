@@ -78,7 +78,8 @@ class VehicleActivity : Activity() {
         val doors = profile.switches.size
         val values = profile.values.values.count { it.state == ValueState.FOUND }
         val known = VehicleSignal.openings.any { HeadUnitMonitor.reading(it) != null }
-        val state = "$doors/$values/$known"
+        val application = VehicleAppProfile.load(this)?.fields?.size ?: 0
+        val state = "$doors/$values/$known/$application"
         val target = menu ?: return
         if (target.tag == state) return
         target.tag = state
@@ -88,6 +89,8 @@ class VehicleActivity : Activity() {
             if (doors > 0) "Appris · $doors" else "3 min", DoorLearningActivity::class.java), style.spaced())
         target.addView(entry("Ordinateur de bord sans application", "Recopiez le tableau de bord, le Launcher retrouve les valeurs",
             if (values > 0) "Trouvées · $values" else "2 min", TripComputerActivity::class.java), style.spaced())
+        target.addView(entry("Ordinateur de bord de l’application véhicule", "Montrez une fois où lire, le Launcher relit ensuite seul",
+            if (application > 0) "Appris · $application" else "2 min", VehicleAppActivity::class.java), style.spaced())
     }
 
     private fun entry(title: String, detail: String, state: String, screen: Class<out Activity>) = style.row().apply {
