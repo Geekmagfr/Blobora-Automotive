@@ -124,7 +124,7 @@ class SettingsActivity : Activity() {
             content.addView(row)
         }
         content.addView(Button(this).apply {
-            text = "Diagnostic Android"
+            text = "Info autoradio"
             setOnClickListener { startActivity(DiagnosticActivity.intent(this@SettingsActivity, LauncherTheme.isLight(this@SettingsActivity))) }
         })
         content.addView(Button(this).apply {
@@ -429,7 +429,7 @@ class SettingsActivity : Activity() {
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     private fun shortcutLabel(id: String): String = when (id) {
-        LauncherShortcuts.DIAGNOSTIC -> "Diagnostic Android"
+        LauncherShortcuts.DIAGNOSTIC -> "Info autoradio"
         LauncherShortcuts.LAUNCHER_SETTINGS -> "Paramètres du Launcher"
         else -> "Paramètres Android"
     }
