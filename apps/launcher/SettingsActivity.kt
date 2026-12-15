@@ -67,6 +67,7 @@ class SettingsActivity : Activity() {
         })
         renderThemeSettings(content)
         renderHomeRoleSettings(content)
+        renderStartupSettings(content)
         renderHomeSettings(content)
         renderGearAdviceSettings(content)
         content.addView(TextView(this).apply {
@@ -215,6 +216,70 @@ class SettingsActivity : Activity() {
             minHeight = dp(48)
             setOnClickListener { openHomeRoleSettings() }
         })
+    }
+
+    private fun renderStartupSettings(content: LinearLayout) {
+        content.addView(TextView(this).apply {
+            text = "Écran de démarrage"
+            textSize = 20f
+            setPadding(0, dp(24), 0, dp(4))
+        })
+        val custom = StartupLogo.hasCustom(this)
+        content.addView(TextView(this).apply {
+            text = (if (custom) "Logo : image choisie." else "Logo : Blobora.") +
+                " Vous pouvez choisir une image PNG, WebP ou JPEG, par exemple le logo de votre véhicule. Elle est copiée et conservée sur cet appareil."
+            setPadding(0, 0, 0, dp(6))
+        })
+        LauncherJournal.last(this, LauncherJournal.STARTUP)?.let { line ->
+            content.addView(TextView(this).apply {
+                text = "Dernier démarrage : $line"
+                setPadding(dp(8), 0, dp(8), dp(4))
+            })
+        }
+        content.addView(Button(this).apply {
+            text = "Choisir le logo de démarrage"
+            minHeight = dp(48)
+            setOnClickListener { pickStartupLogo() }
+        })
+        if (custom) content.addView(Button(this).apply {
+            text = "Revenir au logo Blobora"
+            minHeight = dp(48)
+            setOnClickListener {
+                StartupLogo.reset(this@SettingsActivity)
+                renderShortcuts(content)
+            }
+        })
+    }
+
+    private fun pickStartupLogo() {
+        val picker = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            .addCategory(Intent.CATEGORY_OPENABLE)
+            .setType("image/*")
+            .putExtra(Intent.EXTRA_MIME_TYPES, StartupLogo.pickerTypes)
+        try {
+            startActivityForResult(picker, STARTUP_LOGO_REQUEST)
+        } catch (_: RuntimeException) {
+            Toast.makeText(this, "Sélecteur de fichiers indisponible sur cet appareil", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data
+        if (requestCode != STARTUP_LOGO_REQUEST || resultCode != RESULT_OK || uri == null) return
+        kotlin.concurrent.thread(name = "startup-logo-import") {
+            val imported = StartupLogo.import(applicationContext, uri)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                Toast.makeText(
+                    this,
+                    if (imported) "Logo enregistré. Il s’affichera au prochain démarrage." else "Image illisible ou format non accepté (PNG, WebP ou JPEG).",
+                    Toast.LENGTH_LONG
+                ).show()
+                settingsContent?.let { renderShortcuts(it) }
+            }
+        }
     }
 
     private fun refreshHomeStatus() {
@@ -381,5 +446,6 @@ class SettingsActivity : Activity() {
 
     companion object {
         private const val LOCATION_PERMISSION_REQUEST = 14
+        private const val STARTUP_LOGO_REQUEST = 19
     }
 }

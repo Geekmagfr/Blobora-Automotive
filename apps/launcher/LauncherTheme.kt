@@ -25,6 +25,10 @@ object LauncherTheme {
         val usesStoredLocation: Boolean
     )
 
+    /** Background of the window, the startup screen, the web engine and the native home screen. */
+    fun background(light: Boolean): Int =
+        if (light) android.graphics.Color.rgb(220, 234, 240) else android.graphics.Color.rgb(16, 36, 58)
+
     fun mode(context: Context): String = preferences(context).getString(MODE, MANUAL_DARK) ?: MANUAL_DARK
 
     fun trigger(context: Context): String =

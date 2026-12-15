@@ -5,6 +5,7 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Intent
 import android.content.pm.ResolveInfo
+import android.graphics.drawable.ColorDrawable
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
@@ -55,6 +56,10 @@ class HomeActivity : Activity() {
     private var isInForeground = false
     private var webEngineLost = false
     private var openDialog: Dialog? = null
+    private lateinit var contentHost: FrameLayout
+    private var startupScreen: StartupScreen? = null
+    private var homeBuilt = false
+    private val homePreparation: (LauncherStartup) -> Unit = { prepareHome(it) }
     private val themeHandler = Handler(Looper.getMainLooper())
     private val themeTransition = Runnable { recreate() }
     private val clockTransition = Runnable {
@@ -67,40 +72,99 @@ class HomeActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT) { returnToDashboard() }
         }
-        val startup = (application as LauncherApplication).startup
         renderedShortcutOrder = LauncherShortcuts.ordered(this)
         renderedTheme = themeSignature()
         renderedHomeSettings = homeSettingsSignature()
         renderedDashboardSignature = dashboardSignature()
+        val light = LauncherTheme.isLight(this)
+        window.setBackgroundDrawable(ColorDrawable(LauncherTheme.background(light)))
+        rememberStartWindow(light)
+        contentHost = FrameLayout(this)
+        val root = FrameLayout(this).apply {
+            setBackgroundColor(LauncherTheme.background(light))
+            addView(contentHost, matchParent())
+        }
+        val launcher = application as LauncherApplication
+        val trace = launcher.startupTrace()
+        val screen = if (trace.finished) null else StartupScreen(this, light, trace, ::onStartupFinished)
+        startupScreen = screen
+        if (screen != null) {
+            // Screen readers announce the startup screen, not the content being prepared behind it.
+            contentHost.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+            root.addView(screen, matchParent())
+        }
+        setContentView(root)
+        applyImmersiveMode()
+        // The web engine blocks the main thread while it starts: let the first frame out before.
+        if (screen != null) screen.whenDrawn { launcher.whenReady(homePreparation) } else launcher.whenReady(homePreparation)
+    }
+
+    private fun matchParent() = FrameLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.MATCH_PARENT
+    )
+
+    /** Android 12+ draws the next start window itself: give it the theme chosen in the Launcher. */
+    private fun rememberStartWindow(light: Boolean) {
+        if (Build.VERSION.SDK_INT < 31) return
+        val name = if (light) "BloboraHomeLight" else "BloboraHome"
+        val theme = resources.getIdentifier(name, "style", packageName)
+        if (theme != 0) splashScreen.setSplashScreenTheme(theme)
+    }
+
+    private fun onStartupFinished(reason: StartupEnd) {
+        contentHost.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_AUTO
+        val trace = (application as LauncherApplication).startupTrace()
+        LauncherJournal.append(this, LauncherJournal.STARTUP, "${trace.summary()} · logo ${startupScreen?.logoSource}")
+        startupScreen = null
+        if (reason != StartupEnd.ENGINE_GONE) {
+            dashboardWebView?.sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
+        }
+    }
+
+    private fun prepareHome(startup: LauncherStartup) {
+        val screen = startupScreen
+        if (screen == null) {
+            buildHome(startup)
+            return
+        }
+        screen.reach(StartupStage.ENGINE)
+        // Two more frames, so that the step is visible before the engine takes the main thread.
+        // Posted on the host: the startup screen may be touched away in the meantime.
+        contentHost.postDelayed({ buildHome(startup) }, 32L)
+    }
+
+    private fun buildHome(startup: LauncherStartup) {
+        if (homeBuilt || isFinishing || isDestroyed) return
+        homeBuilt = true
+        renderHome(startup)
+        if (isInForeground) {
+            scheduleThemeTransition()
+            scheduleClockTransition()
+        }
+    }
+
+    private fun finishStartupWithNativeHome() {
+        contentHost.post { startupScreen?.finish(StartupEnd.NATIVE) }
+    }
+
+    private fun renderHome(startup: LauncherStartup) {
         val apps = launcherApps()
         renderedAppsSignature = appsSignature(apps)
         // Android 9's legacy WebView exposes no usable DOM text tree to accessibility services.
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
             showNativeFallback(startup, "Compatibilité Android 9")
+            finishStartupWithNativeHome()
             return
         }
         try {
             val webView = WebView(this)
+            startupScreen?.reach(StartupStage.PAGE)
             val loadingView = createNativeFallback(startup, "Chargement de l’interface")
-            val webContent = FrameLayout(this).apply {
-                addView(webView, FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                ))
-                addView(loadingView, FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                ))
-            }
-            val root = FrameLayout(this).apply {
-                setBackgroundColor(if (LauncherTheme.isLight(this@HomeActivity)) android.graphics.Color.rgb(220, 234, 240) else android.graphics.Color.rgb(16, 36, 58))
-                addView(webContent, FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.MATCH_PARENT
-                ))
-            }
-            setContentView(root)
-            applyImmersiveMode()
+            contentHost.removeAllViews()
+            contentHost.addView(webView, matchParent())
+            // Usable native home screen if the page never comes after the startup screen has gone.
+            contentHost.addView(loadingView, matchParent())
             webView.settings.apply {
                 javaScriptEnabled = false
                 domStorageEnabled = false
@@ -112,7 +176,7 @@ class HomeActivity : Activity() {
                     allowUniversalAccessFromFileURLs = false
                 }
             }
-            webView.setBackgroundColor(if (LauncherTheme.isLight(this)) android.graphics.Color.rgb(220, 234, 240) else android.graphics.Color.rgb(16, 36, 58))
+            webView.setBackgroundColor(LauncherTheme.background(LauncherTheme.isLight(this)))
             webView.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             webView.webViewClient = object : WebViewClient() {
                 @Suppress("DEPRECATION")
@@ -140,9 +204,11 @@ class HomeActivity : Activity() {
 
                 override fun onPageFinished(view: WebView?, url: String?) {
                     if (view == null) return
+                    startupScreen?.reach(StartupStage.LOADED)
                     view.postVisualStateCallback(1L, object : WebView.VisualStateCallback() {
                         override fun onComplete(requestId: Long) {
                             loadingView.visibility = View.GONE
+                            startupScreen?.finish(StartupEnd.FIRST_IMAGE)
                             pageReady = true
                             view.isFocusable = true
                             view.isFocusableInTouchMode = true
@@ -205,8 +271,10 @@ class HomeActivity : Activity() {
             renderDashboardHtml(webView)
         } catch (_: Exception) {
             showNativeFallback(startup, "Interface indisponible")
+            finishStartupWithNativeHome()
         } catch (_: LinkageError) {
             showNativeFallback(startup, "Interface indisponible")
+            finishStartupWithNativeHome()
         }
     }
 
@@ -239,6 +307,7 @@ class HomeActivity : Activity() {
         }
         dashboardWebView = null
         panelOpen = false
+        startupScreen?.finish(StartupEnd.ENGINE_GONE)
         // Keep a native, usable home screen while the engine is replaced.
         showNativeFallback(startup, "Redémarrage de l’interface")
         (webView.parent as? ViewGroup)?.removeView(webView)
@@ -257,9 +326,10 @@ class HomeActivity : Activity() {
         isInForeground = true
         applyImmersiveMode()
         if (webEngineLost) {
-            recoverWebEngine((application as LauncherApplication).startup)
+            recoverWebEngine((application as LauncherApplication).startup ?: LauncherStartup.unavailable())
             return
         }
+        if (!homeBuilt) return
         if (LauncherTheme.mode(this) == LauncherTheme.AUTOMATIC && LauncherTheme.trigger(this) == LauncherTheme.BY_SUN) {
             LauncherTheme.rememberLastLocation(this)
         }
@@ -289,6 +359,9 @@ class HomeActivity : Activity() {
         themeHandler.removeCallbacks(clockTransition)
         openDialog?.dismiss()
         openDialog = null
+        (application as LauncherApplication).cancel(homePreparation)
+        startupScreen?.dispose()
+        startupScreen = null
         dashboardWebView = null
         dashboardHtmlTemplate = null
         super.onDestroy()
@@ -371,7 +444,8 @@ class HomeActivity : Activity() {
     }
 
     private fun showNativeFallback(startup: LauncherStartup, message: String, allowRetry: Boolean = false) {
-        setContentView(createNativeFallback(startup, message, allowRetry))
+        contentHost.removeAllViews()
+        contentHost.addView(createNativeFallback(startup, message, allowRetry), matchParent())
         applyImmersiveMode()
     }
 
@@ -384,7 +458,7 @@ class HomeActivity : Activity() {
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(padding, padding, padding, padding)
-            setBackgroundColor(if (light) android.graphics.Color.rgb(242, 245, 242) else android.graphics.Color.rgb(10, 22, 18))
+            setBackgroundColor(LauncherTheme.background(light))
         }
         val scroll = ScrollView(this).apply {
             isFillViewport = true

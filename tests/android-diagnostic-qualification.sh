@@ -430,3 +430,5 @@ if ! grep -q 'Exporter JSON' "$RUNNER_TEMP/launcher-ui.xml"; then
 fi
 qualification_phase=android-home
 bash tests/launcher-home-qualification.sh "$api_version"
+qualification_phase=startup-screen
+bash tests/launcher-startup-qualification.sh "$api_version"

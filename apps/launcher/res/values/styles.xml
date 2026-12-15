@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LCH-19: the window already has the Launcher background before the first frame. -->
+<resources>
+    <color name="startup_dark">#10243A</color>
+    <color name="startup_light">#DCEAF0</color>
+    <style name="BloboraHome" parent="@android:style/Theme.Holo.NoActionBar">
+        <item name="android:windowBackground">@color/startup_dark</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+    <style name="BloboraHomeLight" parent="BloboraHome">
+        <item name="android:windowBackground">@color/startup_light</item>
+    </style>
+</resources>

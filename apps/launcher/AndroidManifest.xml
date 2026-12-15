@@ -19,7 +19,7 @@
         <activity android:name="org.blobora.automotive.launcher.SettingsActivity" android:exported="false"/>
         <service android:name="org.blobora.automotive.launcher.VuCaptureService" android:exported="false" android:foregroundServiceType="mediaProjection"/>
         <!-- LCH-18: Android home screen. The user chooses it in the Android settings; nothing is imposed. -->
-        <activity android:name="org.blobora.automotive.launcher.HomeActivity" android:exported="true" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true">
+        <activity android:name="org.blobora.automotive.launcher.HomeActivity" android:exported="true" android:theme="@style/BloboraHome" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
         </activity>
