@@ -16,7 +16,7 @@ Le Launcher de qualification ouvre une page Paramètres, puis le même écran di
 
 ## LCH-02 — Socle et démarrage
 
-`LCH-02` a livré l'accueil minimal ; depuis `LCH-03`, `HomeActivity` héberge l'interface locale décrite ci-dessous. `LauncherApplication` collecte les capacités locales avec CORE-06 avant l'affichage. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau ou véhicule n'est activé. Le Launcher peut être l'accueil Android depuis LCH-18.
+`LCH-02` a livré l'accueil minimal ; depuis `LCH-03`, `HomeActivity` héberge l'interface locale décrite ci-dessous. `LauncherApplication` collecte les capacités locales avec CORE-06, en arrière-plan depuis LCH-19. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau ou véhicule n'est activé. Le Launcher peut être l'accueil Android depuis LCH-18.
 
 ## Conseil de rapport (LCH-08)
 
@@ -93,3 +93,30 @@ Seuls des niveaux RMS et crête sont calculés en mémoire ; aucun son n’est e
 | Moteur web absent | Écran natif, comme sur Android 9 |
 
 La requête de visibilité `MAIN`/`HOME` du manifeste sert uniquement à nommer l’accueil actuel. Aucune permission n’est ajoutée. Qualification : `tests/launcher-home-qualification.sh` (émulateur API 28/36) et `tests/run_web_engine_recovery_kotlin.sh` (JVM). Aucun autoradio réel n’a été testé ; la veille et le réveil relèvent de LCH-20.
+
+## LCH-19 — Écran de démarrage natif
+
+Au premier affichage après le démarrage du processus, `StartupScreen` couvre l’accueil avec le logo et l’étape en cours. Il est dessiné par Android dès la première image, au fond du thème choisi. Le diagnostic s’exécute en arrière-plan (3 s au plus, sinon profil léger dégradé) et le moteur web n’est créé qu’après cette première image. Les recréations suivantes de l’écran (thème, bureau, widget) ne le réaffichent pas.
+
+| Étape affichée | Événement noté |
+|---|---|
+| Démarrage | écran affiché |
+| Préparation de l’affichage | moteur web demandé |
+| Chargement de l’accueil | moteur web prêt |
+| Accueil chargé | page chargée |
+
+| Fin | Cause |
+|---|---|
+| première image affichée | fonctionnement normal, en fondu |
+| écran natif affiché | Android 9 ou moteur web absent |
+| écran touché | l’utilisateur ne veut pas attendre |
+| délai de 10 s dépassé | l’accueil natif reste utilisable derrière |
+| moteur web arrêté | retrait immédiat, puis reprise LCH-18 |
+
+**Logo.** Par défaut, le logo Blobora, en deux WebP sans perte produits par `tools/build_startup_logo.py` depuis `img/logo/Logo_BLOBORA.png` : marges retirées, nom éclairci pour le thème sombre, sans agrandissement de la source (1095 × 712 px). **Paramètres du Launcher → Écran de démarrage** permet de choisir une image PNG, WebP ou JPEG ; elle est réduite à 2048 px au plus et conservée sans perte sur l’appareil (WebP à partir d’Android 10, PNG avant). Une image illisible laisse place au logo Blobora. Le SVG est refusé. Aucun logo de constructeur n’est livré.
+
+**Sans flash.** Le thème de fenêtre a déjà le fond du Launcher. Jusqu’à Android 11, l’aperçu de lancement est désactivé. À partir d’Android 12, le système impose sa propre fenêtre de lancement : elle reste unie, sans icône, et suit le thème du démarrage précédent.
+
+**Journal.** `launcher-journal.txt`, dans le stockage privé, garde les 200 dernières lignes : date, étapes, durée, raison de fin et origine du logo. Il ne contient ni identifiant, ni position, ni donnée véhicule, et n’est jamais transmis. Les Paramètres affichent le dernier démarrage.
+
+Qualification : `tests/launcher-startup-qualification.sh` (émulateur, moteur web gelé pour vérifier chaque sûreté) et `tests/run_startup_trace_kotlin.sh` (JVM). Les durées d’un émulateur ne disent rien d’un autoradio : elles seront relevées dans LCH-07.

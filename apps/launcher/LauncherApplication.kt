@@ -1,23 +1,65 @@
 package org.blobora.automotive.launcher
 
 import android.app.Application
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.Process
+import android.os.SystemClock
 import org.blobora.automotive.diagnostic.AndroidDiagnostic
 import org.json.JSONObject
+import kotlin.concurrent.thread
 
-/** Collects local capability evidence before launcher screens are activated. */
+/** Collects local capability evidence in the background, without delaying the startup screen. */
 class LauncherApplication : Application() {
-    lateinit var startup: LauncherStartup
+    private val main = Handler(Looper.getMainLooper())
+    private val waiting = ArrayList<(LauncherStartup) -> Unit>()
+    private var trace: StartupTrace? = null
+    var startup: LauncherStartup? = null
         private set
 
     override fun onCreate() {
         super.onCreate()
-        startup = try {
-            LauncherStartup.from(AndroidDiagnostic.collect(this))
-        } catch (_: RuntimeException) {
-            LauncherStartup.unavailable()
-        } catch (_: LinkageError) {
-            LauncherStartup.unavailable()
+        main.postDelayed({ publish(LauncherStartup.unavailable()) }, DIAGNOSTIC_LIMIT_MILLIS)
+        thread(name = "startup-diagnostic") {
+            val result = try {
+                LauncherStartup.from(AndroidDiagnostic.collect(this))
+            } catch (_: RuntimeException) {
+                LauncherStartup.unavailable()
+            } catch (_: LinkageError) {
+                LauncherStartup.unavailable()
+            }
+            main.post { publish(result) }
         }
+    }
+
+    /** Main thread only. Runs at once when the diagnostic is already known. */
+    fun whenReady(callback: (LauncherStartup) -> Unit) {
+        val known = startup
+        if (known != null) callback(known) else waiting.add(callback)
+    }
+
+    fun cancel(callback: (LauncherStartup) -> Unit) {
+        waiting.remove(callback)
+    }
+
+    /** One startup per process; counted from the process start when the home screen opened it. */
+    fun startupTrace(): StartupTrace = trace ?: run {
+        val now = SystemClock.elapsedRealtime()
+        val process = if (Build.VERSION.SDK_INT >= 24) Process.getStartElapsedRealtime() else now
+        StartupTrace(if (now - process < StartupTrace.MAX_MILLIS) process else now).also { trace = it }
+    }
+
+    private fun publish(result: LauncherStartup) {
+        if (startup != null) return
+        startup = result
+        val callbacks = waiting.toList()
+        waiting.clear()
+        callbacks.forEach { it(result) }
+    }
+
+    private companion object {
+        const val DIAGNOSTIC_LIMIT_MILLIS = 3_000L
     }
 }
 

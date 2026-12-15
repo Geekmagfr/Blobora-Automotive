@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ always draws its own start window: keep it plain, in the Launcher background. -->
+<resources>
+    <style name="BloboraHome" parent="@android:style/Theme.Holo.NoActionBar">
+        <item name="android:windowBackground">@color/startup_dark</item>
+        <item name="android:windowSplashScreenBackground">@color/startup_dark</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/startup_none</item>
+    </style>
+    <style name="BloboraHomeLight" parent="BloboraHome">
+        <item name="android:windowBackground">@color/startup_light</item>
+        <item name="android:windowSplashScreenBackground">@color/startup_light</item>
+    </style>
+</resources>

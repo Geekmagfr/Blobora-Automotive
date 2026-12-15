@@ -35,6 +35,8 @@ jobs:
         run: bash tests/run_vu_meter_kotlin.sh
       - name: Qualify web engine recovery budget
         run: bash tests/run_web_engine_recovery_kotlin.sh
+      - name: Qualify startup trace
+        run: bash tests/run_startup_trace_kotlin.sh
       - name: Compile and sign ephemeral test APK
         run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
       - name: Build standalone diagnostic APK
@@ -77,6 +79,7 @@ jobs:
         with:
           name: blobora-launcher-test
           path: |
+            ${{ runner.temp }}/launcher-startup/*.png
             ${{ runner.temp }}/launcher/blobora-launcher.apk
             ${{ runner.temp }}/launcher/SHA256SUMS
           if-no-files-found: error
