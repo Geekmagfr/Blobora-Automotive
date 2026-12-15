@@ -202,9 +202,9 @@ if [[ "$api_version" == "36" ]]; then
     cat "$RUNNER_TEMP/settings-entry.xml"
     exit 1
   fi
-  tap_accessible "Diagnostic Android" "$RUNNER_TEMP/settings-entry.xml"
+  tap_accessible "Info autoradio" "$RUNNER_TEMP/settings-entry.xml"
 else
-  tap_accessible "Diagnostic Android" "$RUNNER_TEMP/home.xml"
+  tap_accessible "Info autoradio" "$RUNNER_TEMP/home.xml"
 fi
 dump_ui "/sdcard/blobora-launcher-ui.xml" "$RUNNER_TEMP/launcher-ui.xml"
 grep -q 'À propos de votre autoradio' "$RUNNER_TEMP/launcher-ui.xml"
@@ -234,7 +234,7 @@ if [[ "$settings_diagnostic_ready" != 1 ]]; then
   cat "$RUNNER_TEMP/settings.xml"
   exit 1
 fi
-read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Diagnostic Android"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings.xml")
+read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Info autoradio"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/settings.xml")
 adb shell input tap "$x" "$y"
 dump_ui "/sdcard/blobora-settings-diagnostic.xml" "$RUNNER_TEMP/settings-diagnostic.xml"
 grep -q 'À propos de votre autoradio' "$RUNNER_TEMP/settings-diagnostic.xml"
