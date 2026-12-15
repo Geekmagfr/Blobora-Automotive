@@ -120,3 +120,11 @@ La maquette de référence est la copie Portal du Mode Autoradio, [`public/asset
 ## Règle de mise à jour
 
 À chaque jalon Launcher, mettre à jour l’état de chaque ligne touchée et indiquer le lien vers la PR, le commit et les preuves réellement obtenues. LCH-11 n’est qu’une maquette navigateur : ses éléments interactifs ne constituent pas une intégration ni une validation dans l’application Android. Ajouter toute nouvelle demande avant de l’implémenter. Une fonction validée automatiquement reste distincte d’une validation visuelle, sur autoradio ou véhicule. La checklist est complète pour les demandes explicites connues au 11/12/2026, mais ne remplace pas les décisions produit encore ouvertes ci-dessus.
+
+## Données de l’autoradio
+
+| Réf. | Attente | État | Suite |
+|---|---|:---:|---|
+| HU-01 / LCH-25 | Afficher ce que le boîtier CAN et l’autoradio ont déjà décodé, avec sa source | ◐ | En revue ; essai sur un autoradio réel à faire, famille par famille (FYT, TopWay, hcn, Reglink). |
+| HU-02 / LCH-26 | Apprendre portes, coffre, capot, marche arrière et feux ; retrouver l’ordinateur de bord sans application | ☐ | Planifié. |
+| HU-03 / LCH-27 | Apprendre l’ordinateur de bord depuis l’application véhicule | ☐ | Planifié. |

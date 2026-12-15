@@ -120,3 +120,23 @@ Au premier affichage après le démarrage du processus, `StartupScreen` couvre l
 **Journal.** `launcher-journal.txt`, dans le stockage privé, garde les 200 dernières lignes : date, étapes, durée, raison de fin et origine du logo. Il ne contient ni identifiant, ni position, ni donnée véhicule, et n’est jamais transmis. Les Paramètres affichent le dernier démarrage.
 
 Qualification : `tests/launcher-startup-qualification.sh` (émulateur, moteur web gelé pour vérifier chaque sûreté) et `tests/run_startup_trace_kotlin.sh` (JVM). Les durées d’un émulateur ne disent rien d’un autoradio : elles seront relevées dans LCH-07.
+
+## LCH-25 — Données de l’autoradio
+
+`headunit/` lit ce que le boîtier CAN et l’autoradio ont déjà décodé (ADR-0019) ; le Launcher ne parle à aucun bus et n’envoie rien.
+
+| Source | Ce qui est lu |
+|---|---|
+| Propriétés système `persist.vendor.cem.*` | ouvrants, clignotants, vitesse si elle vient du CAN |
+| Service FYT `com.syu.ms` | ouvrants ; toutes les valeurs brutes servent aux apprentissages |
+| Classe TopWay `android.tw.john.TWUtil` | ouvrants, marche arrière (coffre et capot supposés) |
+| Diffusions des applications véhicule préinstallées | champs au nom sans ambiguïté |
+| Journal (`READ_LOGS`, facultatif) | trames SimpleSoft au profil Volkswagen, portes Reglink |
+
+Le journal n’est lu que si l’autorisation a été donnée une fois depuis un ordinateur, et seules les lignes `CanService` et `Reglink-Car` sont demandées :
+
+```bash
+adb shell pm grant org.blobora.automotive.launcher android.permission.READ_LOGS
+```
+
+`VehicleStore` garde une valeur par source et choisit la plus prioritaire encore fraîche. L’accueil, sans script, est rechargé au plus toutes les 3 secondes lorsqu’une valeur change ; « Mon véhicule » suit en direct. Les formats sont des observations sur quelques postes : aucun n’a encore été essayé par Blobora sur un autoradio réel.

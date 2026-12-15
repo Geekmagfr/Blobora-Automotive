@@ -7,6 +7,7 @@ import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
 import org.blobora.automotive.diagnostic.AndroidDiagnostic
+import org.blobora.automotive.launcher.headunit.HeadUnitMonitor
 import org.json.JSONObject
 import kotlin.concurrent.thread
 
@@ -31,6 +32,8 @@ class LauncherApplication : Application() {
             }
             main.post { publish(result) }
         }
+        // After the first screens: reading the vehicle must not delay the startup.
+        main.postDelayed({ HeadUnitMonitor.start(this) }, VEHICLE_DELAY_MILLIS)
     }
 
     /** Main thread only. Runs at once when the diagnostic is already known. */
@@ -60,6 +63,7 @@ class LauncherApplication : Application() {
 
     private companion object {
         const val DIAGNOSTIC_LIMIT_MILLIS = 3_000L
+        const val VEHICLE_DELAY_MILLIS = 1_500L
     }
 }
 

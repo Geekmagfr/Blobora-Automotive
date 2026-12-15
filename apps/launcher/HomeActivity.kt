@@ -34,6 +34,12 @@ import android.widget.TextView
 import android.widget.Toast
 import android.window.OnBackInvokedDispatcher
 import org.blobora.automotive.diagnostic.DiagnosticActivity
+import org.blobora.automotive.launcher.headunit.HeadUnitMonitor
+import org.blobora.automotive.launcher.headunit.VehicleActivity
+import org.blobora.automotive.launcher.headunit.VehiclePanel
+import org.blobora.automotive.launcher.headunit.VehicleReading
+import org.blobora.automotive.launcher.headunit.VehicleSignal
+import org.blobora.automotive.launcher.headunit.VehicleText
 import java.util.Locale
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -51,6 +57,16 @@ class HomeActivity : Activity() {
     private var dashboardHtmlTemplate: String? = null
     private var dashboardWebView: WebView? = null
     private var renderedClockSignature = ""
+    private var renderedVehicleSignature = ""
+    private var lastVehicleRender = 0L
+    private val vehicleChanged: () -> Unit = { scheduleVehicleRefresh() }
+    private val vehicleTransition = object : Runnable {
+        override fun run() {
+            refreshVehicle()
+            // Also notices readings that expired without any new event.
+            themeHandler.postDelayed(this, VEHICLE_CHECK_MILLIS)
+        }
+    }
     private var pageReady = false
     private var panelOpen = false
     private var isInForeground = false
@@ -248,7 +264,7 @@ class HomeActivity : Activity() {
                 }
                 .replace("data-zone-layout=\"left-large\"", "data-zone-layout=\"${page.layout}\"")
                 .replace("aria-label=\"Bureau 1\"", "aria-label=\"Bureau ${dashboard.activePage + 1}\"")
-                .replace(Regex("(?s)<!-- launcher-dashboard-widgets:start -->.*?<!-- launcher-dashboard-widgets:end -->"), "<!-- launcher-dashboard-widgets:start -->${renderDashboardWidgets(page)}<!-- launcher-dashboard-widgets:end -->")
+                .replace(Regex("(?s)<!-- launcher-dashboard-widgets:start -->.*?<!-- launcher-dashboard-widgets:end -->"), "<!-- launcher-dashboard-widgets:start -->$WIDGETS_MARK<!-- launcher-dashboard-widgets:end -->")
                 .replace(Regex("(?s)<!-- launcher-dashboard-pages:start -->.*?<!-- launcher-dashboard-pages:end -->"), "<!-- launcher-dashboard-pages:start -->${renderDashboardPages(dashboard)}<!-- launcher-dashboard-pages:end -->")
                 .replace(Regex("(?s)<!-- launcher-shortcut-tiles:start -->.*?<!-- launcher-shortcut-tiles:end -->"), "<!-- launcher-shortcut-tiles:start -->${renderShortcutTiles()}<!-- launcher-shortcut-tiles:end -->")
                 .replace("{{connectivity}}", "Local")
@@ -324,6 +340,8 @@ class HomeActivity : Activity() {
     override fun onResume() {
         super.onResume()
         isInForeground = true
+        HeadUnitMonitor.addListener(vehicleChanged)
+        themeHandler.postDelayed(vehicleTransition, VEHICLE_CHECK_MILLIS)
         applyImmersiveMode()
         if (webEngineLost) {
             recoverWebEngine((application as LauncherApplication).startup ?: LauncherStartup.unavailable())
@@ -349,6 +367,8 @@ class HomeActivity : Activity() {
 
     override fun onPause() {
         isInForeground = false
+        HeadUnitMonitor.removeListener(vehicleChanged)
+        themeHandler.removeCallbacks(vehicleTransition)
         themeHandler.removeCallbacks(themeTransition)
         themeHandler.removeCallbacks(clockTransition)
         super.onPause()
@@ -406,13 +426,35 @@ class HomeActivity : Activity() {
         dashboardWebView?.let(::renderDashboardHtml)
     }
 
+    /** The page has no script: showing a value means loading it again, hence a bounded pace. */
+    private fun scheduleVehicleRefresh() {
+        themeHandler.removeCallbacks(vehicleTransition)
+        val wait = lastVehicleRender + VEHICLE_PACE_MILLIS - SystemClock.elapsedRealtime()
+        themeHandler.postDelayed(vehicleTransition, wait.coerceIn(0L, VEHICLE_PACE_MILLIS))
+    }
+
+    private fun refreshVehicle() {
+        if (panelOpen || !pageReady || renderedVehicleSignature == vehicleSignature()) return
+        dashboardWebView?.let(::renderDashboardHtml)
+    }
+
+    private fun vehicleSignature(): String = VehicleText.summary(HeadUnitMonitor.snapshot()) + currentWidgets()
+
+    private fun currentWidgets(): String =
+        LauncherDashboardPreferences.state(this).let { renderDashboardWidgets(it.pages[it.activePage]) }
+
     private fun renderDashboardHtml(webView: WebView) {
         val template = dashboardHtmlTemplate ?: return
+        val widgets = currentWidgets()
+        val vehicle = VehicleText.summary(HeadUnitMonitor.snapshot())
+        renderedVehicleSignature = vehicle + widgets
+        lastVehicleRender = SystemClock.elapsedRealtime()
         val now = Date()
         val time = SimpleDateFormat("HH:mm", Locale.getDefault()).format(now)
         val date = SimpleDateFormat("EEEE · d MMM", Locale.getDefault()).format(now)
             .replaceFirstChar { it.uppercase(Locale.getDefault()) }
         val html = template.replace("{{system_time}}", time).replace("{{date_label}}", date)
+            .replace("{{vehicle_summary}}", escapeHtml(vehicle)).replace(WIDGETS_MARK, widgets)
         webView.loadDataWithBaseURL("file:///android_asset/launcher-ui/", html, "text/html", "UTF-8", null)
         renderedClockSignature = clockSignature()
     }
@@ -484,10 +526,8 @@ class HomeActivity : Activity() {
             }
         })
         if (LauncherHomePreferences.layout(this) == LauncherHomePreferences.APPS) addNativeAppLibrary(content, foreground, secondary)
-        content.addView(TextView(this).apply {
-            text = "Véhicule · Indisponible · Aucune source connectée"
-            textSize = if (compact) 12f else 14f
-            setTextColor(foreground)
+        content.addView(VehiclePanel(this, detailed = false).apply {
+            setOnClickListener { startSafely(Intent(this@HomeActivity, VehicleActivity::class.java)) }
         })
         content.addView(TextView(this).apply {
             text = "Conseil de rapport · ${gearAdviceStatus()}\n${gearAdviceDetail()}"
@@ -503,6 +543,12 @@ class HomeActivity : Activity() {
             })
         }
         if (LauncherHomePreferences.layout(this) != LauncherHomePreferences.APPS) addNativeAppLibrary(content, foreground, secondary)
+        content.addView(Button(this).apply {
+            text = "Mon véhicule"
+            minHeight = dp(56)
+            setTextColor(foreground)
+            setOnClickListener { startSafely(Intent(this@HomeActivity, VehicleActivity::class.java)) }
+        })
         return scroll
     }
 
@@ -596,19 +642,32 @@ class HomeActivity : Activity() {
             "brand" -> "Logo de marque"
             else -> return ""
         }
+        val reading = vehicleReading(type)
         val value = when (type) {
-            "speed" -> "<span class=\"gauge\"><span class=\"gauge-reading\">—</span><span class=\"gauge-unit\">km/h</span></span>"
-            "rpm" -> "<span class=\"gauge\"><span class=\"gauge-reading\">—</span><span class=\"gauge-unit\">tr/min</span></span>"
+            "speed" -> "<span class=\"gauge\"><span class=\"gauge-reading\">${VehicleText.number(reading)}</span><span class=\"gauge-unit\">km/h</span></span>"
+            "rpm" -> "<span class=\"gauge\"><span class=\"gauge-reading\">${VehicleText.number(reading)}</span><span class=\"gauge-unit\">tr/min</span></span>"
             "vehicle" -> "<span class=\"vehicle-identity\">Inconnu</span>"
             "brand" -> "<span class=\"vehicle-identity\">◆</span>"
-            "fuel" -> "<span class=\"metric-value\">— %</span>"
-            "temperature" -> "<span class=\"metric-value\">— °C</span>"
-            else -> "<span class=\"metric-value\">— km</span>"
+            "fuel" -> "<span class=\"metric-value\">${VehicleText.number(reading)} ${reading?.signal?.unit ?: "%"}</span>"
+            "temperature" -> "<span class=\"metric-value\">${VehicleText.number(reading)} °C</span>"
+            else -> "<span class=\"metric-value\">${VehicleText.number(reading)} km</span>"
         }
-        val detail = if (type in setOf("speed", "rpm", "fuel", "temperature", "odometer", "trip")) {
+        val detail = if (reading != null) {
+            "<small>${escapeHtml(reading.source.label)}</small>"
+        } else if (type in setOf("speed", "rpm", "fuel", "temperature", "odometer", "trip")) {
             "<small>Indisponible · aucune source connectée</small>"
         } else "<small>Valeur non configurée</small>"
         return "<a class=\"vehicle-widget\" data-zone=\"$zone\" href=\"blobora://open/dashboard/widget/move?type=$type\" aria-label=\"$label, déplacer ou retirer\">$value<strong>$label</strong>$detail</a>"
+    }
+
+    /** The trip distance has no source yet: it stays unknown. */
+    private fun vehicleReading(type: String): VehicleReading? = when (type) {
+        "speed" -> HeadUnitMonitor.reading(VehicleSignal.SPEED)
+        "rpm" -> HeadUnitMonitor.reading(VehicleSignal.RPM)
+        "fuel" -> HeadUnitMonitor.reading(VehicleSignal.FUEL_PERCENT) ?: HeadUnitMonitor.reading(VehicleSignal.FUEL_LITRES)
+        "temperature" -> HeadUnitMonitor.reading(VehicleSignal.OUTSIDE)
+        "odometer" -> HeadUnitMonitor.reading(VehicleSignal.ODOMETER)
+        else -> null
     }
 
     private fun renderDashboardPages(state: LauncherDashboardPreferences.State): String {
@@ -829,6 +888,7 @@ class HomeActivity : Activity() {
                 dashboardWebView?.let(::renderDashboardHtml)
             }
             "/diagnostic" -> startSafely(Intent(this, DiagnosticActivity::class.java))
+            "/vehicle" -> startSafely(Intent(this, VehicleActivity::class.java))
             "/launcher-settings" -> startSafely(Intent(this, SettingsActivity::class.java))
             "/android-settings" -> openAndroidSettings()
             "/app/${uri.pathSegments.getOrNull(1)}" -> launchPackage(uri.pathSegments.getOrNull(1))
@@ -860,4 +920,9 @@ class HomeActivity : Activity() {
         }
     }
 
+    private companion object {
+        const val WIDGETS_MARK = "{{dashboard_widgets}}"
+        const val VEHICLE_PACE_MILLIS = 3_000L
+        const val VEHICLE_CHECK_MILLIS = 5_000L
+    }
 }

@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 13/24
+**Préfixe :** LCH · **Progression :** 13/27
 
 La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
@@ -19,6 +19,7 @@ La liste des attentes IHM, leur état d'intégration et les validations restante
 | LCH-J11 | Sélecteur de widgets et widgets Android | LCH-21 à LCH-22 | 1/2 |
 | LCH-J12 | Widget Voiture | LCH-23 | 0/1 |
 | LCH-J13 | Adaptation Android à la référence Cloud | LCH-24 | 1/1 |
+| LCH-J14 | Données de l’autoradio et apprentissage | LCH-25 à LCH-27 | 0/3 |
 
 ## Tâches
 
@@ -63,3 +64,11 @@ Demandé par Eric le 14/12/2026 : rendre le sélecteur de widgets lisible et lui
 - ☐ **LCH-22 — Widgets natifs Android dans le Launcher** : `HomeActivity` héberge les widgets d’applications Android (`AppWidgetHost`, `AppWidgetManager`), liste les fournisseurs installés regroupés par application avec leur aperçu, demande l’autorisation de liaison prévue par Android (`ACTION_APPWIDGET_BIND`) et ouvre l’écran de réglage du widget quand il en déclare un. L’identifiant de chaque widget est conservé dans la disposition des bureaux ; sa taille minimale et ses possibilités de redimensionnement sont confrontées aux zones de la grille. La suppression d’un widget ou la désinstallation de son application libère son identifiant. Le sélecteur natif reprend l’organisation de LCH-21 avec le filtre « Android ». Aucun pont JavaScript, aucun accès réseau ni véhicule ajouté ; un widget tiers s’exécute dans le processus de son application. Dépend de : LCH-21, LCH-12, LCH-18. Critères : en émulation API 28/36, un widget système (horloge) est ajouté, réglé, persiste après redémarrage et se retire proprement ; refus d’autorisation et fournisseur désinstallé traités ; validation sur autoradio réel documentée séparément.
 - ◐ **LCH-23 — Widget Voiture dans la maquette locale du Launcher** : la maquette `apps/launcher/prototype/` reçoit, depuis la référence Portal (Auto Cloud, ADR-0018), le widget Voiture : import local d’un pack de vues WebP (format 1 : `pack.json` et vues `img/car/hero_NN.webp`, décision d’Eric du 14/12/2026, le modèle `.glb` du contrat `vehicle-profile-pack` restant à arbitrer pour le Launcher Android), conservation dans IndexedDB, rotation au glissement, mode déplacement au double-tap, ouvrants prioritaires. Il reprend l’orientation selon la vitesse synthétique (CLD-21 : vue arrière au-delà de 5 km/h, profil après 3 s sous 2 km/h, retour 5 s après une rotation manuelle, tap pour figer) et la vue de conduite côte à côte (CLD-22 : dans un widget au moins 1,6 fois plus large que haut, la voiture qui roule se range à gauche et le compteur de vitesse apparaît à droite), avec un cadrage qui ne tronque jamais la voiture (antenne exceptée). `vehicle-model.js` est repris tel quel de Portal, qui reste la référence (ADR-0018). Le portage dans l’écran Android (WebView `apps/launcher/ui/`, vitesse lue dans la Vehicle API) fera l’objet d’une tâche ultérieure, avec la grille de widgets native. Dépend de : LCH-13, LCH-21. Critères : test navigateur automatisé `tests/browser/launcher-car-widget.mjs` (pack synthétique) en CI ; revue navigateur en 800×480 et 1280×720 ; aucun test autoradio.
 - ☑ **LCH-24 — Adaptation Android à la maquette Launcher Cloud** : l’écran Android reprend la composition, la palette, les widgets et la hiérarchie actuelles de la référence Portal, dans l’adaptation `apps/launcher/ui/` script-free. Il occupe toute la surface en mode immersif, sans rangée noire ni widgets natifs hors-cadre. Bureaux, six grilles, placements et sélecteur catégorisé sont éditables par commandes natives et persistés localement. Les valeurs véhicule sans source restent inconnues ; aucun état synthétique Cloud n’est injecté. L’intégration des vues OEL/vu-mètre natives dans les cellules reste à qualifier. Dépend de : LCH-13, LCH-21, LCH-23. Critères : compilation/qualification Android, revue visuelle 16:9 et 800×480, aucun test autoradio. Fusionnée par les PR [#103](https://github.com/Geekmagfr/Blobora-Automotive/pull/103) et [#106](https://github.com/Geekmagfr/Blobora-Automotive/pull/106) ; clôturée le 15/12/2026. L’intégration des vues OEL et vu-mètre dans les cellules reste suivie par LCH-16 et LCH-17.
+
+## Données de l’autoradio et apprentissage (15/12/2026)
+
+Demandé par Eric le 15/12/2026 : le Launcher récupère et interprète ce que le boîtier CAN et l’autoradio ont déjà décodé, et propose les apprentissages depuis ses menus (ADR-0019). Le support du VAN de la 307 est hors de ce jalon.
+
+- ◐ **LCH-25 — Lecture des données de l’autoradio** : modèle de signaux avec priorité, fraîcheur et source ; lecture des propriétés système, du service FYT, de TopWay, des diffusions et du journal si autorisé ; affichage sur l’accueil et dans « Mon véhicule ». Dépend de : LCH-24.
+- ☐ **LCH-26 — Apprendre les portes et retrouver l’ordinateur de bord** : parcours guidé « Apprendre ma voiture » (portes, coffre, capot, marche arrière, feux) et recherche des valeurs lues au tableau de bord, menus dans le Launcher. Dépend de : LCH-25, CLD-28.
+- ☐ **LCH-27 — Apprendre l’ordinateur de bord depuis l’application véhicule** : capture par service d’accessibilité limité à l’application choisie, correspondance confirmée par l’utilisateur, relecture périodique. Dépend de : LCH-26.

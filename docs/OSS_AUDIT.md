@@ -75,6 +75,10 @@ https://audio.debucquoi.com/#collection · https://github.com/project-owner/Pepp
 
 Intérêt : annuaire de vu-mètres libres consulté le 13/12/2026 pour le style des cadrans à aiguilles ; PeppyMeter y est publié sous **GPL-3.0**, les autres projets sous leurs licences d’origine. Décision : **INSPIRE** seulement. Le widget LCH-17 est dessiné en Canvas Kotlin, sans code, image ni police reprise.
 
+### CarLauncher (référence fonctionnelle LCH-25 à LCH-27)
+
+Intérêt : launcher Android vendu avec son code, sans licence de réutilisation. Principe de lecture des données de l’autoradio et parcours d’apprentissage étudiés le 15/12/2026 dans l’exemplaire acheté par Eric. Décision : **INSPIRE** seulement. Le code, les textes et les écrans Blobora sont écrits à neuf ; seuls des faits d’interopérabilité sont repris (noms de propriétés, de services et de diffusions, numéros de messages, positions de bits).
+
 ## Méthode
 
 Pour chaque projet :
