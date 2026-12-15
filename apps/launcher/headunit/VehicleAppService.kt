@@ -320,7 +320,7 @@ class VehicleAppService : AccessibilityService() {
         handler.postDelayed({ if (replay == null && capture == null) removeOverlay() }, 600L)
     }
 
-    /* ---- Overlay ---- */
+    /* ---- Cover ---- */
 
     @TargetApi(22)
     private fun parameters(height: Int, touchable: Boolean = true) = WindowManager.LayoutParams(
