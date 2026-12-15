@@ -9,7 +9,11 @@ launcher=org.blobora.automotive.launcher
 work="$RUNNER_TEMP/launcher-vehicle"
 mkdir -p "$work"
 
-fail() { echo "LCH-25: $*" >&2; cat "$work/ui.xml" >&2 || true; exit 1; }
+fail() { echo "LCH-25: $*" >&2; cat "$work/ui.xml" >&2 || true
+  adb shell run-as "$launcher" sh -c 'cat files/*journal*' >&2 || true
+  adb exec-out screencap -p > "$RUNNER_TEMP/qualification-diagnostics/vehicle.png" || true
+  exit 1
+}
 dump() {
   timeout 15s adb shell uiautomator dump /sdcard/blobora-lch25.xml >/dev/null 2>&1 \
     && timeout 15s adb pull /sdcard/blobora-lch25.xml "$work/ui.xml" >/dev/null 2>&1
@@ -28,14 +32,22 @@ tap() {
 }
 send() { adb shell am broadcast -a com.can.doorinfo "$@" >/dev/null; }
 
+# On API 36, a page reloaded after a first uiautomator dump is often read without its content. Each state
+# is therefore shown by a new process before its first dump.
+start_home() {
+  adb shell am force-stop "$launcher"
+  adb shell am start -W -n "$launcher/.HomeActivity" >/dev/null
+  sleep 5
+  if [[ $# -gt 0 ]]; then send "$@"; sleep 5; fi
+}
+
 adb shell input keyevent KEYCODE_WAKEUP
-adb shell am force-stop "$launcher"
-adb shell am start -W -n "$launcher/.HomeActivity" >/dev/null
-wait_text 'Véhicule · Indisponible' 100 || fail "home does not say that no source is connected"
-send --ez door_fl true --ez door_fr false --ei speed 42
-wait_text 'Porte avant gauche ouverte' 100 || fail "open door not shown on the home screen"
-send --ez door_fl false --ez door_fr false --ei speed 0
-wait_text 'Ouvrants suivis fermés (2 sur 6)' 100 || fail "closed door not shown on the home screen"
+start_home
+wait_text 'Véhicule · Indisponible' 60 || fail "home does not say that no source is connected"
+start_home --ez door_fl true --ez door_fr false --ei speed 42
+wait_text 'Porte avant gauche ouverte' 60 || fail "open door not shown on the home screen"
+start_home --ez door_fl false --ez door_fr false --ei speed 0
+wait_text 'Ouvrants suivis fermés (2 sur 6)' 60 || fail "closed door not shown on the home screen"
 tap 'Ouvrants suivis fermés'
 wait_text 'Mon véhicule' || fail "vehicle screen not opened"
 wait_text 'Porte avant droite' || fail "reading missing from the vehicle screen"
