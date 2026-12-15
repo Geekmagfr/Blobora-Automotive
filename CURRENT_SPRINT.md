@@ -144,3 +144,20 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [x] Glissement = rotation, clic = figer, double-clic = mode déplacement, vérifiés à la souris ; toucher réel non testé.
 - [x] CI `validate-contract` verte avec le nouveau test Chrome (« Launcher car widget smoke test: OK », PR #100) ; qualification Android API 28/36 verte.
 - [x] Documentation, checklist et roadmaps à jour ; aucun test autoradio revendiqué.
+
+## LCH-18 — Launcher écran d’accueil Android · ◐
+
+**Demande :** Eric, 13/12/2026 (objectif) et 15/12/2026 (démarrage, suivi de LCH-19). **Branche :** `lch-18-accueil-android`, empilée sur la clôture de LCH-24 (PR #109).
+**Dépend de :** LCH-02 ☑, LCH-12 ☑.
+**Périmètre :** `HomeActivity` se déclare comme accueil Android (`HOME` + `DEFAULT`, `singleTask`, absente des applications récentes) ; touche Accueil et touche Retour ; réglage « Écran d’accueil Android » dans les Paramètres ; reprise après l’arrêt du moteur web, bornée à trois essais en cinq minutes.
+**Frontières :** le choix de l’accueil reste une action de l’utilisateur dans Android ; aucune permission, aucun réseau, aucun JavaScript, aucun accès véhicule ajouté. L’écran de démarrage relève de LCH-19, la veille et le réveil de LCH-20.
+**Fichiers :** `apps/launcher/AndroidManifest.xml`, `HomeActivity.kt`, `SettingsActivity.kt`, `LauncherHomeRole.kt`, `WebEngineRecovery.kt`, `apps/core/android-diagnostic/probe/build.sh`, `tests/launcher-home-qualification.sh`, `tests/run_web_engine_recovery_kotlin.sh`, `tests/kotlin/WebEngineRecoveryQualification.kt`, `.github/workflows/android-diagnostic.yml`, documentation.
+
+**Fini quand**
+
+- [ ] En émulation API 28 et 36, le Launcher est proposé comme application d’accueil et peut être choisi.
+- [ ] Il s’affiche après le redémarrage de l’émulateur et revient au premier plan par la touche Accueil depuis une autre application.
+- [ ] La touche Retour ne quitte jamais l’accueil ; elle ferme la bibliothèque d’applications quand elle est ouverte (API 36).
+- [ ] Les Paramètres indiquent l’accueil Android actuel et ouvrent le réglage Android correspondant.
+- [ ] L’arrêt forcé du moteur web ne ferme pas le Launcher : l’accueil est reconstruit (API 36) ; au-delà de trois arrêts en cinq minutes, l’écran natif reste affiché avec « Relancer l’interface » (budget qualifié sur JVM).
+- [ ] Aucun accès réseau ou véhicule ajouté ; documentation à jour. Validation sur autoradio réel à documenter séparément.
