@@ -22,6 +22,8 @@
         <activity android:name="org.blobora.automotive.diagnostic.DiagnosticActivity" android:exported="false"/>
         <activity android:name="org.blobora.automotive.launcher.SettingsActivity" android:exported="false"/>
         <activity android:name="org.blobora.automotive.launcher.headunit.VehicleActivity" android:exported="false"/>
+        <activity android:name="org.blobora.automotive.launcher.headunit.DoorLearningActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <activity android:name="org.blobora.automotive.launcher.headunit.TripComputerActivity" android:exported="false" android:configChanges="orientation|screenSize|keyboardHidden"/>
         <service android:name="org.blobora.automotive.launcher.VuCaptureService" android:exported="false" android:foregroundServiceType="mediaProjection"/>
         <!-- LCH-18: Android home screen. The user chooses it in the Android settings; nothing is imposed. -->
         <activity android:name="org.blobora.automotive.launcher.HomeActivity" android:exported="true" android:theme="@style/BloboraHome" android:launchMode="singleTask" android:clearTaskOnLaunch="true" android:stateNotNeeded="true" android:excludeFromRecents="true">

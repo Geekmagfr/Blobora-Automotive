@@ -63,7 +63,8 @@ enum class HeadUnitSource(val label: String, val holdMillis: Long) {
     VEHICLE_APP("Application véhicule", 1_200_000L)
 }
 
-data class VehicleReading(val signal: VehicleSignal, val value: Double, val source: HeadUnitSource, val atMillis: Long) {
+data class VehicleReading(val signal: VehicleSignal, val value: Double, val source: HeadUnitSource, val atMillis: Long,
+    val holdMillis: Long = source.holdMillis) {
     val isOn: Boolean get() = value != 0.0
 }
 
@@ -74,10 +75,10 @@ class VehicleStore {
 
     /** True when the value shown for this signal may have changed. */
     @Synchronized
-    fun publish(signal: VehicleSignal, value: Double, source: HeadUnitSource, now: Long): Boolean {
+    fun publish(signal: VehicleSignal, value: Double, source: HeadUnitSource, now: Long, holdMillis: Long = source.holdMillis): Boolean {
         if (!signal.accepts(value)) return false
         val before = resolve(signal, now)
-        readings.getOrPut(signal) { HashMap() }[source] = VehicleReading(signal, value, source, now)
+        readings.getOrPut(signal) { HashMap() }[source] = VehicleReading(signal, value, source, now, holdMillis)
         val after = resolve(signal, now)
         return before?.value != after?.value || before?.source != after?.source
     }
@@ -108,6 +109,6 @@ class VehicleStore {
 
     private fun isCurrent(reading: VehicleReading, now: Long): Boolean {
         val last = maxOf(reading.atMillis, alive[reading.source] ?: reading.atMillis)
-        return now - last in 0 until reading.source.holdMillis
+        return now - last in 0 until reading.holdMillis
     }
 }

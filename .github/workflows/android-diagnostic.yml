@@ -39,6 +39,8 @@ jobs:
         run: bash tests/run_startup_trace_kotlin.sh
       - name: Qualify head unit reading
         run: bash tests/run_head_unit_kotlin.sh
+      - name: Qualify vehicle learning
+        run: bash tests/run_vehicle_learning_kotlin.sh
       - name: Compile and sign ephemeral test APK
         run: bash apps/core/android-diagnostic/qualification/build.sh "$RUNNER_TEMP/diagnostic"
       - name: Build standalone diagnostic APK
