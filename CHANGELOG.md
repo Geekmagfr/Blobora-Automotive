@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-27 en revue** (15/12/2026) : « Ordinateur de bord de l’application véhicule ». Vous montrez une fois la page à lire, vous confirmez le sens de chaque valeur, puis le Launcher la relit au démarrage et toutes les 15 minutes, seulement quand il est affiché. Service d’accessibilité facultatif, limité à l’application choisie et à la fenêtre des portes TopWay. Android 7 minimum. Aucun essai avec une vraie application de boîtier CAN.
+
 - **LCH-26 en revue** (15/12/2026) : « Apprendre ma voiture » guide l’ouverture puis la fermeture de chaque porte, du coffre, du capot, la marche arrière et les feux, et retient les valeurs de l’autoradio qui suivent. « Ordinateur de bord sans application » retrouve les nombres recopiés du tableau de bord ; une valeur n’est affichée qu’une fois confirmée. Menus et états dans « Mon véhicule ». Données conservées sur l’autoradio. Aucun essai dans une voiture.
 
 - **LCH-25 en revue** (15/12/2026) : le Launcher lit, en lecture seule, ce que le boîtier CAN et l’autoradio ont déjà décodé (propriétés système, service FYT, classe TopWay, diffusions des applications véhicule, journal si autorisé). Vitesse, régime, carburant, température extérieure, kilométrage et ouvrants s’affichent sur l’accueil et dans le nouvel écran « Mon véhicule », avec leur source ; une valeur absente ou périmée reste inconnue. ADR-0019. Qualification par valeurs synthétiques et émulateur ; aucun autoradio ni véhicule testé. LCH-26 et LCH-27 (apprentissages) planifiées.

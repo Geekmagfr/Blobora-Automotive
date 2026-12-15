@@ -340,6 +340,7 @@ class HomeActivity : Activity() {
     override fun onResume() {
         super.onResume()
         isInForeground = true
+        visible = true
         HeadUnitMonitor.addListener(vehicleChanged)
         themeHandler.postDelayed(vehicleTransition, VEHICLE_CHECK_MILLIS)
         applyImmersiveMode()
@@ -367,6 +368,7 @@ class HomeActivity : Activity() {
 
     override fun onPause() {
         isInForeground = false
+        visible = false
         HeadUnitMonitor.removeListener(vehicleChanged)
         themeHandler.removeCallbacks(vehicleTransition)
         themeHandler.removeCallbacks(themeTransition)
@@ -920,9 +922,12 @@ class HomeActivity : Activity() {
         }
     }
 
-    private companion object {
-        const val WIDGETS_MARK = "{{dashboard_widgets}}"
-        const val VEHICLE_PACE_MILLIS = 3_000L
-        const val VEHICLE_CHECK_MILLIS = 5_000L
+    companion object {
+        /** The home screen is in front: the vehicle application may be read without hiding anything else. */
+        @Volatile var visible = false
+            private set
+        private const val WIDGETS_MARK = "{{dashboard_widgets}}"
+        private const val VEHICLE_PACE_MILLIS = 3_000L
+        private const val VEHICLE_CHECK_MILLIS = 5_000L
     }
 }

@@ -127,4 +127,4 @@ La maquette de référence est la copie Portal du Mode Autoradio, [`public/asset
 |---|---|:---:|---|
 | HU-01 / LCH-25 | Afficher ce que le boîtier CAN et l’autoradio ont déjà décodé, avec sa source | ◐ | En revue ; essai sur un autoradio réel à faire, famille par famille (FYT, TopWay, hcn, Reglink). |
 | HU-02 / LCH-26 | Apprendre portes, coffre, capot, marche arrière et feux ; retrouver l’ordinateur de bord sans application | ◐ | En revue ; menus dans « Mon véhicule », essai dans une voiture à faire. |
-| HU-03 / LCH-27 | Apprendre l’ordinateur de bord depuis l’application véhicule | ☐ | Planifié. |
+| HU-03 / LCH-27 | Apprendre l’ordinateur de bord depuis l’application véhicule | ◐ | En revue ; Android 7 minimum ; essai avec une vraie application de boîtier CAN à faire. |

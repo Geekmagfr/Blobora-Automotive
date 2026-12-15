@@ -172,3 +172,17 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Le parcours complet depuis le menu, l’enregistrement et la relecture après redémarrage passent sur API 28 et 36.
 - [ ] L’apprentissage refuse de démarrer si la voiture roule ; rien n’est enregistré sans validation de l’utilisateur.
 - [ ] CI verte ; aucun essai dans une voiture revendiqué.
+
+## LCH-27 — Apprendre l’ordinateur de bord depuis l’application véhicule · ◐
+
+**Demande :** Eric, 15/12/2026. **Branche :** `lch-27-ordinateur-de-bord-application`, empilée sur LCH-26. **Dépend de :** LCH-26.
+
+**Fichiers :** `ScreenReader.kt`, `VehicleAppProfile.kt`, `VehicleAppService.kt`, `VehicleAppActivity.kt`, `res/xml/vehicle_app_service.xml`, `res/values/strings.xml`, manifeste, tests, documentation.
+
+**Fini quand**
+
+- [ ] Le service reste éteint tant que l’utilisateur ne l’active pas ; seules l’application choisie et la fenêtre des portes TopWay sont lues, aucun texte lu n’entre dans le journal.
+- [ ] Chaque valeur est confirmée par l’utilisateur ; à la relecture, une valeur introuvable n’est jamais remplacée par une autre.
+- [ ] La relecture ne démarre que si le Launcher est affiché, jamais en marche arrière, et s’arrête au toucher.
+- [ ] La capture d’une page revient dans le Launcher sur API 28 et 36.
+- [ ] CI verte ; aucun essai sur un autoradio revendiqué.
