@@ -34,6 +34,7 @@ fun main() {
     qualifyNumberedOpenings()
     qualifySharedFlag()
     qualifyNoiseAndSkip()
+    qualifyGeneralProperty()
     qualifyEventsOnly()
     qualifyMultiplexed()
     qualifyValues()
@@ -79,17 +80,17 @@ private fun qualifyNumberedOpenings() {
 
 private fun qualifySharedFlag() {
     val car = Car(doors)
-    car.texts["P:any"] = "closed"
+    car.texts["P:car.any"] = "closed"
     car.run(8_000)
-    repeat(2) { car.texts["P:any"] = "open"; car.run(4_000); car.texts["P:any"] = "closed"; car.run(4_000) }
+    repeat(2) { car.texts["P:car.any"] = "open"; car.run(4_000); car.texts["P:car.any"] = "closed"; car.run(4_000) }
     same(car.learning.rules().size, 0, "a flag common to all doors identifies none")
 }
 
 private fun qualifyNoiseAndSkip() {
     val car = Car(doors)
     var flip = 0
-    car.run(8_000) { flip = 1 - flip; car.texts["P:blink"] = flip.toString() }
-    car.run(20_000) { flip = 1 - flip; car.texts["P:blink"] = flip.toString() }
+    car.run(8_000) { flip = 1 - flip; car.texts["P:car.blink"] = flip.toString() }
+    car.run(20_000) { flip = 1 - flip; car.texts["P:car.blink"] = flip.toString() }
     same(car.learning.phase, GuidedLearning.Phase.ON, "noise never advances a step")
     same(car.learning.needsHint(car.now), true, "hint after a while")
     car.learning.skip(car.now)
@@ -97,6 +98,23 @@ private fun qualifyNoiseAndSkip() {
     car.learning.confirm(car.now); car.learning.confirm(car.now)
     same(car.learning.phase, GuidedLearning.Phase.DONE, "confirmed without detection")
     same(car.learning.rules().size, 0, "nothing is invented")
+}
+
+/** An Android property that moves and comes back while nobody touched a door. */
+private fun qualifyGeneralProperty() {
+    val car = Car(doors)
+    car.texts["P:sys.usb.state"] = "0"
+    car.run(8_000)
+    car.texts["P:sys.usb.state"] = "1"; car.run(4_000)
+    car.texts["P:sys.usb.state"] = "0"; car.run(4_000)
+    same(car.learning.phase, GuidedLearning.Phase.ON, "a general property does not advance the step")
+    same(car.learning.step, VehicleSignal.DOOR_FRONT_LEFT, "still the first door")
+    val confirmed = Car(listOf(VehicleSignal.DOOR_FRONT_LEFT))
+    confirmed.texts["P:sys.unnamed"] = "0"
+    confirmed.run(8_000)
+    confirmed.texts["P:sys.unnamed"] = "1"; confirmed.run(3_000); confirmed.learning.confirm(confirmed.now)
+    confirmed.texts["P:sys.unnamed"] = "0"; confirmed.run(3_000); confirmed.learning.confirm(confirmed.now)
+    same(confirmed.rule(VehicleSignal.DOOR_FRONT_LEFT)?.decode("1"), true, "learned once the user confirmed")
 }
 
 /** A broadcast sent only on change: never seen at rest. */
