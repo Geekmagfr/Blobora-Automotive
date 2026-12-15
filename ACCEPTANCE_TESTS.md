@@ -675,3 +675,30 @@ Fusion : [Automotive PR #76](https://github.com/Geekmagfr/Blobora-Automotive/pul
 - [x] Applications installées, raccourcis et réglages restent fonctionnels ; les vues OEL et vu-mètre ne sont pas affichées hors des cellules. Leur intégration dans les cellules n’est pas livrée : elle reste suivie par LCH-16 et LCH-17.
 - [x] Aucun JavaScript, réseau ni pont natif ajouté au WebView ; repli accessible API 28 conservé.
 - [x] [PR #103](https://github.com/Geekmagfr/Blobora-Automotive/pull/103) (`9b29adb`) et [PR #106](https://github.com/Geekmagfr/Blobora-Automotive/pull/106) (`2bc5c64`) fusionnées ; CI `validate-contract` et Android API 28/36 vertes. Aucun autoradio testé.
+
+## LCH-18 — Launcher écran d’accueil Android · ☑
+
+**Demande :** Eric, 13/12/2026 et 15/12/2026 ; fusion validée par Eric le 15/12/2026. **Dépend de :** LCH-02 ☑, LCH-12 ☑.
+
+**Fini quand**
+- [x] En émulation API 28 et 36, le Launcher est proposé comme application d’accueil et peut être choisi.
+- [x] Il s’affiche après le redémarrage de l’émulateur et revient au premier plan par la touche Accueil depuis une autre application.
+- [x] La touche Retour ne quitte jamais l’accueil ; elle ferme la bibliothèque d’applications quand elle est ouverte (API 36).
+- [x] Les Paramètres indiquent l’accueil Android actuel et ouvrent le réglage Android correspondant.
+- [x] L’arrêt forcé du moteur web ne ferme pas le Launcher : l’accueil est reconstruit (API 36) ; au-delà de trois arrêts en cinq minutes, l’écran natif reste affiché avec « Relancer l’interface » (budget qualifié sur JVM).
+- [x] Aucun accès réseau ou véhicule ajouté ; documentation à jour. Validation sur autoradio réel à documenter séparément.
+- [x] [PR #110](https://github.com/Geekmagfr/Blobora-Automotive/pull/110) fusionnée (`11610f6`) ; CI `validate-contract` et Android API 28/36 vertes. Essai manuel d’Eric : « Test ok », appareil non précisé. Aucun essai sur autoradio documenté.
+
+## LCH-19 — Écran de démarrage natif · ☑
+
+**Demande :** Eric, 13/12/2026 et 15/12/2026 ; fusion validée par Eric le 15/12/2026. **Dépend de :** LCH-18 ☑, LCH-10 ☑.
+
+**Fini quand**
+- [x] En émulation API 28/36, aucune image blanche n’est relevée entre le lancement et l’accueil ; le fond suit le thème clair ou sombre. Des teintes intermédiaires, d’origine non vérifiée, apparaissent en émulation pendant le passage depuis l’application précédente ; transition jugée à l’œil et validée par Eric (« Test ok », 15/12/2026).
+- [x] Le logo est net et sans fond rectangulaire sur les deux thèmes ; logo choisi, illisible ou absent traités.
+- [x] Chaque sûreté est vérifiée : toucher, délai de 10 s, arrêt du moteur web (API 36), écran natif (API 28).
+- [x] Le journal local contient les étapes, la durée et la raison de fin.
+- [x] Un logo importé depuis les Paramètres est conservé sans perte et affiché au démarrage suivant. Affichage qualifié en CI avec un fichier déposé directement ; sélecteur de fichiers vérifié par Eric (« Test ok », 15/12/2026).
+- [x] Documentation à jour ; durées sur autoradio réel relevées dans LCH-07.
+- [x] [PR #111](https://github.com/Geekmagfr/Blobora-Automotive/pull/111) fusionnée (`824978c`) ; CI `validate-contract` et Android API 28/36 vertes. Essai manuel d’Eric : « Test ok », appareil non précisé. Aucun essai sur autoradio documenté.
+- Non livré : choix automatique du logo selon le véhicule, suivi par HOME-09.
