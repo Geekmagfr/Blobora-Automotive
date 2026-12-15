@@ -32,10 +32,31 @@ dump() {
 }
 home_text='Poste de conduite'
 if [[ "$api_version" == 28 ]]; then home_text='Compatibilité Android 9'; fi
+# True when light text is really drawn on the dark dashboard, whatever the accessibility tree says.
+home_drawn() {
+  adb exec-out screencap > "$work/home.raw"
+  adb exec-out screencap -p > "$RUNNER_TEMP/qualification-diagnostics/incomplete-tree.png"
+  python - "$work/home.raw" <<'PY'
+import struct, sys
+raw = open(sys.argv[1], "rb").read()
+width, height = struct.unpack("<II", raw[:8])
+pixels = raw[len(raw) - width * height * 4:]
+light = sum(1 for i in range(0, len(pixels), 4) if min(pixels[i:i + 3]) > 200)
+print(f"light pixels: {light} of {width * height}")
+sys.exit(0 if 0.01 < light / (width * height) < 0.5 else 1)
+PY
+}
+# On API 36, uiautomator sometimes reads a WebView tree without its leaves until the next page load,
+# which the clock triggers every minute. The wait covers one minute change, but only if the screen is drawn.
 wait_home_ui() {
-  local limit="${1:-20}" attempt
-  for ((attempt = 0; attempt < limit; attempt++)); do
+  local limit="${1:-20}" attempt started=$SECONDS checked=0
+  for ((attempt = 0; attempt < limit || (checked == 1 && SECONDS - started < 100); attempt++)); do
     if dump && grep -Fq "$home_text" "$work/ui.xml"; then return 0; fi
+    if [[ "$api_version" == 36 && "$checked" == 0 && "$attempt" -ge 5 ]] && grep -Fq 'Navigation Launcher' "$work/ui.xml"; then
+      echo "LCH-18: incomplete accessibility tree, checking the screen itself"
+      home_drawn || return 1
+      checked=1
+    fi
     sleep 1
   done
   cat "$work/ui.xml" >&2 || true
