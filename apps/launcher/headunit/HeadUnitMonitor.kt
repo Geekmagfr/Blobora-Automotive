@@ -45,6 +45,10 @@ object HeadUnitMonitor {
     private var fyt: FytLink? = null
     private var topWay: TopWayLink? = null
     private val fytOpenings = FytOpenings()
+    @Volatile private var profile = VehicleProfile.empty
+    private val lastTexts = java.util.concurrent.ConcurrentHashMap<String, String>()
+    /** Last message of each key, one per first byte: some boxes multiplex several contents. */
+    private val lastMessages = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<Int, ByteArray>>()
     @Volatile private var logcat: java.lang.Process? = null
     @Volatile private var running = false
     private var listenedActions = emptySet<String>()
@@ -64,6 +68,7 @@ object HeadUnitMonitor {
         if (running || !enabled(app)) return
         running = true
         context = app
+        profile = VehicleProfile.load(app)
         val started = HandlerThread("head-unit", Process.THREAD_PRIORITY_BACKGROUND).apply { start() }
         val background = Handler(started.looper)
         worker = started
@@ -104,12 +109,45 @@ object HeadUnitMonitor {
         handler = null
         HeadUnitSource.values().forEach(store::forget)
         found.clear()
+        lastTexts.clear()
+        lastMessages.clear()
+        latest.clear()
         changed()
+    }
+
+    internal fun profile(context: Context): VehicleProfile = if (running) profile else VehicleProfile.load(context)
+
+    /** Saves what was taught and uses it at once. */
+    internal fun useProfile(context: Context, updated: VehicleProfile): Boolean {
+        if (!updated.save(context)) return false
+        profile = updated
+        store.forget(HeadUnitSource.LEARNED)
+        store.forget(HeadUnitSource.LEARNED_VALUES)
+        lastTexts.forEach { (key, value) -> learnedText(key, value) }
+        taughtAddresses(updated).forEach(::replayMessage)
+        changed()
+        return true
+    }
+
+    fun texts(): Map<String, String> = HashMap(lastTexts)
+    fun messages(): Map<String, Collection<ByteArray>> = lastMessages.mapValues { (key, variants) ->
+        // Too many first bytes: the first byte is a value, not a message number. Only the last one is current.
+        if (variants.size <= MAX_SUB_MESSAGES) variants.values.toList() else listOfNotNull(latest[key])
     }
 
     fun addListener(listener: () -> Unit) { listeners.add(listener) }
     fun removeListener(listener: () -> Unit) { listeners.remove(listener) }
-    fun addSink(sink: RawSink) { sinks.add(sink) }
+    /** The sink first receives the values already known, then every new one. */
+    fun addSink(sink: RawSink) {
+        messages().forEach { (key, variants) ->
+            val last = latest[key]
+            variants.filter { it !== last }.forEach { sink.message(key, it) }
+            if (last != null) sink.message(key, last) // the current state must come last
+        }
+        texts().forEach { (key, value) -> sink.text(key, value) }
+        sinks.add(sink)
+        handler?.let { it.removeCallbacks(fullSampling); it.post(fullSampling) }
+    }
     fun removeSink(sink: RawSink) { sinks.remove(sink) }
 
     fun now(): Long = SystemClock.elapsedRealtime()
@@ -132,13 +170,12 @@ object HeadUnitMonitor {
     }
 
     /** Any background thread. */
-    internal fun publish(values: Map<VehicleSignal, Double>, source: HeadUnitSource) {
+    internal fun publish(values: Map<VehicleSignal, Double>, source: HeadUnitSource, holdMillis: Long = source.holdMillis) {
         if (!running || values.isEmpty()) return
         val now = now()
         if (found.add(source)) context?.let { LauncherJournal.append(it, TOPIC, "source active : ${source.label}") }
-        store.touch(source, now)
         // No short-circuit: every value must be stored.
-        if (values.map { (signal, value) -> store.publish(signal, value, source, now) }.any { it }) changed()
+        if (values.map { (signal, value) -> store.publish(signal, value, source, now, holdMillis) }.any { it }) changed()
     }
 
     private fun changed() {
@@ -146,8 +183,126 @@ object HeadUnitMonitor {
         main.postDelayed(notify, 60L)
     }
 
-    internal fun rawText(key: String, value: String) = sinks.forEach { it.text(key, value) }
-    internal fun rawMessage(key: String, data: ByteArray) = sinks.forEach { it.message(key, data) }
+    internal fun rawText(key: String, value: String) {
+        if (!running) return
+        val before = if (lastTexts.size < MAX_KEYS || lastTexts.containsKey(key)) lastTexts.put(key, value) else null
+        if (before != value) sinks.forEach { it.text(key, value) }
+        learnedText(key, value)
+    }
+
+    internal fun rawMessage(key: String, data: ByteArray) {
+        if (!running || data.isEmpty()) return
+        if (lastMessages.size < MAX_KEYS || lastMessages.containsKey(key)) {
+            val variants = lastMessages.getOrPut(key) { java.util.concurrent.ConcurrentHashMap() }
+            // FYT values are numbers on four bytes, never multiplexed.
+            val variant = if (data.size < 3 || NUMBER_KEY.matches(key)) 0 else data[0].toInt() and 0xFF
+            if (variants.size <= MAX_SUB_MESSAGES || variants.containsKey(variant)) variants[variant] = data
+            val before = latest.put(key, data)
+            if (before == null || !before.contentEquals(data)) sinks.forEach { it.message(key, data) }
+        }
+        learnedMessage(key, data)
+    }
+
+    /* ---- What was taught on this car ---- */
+
+    private val latest = java.util.concurrent.ConcurrentHashMap<String, ByteArray>()
+
+    private fun learnedText(key: String, value: String) {
+        val known = profile
+        publishLearned(key, known.switches.filter { it.address.key == key && it.address.index == null }
+            .mapNotNull { rule -> rule.decode(value)?.let { rule.signal to if (it) 1.0 else 0.0 } }, HeadUnitSource.LEARNED)
+        publishLearned(key, confirmed(known, key).mapNotNull { (signal, encoding) -> encoding.decode(value)?.let { signal to it } }, HeadUnitSource.LEARNED_VALUES)
+    }
+
+    private fun learnedMessage(key: String, data: ByteArray) {
+        val known = profile
+        publishLearned(key, known.switches.filter { it.address.key == key }
+            .mapNotNull { rule -> rule.address.read(data)?.let(rule::decode)?.let { rule.signal to if (it) 1.0 else 0.0 } }, HeadUnitSource.LEARNED)
+        publishLearned(key, confirmed(known, key).mapNotNull { (signal, encoding) -> encoding.decode(data)?.let { signal to it } }, HeadUnitSource.LEARNED_VALUES)
+    }
+
+    /** Only values confirmed by the user's readings are shown; a probable one is not. */
+    private fun confirmed(known: VehicleProfile, key: String): List<Pair<VehicleSignal, ValueEncoding>> =
+        known.values.filterValues { it.state == ValueState.FOUND }
+            .mapNotNull { (signal, search) -> search.encodings.firstOrNull()?.takeIf { it.address.key == key }?.let { signal to it } }
+
+    private fun publishLearned(key: String, values: List<Pair<VehicleSignal, Double>>, source: HeadUnitSource) {
+        // A broadcast only says what changes; polled and linked values are repeated while their source lives.
+        if (values.isNotEmpty()) publish(values.toMap(), source, if (key.startsWith("B:")) HeadUnitSource.BROADCAST.holdMillis else source.holdMillis)
+    }
+
+    /** Repeats the taught values whose source is still there. */
+    private fun refreshLearned(): Boolean {
+        val known = profile
+        val addresses = taughtAddresses(known)
+        addresses.forEach { address ->
+            val key = address.key
+            when (key.take(2)) {
+                "P:" -> SystemProperties.get(key.substring(2))?.let { rawText(key, it) }
+                "S:" -> setting(key)?.let { rawText(key, it) }
+                "Y:" -> if (fyt?.connected == true) replayMessage(address)
+                "T:" -> if (topWay?.connected == true) {
+                    replayMessage(address)
+                    lastTexts[key]?.let { learnedText(key, it) }
+                }
+            }
+        }
+        return addresses.isNotEmpty()
+    }
+
+    private fun taughtAddresses(known: VehicleProfile): Set<RawAddress> = (known.switches.map { it.address } +
+        known.values.values.filter { it.state == ValueState.FOUND }.mapNotNull { it.encodings.firstOrNull()?.address })
+        .map { it.copy(index = null) }.toSet()
+
+    /** Only the current message counts: an older variant would bring back a door that was closed since. */
+    private fun replayMessage(address: RawAddress) {
+        val data = if (address.sub != null) lastMessages[address.key]?.get(address.sub) else latest[address.key]
+        if (data != null) learnedMessage(address.key, data)
+    }
+
+    /* ---- Full sampling, only while a learning screen listens ---- */
+
+    private val fullSampling = object : Runnable {
+        override fun run() {
+            if (!running || sinks.isEmpty()) return
+            SystemProperties.all().forEach { (name, value) ->
+                if (value.length <= 40 && !PRIVATE_NAME.containsMatchIn(name)) rawText("P:$name", value)
+            }
+            context?.let { app ->
+                listOf("system" to android.provider.Settings.System.CONTENT_URI, "global" to android.provider.Settings.Global.CONTENT_URI).forEach { (table, uri) ->
+                    try {
+                        app.contentResolver.query(uri, arrayOf("name", "value"), null, null, null)?.use { rows ->
+                            while (rows.moveToNext()) {
+                                val name = rows.getString(0) ?: continue
+                                val value = rows.getString(1) ?: continue
+                                if (value.length <= 40 && !PRIVATE_NAME.containsMatchIn(name)) rawText("S:$table/$name", value)
+                            }
+                        }
+                    } catch (_: RuntimeException) {
+                        // Some units refuse the listing; the other sources remain.
+                    }
+                }
+            }
+            handler?.postDelayed(this, 700L)
+        }
+    }
+
+    private fun setting(key: String): String? {
+        val resolver = context?.contentResolver ?: return null
+        val name = key.substringAfter('/')
+        return try {
+            if (key.startsWith("S:system/")) android.provider.Settings.System.getString(resolver, name)
+            else android.provider.Settings.Global.getString(resolver, name)
+        } catch (_: RuntimeException) {
+            null
+        }
+    }
+
+    private const val MAX_KEYS = 6_000
+    private const val MAX_SUB_MESSAGES = 8
+    private val NUMBER_KEY = Regex("Y:\\d+/\\d+")
+    /** Identifiers and accounts have nothing to do with the vehicle. */
+    private val PRIVATE_NAME = Regex("serial|imei|imsi|iccid|phone|account|email|password|token|ssid|bluetooth|mac|android_id|device_name|location", RegexOption.IGNORE_CASE)
 
     /* ---- System properties ---- */
 
@@ -158,7 +313,8 @@ object HeadUnitMonitor {
             publish(values, HeadUnitSource.SYSTEM_PROPERTIES)
             if (fyt?.connected == true) store.touch(HeadUnitSource.FYT, now())
             if (topWay?.connected == true) store.touch(HeadUnitSource.TOPWAY, now())
-            handler?.postDelayed(this, if (values.isEmpty()) 5_000L else 250L)
+            val taught = refreshLearned()
+            handler?.postDelayed(this, if (values.isNotEmpty()) 250L else if (taught) 500L else 5_000L)
         }
     }
 
