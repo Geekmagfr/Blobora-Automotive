@@ -162,6 +162,11 @@ class FytOpenings {
     private var basicRejected = false
     private var additionalMoved = false
     private var confirmed = false
+    private var mapping = 0
+
+    /** True once after the meaning of the codes changed: openings published before it must be withdrawn. */
+    var disproved = false
+        private set
 
     /** Openings after this update; empty until the profile announces them or one is seen open. */
     fun update(code: Int, value: Int): Map<VehicleSignal, Double> {
@@ -169,6 +174,9 @@ class FytOpenings {
         if (code in basic.values && value !in 0..1) basicRejected = true
         if (code in additional.values && previous != null && previous != value) additionalMoved = true
         val useAdditional = values[ADDITIONAL_ENABLED] == 1 || additionalMoved
+        val used = if (useAdditional) 1 else if (basicRejected) 2 else 0
+        disproved = used != mapping
+        mapping = used
         val table = when {
             useAdditional -> additional
             basicRejected -> return emptyMap()
@@ -183,6 +191,7 @@ class FytOpenings {
 
     fun reset() {
         values.clear(); basicRejected = false; additionalMoved = false; confirmed = false
+        mapping = 0; disproved = false
     }
 
     private companion object {
