@@ -186,3 +186,13 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] La relecture ne démarre que si le Launcher est affiché, jamais en marche arrière, et s’arrête au toucher.
 - [ ] La capture d’une page revient dans le Launcher sur API 28 et 36.
 - [ ] CI verte ; aucun essai sur un autoradio revendiqué.
+
+## LCH-29 — Cadrage des thèmes et widgets universels · ◐
+
+**Autorisation explicite Eric :** 15/12/2026. **Branche :** `docs-lch-29-moteur-themes`. Cadrage seul dans Automotive ; CLD-31 constitue une tâche Portal distincte, autorisée après le cadrage. Le sprint comporte déjà des tâches en revue : ne pas les retirer ni ouvrir d'autres tâches d'implémentation Android.
+
+**Fichiers :** cahier des charges §12, ADR-0020, OSS_AUDIT, documentation Launcher, source d'inspiration et roadmaps.
+
+**Fini quand**
+- [x] Rôles d'Origin et Horizon, contrat de widgets, contraintes Android, catalogue futur et critères web documentés ; analyse de l'existant et licence OpenLauncher non déclarée.
+- [ ] Relecture et fusion de la PR documentaire ; CLD-31 à valider visuellement séparément.
