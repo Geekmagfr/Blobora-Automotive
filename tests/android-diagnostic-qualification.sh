@@ -122,7 +122,7 @@ for attempt in {1..10}; do
     if grep -q 'Navigation Launcher' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Inconnu' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Bibliothèque d’applications' "$RUNNER_TEMP/home.xml" \
-      && grep -q 'Diagnostic' "$RUNNER_TEMP/home.xml" \
+      && grep -q 'Info autoradio' "$RUNNER_TEMP/home.xml" \
       && grep -q 'Personnaliser' "$RUNNER_TEMP/home.xml"; then
       home_ready=1
     fi
@@ -130,7 +130,7 @@ for attempt in {1..10}; do
     && grep -q 'Compatibilité Android 9' "$RUNNER_TEMP/home.xml" \
     && grep -q 'Véhicule · Indisponible' "$RUNNER_TEMP/home.xml" \
     && grep -q 'Applications · 3 lignes' "$RUNNER_TEMP/home.xml" \
-    && grep -q 'Diagnostic Android' "$RUNNER_TEMP/home.xml"; then
+    && grep -q 'Info autoradio' "$RUNNER_TEMP/home.xml"; then
     home_ready=1
   fi
   if [[ "$home_ready" == 1 ]]; then break; fi
@@ -190,7 +190,7 @@ if [[ "$api_version" == "36" ]]; then
   qualification_phase=settings-entry-diagnostic
   settings_entry_ready=0
   for attempt in {1..8}; do
-    if node_visible 'Diagnostic Android' "$RUNNER_TEMP/settings-entry.xml"; then
+    if node_visible 'Info autoradio' "$RUNNER_TEMP/settings-entry.xml"; then
       settings_entry_ready=1
       break
     fi
@@ -213,7 +213,7 @@ check_diagnostic_controls "$RUNNER_TEMP/launcher-ui.xml" 'Version réelle de vot
 adb shell input keyevent KEYCODE_BACK
 dump_ui "/sdcard/blobora-back.xml" "$RUNNER_TEMP/back.xml"
 if [[ "$api_version" == "36" ]]; then
-  grep -q 'Diagnostic Android' "$RUNNER_TEMP/back.xml"
+  grep -q 'Info autoradio' "$RUNNER_TEMP/back.xml"
 else
   grep -q 'Paramètres du Launcher' "$RUNNER_TEMP/back.xml"
   read -r x y < <(python -c 'import re,sys,xml.etree.ElementTree as E; node=next(n for n in E.parse(sys.argv[1]).iter("node") if n.get("text")=="Paramètres du Launcher"); a,b,c,d=map(int,re.findall(r"\d+",node.get("bounds"))); print((a+c)//2,(b+d)//2)' "$RUNNER_TEMP/back.xml")
@@ -223,7 +223,7 @@ qualification_phase=settings-diagnostic-visible
 settings_diagnostic_ready=0
 for attempt in {1..8}; do
   dump_ui "/sdcard/blobora-settings.xml" "$RUNNER_TEMP/settings.xml"
-  if grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings.xml"; then
+  if grep -q 'Info autoradio' "$RUNNER_TEMP/settings.xml"; then
     settings_diagnostic_ready=1
     break
   fi
@@ -240,7 +240,7 @@ dump_ui "/sdcard/blobora-settings-diagnostic.xml" "$RUNNER_TEMP/settings-diagnos
 grep -q 'À propos de votre autoradio' "$RUNNER_TEMP/settings-diagnostic.xml"
 adb shell input keyevent KEYCODE_BACK
 dump_ui "/sdcard/blobora-settings-back.xml" "$RUNNER_TEMP/settings-back.xml"
-grep -q 'Diagnostic Android' "$RUNNER_TEMP/settings-back.xml"
+grep -q 'Info autoradio' "$RUNNER_TEMP/settings-back.xml"
 settings_theme_ready=0
 for attempt in {1..8}; do
   if node_visible 'Thème de l’interface' "$RUNNER_TEMP/settings-back.xml" \
