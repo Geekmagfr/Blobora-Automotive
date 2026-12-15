@@ -49,6 +49,8 @@ object HeadUnitMonitor {
     private val lastTexts = java.util.concurrent.ConcurrentHashMap<String, String>()
     /** Last message of each key, one per first byte: some boxes multiplex several contents. */
     private val lastMessages = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<Int, ByteArray>>()
+    /** When each key was last received: replaying a kept value must not make it look new. */
+    private val receivedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
     @Volatile private var logcat: java.lang.Process? = null
     @Volatile private var running = false
     private var listenedActions = emptySet<String>()
@@ -112,6 +114,7 @@ object HeadUnitMonitor {
         lastTexts.clear()
         lastMessages.clear()
         latest.clear()
+        receivedAt.clear()
         changed()
     }
 
@@ -123,8 +126,8 @@ object HeadUnitMonitor {
         profile = updated
         store.forget(HeadUnitSource.LEARNED)
         store.forget(HeadUnitSource.LEARNED_VALUES)
-        lastTexts.forEach { (key, value) -> learnedText(key, value) }
-        taughtAddresses(updated).forEach(::replayMessage)
+        lastTexts.forEach { (key, value) -> learnedText(key, value, receivedAt[key] ?: 0L) }
+        taughtAddresses(updated).forEach { replayMessage(it, receivedAt[it.key] ?: 0L) }
         changed()
         return true
     }
@@ -132,18 +135,15 @@ object HeadUnitMonitor {
     fun texts(): Map<String, String> = HashMap(lastTexts)
     fun messages(): Map<String, Collection<ByteArray>> = lastMessages.mapValues { (key, variants) ->
         // Too many first bytes: the first byte is a value, not a message number. Only the last one is current.
-        if (variants.size <= MAX_SUB_MESSAGES) variants.values.toList() else listOfNotNull(latest[key])
+        val last = latest[key]
+        if (variants.size <= MAX_SUB_MESSAGES) variants.values.filter { it !== last } + listOfNotNull(last) else listOfNotNull(last)
     }
 
     fun addListener(listener: () -> Unit) { listeners.add(listener) }
     fun removeListener(listener: () -> Unit) { listeners.remove(listener) }
     /** The sink first receives the values already known, then every new one. */
     fun addSink(sink: RawSink) {
-        messages().forEach { (key, variants) ->
-            val last = latest[key]
-            variants.filter { it !== last }.forEach { sink.message(key, it) }
-            if (last != null) sink.message(key, last) // the current state must come last
-        }
+        messages().forEach { (key, variants) -> variants.forEach { sink.message(key, it) } }
         texts().forEach { (key, value) -> sink.text(key, value) }
         sinks.add(sink)
         handler?.let { it.removeCallbacks(fullSampling); it.post(fullSampling) }
@@ -170,9 +170,8 @@ object HeadUnitMonitor {
     }
 
     /** Any background thread. */
-    internal fun publish(values: Map<VehicleSignal, Double>, source: HeadUnitSource, holdMillis: Long = source.holdMillis) {
+    internal fun publish(values: Map<VehicleSignal, Double>, source: HeadUnitSource, holdMillis: Long = source.holdMillis, now: Long = now()) {
         if (!running || values.isEmpty()) return
-        val now = now()
         if (found.add(source)) context?.let { LauncherJournal.append(it, TOPIC, "source active : ${source.label}") }
         // No short-circuit: every value must be stored.
         if (values.map { (signal, value) -> store.publish(signal, value, source, now, holdMillis) }.any { it }) changed()
@@ -186,6 +185,7 @@ object HeadUnitMonitor {
     internal fun rawText(key: String, value: String) {
         if (!running) return
         val before = if (lastTexts.size < MAX_KEYS || lastTexts.containsKey(key)) lastTexts.put(key, value) else null
+        receivedAt[key] = now()
         if (before != value) sinks.forEach { it.text(key, value) }
         learnedText(key, value)
     }
@@ -198,6 +198,7 @@ object HeadUnitMonitor {
             val variant = if (data.size < 3 || NUMBER_KEY.matches(key)) 0 else data[0].toInt() and 0xFF
             if (variants.size <= MAX_SUB_MESSAGES || variants.containsKey(variant)) variants[variant] = data
             val before = latest.put(key, data)
+            receivedAt[key] = now()
             if (before == null || !before.contentEquals(data)) sinks.forEach { it.message(key, data) }
         }
         learnedMessage(key, data)
@@ -207,18 +208,18 @@ object HeadUnitMonitor {
 
     private val latest = java.util.concurrent.ConcurrentHashMap<String, ByteArray>()
 
-    private fun learnedText(key: String, value: String) {
+    private fun learnedText(key: String, value: String, at: Long = now()) {
         val known = profile
         publishLearned(key, known.switches.filter { it.address.key == key && it.address.index == null }
-            .mapNotNull { rule -> rule.decode(value)?.let { rule.signal to if (it) 1.0 else 0.0 } }, HeadUnitSource.LEARNED)
-        publishLearned(key, confirmed(known, key).mapNotNull { (signal, encoding) -> encoding.decode(value)?.let { signal to it } }, HeadUnitSource.LEARNED_VALUES)
+            .mapNotNull { rule -> rule.decode(value)?.let { rule.signal to if (it) 1.0 else 0.0 } }, HeadUnitSource.LEARNED, at)
+        publishLearned(key, confirmed(known, key).mapNotNull { (signal, encoding) -> encoding.decode(value)?.let { signal to it } }, HeadUnitSource.LEARNED_VALUES, at)
     }
 
-    private fun learnedMessage(key: String, data: ByteArray) {
+    private fun learnedMessage(key: String, data: ByteArray, at: Long = now()) {
         val known = profile
         publishLearned(key, known.switches.filter { it.address.key == key }
-            .mapNotNull { rule -> rule.address.read(data)?.let(rule::decode)?.let { rule.signal to if (it) 1.0 else 0.0 } }, HeadUnitSource.LEARNED)
-        publishLearned(key, confirmed(known, key).mapNotNull { (signal, encoding) -> encoding.decode(data)?.let { signal to it } }, HeadUnitSource.LEARNED_VALUES)
+            .mapNotNull { rule -> rule.address.read(data)?.let(rule::decode)?.let { rule.signal to if (it) 1.0 else 0.0 } }, HeadUnitSource.LEARNED, at)
+        publishLearned(key, confirmed(known, key).mapNotNull { (signal, encoding) -> encoding.decode(data)?.let { signal to it } }, HeadUnitSource.LEARNED_VALUES, at)
     }
 
     /** Only values confirmed by the user's readings are shown; a probable one is not. */
@@ -226,9 +227,9 @@ object HeadUnitMonitor {
         known.values.filterValues { it.state == ValueState.FOUND }
             .mapNotNull { (signal, search) -> search.encodings.firstOrNull()?.takeIf { it.address.key == key }?.let { signal to it } }
 
-    private fun publishLearned(key: String, values: List<Pair<VehicleSignal, Double>>, source: HeadUnitSource) {
+    private fun publishLearned(key: String, values: List<Pair<VehicleSignal, Double>>, source: HeadUnitSource, at: Long) {
         // A broadcast only says what changes; polled and linked values are repeated while their source lives.
-        if (values.isNotEmpty()) publish(values.toMap(), source, if (key.startsWith("B:")) HeadUnitSource.BROADCAST.holdMillis else source.holdMillis)
+        if (values.isNotEmpty()) publish(values.toMap(), source, if (key.startsWith("B:")) HeadUnitSource.BROADCAST.holdMillis else source.holdMillis, at)
     }
 
     /** Repeats the taught values whose source is still there. */
@@ -255,9 +256,9 @@ object HeadUnitMonitor {
         .map { it.copy(index = null) }.toSet()
 
     /** Only the current message counts: an older variant would bring back a door that was closed since. */
-    private fun replayMessage(address: RawAddress) {
+    private fun replayMessage(address: RawAddress, at: Long = now()) {
         val data = if (address.sub != null) lastMessages[address.key]?.get(address.sub) else latest[address.key]
-        if (data != null) learnedMessage(address.key, data)
+        if (data != null) learnedMessage(address.key, data, at)
     }
 
     /* ---- Full sampling, only while a learning screen listens ---- */
