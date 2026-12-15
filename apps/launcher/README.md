@@ -145,7 +145,7 @@ adb shell pm grant org.blobora.automotive.launcher android.permission.READ_LOGS
 
 « Mon véhicule » propose :
 
-- **Apprendre ma voiture** : huit secondes au repos pour écarter ce qui bouge seul, puis chaque élément ouvert et refermé. L’écran avance seul ; « C’est fait », « Passer » et « Arrêter » restent disponibles. Une valeur commune à toutes les portes est refusée : elle ne dit pas laquelle est ouverte. Un apprentissage partiel complète le précédent.
+- **Apprendre ma voiture** : huit secondes au repos pour écarter ce qui bouge seul, puis chaque élément ouvert et refermé. L’écran avance seul sur une source propre au véhicule ; une propriété générale d’Android, qui peut changer d’elle-même, n’est retenue que si l’utilisateur touche « C’est fait ». « C’est fait », « Passer » et « Arrêter » restent disponibles. Une valeur commune à toutes les portes est refusée : elle ne dit pas laquelle est ouverte. Un apprentissage partiel complète le précédent.
 - **Ordinateur de bord sans application** : les nombres recopiés sont cherchés dans les messages et textes publiés, selon des écritures courantes (1 à 4 octets, deux ordres, échelles usuelles). « Probable » devient « Trouvé » après un second relevé de valeur différente ; seul « Trouvé » est affiché sur l’accueil.
 
 Pendant ces écrans seulement, toutes les propriétés et tous les réglages système sont comparés en mémoire, sauf ceux qui portent un nom d’identifiant ou de compte. Seules les adresses retenues sont enregistrées, dans `vehicle-profile.json`, sur l’autoradio.

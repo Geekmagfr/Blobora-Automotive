@@ -131,7 +131,7 @@ class GuidedLearning(val steps: List<VehicleSignal>, private val startedAt: Long
         candidates.mapNotNull { (address, candidate) -> rule(signal, address, candidate)?.let { Triple(it, candidate, address) } }
             .minWithOrNull(
                 compareBy(
-                    { if (it.first.exclusive) 1 else 0 }, { if (it.second.hadReference) 0 else 1 }, { it.second.changes },
+                    { if (isGeneral(it.third.key)) 1 else 0 }, { if (it.first.exclusive) 1 else 0 }, { if (it.second.hadReference) 0 else 1 }, { it.second.changes },
                     { Integer.bitCount(it.first.mask ?: 0xFFFF) }, { sourceRank(it.third.key) }, { it.third.toString() }
                 )
             )?.first
@@ -204,7 +204,7 @@ class GuidedLearning(val steps: List<VehicleSignal>, private val startedAt: Long
 
     /** One steady value is enough: a counter beside it must not hold the step back. */
     private fun settled(addresses: Set<RawAddress>, now: Long): Boolean =
-        addresses.any { now - (changedAt[it] ?: now) >= STABLE_MILLIS }
+        addresses.any { !isGeneral(it.key) && now - (changedAt[it] ?: now) >= STABLE_MILLIS }
 
     private fun ignore(address: RawAddress, before: String, after: String) {
         if (before.isBits() && after.isBits()) noisyBits[address] = (noisyBits[address] ?: 0) or (before.toInt() xor after.toInt())
@@ -224,6 +224,15 @@ class GuidedLearning(val steps: List<VehicleSignal>, private val startedAt: Long
         private const val HELD_MILLIS = 1_000L
         private const val MAX_CHANGES = 6
         private const val MAX_ADDRESSES = 40_000
+
+        /**
+         * Android changes its own properties and settings at any time. One that does not name the vehicle
+         * never moves the screen on by itself: it counts only if the user confirms the step.
+         */
+        private fun isGeneral(key: String) = (key.startsWith("P:") || key.startsWith("S:")) && !vehicleName.containsMatchIn(key)
+        private val vehicleName = Regex(
+            "door|trunk|tailgate|bonnet|backcar|canbus|vehicle|headlight|(?:^|[._/:])(?:can|car|cem|mcu|hood|reverse)(?:[._/]|$)", RegexOption.IGNORE_CASE
+        )
 
         /** Continuous sources first: they also tell the state at startup. */
         private fun sourceRank(key: String) = "YTPSLBA".indexOf(key.firstOrNull() ?: ' ').let { if (it < 0) 9 else it }
