@@ -182,15 +182,6 @@ class DiagnosticActivity : Activity() {
         showContact()
         pendingExport = savedInstanceState?.getString("pendingExport")
         refresh()
-            (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.setPrimaryClip(
-                ClipData.newPlainText("Info autoradio", report.toString()))
-            toast("Rapport copié")
-        }
-        section("2. Résultats")
-        result = text("").apply { setTextColor(ink); background = surface(if (light) Color.parseColor("#E5EDF1") else Color.parseColor("#202A35"), 13); setPadding(dp(12), dp(12), dp(12), dp(12)); setTextIsSelectable(true) }
-        pendingExport = savedInstanceState?.getString("pendingExport")
-        pendingCapture = savedInstanceState?.getString("pendingCapture")
-        refresh()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
