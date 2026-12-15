@@ -6,6 +6,7 @@ import android.app.Dialog
 import android.content.Intent
 import android.content.pm.ResolveInfo
 import android.graphics.drawable.ColorDrawable
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -50,6 +51,7 @@ class HomeActivity : Activity() {
     private var dashboardHtmlTemplate: String? = null
     private var dashboardWebView: WebView? = null
     private var renderedClockSignature = ""
+    private var pageReady = false
     private var panelOpen = false
     private var isInForeground = false
     private var webEngineLost = false
@@ -184,10 +186,15 @@ class HomeActivity : Activity() {
                     handleUiAction(request.url.toString())
 
                 override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
-                    val wasOpen = panelOpen
-                    panelOpen = url != null && Uri.parse(url).fragment in setOf("apps", "vehicle")
-                    // The clock waited while the panel was open: catch up once it is closed.
-                    if (wasOpen && !panelOpen) themeHandler.post { refreshDashboardClock() }
+                    // A page loaded from memory reports its address without the "#apps" anchor. The only
+                    // in-page link opens the library, and closing it goes through handleUiAction.
+                    if (pageReady) panelOpen = true
+                }
+
+                override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                    // Called for a full load only, never for an in-page link.
+                    pageReady = false
+                    panelOpen = false
                 }
 
                 override fun onRenderProcessGone(view: WebView?, detail: RenderProcessGoneDetail?): Boolean {
@@ -202,6 +209,7 @@ class HomeActivity : Activity() {
                         override fun onComplete(requestId: Long) {
                             loadingView.visibility = View.GONE
                             startupScreen?.finish(StartupEnd.FIRST_IMAGE)
+                            pageReady = true
                             view.isFocusable = true
                             view.isFocusableInTouchMode = true
                             view.requestFocus()
@@ -816,6 +824,10 @@ class HomeActivity : Activity() {
         }
         if (uri.scheme != "blobora" || uri.host != "open") return true
         when (uri.path) {
+            "/home" -> {
+                panelOpen = false
+                dashboardWebView?.let(::renderDashboardHtml)
+            }
             "/diagnostic" -> startSafely(Intent(this, DiagnosticActivity::class.java))
             "/launcher-settings" -> startSafely(Intent(this, SettingsActivity::class.java))
             "/android-settings" -> openAndroidSettings()
