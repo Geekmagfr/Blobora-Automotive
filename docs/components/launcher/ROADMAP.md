@@ -70,5 +70,5 @@ Demandé par Eric le 14/12/2026 : rendre le sélecteur de widgets lisible et lui
 Demandé par Eric le 15/12/2026 : le Launcher récupère et interprète ce que le boîtier CAN et l’autoradio ont déjà décodé, et propose les apprentissages depuis ses menus (ADR-0019). Le support du VAN de la 307 est hors de ce jalon.
 
 - ◐ **LCH-25 — Lecture des données de l’autoradio** : modèle de signaux avec priorité, fraîcheur et source ; lecture des propriétés système, du service FYT, de TopWay, des diffusions et du journal si autorisé ; affichage sur l’accueil et dans « Mon véhicule ». Dépend de : LCH-24.
-- ☐ **LCH-26 — Apprendre les portes et retrouver l’ordinateur de bord** : parcours guidé « Apprendre ma voiture » (portes, coffre, capot, marche arrière, feux) et recherche des valeurs lues au tableau de bord, menus dans le Launcher. Dépend de : LCH-25, CLD-28.
+- ◐ **LCH-26 — Apprendre les portes et retrouver l’ordinateur de bord** : parcours guidé « Apprendre ma voiture » (portes, coffre, capot, marche arrière, feux) et recherche des valeurs lues au tableau de bord, menus dans le Launcher. Dépend de : LCH-25, CLD-28.
 - ☐ **LCH-27 — Apprendre l’ordinateur de bord depuis l’application véhicule** : capture par service d’accessibilité limité à l’application choisie, correspondance confirmée par l’utilisateur, relecture périodique. Dépend de : LCH-26.
