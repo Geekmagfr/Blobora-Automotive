@@ -204,7 +204,13 @@ object HeadUnitMonitor {
         flatten("", data)
         vanFields.replaceAll { _, field -> field.copy(atMillis = at) }
         decoded.forEach { (key, value) -> vanFields[key] = VanLiveConnectField(key, value, at) }
-        if (decoded.isNotEmpty()) {
+        fun gaugePercent(key: String): Double? {
+            val transform = data.optJSONObject(key)?.optJSONObject("style")?.optString("transform") ?: return null
+            return Regex("scaleX\\(([0-9]+(?:\\.[0-9]+)?)\\)").find(transform)
+                ?.groupValues?.getOrNull(1)?.toDoubleOrNull()?.times(100.0)
+        }
+        val fuelGaugePercent = gaugePercent("fuel_level_perc")
+        if (decoded.isNotEmpty() || fuelGaugePercent != null) {
             val metric = vanFields["mfd_distance_unit"]?.value != "MILES_YARDS"
             val celsius = vanFields["mfd_temperature_unit"]?.value != "FAHRENHEIT"
             fun number(key: String): Double? = decoded[key]?.replace(',', '.')?.toDoubleOrNull()
@@ -250,12 +256,7 @@ object HeadUnitMonitor {
                     if (VehicleSignal.FUEL_LITRES.accepts(litres)) values[VehicleSignal.FUEL_LITRES] = litres
                 }
             }
-            fun gaugePercent(key: String): Double? {
-                val transform = data.optJSONObject(key)?.optJSONObject("style")?.optString("transform") ?: return null
-                return Regex("scaleX\\(([0-9]+(?:\\.[0-9]+)?)\\)").find(transform)
-                    ?.groupValues?.getOrNull(1)?.toDoubleOrNull()?.times(100.0)
-            }
-            gaugePercent("fuel_level_perc")?.takeIf(VehicleSignal.FUEL_PERCENT::accepts)
+            fuelGaugePercent?.takeIf(VehicleSignal.FUEL_PERCENT::accepts)
                 ?.let { values[VehicleSignal.FUEL_PERCENT] = it }
             number("oil_level_raw")?.let { (it * 100.0 / 85.0).coerceIn(0.0, 100.0) }
                 ?.takeIf(VehicleSignal.OIL_LEVEL::accepts)?.let { values[VehicleSignal.OIL_LEVEL] = it }
@@ -282,7 +283,7 @@ object HeadUnitMonitor {
             }
             if (dashboardLight != null) values[VehicleSignal.DASH_LIGHT_FULL] = dashboardLight
             if ("instrument_cluster" in decoded) {
-                values[VehicleSignal.CLUSTER_ACTIVE] = bit(decoded["instrument_cluster"]?.startsWith("NOT") != true)
+                values[VehicleSignal.CLUSTER_ACTIVE] = if (decoded["instrument_cluster"]?.startsWith("NOT") != true) 1.0 else 0.0
             }
             val cruise = decoded["cruise_control"]?.lowercase()
             val cruiseMode = when {
@@ -327,7 +328,7 @@ object HeadUnitMonitor {
                 VehicleSignal.FOG_FRONT to "FOG_FRONT",
                 VehicleSignal.FOG_REAR to "FOG_REAR"
             ).forEach { (signal, name) ->
-                if ("lights" in decoded) values[signal] = bit(name in lightNames)
+                if ("lights" in decoded) values[signal] = if (name in lightNames) 1.0 else 0.0
             }
             val glow = switch("diesel_glow_plugs")
             if (glow != null) values[VehicleSignal.GLOW_PLUGS] = glow
@@ -377,10 +378,9 @@ object HeadUnitMonitor {
         if (!running) return
         val readings = HeadUnitDecoders.vanLiveConnect(iden, payload)
         if (readings.isEmpty()) return
-        publish(readings, HeadUnitSource.VAN_LIVE_CONNECT, now = at)
-        store.touch(HeadUnitSource.VAN_LIVE_CONNECT, at)
-        if (found.add(HeadUnitSource.VAN_LIVE_CONNECT)) {
-            context?.let { LauncherJournal.append(it, TOPIC, "source active : ${HeadUnitSource.VAN_LIVE_CONNECT.label}") }
+        publish(readings, HeadUnitSource.VAN_LIVE_CONNECT_PACKETS, now = at)
+        if (found.add(HeadUnitSource.VAN_LIVE_CONNECT_PACKETS)) {
+            context?.let { LauncherJournal.append(it, TOPIC, "source active : ${HeadUnitSource.VAN_LIVE_CONNECT_PACKETS.label}") }
         }
         changed()
     }

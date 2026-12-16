@@ -16,6 +16,7 @@ private fun <T> same(actual: T, expected: T, label: String) = expect(actual == e
 /** Every frame and value here is synthetic. */
 fun main() {
     qualifyStore()
+    qualifyVanPacketFreshness()
     qualifyProperties()
     qualifyTopWay()
     qualifySimpleSoft()
@@ -25,6 +26,20 @@ fun main() {
     qualifyDiscovery()
     qualifyWording()
     println("Head unit reading qualified: $checks checks")
+}
+
+private fun qualifyVanPacketFreshness() {
+    val store = VehicleStore()
+    store.publish(VehicleSignal.SPEED, 42.0, HeadUnitSource.VAN_LIVE_CONNECT_PACKETS, 1_000L)
+    store.publish(VehicleSignal.AC_ENABLED, 1.0, HeadUnitSource.VAN_LIVE_CONNECT_PACKETS, 14_000L)
+    same(store.resolve(VehicleSignal.SPEED, 16_001L), null, "climate frames do not keep a lost dashboard signal alive")
+    same(store.resolve(VehicleSignal.AC_ENABLED, 16_001L)?.value, 1.0, "the latest climate value remains current")
+
+    val mixed = VehicleStore()
+    mixed.publish(VehicleSignal.SPEED, 42.0, HeadUnitSource.VAN_LIVE_CONNECT_PACKETS, 1_000L)
+    mixed.publish(VehicleSignal.AC_ENABLED, 1.0, HeadUnitSource.VAN_LIVE_CONNECT, 1_000L)
+    mixed.touch(HeadUnitSource.VAN_LIVE_CONNECT, 15_000L)
+    same(mixed.resolve(VehicleSignal.SPEED, 16_001L), null, "JSON activity does not keep a raw-packet reading alive")
 }
 
 private fun qualifyStore() {

@@ -104,6 +104,7 @@ enum class VehicleSignal(
 enum class HeadUnitSource(val label: String, val holdMillis: Long) {
     LEARNED("Apprentissage", 10_000L),
     VAN_LIVE_CONNECT("Passerelle VAN", 15_000L),
+    VAN_LIVE_CONNECT_PACKETS("Trames VAN", 15_000L),
     FYT("Service FYT", 15_000L),
     TOPWAY("Boîtier CAN TopWay", 15_000L),
     SYSTEM_PROPERTIES("Propriétés de l’autoradio", 5_000L),
