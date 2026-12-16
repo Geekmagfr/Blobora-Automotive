@@ -40,6 +40,13 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - **Planification de l'accueil Android** (13/12/2026) : ajout de LCH-18 (Launcher écran d'accueil Android), LCH-19 (écran de démarrage natif, sans pont ni JavaScript) et LCH-20 (veille, réveil et écran noir) dans un nouveau jalon LCH-J10 ; HOME-13 ajouté à la checklist. Format des logos fixé pour LCH-19 : SVG en original, WebP sans perte de 2048 px avec transparence lu par le Launcher, même fichier pour l'écran de démarrage et les widgets. La roadmap et la README ne présentent plus « ne remplace pas l'accueil Android » comme un choix durable. Documentation seule.
 
+
+- **Marche arrière de la 307 et état de conduite du simulateur** (14/12/2026, accompagne Portal CLD-24, PR #185) :
+  - la fiche 307 1.6 HDi reçoit la marche arrière BE4R/5L : rapport non synchronisé, pignons 12 × 31 × 40, 9,17 km/h à 1 000 tr/min, vitesses aux régimes repères, coupure théorique à 44 km/h ;
+  - elle décrit aussi les règles appliquées par le simulateur Auto Cloud ;
+  - le contrat `simulator-control` v1 gagne, sans rupture, la commande `setDrive` et les champs facultatifs `gear`, `gearMode` et `driveStatus` ; le régime peut valoir `null` (inconnu) ;
+  - tests de contrat étendus.
+
 - **LCH-17 en cours** (13/12/2026) : widget vu-mètre stéréo à aiguilles, deux cadrans rétro ambrés G/D au format 4:1 à côté du widget OEL. Vraie stéréo par capture de la lecture audio sur Android 10+ après accord, repli Visualizer mono signalé ailleurs, état « inactif » sans autorisation. Niveaux calculés en mémoire, aucun son enregistré ni transmis. Modèle Kotlin pur qualifié sur JVM en CI. La maquette web propose le même widget, animé par les vrais niveaux gauche/droite de son lecteur audio. Le 0 VU est calé sur −12 dBFS pour la musique actuelle. Aucun appareil physique ni autoradio testé.
 
 - **Documentation bus VAN de la 307** (13/12/2026) : guide débutant et technique du bus VAN (architecture AEE2001, couche physique, trames, chaîne matérielle, connecteurs, protocoles internes, commandes au volant, alimentation) avec schémas Mermaid ; étude d'un récepteur VAN passif comparant VanLiveConnect/VanBus et PSAVanCanBridge ; glossaire des sigles avec équivalents français ; audit open source complété (VanBus, VanLiveConnect, esp32_rmt_van_rx). Aucun matériel acheté ni testé.

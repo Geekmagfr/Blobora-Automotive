@@ -24,7 +24,32 @@ HTTP error responses use the shared [error envelope v1](../../errors/v1/README.m
 
 ## Versioned messages
 
-[command.schema.json](command.schema.json) restricts the controller to `setSpeed`, `setRpm` and `reset`. [snapshot.schema.json](snapshot.schema.json) restricts the remote display to synthetic speed, RPM and fuel values with an explicit `SIMULATED` origin. These are demo-only initial signals; extending them requires a versioned schema change and coordinated tests.
+[command.schema.json](command.schema.json) restricts the controller to `setSpeed`, `setRpm`, `setDrive` and `reset`. [snapshot.schema.json](snapshot.schema.json) restricts the remote display to synthetic speed, RPM and fuel values with an explicit `SIMULATED` origin, plus the optional drive fields below. These are demo-only signals; extending them requires a versioned schema change and coordinated tests.
+
+### Linked drive state (optional, 14/12/2026)
+
+Added for Portal CLD-24 (Cloud 0.9.0), where the controller links speed, RPM and engaged gear from a vehicle pack's `powertrain.json`.
+
+**Commands**
+- `setDrive` sets the whole linked state atomically. Its `value` is an object with exactly:
+  - `speedKph`: 0 to 400, the highest speedometer graduation a pack may declare;
+  - `rpm`: 0 to 12,000, or `null` when unknown;
+  - `gear`: `"R"`, `"N"` or an integer from 1 to 8;
+  - `gearMode`: `auto` or `manual`;
+  - optional `driveStatus`: `coupled`, `slipping`, `clutch`, `cutoff` or `neutral`.
+- The controller computes this state. The server validates types, bounds and enumerations; it does not check physical consistency, because it does not know the pack.
+
+**Snapshot**
+- `state.gear`, `state.gearMode` and `state.driveStatus` are optional and use the same values.
+- `state.rpm` may be `null`: unknown RPM is never shown as 0. This happens in reverse when the pack does not document the reverse ratio.
+- `speedKph` and `rpm` bounds widen to 400 and 12,000 to carry `setDrive` values.
+- `reset` clears the drive fields.
+
+**Unchanged:** `setSpeed` (≤ 250) and `setRpm` (≤ 9,000) keep their bounds.
+
+**Compatibility:** the change is additive. Every command and snapshot valid before it is still valid, and `protocolVersion` stays 1. A strict consumer validating against the earlier schema would reject the new optional fields. The only producer and consumer, the Portal Cloud module, was updated in the same change (Portal PR #185).
+
+The reverse-gear rules simulated for the Peugeot 307 1.6 HDi, including engagement only at standstill because reverse is not synchronized, are documented in the [307 technical sheet](../../../docs/vehicles/peugeot-307-1-6-hdi-fiche-technique.md#marche-arrière).
 
 A simulation session is not a vehicle association and does not authorize access to real vehicle data. The contract, examples and tests demonstrate a synthetic two-client exchange only; they do not implement Portal persistence, authentication, rate limiting, or a production service.
 
