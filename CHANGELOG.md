@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **J9 — Synchronisation résiliente autoradio / Auto Cloud (cadrage, 16/12/2026)** : adaptation du document transmis par Eric dans [la spécification transversale](docs/LAUNCHER_CLOUD_SYNC.md) et ajout aux roadmaps. Conserve les contrats J2 et la séparation des données réelles/synthétiques ; outbox, push/pull, route IP/relais optionnel, conflits, sécurité et recette de coupure documentés. Aucune implémentation, modification du sprint, qualification matérielle ni nouvelle dépendance.
+
 - **Marche arrière de la 307 et état de conduite du simulateur** (14/12/2026, accompagne Portal CLD-24, PR #185) :
   - la fiche 307 1.6 HDi reçoit la marche arrière BE4R/5L : rapport non synchronisé, pignons 12 × 31 × 40, 9,17 km/h à 1 000 tr/min, vitesses aux régimes repères, coupure théorique à 44 km/h ;
   - elle décrit aussi les règles appliquées par le simulateur Auto Cloud ;
