@@ -209,3 +209,38 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 **Fini quand**
 - [x] Rôles d'Origin et Horizon, contrat de widgets, contraintes Android, catalogue futur et critères web documentés ; analyse de l'existant et licence OpenLauncher non déclarée.
 - [ ] Relecture et fusion de la PR documentaire ; CLD-31 à valider visuellement séparément.
+
+## LCH-34 — Historique des pleins et coûts dans le Launcher virtuel · ◐
+
+**Demande :** Eric, 16/12/2026. **Branche :** `lch-34-fuel-history`, créée depuis `main`.
+**Dépend de :** maquette de référence du Launcher ; données synthétiques uniquement.
+**Périmètre :** icône pompe ouvrant le panneau ; formulaire de plein/recharge, modification, filtres et résumés ; kilométrage prérempli lorsqu’un snapshot le fournit, saisie manuelle sinon ; remontée stable du niveau synthétique créant une ligne incomplète et une alerte non bloquante ; enregistrement facultatif des coordonnées GPS sans affichage, avec consentement de géolocalisation navigateur. Les entrées restent dans le stockage local.
+**Frontières :** prototype web uniquement ; aucune connexion au bus réel, aucune modification du contrat simulateur, aucune adaptation Android ou copie Portal dans cette tâche. Les données synthétiques sont explicitement signalées.
+**Fichiers prévus :** `apps/launcher/prototype/index.html`, `refuel-history.js`, `refuel-history.css`, README du prototype et du Launcher, `docs/components/launcher/ROADMAP.md`, `CURRENT_SPRINT.md`, `CHANGELOG.md`.
+
+**Fini quand**
+
+- [ ] L’icône pompe ouvre et ferme le panneau au tactile, à la souris et au clavier.
+- [ ] Un plein se saisit, calcule son coût, se conserve après rechargement et peut être corrigé.
+- [ ] Les filtres et résumés séparent les énergies et unités ; les entrées incomplètes restent exclues des calculs.
+- [ ] Une hausse stable de niveau dans les snapshots `SIMULATED` crée une entrée à compléter ; aucun flux véhicule réel n’est revendiqué.
+- [ ] L’odomètre est prérempli uniquement lorsqu’il existe dans le snapshot ; sinon il reste manuel.
+- [ ] Les coordonnées GPS sont enregistrées seulement si permission/position disponibles et ne sont jamais rendues dans l’interface.
+- [ ] Revue navigateur en grand format et 800×480 ; documentation et limites mises à jour ; aucun test matériel revendiqué.
+
+## LCH-35 — Widget coût du trajet · ◐
+
+**Demande :** Eric, 16/12/2026. **Branche :** `lch-35-trip-cost-widget`, empilée sur `lch-34-fuel-history`.
+**Dépend de :** historique des pleins LCH-34 ; snapshots véhicule synthétiques.
+**Périmètre :** widget optionnel dans la catégorie Données véhicule ; estimation par intégration de consommation/distance, tarif du dernier plein complet, options locales par instance pour consommation moyenne, devise et taux de conversion, remise à zéro du compteur propre au widget.
+**Frontières :** maquette navigateur uniquement ; les valeurs ne sont pas une facture ni une mesure certifiée. Aucune connexion au bus réel, aucune modification du contrat simulateur, aucune intégration Android ou copie Portal.
+**Fichiers prévus :** `apps/launcher/prototype/index.html`, `trip-cost.js`, `trip-cost.css`, `refuel-history.js`, README du prototype et du Launcher, `docs/components/launcher/ROADMAP.md`, `CURRENT_SPRINT.md`, `CHANGELOG.md`.
+
+**Fini quand**
+
+- [ ] Le widget est proposé mais reste facultatif, et ses options ne déclenchent pas son déplacement.
+- [ ] Distance prioritaire à l’odomètre, puis au compteur trajet, vitesse en repli ; consommation mesurée si fournie, moyenne configurée sinon.
+- [ ] Le coût suit le tarif du dernier plein complet correspondant au véhicule/à l’énergie ; les entrées incomplètes sont ignorées.
+- [ ] Options indépendantes par instance : moyenne, EUR/USD/GBP/CHF avec taux saisi si nécessaire, compteur réinitialisable.
+- [ ] Sans tarif, consommation ou taux requis, le widget présente un état explicite et ne fabrique pas de valeur.
+- [ ] Revue navigateur en grand format et 800×480 ; documentation et limites mises à jour ; aucun bus réel, APK, Portal ou test matériel revendiqué.
