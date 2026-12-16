@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **J9 — Synchronisation résiliente autoradio / Auto Cloud (cadrage, 16/12/2026)** : adaptation du document transmis par Eric dans [la spécification transversale](docs/LAUNCHER_CLOUD_SYNC.md) et ajout aux roadmaps. Conserve les contrats J2 et la séparation des données réelles/synthétiques ; outbox, push/pull, route IP/relais optionnel, conflits, sécurité et recette de coupure documentés. Aucune implémentation, modification du sprint, qualification matérielle ni nouvelle dépendance.
+
 - **LCH-35 en cours** (16/12/2026) : widget facultatif « Coût du trajet » dans la maquette Launcher. Estimation depuis la distance et la consommation mesurée ou configurée, tarif issu du dernier plein complet, compteur et options propres à chaque instance ; devise autre qu’EUR avec taux saisi. Aucun bus réel connecté.
 
 - **LCH-34 en cours** (16/12/2026) : icône pompe à essence et panneau « Historique des pleins et coûts » dans le prototype web. Saisie et correction locales, filtres par dates/véhicule/énergie, totaux et évolution mensuelle, kilométrage prérempli quand disponible, position GPS conservée sans affichage et ligne incomplète sur remontée stable du niveau synthétique. Aucun bus réel connecté.
