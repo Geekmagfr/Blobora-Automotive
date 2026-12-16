@@ -40,7 +40,19 @@
   function readEntries() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-      return Array.isArray(saved) ? saved.filter(entry => entry && typeof entry.id === 'string') : [];
+      if (!Array.isArray(saved)) return [];
+      let migrated = false;
+      const imperial = document.body.dataset.unitSystem === 'imperial';
+      const valid = saved.filter(entry => entry && typeof entry.id === 'string');
+      for (const entry of valid) {
+        if (!Number.isFinite(entry.odometerKm) && Number.isFinite(entry.odometer)) {
+          entry.odometerKm = imperial ? entry.odometer / 0.621371 : entry.odometer;
+          delete entry.odometer;
+          migrated = true;
+        }
+      }
+      if (migrated) localStorage.setItem(storageKey, JSON.stringify(valid));
+      return valid;
     } catch { return []; }
   }
 
@@ -55,6 +67,10 @@
     return now.toISOString().slice(0, 16);
   }
   function unitFor(energy) { return currentText().units[energy] || 'L'; }
+  function displayDistance(kilometres) {
+    return document.body.dataset.unitSystem === 'imperial' ? kilometres * 0.621371 : kilometres;
+  }
+  function distanceUnit() { return document.body.dataset.unitSystem === 'imperial' ? 'mi' : 'km'; }
   function money(value) {
     return new Intl.NumberFormat(language === 'en' ? 'en-GB' : 'fr-FR', { style: 'currency', currency: 'EUR' }).format(value);
   }
@@ -91,7 +107,7 @@
   }
   function currentOdometer(state = window.bloboraLatestVehicleState) {
     if (!Number.isFinite(state?.odometerKm) || state.odometerKm < 0) return null;
-    return document.body.dataset.unitSystem === 'imperial' ? state.odometerKm * 0.621371 : state.odometerKm;
+    return state.odometerKm;
   }
   function relabel() {
     language = document.documentElement.lang === 'en' ? 'en' : 'fr';
@@ -194,7 +210,7 @@
       const meta = document.createElement('small');
       const details = [];
       if (completeEntry) details.push(`${number(entry.quantity)} ${unitFor(entry.energy)} × ${number(entry.unitPrice, 3)} €/${unitFor(entry.energy)}`);
-      if (Number.isFinite(entry.odometer)) details.push(`${number(entry.odometer, 0)} ${document.body.dataset.unitSystem === 'imperial' ? 'mi' : 'km'}`);
+      if (Number.isFinite(entry.odometerKm)) details.push(`${number(displayDistance(entry.odometerKm), 0)} ${distanceUnit()}`);
       if (entry.vehicle) details.push(entry.vehicle);
       main.append(title);
       if (details.length) { meta.textContent = details.join(' · '); main.append(meta); }
@@ -220,14 +236,18 @@
   function openForm(entry = null) {
     form.reset();
     form.hidden = false;
-    form.elements.date.value = entry?.date ? entry.date.slice(0, 16) : localDateTime();
+    const savedDate = entry?.date ? new Date(entry.date) : null;
+    form.elements.date.value = savedDate && !Number.isNaN(savedDate.valueOf())
+      ? `${savedDate.getFullYear()}-${String(savedDate.getMonth() + 1).padStart(2, '0')}-${String(savedDate.getDate()).padStart(2, '0')}T${String(savedDate.getHours()).padStart(2, '0')}:${String(savedDate.getMinutes()).padStart(2, '0')}`
+      : localDateTime();
     form.elements.vehicle.value = entry?.vehicle || selectedVehicle();
     form.elements.energy.value = entry?.energy || '';
     form.elements.quantity.value = Number.isFinite(entry?.quantity) ? entry.quantity : '';
     form.elements.unitPrice.value = Number.isFinite(entry?.unitPrice) ? entry.unitPrice : '';
     form.elements.comment.value = entry?.comment || '';
-    const readingKm = Number.isFinite(entry?.odometer) ? (document.body.dataset.unitSystem === 'imperial' ? entry.odometer / 0.621371 : entry.odometer) : currentOdometer();
-    form.elements.odometer.value = readingKm === null ? '' : number(readingKm, 0);
+    const readingKm = Number.isFinite(entry?.odometerKm) ? entry.odometerKm : currentOdometer();
+    const displayedReading = readingKm === null ? null : displayDistance(readingKm);
+    form.elements.odometer.value = displayedReading === null ? '' : String(Math.round(displayedReading));
     form.elements.saveLocation.checked = localStorage.getItem(privacyKey) !== 'false';
     form.dataset.editId = entry?.id || '';
     formTitle.textContent = entry ? currentText().editEntry : currentText().newEntry;
@@ -256,12 +276,13 @@
     const entry = {
       id: crypto.randomUUID(), date: detectedAt, vehicle: selectedVehicle(state),
       energy: Object.prototype.hasOwnProperty.call(currentText().energyNames, state.fuelEnergy) ? state.fuelEnergy : '',
-      quantity: null, unitPrice: null, odometer: Number.isFinite(state.odometerKm) ? (document.body.dataset.unitSystem === 'imperial' ? state.odometerKm * 0.621371 : state.odometerKm) : null,
+      quantity: null, unitPrice: null, odometerKm: Number.isFinite(state.odometerKm) ? state.odometerKm : null,
       odometerSource: Number.isFinite(state.odometerKm) ? state.origin : null,
       comment: '', detected: true, fuelLevelBefore: rise.before, fuelLevelAfter: state.fuelPercent, location: null
     };
     entries.unshift(entry); saveEntries(); render(); notifyDetected();
-    const location = await coordsIfAllowed(false);
+    const locationAllowed = localStorage.getItem(privacyKey) !== 'false';
+    const location = locationAllowed ? await coordsIfAllowed(false) : null;
     if (location) { entry.location = location; saveEntries(); }
   }
   function onVehicleState(state) {
@@ -273,11 +294,11 @@
       if (level < pendingRise.before + 4) {
         pendingRise = null;
         stableFuelLevel = level;
-      } else if (Math.abs(level - pendingRise.level) <= 1 && Date.now() - pendingRise.since >= 1000) {
-        const rise = pendingRise; pendingRise = null; stableFuelLevel = level; addDetectedEntry(state, rise);
-      } else {
+      } else if (Math.abs(level - pendingRise.level) > 1) {
         pendingRise.level = level;
         pendingRise.since = Date.now();
+      } else if (Date.now() - pendingRise.since >= 1000) {
+        const rise = pendingRise; pendingRise = null; stableFuelLevel = level; addDetectedEntry(state, rise);
       }
     } else if (level < stableFuelLevel - 1) stableFuelLevel = level;
   }
@@ -309,16 +330,19 @@
     const old = entries.find(entry => entry.id === id);
     const odometerValue = Number(data.get('odometer'));
     const hasOdometer = String(data.get('odometer')).trim() !== '' && Number.isFinite(odometerValue) && odometerValue >= 0;
+    const odometerKm = hasOdometer
+      ? (document.body.dataset.unitSystem === 'imperial' ? odometerValue / 0.621371 : odometerValue)
+      : null;
     const locationEnabled = data.get('saveLocation') === 'on';
     localStorage.setItem(privacyKey, String(locationEnabled));
     const location = locationEnabled ? await coordsIfAllowed(true) : null;
     const entry = {
       id, date: new Date(String(data.get('date'))).toISOString(), vehicle: String(data.get('vehicle') || '').trim(), energy,
-      quantity, unitPrice, odometer: hasOdometer ? odometerValue : null,
+      quantity, unitPrice, odometerKm,
       comment: String(data.get('comment') || '').trim(), detected: old?.detected || false,
       fuelLevelBefore: old?.fuelLevelBefore, fuelLevelAfter: old?.fuelLevelAfter,
       odometerSource: old?.odometerSource || (hasOdometer ? 'USER' : null),
-      location: location || old?.location || null
+      location: locationEnabled ? (location || old?.location || null) : null
     };
     entries = [entry, ...entries.filter(item => item.id !== id)];
     saveEntries(); render(); closeForm();
