@@ -44,7 +44,10 @@
     } catch { return []; }
   }
 
-  function saveEntries() { localStorage.setItem(storageKey, JSON.stringify(entries)); }
+  function saveEntries() {
+    localStorage.setItem(storageKey, JSON.stringify(entries));
+    window.dispatchEvent(new CustomEvent('blobora:refuel-history-changed'));
+  }
   function currentText() { return localeText[language]; }
   function localDateTime() {
     const now = new Date();

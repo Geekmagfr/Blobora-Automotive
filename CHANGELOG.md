@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **LCH-35 en cours** (16/12/2026) : widget facultatif « Coût du trajet » dans la maquette Launcher. Estimation depuis la distance et la consommation mesurée ou configurée, tarif issu du dernier plein complet, compteur et options propres à chaque instance ; devise autre qu’EUR avec taux saisi. Aucun bus réel connecté.
+
 - **LCH-34 en cours** (16/12/2026) : icône pompe à essence et panneau « Historique des pleins et coûts » dans le prototype web. Saisie et correction locales, filtres par dates/véhicule/énergie, totaux et évolution mensuelle, kilométrage prérempli quand disponible, position GPS conservée sans affichage et ligne incomplète sur remontée stable du niveau synthétique. Aucun bus réel connecté.
 
 - **LCH-28 en revue** (15/12/2026) : le diagnostic de l’autoradio reprend le thème clair/sombre et les surfaces du Launcher. Champ, boutons, état désactivé et sections adaptés aux écrans étroits ; aucun changement de rapport, sonde, permission ou partage. Captures de qualification Android prévues, aucun matériel testé.
