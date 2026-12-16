@@ -1,0 +1,22 @@
+.vehicle-widget--trip-cost { gap: 5px; }
+.trip-cost-widget-body { display: grid; justify-items: center; gap: 2px; min-width: 0; }
+.trip-cost-widget-label { color: var(--muted); font-size: .68rem; letter-spacing: .04em; }
+.trip-cost-widget-value { max-width: 100%; color: var(--ink); font-size: clamp(1.3rem, 3.4vw, 2.5rem); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.04em; line-height: 1.05; }
+.trip-cost-widget-status { max-width: 100%; overflow: hidden; color: var(--muted); font-size: .64rem; letter-spacing: .01em; text-overflow: ellipsis; white-space: nowrap; text-transform: none; }
+.trip-cost-widget-options { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: rgb(255 255 255 / 9%); font-size: 1rem; opacity: 0; cursor: pointer; touch-action: manipulation; }
+.vehicle-widget--trip-cost:hover .trip-cost-widget-options, .vehicle-widget--trip-cost:focus-within .trip-cost-widget-options { opacity: 1; }
+.vehicle-widget--trip-cost .trip-cost-widget-options:focus-visible { opacity: 1; }
+.trip-cost-settings { width: min(460px, calc(100vw - 32px)); max-height: min(90vh, 680px); padding: 22px; overflow: auto; border: 1px solid var(--line); border-radius: 24px; color: var(--ink); background: var(--glass-strong); box-shadow: 0 25px 70px rgb(0 0 0 / 55%); }
+.trip-cost-settings::backdrop { background: rgb(2 8 15 / 68%); backdrop-filter: blur(6px); }
+.trip-cost-settings .drawer-head { margin-bottom: 10px; }
+.trip-cost-settings .drawer-head h2 { font-size: 1.2rem; }
+.trip-cost-settings .drawer-intro { margin-bottom: 12px; font-size: .85rem; }
+.trip-setting { display: grid; gap: 7px; margin: 12px 0; color: var(--muted); font-size: .82rem; }
+.trip-setting input, .trip-setting select { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: rgb(255 255 255 / 8%); }
+.trip-setting select option { color: #172633; background: #f5f8fa; }
+.trip-setting-note { margin: 6px 0 14px; color: var(--muted); font-size: .74rem; line-height: 1.4; }
+.trip-reset-button { width: 100%; color: #ffe0aa; border-color: rgb(255 202 105 / 40%); }
+.trip-settings-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+.trip-cost-widget-options:hover { background: rgb(255 255 255 / 20%); }
+.theme-light .trip-cost-settings { color: var(--ink); }
+@media (max-width: 620px) { .trip-cost-settings { padding: 16px; } .trip-cost-widget-options { width: 30px; height: 30px; opacity: .8; } }

@@ -11,6 +11,8 @@ La checklist fonctionnelle vivante et les points à préciser sont suivis dans [
 - affichage d'informations récupérées par bus véhicule ou OBD-II.
 - thème clair/sombre sélectionnable manuellement ou automatiquement selon le soleil ou, lorsque disponible, l'état des phares.
 
+La maquette navigateur contient aussi l’historique local des pleins (LCH-34) et un widget facultatif d’estimation du coût du trajet (LCH-35). Ces prototypes restent distincts des fonctions livrées dans l’APK : aucune donnée de consommation réelle, connexion au bus, synchronisation Portal ou qualification Android n’est fournie par ces tâches.
+
 ## Préférences d'apparence (LCH-10)
 Le choix clair/sombre est enregistré localement. Le mode solaire calcule les horaires du jour hors ligne à partir d'une position approximative conservée localement lorsque la permission de localisation approximative a été accordée. Sans position, le Launcher utilise une position indicative liée au fuseau horaire ; aux latitudes où le soleil ne se lève ou ne se couche pas, il utilise une plage de repli 07:00–20:00. Aucun service météo ni appel Internet n'est utilisé.
 
