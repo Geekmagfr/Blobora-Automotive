@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **Extension VAN et commandes au volant (16/12/2026)** : le Launcher accepte les champs JSON VanLiveConnect des familles véhicule, afficheur, équipements, radio/CD et compteur/COM2000 (`0xE24`, `0x9C4`, `0x8C4`, `0x524`, `0x554`, `0x984`, `0x4D4`, `0x5E4`, `0x4EC`, `0x8EC`, `0x8D4`, `0x744`, `0x8FC`, `0x450`) dans « Mon véhicule » ; VIN masqué. `0x9C4` expose les appuis/relâchements suivant, précédent, source, volume ± et molette comme événements locaux. Les sept décodeurs VAN existants sont conservés. Aucun transport USB/réseau ni émission sur le bus ; compatibilité 307 à qualifier.
+
 - **J9 — Synchronisation résiliente autoradio / Auto Cloud (cadrage, 16/12/2026)** : adaptation du document transmis par Eric dans [la spécification transversale](docs/LAUNCHER_CLOUD_SYNC.md) et ajout aux roadmaps. Conserve les contrats J2 et la séparation des données réelles/synthétiques ; outbox, push/pull, route IP/relais optionnel, conflits, sécurité et recette de coupure documentés. Aucune implémentation, modification du sprint, qualification matérielle ni nouvelle dépendance.
 
 - **LCH-35 en cours** (16/12/2026) : widget facultatif « Coût du trajet » dans la maquette Launcher. Estimation depuis la distance et la consommation mesurée ou configurée, tarif issu du dernier plein complet, compteur et options propres à chaque instance ; devise autre qu’EUR avec taux saisi. Aucun bus réel connecté.

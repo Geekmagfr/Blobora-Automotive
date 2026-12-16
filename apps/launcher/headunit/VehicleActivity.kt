@@ -16,6 +16,8 @@ class VehicleActivity : Activity() {
     private lateinit var style: VehicleStyle
     private var status: TextView? = null
     private var menu: LinearLayout? = null
+    private var vanFields: TextView? = null
+    private var showVanFields = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +54,13 @@ class VehicleActivity : Activity() {
             }
         })
         status = style.text("", 14f, style.muted).also { content.addView(it) }
+        content.addView(style.text("Passerelle VAN", 20f), style.spaced(24))
+        content.addView(style.text("Champs décodés reçus depuis VanLiveConnect. Le Launcher ne lit pas encore l’USB et n’émet aucune trame sur le bus.", 14f, style.muted), style.spaced(4))
+        content.addView(style.button("Afficher les données VAN") {
+            showVanFields = !showVanFields
+            renderVanFields()
+        }, style.spaced())
+        vanFields = style.text("Aucune donnée VAN reçue.", 14f, style.muted).also { content.addView(it, style.spaced()) }
     }
 
     private val refresh: () -> Unit = { showStatus() }
@@ -70,6 +79,20 @@ class VehicleActivity : Activity() {
     private fun showStatus() {
         status?.text = HeadUnitMonitor.description()
         showMenu()
+        renderVanFields()
+    }
+
+    private fun renderVanFields() {
+        val target = vanFields ?: return
+        val fields = HeadUnitMonitor.vanJsonFields()
+        target.text = when {
+            fields.isEmpty() -> "Aucune donnée VAN reçue."
+            !showVanFields -> "${fields.size} champs récents reçus · appuyez pour afficher"
+            else -> fields.take(80).joinToString("\n") { field ->
+                val value = if (field.key == "vin" && field.value.length >= 8) "${field.value.take(3)}…${field.value.takeLast(4)}" else field.value
+                "${field.iden?.let { "0x%03X".format(it) } ?: "VAN"} · ${field.key} : $value"
+            } + if (fields.size > 80) "\n… ${fields.size - 80} autres champs" else ""
+        }
     }
 
     /** One entry per learning, with what it already gave. */

@@ -121,7 +121,7 @@ data class VehicleReading(val signal: VehicleSignal, val value: Double, val sour
 }
 
 /** A source-labelled scalar preserved from VanLiveConnect's already-decoded JSON display events. */
-data class VanLiveConnectField(val key: String, val value: String, val atMillis: Long)
+data class VanLiveConnectField(val key: String, val value: String, val atMillis: Long, val iden: Int? = null)
 
 /** Keeps the last reading of every source; never averages, never turns an absence into a zero. */
 class VehicleStore {
