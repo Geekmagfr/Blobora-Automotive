@@ -135,6 +135,20 @@ J7 regroupe l'intégration du premier véhicule et la préparation des profils f
 - audit de sécurité et de licences ;
 - documentation de contribution et de publication.
 
+## J9 — Synchronisation résiliente Launcher ↔ Blobora Auto Cloud
+
+Jalon futur, spécification issue du document fourni par Eric le 16/12/2026 : [architecture, reprise et banc de test](LAUNCHER_CLOUD_SYNC.md). Prolonge J2 sans rouvrir son gate initial et coordonne Core, Launcher, Portal/Cloud et Companion. Ne crée aucun accès véhicule ni engagement de date.
+
+- réutiliser les contrats d'identité, de configuration signée et d'upload GPX ;
+- qualifier la persistance offline-first, les mutations idempotentes, les révisions, conflits et reprises push/pull ;
+- privilégier HTTPS direct, étudier un relais natif smartphone facultatif, garder l'outbox durable si indisponible ;
+- valider d'abord un réglage de présentation non sensible avec des données synthétiques, puis qualifier routes réseau et matériel ; étendre par domaine après approbation des droits et règles métier (dont Entretiens) ;
+- préserver le simulateur synthétique, les preuves d'association réelles J7.1, le mode hors ligne et l'absence de réveil forcé du poste.
+
+**Gate :** convergence bidirectionnelle autorisée après coupure/reprise, absence de doublons et de perte silencieuse, isolation et révocation testées, recette matérielle et limites de chaque transport documentées. Le relais natif et les données réelles ne sont pas présumés disponibles ; qualification distincte par lot.
+
+**Suivi :** cadrage uniquement ; aucun identifiant de tâche de composant, aucune progression ni modification du sprint. Décomposition et lancement sur autorisation explicite.
+
 Des roadmaps détaillées par composant peuvent être ajoutées lorsque les équipes ou cycles de livraison deviennent autonomes. Elles référencent les jalons communs.
 
 Le plan d'achat et de raccordement de J7.1 est détaillé dans [J7.1 — Matériel et plan d'installation Peugeot 307](hardware/j7-1-peugeot-307-installation.md). La sortie CAN de la passerelle ne doit pas être raccordée au CAN du véhicule dans le prototype télémétrique.

@@ -127,6 +127,8 @@ Les réglages permettent de saisir une consommation moyenne du véhicule si la c
 
 ### Jalon technique Cloud — Communications et formats
 
+Le futur [jalon J9 — synchronisation résiliente Launcher/Cloud](../../LAUNCHER_CLOUD_SYNC.md) complète le cadrage : stockage local durable, convergence bidirectionnelle, repli réseau et banc de test. Il réutilise J2 et prévoit une intégration coordonnée avec Portal (CLD-17), sans remettre en cause le transfert signé, le GPX opt-in ni les frontières d'accès. Aucun flux réel n'est livré par cette spécification.
+
 Ce jalon est à réaliser avant les échanges réels et correspond au jalon « Communications et formats » de la roadmap commune.
 
 - Définir les échanges autoradio/Launcher → Cloud et Cloud → clients.

@@ -69,6 +69,10 @@ Règle : UI → Vehicle API → Data Hub → DataProvider → matériel, jamais 
 - Les mises à jour sont authentifiées, vérifiées et déployées avec une stratégie de récupération.
 - Les fonctions essentielles restent utilisables hors ligne lorsque pertinent.
 
+## Synchronisation des données applicatives — futur jalon J9
+
+La [spécification de synchronisation Launcher–Auto Cloud](LAUNCHER_CLOUD_SYNC.md) prépare un service transversal offline-first indépendant du matériel et de l'UI. Priorité à HTTPS direct sur les routes IP disponibles, relais smartphone facultatif si qualifié, puis conservation durable et reprise. Les données applicatives, leur file d'intentions, les révisions et conflits relèvent des futurs contrats versionnés ; les packages signés, GPX, identités Portal et états synthétiques conservent leurs contrats distincts. Aucune commande ni accès véhicule supplémentaire.
+
 ## Stratégie réseau du premier véhicule
 
 La Peugeot 307 SW phase 1 2004 est le premier profil concret :
