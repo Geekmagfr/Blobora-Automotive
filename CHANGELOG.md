@@ -4,6 +4,8 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 ## Non publié
 
+- **J9 — Synchronisation résiliente autoradio / Auto Cloud (cadrage, 16/12/2026)** : adaptation du document transmis par Eric dans [la spécification transversale](docs/LAUNCHER_CLOUD_SYNC.md) et ajout aux roadmaps. Conserve les contrats J2 et la séparation des données réelles/synthétiques ; outbox, push/pull, route IP/relais optionnel, conflits, sécurité et recette de coupure documentés. Aucune implémentation, modification du sprint, qualification matérielle ni nouvelle dépendance.
+
 - **LCH-28 en revue** (15/12/2026) : le diagnostic de l’autoradio reprend le thème clair/sombre et les surfaces du Launcher. Champ, boutons, état désactivé et sections adaptés aux écrans étroits ; aucun changement de rapport, sonde, permission ou partage. Captures de qualification Android prévues, aucun matériel testé.
 
 - **LCH-27 en revue** (15/12/2026) : « Ordinateur de bord de l’application véhicule ». Vous montrez une fois la page à lire, vous confirmez le sens de chaque valeur, puis le Launcher la relit au démarrage et toutes les 15 minutes, seulement quand il est affiché. Service d’accessibilité facultatif, limité à l’application choisie et à la fenêtre des portes TopWay. Android 7 minimum. Aucun essai avec une vraie application de boîtier CAN.

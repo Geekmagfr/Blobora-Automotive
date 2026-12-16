@@ -40,6 +40,7 @@ La roadmap des jalons transversaux et de leurs critères de sortie est conservé
 | J6 | Blobbox et périphériques | ☐ Planifié | J1, J2 |
 | J7 | Intégration véhicule et portabilité | ☐ Planifié | J3, J6 |
 | J8 | Extensions, mises à jour et industrialisation | ☐ Planifié | Socle stabilisé |
+| J9 | Synchronisation résiliente autoradio ↔ Auto Cloud | ☐ Planifié (cadrage) | J2, socles J3/J5 ; J4 pour le relais éventuel, J7.1 pour données réelles |
 
 Les jalons transversaux ne dupliquent pas le statut des tâches de composants. Ils ne sont déclarés livrés que lorsque leurs critères de sortie sont démontrés par les composants concernés.
 
