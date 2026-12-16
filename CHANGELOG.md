@@ -6,10 +6,6 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - **J9 — Synchronisation résiliente autoradio / Auto Cloud (cadrage, 16/12/2026)** : adaptation du document transmis par Eric dans [la spécification transversale](docs/LAUNCHER_CLOUD_SYNC.md) et ajout aux roadmaps. Conserve les contrats J2 et la séparation des données réelles/synthétiques ; outbox, push/pull, route IP/relais optionnel, conflits, sécurité et recette de coupure documentés. Aucune implémentation, modification du sprint, qualification matérielle ni nouvelle dépendance.
 
-- **LCH-35 en cours** (16/12/2026) : widget facultatif « Coût du trajet » dans la maquette Launcher. Estimation depuis la distance et la consommation mesurée ou configurée, tarif issu du dernier plein complet, compteur et options propres à chaque instance ; devise autre qu’EUR avec taux saisi. Aucun bus réel connecté.
-
-- **LCH-34 en cours** (16/12/2026) : icône pompe à essence et panneau « Historique des pleins et coûts » dans le prototype web. Saisie et correction locales, filtres par dates/véhicule/énergie, totaux et évolution mensuelle, kilométrage prérempli quand disponible, position GPS conservée sans affichage et ligne incomplète sur remontée stable du niveau synthétique. Aucun bus réel connecté.
-
 - **LCH-28 en revue** (15/12/2026) : le diagnostic de l’autoradio reprend le thème clair/sombre et les surfaces du Launcher. Champ, boutons, état désactivé et sections adaptés aux écrans étroits ; aucun changement de rapport, sonde, permission ou partage. Captures de qualification Android prévues, aucun matériel testé.
 
 - **LCH-27 en revue** (15/12/2026) : « Ordinateur de bord de l’application véhicule ». Vous montrez une fois la page à lire, vous confirmez le sens de chaque valeur, puis le Launcher la relit au démarrage et toutes les 15 minutes, seulement quand il est affiché. Service d’accessibilité facultatif, limité à l’application choisie et à la fenêtre des portes TopWay. Android 7 minimum. Aucun essai avec une vraie application de boîtier CAN.
@@ -44,6 +40,13 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 
 - **Planification de l'accueil Android** (13/12/2026) : ajout de LCH-18 (Launcher écran d'accueil Android), LCH-19 (écran de démarrage natif, sans pont ni JavaScript) et LCH-20 (veille, réveil et écran noir) dans un nouveau jalon LCH-J10 ; HOME-13 ajouté à la checklist. Format des logos fixé pour LCH-19 : SVG en original, WebP sans perte de 2048 px avec transparence lu par le Launcher, même fichier pour l'écran de démarrage et les widgets. La roadmap et la README ne présentent plus « ne remplace pas l'accueil Android » comme un choix durable. Documentation seule.
 
+
+- **Marche arrière de la 307 et état de conduite du simulateur** (14/12/2026, accompagne Portal CLD-24, PR #185) :
+  - la fiche 307 1.6 HDi reçoit la marche arrière BE4R/5L : rapport non synchronisé, pignons 12 × 31 × 40, 9,17 km/h à 1 000 tr/min, vitesses aux régimes repères, coupure théorique à 44 km/h ;
+  - elle décrit aussi les règles appliquées par le simulateur Auto Cloud ;
+  - le contrat `simulator-control` v1 gagne, sans rupture, la commande `setDrive` et les champs facultatifs `gear`, `gearMode` et `driveStatus` ; le régime peut valoir `null` (inconnu) ;
+  - tests de contrat étendus.
+
 - **LCH-17 en cours** (13/12/2026) : widget vu-mètre stéréo à aiguilles, deux cadrans rétro ambrés G/D au format 4:1 à côté du widget OEL. Vraie stéréo par capture de la lecture audio sur Android 10+ après accord, repli Visualizer mono signalé ailleurs, état « inactif » sans autorisation. Niveaux calculés en mémoire, aucun son enregistré ni transmis. Modèle Kotlin pur qualifié sur JVM en CI. La maquette web propose le même widget, animé par les vrais niveaux gauche/droite de son lecteur audio. Le 0 VU est calé sur −12 dBFS pour la musique actuelle. Aucun appareil physique ni autoradio testé.
 
 - **Documentation bus VAN de la 307** (13/12/2026) : guide débutant et technique du bus VAN (architecture AEE2001, couche physique, trames, chaîne matérielle, connecteurs, protocoles internes, commandes au volant, alimentation) avec schémas Mermaid ; étude d'un récepteur VAN passif comparant VanLiveConnect/VanBus et PSAVanCanBridge ; glossaire des sigles avec équivalents français ; audit open source complété (VanBus, VanLiveConnect, esp32_rmt_van_rx). Aucun matériel acheté ni testé.
@@ -74,6 +77,10 @@ Les changements notables du projet sont consignés ici. Les dates correspondent 
 - **J2-02 livré** (Automotive PR #57) : canal HTTPS/JSON de télécommande du simulateur, snapshots SIMULATED, révisions et déduplication ; tests deux clients et CI PR/post-fusion vertes. Aucune commande véhicule.
 - **J2-03 livré** (Automotive PR #59) : appairage Launcher–Cloud défini par OAuth Device Authorization, consentement Portal, lecture seule et révocation ; CI PR/post-fusion vertes. Évolution Portal et preuve véhicule J7.1 nécessaires avant données réelles.
 - **J2-04 livré** (Automotive PR #61, commit `da3ff88`) : contrat du package Launcher v1 en JWS Compact RS256, limité aux raccourcis supportés ; CI PR et post-fusion vertes. Les transferts Portal/Android restent à implémenter.
+
+- **LCH-35 en cours** (16/12/2026) : widget facultatif « Coût du trajet » dans la maquette Launcher. Estimation depuis la distance et la consommation mesurée ou configurée, tarif issu du dernier plein complet, compteur et options propres à chaque instance ; devise autre qu’EUR avec taux saisi. Aucun bus réel connecté.
+
+- **LCH-34 en cours** (16/12/2026) : icône pompe à essence et panneau « Historique des pleins et coûts » dans le prototype web. Saisie et correction locales, filtres par dates/véhicule/énergie, totaux et évolution mensuelle, kilométrage prérempli quand disponible, position GPS conservée sans affichage et ligne incomplète sur remontée stable du niveau synthétique. Aucun bus réel connecté.
 - **J2-05 livré** (Automotive PR #63, commit `aa812e5`) : upload opt-in de GPX Launcher → Cloud, grant distinct, Content-Digest SHA-256, bornes XML, file hors ligne et idempotence. CI PR/post-fusion vertes (117 tests, syntaxe JS, smoke Chrome).
 - **J2 périmètre Cloud/Launcher clôturé** : J2-01 à J2-05 livrent les contrats nécessaires au simulateur synthétique multi-appareils ; le transport véhicule local est explicitement différé vers BBX-01/03/04.
 - **Passerelle véhicule documentée** : OBD-II/EOBD standard en lecture seule avec adaptateur commercial traçable prioritaire ; PSAVanCanBridge reste soumis à audit sécurité, révision, approvisionnement et banc. La conception propre est une option à étudier, sans décision d'achat ou de fabrication. Voir `docs/hardware/vehicle-gateway-plan.md`.
