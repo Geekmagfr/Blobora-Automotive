@@ -74,6 +74,12 @@ Cette option complète PSAVanCanBridge sans l'exclure : si le bridge obtient un 
 
 ## 5. Intégration Blobora
 
+### Première préparation du Launcher
+
+Le Launcher dispose de décodeurs purs Kotlin pour les sept payloads VanLiveConnect retenus : `0x8A4` (état moteur, températures, odomètre), `0x824` (vitesse et régime), `0x564` (ouvrants et trajets), `0x664` (boutons et carburant filtré), `0x4FC` (éclairage, entretien, huile et régulateur), `0x464` et `0x4DC` (états et valeurs de climatisation). L’octet de soufflerie rapporté et le niveau de soufflerie dérivé restent deux signaux distincts. Les événements `display/data` JSON reconnus alimentent ces mêmes signaux et la vue « Mon véhicule » ; les champs Radio et Navigation sont écartés. Le VIN est exclu. Aucun transport WebSocket/USB n’appelle encore ces points d’entrée. Le `0x4FC` ne donne qu’un indicateur global de porte ouverte, tandis que le `0x564` fournit les quatre portes et le coffre. Le point d’entrée `HeadUnitMonitor.ingestVanPacket` attend l’IDEN et les octets de données d’une trame dont le récepteur a déjà validé le CRC. Les IDEN non pris en charge, longueurs incorrectes et valeurs réservées ne produisent aucune observation. Les lectures portent la source `Passerelle VAN` et suivent l’expiration normale du magasin. Aucun de ces formats n’est qualifié sur la 307.
+
+Ce socle n’ouvre pas de connexion USB/Wi-Fi et n’embarque pas VanLiveConnect. Il ne rend pas les codes confirmés sur une 307 : seuls des relevés synthétiques peuvent être utilisés avant une capture sur l’exemplaire exact. La liste amont et l’état du décodeur sont affichés séparément dans la page Auto Cloud « Référentiel VAN ».
+
 | Couche | Élément |
 |---|---|
 | Réseau véhicule | VAN Confort (125 kbit/s) |

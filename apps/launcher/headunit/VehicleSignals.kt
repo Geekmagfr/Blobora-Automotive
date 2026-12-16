@@ -33,15 +33,65 @@ enum class VehicleSignal(
     BATTERY("battery", "Batterie", "V", null, 5.0, 30.0, 1),
     ODOMETER("odo", "Kilométrage total", "km", "vehicle.odometer", 0.0, 1_500_000.0),
     CONSUMPTION("cons", "Consommation moyenne", "L/100 km", null, 0.0, 60.0, 1),
-    AVERAGE_SPEED("avg", "Vitesse moyenne", "km/h", null, 0.0, 250.0);
+    AVERAGE_SPEED("avg", "Vitesse moyenne", "km/h", null, 0.0, 250.0),
+    INSTANT_CONSUMPTION("inst_cons", "Consommation instantanée", "L/100 km", null, 0.0, 60.0, 1),
+    TRIP_DISTANCE_1("trip1", "Distance trajet 1", "km", null, 0.0, 100_000.0, 1),
+    TRIP_DISTANCE_2("trip2", "Distance trajet 2", "km", null, 0.0, 100_000.0, 1),
+    AVERAGE_CONSUMPTION_1("avg_cons1", "Consommation moyenne trajet 1", "L/100 km", null, 0.0, 60.0, 1),
+    AVERAGE_CONSUMPTION_2("avg_cons2", "Consommation moyenne trajet 2", "L/100 km", null, 0.0, 60.0, 1),
+    AVERAGE_SPEED_2("avg2", "Vitesse moyenne trajet 2", "km/h", null, 0.0, 250.0),
+    OIL_LEVEL("oil_level", "Niveau d’huile", "%", null, 0.0, 100.0, 0),
+    OIL_TEMPERATURE("oil_temp", "Température d’huile", "°C", null, -40.0, 160.0, 0),
+    SERVICE_DISTANCE("service_distance", "Distance avant entretien", "km", null, -100_000.0, 100_000.0),
+    CRUISE_SPEED("cruise_speed", "Consigne régulateur / limiteur", "km/h", null, 0.0, 300.0),
+    KEY_POSITION("key_position", "Position de clé", "code", null, 0.0, 3.0),
+    DASH_LIGHT_FULL("dash_light_full", "Éclairage plein du combiné", "", null, 0.0, 1.0),
+    CLUSTER_ACTIVE("cluster_active", "Combiné actif", "", null, 0.0, 1.0),
+    ENGINE_RUNNING("engine_running", "Moteur en marche", "", null, 0.0, 1.0),
+    ECONOMY_MODE("economy", "Mode économie", "", null, 0.0, 1.0),
+    TRAILER("trailer", "Remorque détectée", "", null, 0.0, 1.0),
+    HAZARD_LIGHTS("hazards", "Feux de détresse", "", null, 0.0, 1.0),
+    HAZARD_BUTTON("hazard_button", "Bouton de feux de détresse", "", null, 0.0, 1.0),
+    DOOR_LOCKED("door_locked", "Verrouillage centralisé", "", null, 0.0, 1.0),
+    ESP_ACTIVE("esp", "Contrôle de stabilité", "", null, 0.0, 1.0),
+    GLOW_PLUGS("glow_plugs", "Préchauffage moteur", "", null, 0.0, 1.0),
+    ANY_DOOR_OPEN("door_open", "Au moins un ouvrant ouvert", "", null, 0.0, 1.0),
+    CRUISE_WHEEL("cruise_wheel", "Commande du régulateur au volant", "", null, 0.0, 1.0),
+    LOW_BEAM("low_beam", "Feux de croisement", "", null, 0.0, 1.0),
+    HIGH_BEAM("high_beam", "Feux de route", "", null, 0.0, 1.0),
+    FOG_FRONT("fog_front", "Antibrouillard avant", "", null, 0.0, 1.0),
+    FOG_REAR("fog_rear", "Antibrouillard arrière", "", null, 0.0, 1.0),
+    AVERAGE_SPEED_RECENT("avg_recent", "Vitesse moyenne récente", "km/h", null, 0.0, 250.0),
+    DASHBOARD_BRIGHTNESS("dash_brightness", "Luminosité du combiné", "niveau", null, 0.0, 15.0),
+    DASHBOARD_PROGRAMMED_BRIGHTNESS("dash_brightness_set", "Luminosité programmée du combiné", "niveau", null, 0.0, 15.0),
+    CRUISE_MODE("cruise_mode", "Régulateur / limiteur", "", null, 0.0, 4.0),
+    AC_ICON("ac_icon", "Témoin de climatisation", "", null, 0.0, 1.0),
+    AC_ENABLED("ac_enabled", "Climatisation activée", "", null, 0.0, 1.0),
+    AIR_RECIRCULATION("air_recirc", "Recyclage d’air", "", null, 0.0, 1.0),
+    REAR_WINDOW_HEATER("rear_heater_1", "Dégivrage de lunette arrière", "", null, 0.0, 1.0),
+    REAR_HEATER_2("rear_heater_2", "Chauffage arrière", "", null, 0.0, 1.0),
+    AC_COMPRESSOR("ac_compressor", "Compresseur de climatisation", "", null, 0.0, 1.0),
+    AC_CONTACT_ON("ac_contact_on", "Contact vu par la climatisation", "", null, 0.0, 1.0),
+    AC_CONTACT_TRANSITION("ac_contact_transition", "Transition de contact (climatisation)", "code", null, 0.0, 3.0),
+    FAN_SPEED_REPORTED("fan_reported", "Soufflerie rapportée (code VAN)", "code", null, 0.0, 255.0),
+    FAN_SPEED_SET("fan_set", "Soufflerie calculée par VanLiveConnect", "niveau", null, 0.0, 7.0),
+    CONDENSER_PRESSURE("condenser_pressure", "Pression du condenseur", "bar", null, 0.0, 63.5, 1),
+    EVAPORATOR_TEMPERATURE("evaporator_temp", "Température de l’évaporateur", "°C", null, -40.0, 300.0, 1);
 
-    val isSwitch: Boolean get() = ordinal <= INDICATOR_RIGHT.ordinal
+    val isSwitch: Boolean get() = this in codedSwitches
 
     fun accepts(value: Double): Boolean = !value.isNaN() && value in min..max &&
-        (!isSwitch || value == 0.0 || value == 1.0)
+        (this !in codedSwitches || value == 0.0 || value == 1.0)
 
     companion object {
         val openings = listOf(DOOR_FRONT_LEFT, DOOR_FRONT_RIGHT, DOOR_REAR_LEFT, DOOR_REAR_RIGHT, TAILGATE, HOOD)
+        private val codedSwitches = setOf(
+            DOOR_FRONT_LEFT, DOOR_FRONT_RIGHT, DOOR_REAR_LEFT, DOOR_REAR_RIGHT, TAILGATE, HOOD,
+            REVERSE, LIGHTS, INDICATOR_LEFT, INDICATOR_RIGHT, ENGINE_RUNNING, ECONOMY_MODE, TRAILER,
+            HAZARD_LIGHTS, DASH_LIGHT_FULL, CLUSTER_ACTIVE, HAZARD_BUTTON, DOOR_LOCKED, ESP_ACTIVE, GLOW_PLUGS, ANY_DOOR_OPEN,
+            CRUISE_WHEEL, LOW_BEAM, HIGH_BEAM, FOG_FRONT, FOG_REAR, AC_ICON, AC_ENABLED, AIR_RECIRCULATION,
+            REAR_WINDOW_HEATER, REAR_HEATER_2, AC_COMPRESSOR, AC_CONTACT_ON
+        )
         fun of(key: String): VehicleSignal? = values().firstOrNull { it.key == key }
     }
 }
@@ -53,6 +103,7 @@ enum class VehicleSignal(
  */
 enum class HeadUnitSource(val label: String, val holdMillis: Long) {
     LEARNED("Apprentissage", 10_000L),
+    VAN_LIVE_CONNECT("Passerelle VAN", 15_000L),
     FYT("Service FYT", 15_000L),
     TOPWAY("Boîtier CAN TopWay", 15_000L),
     SYSTEM_PROPERTIES("Propriétés de l’autoradio", 5_000L),
@@ -67,6 +118,9 @@ data class VehicleReading(val signal: VehicleSignal, val value: Double, val sour
     val holdMillis: Long = source.holdMillis) {
     val isOn: Boolean get() = value != 0.0
 }
+
+/** A source-labelled scalar preserved from VanLiveConnect's already-decoded JSON display events. */
+data class VanLiveConnectField(val key: String, val value: String, val atMillis: Long)
 
 /** Keeps the last reading of every source; never averages, never turns an absence into a zero. */
 class VehicleStore {

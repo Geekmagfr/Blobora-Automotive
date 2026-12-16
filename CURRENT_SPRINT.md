@@ -147,13 +147,16 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 
 ## LCH-25 — Lecture des données de l’autoradio · ◐
 
-**Demande :** Eric, 15/12/2026. **Branche :** `lch-25-donnees-autoradio`, depuis `main`. **Dépend de :** LCH-24. LCH-26 et LCH-27 suivent dans des PR séparées, demandées dans le même message.
+**Demande :** Eric, 15/12/2026 ; extension VAN explicitement demandée le 16/12/2026. **Branche :** `lch-25-donnees-autoradio-van`, depuis `main`. **Dépend de :** LCH-24. LCH-26 et LCH-27 suivent dans des PR séparées, demandées dans le même message.
 
 **Fichiers :** `apps/launcher/headunit/`, `HomeActivity.kt`, `LauncherApplication.kt`, `SettingsActivity.kt`, `AndroidManifest.xml`, `ui/index.html`, `probe/build.sh`, tests, workflow Android, ADR-0019 et documentation.
+
+**Extension VAN :** catalogue des 35 IDEN et parseurs actifs de VanLiveConnect conservé avec attribution MIT ; décodeurs purs Kotlin pour `0x8A4`, `0x564`, `0x664`, `0x4FC`, `0x464`, `0x4DC` et `0x824`. Les signaux de climatisation sont normalisés séparément entre état lu, code brut de soufflerie et niveau calculé. Les événements JSON `display/data` sont limités aux mêmes familles de données : radio et navigation ne sont ni normalisées ni affichées. Aucun transport matériel n’est inclus et aucun code n’est qualifié sur la 307.
 
 **Fini quand**
 
 - [ ] Les décodeurs refusent toute trame, valeur ou forme inconnue et sont vérifiés sur JVM par des données synthétiques.
+- [ ] Les payloads VanLiveConnect `0x8A4`, `0x564`, `0x664`, `0x4FC`, `0x464`, `0x4DC` et `0x824` décodent les signaux documentés, dont les états de climatisation. Longueurs insuffisantes, identifiants inconnus et marqueurs invalides ne produisent aucune valeur.
 - [ ] Une valeur périmée, une source perdue ou l’absence de source redonnent « inconnu », jamais zéro ni « fermé ».
 - [ ] Une diffusion reçue s’affiche sur l’accueil et dans « Mon véhicule », avec sa source, sur API 28 et 36.
 - [ ] Aucune commande n’est envoyée au poste, au boîtier ou au véhicule ; la lecture peut être coupée.

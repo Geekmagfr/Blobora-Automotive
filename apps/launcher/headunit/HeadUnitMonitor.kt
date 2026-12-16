@@ -12,6 +12,8 @@ import android.os.HandlerThread
 import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
+import org.json.JSONArray
+import org.json.JSONObject
 import org.blobora.automotive.launcher.LauncherJournal
 import java.io.File
 import java.util.concurrent.CopyOnWriteArraySet
@@ -51,6 +53,25 @@ object HeadUnitMonitor {
     private val lastMessages = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.ConcurrentHashMap<Int, ByteArray>>()
     /** When each key was last received: replaying a kept value must not make it look new. */
     private val receivedAt = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    private val vanFields = java.util.concurrent.ConcurrentHashMap<String, VanLiveConnectField>()
+    /** Keep only fields emitted by the seven supported vehicle, dashboard and climate messages. */
+    private val supportedVanDisplayKeys = setOf(
+        "dash_light", "dash_actual_brightness", "contact_key_position", "engine_running", "economy_mode",
+        "in_reverse", "trailer", "coolant_temp", "coolant_temp_perc", "odometer_1", "exterior_temp",
+        "exterior_temp_loc", "door_front_right", "door_front_left", "door_rear_right", "door_rear_left",
+        "door_boot", "exp_moving_avg_speed", "inst_consumption", "distance_to_empty", "avg_speed_1",
+        "avg_speed_2", "distance_1", "avg_consumption_1", "distance_2", "avg_consumption_2",
+        "delivered_power", "delivered_torque", "hazard_lights_button", "door_lock",
+        "dashboard_programmed_brightness", "esp", "fuel_level", "fuel_level_unit", "fuel_level_perc",
+        "fuel_level_raw", "fuel_level_raw_unit", "instrument_cluster", "speed_regulator_wheel",
+        "hazard_lights", "diesel_glow_plugs", "door_open", "distance_to_service", "distance_to_service_dash",
+        "distance_to_service_perc", "lights", "auto_gearbox", "oil_temp", "oil_level_raw",
+        "oil_level_raw_perc", "oil_level_dash", "cruise_control", "cruise_control_speed", "ac_icon",
+        "recirc", "rear_heater_1", "reported_fan_speed", "set_fan_speed", "contact_key_on",
+        "ac_enabled", "rear_heater_2", "ac_compressor", "contact_key_position_ac", "condenser_pressure_bar",
+        "condenser_pressure_psi", "evaporator_temp", "engine_rpm", "vehicle_speed",
+        "mfd_distance_unit", "mfd_temperature_unit"
+    )
     @Volatile private var logcat: java.lang.Process? = null
     @Volatile private var running = false
     private var listenedActions = emptySet<String>()
@@ -115,6 +136,7 @@ object HeadUnitMonitor {
         lastMessages.clear()
         latest.clear()
         receivedAt.clear()
+        vanFields.clear()
         changed()
     }
 
@@ -154,6 +176,179 @@ object HeadUnitMonitor {
     fun reading(signal: VehicleSignal): VehicleReading? = store.resolve(signal, now())
     fun snapshot(): Map<VehicleSignal, VehicleReading> = store.snapshot(now())
 
+    /** Accepts VanLiveConnect's {event:"display", data:{...}} JSON without losing unknown UI fields. */
+    internal fun ingestVanJson(json: String, at: Long = now()) {
+        if (!running) return
+        val data = try {
+            val event = JSONObject(json)
+            if (event.optString("event") != "display") return
+            event.optJSONObject("data") ?: return
+        } catch (_: Exception) {
+            return
+        }
+        val decoded = LinkedHashMap<String, String>()
+        fun flatten(prefix: String, value: Any?) {
+            when (value) {
+                is JSONObject -> value.keys().forEach { key ->
+                    if (key != "style" && key != "transform") flatten(if (prefix.isEmpty()) key else "$prefix.$key", value.opt(key))
+                }
+                is JSONArray -> if (prefix in supportedVanDisplayKeys) {
+                    decoded[prefix] = value.toString()
+                } else {
+                    (0 until value.length()).forEach { index -> flatten("$prefix[$index]", value.opt(index)) }
+                }
+                null, JSONObject.NULL -> Unit
+                else -> if (prefix in supportedVanDisplayKeys) decoded[prefix] = value.toString()
+            }
+        }
+        flatten("", data)
+        vanFields.replaceAll { _, field -> field.copy(atMillis = at) }
+        decoded.forEach { (key, value) -> vanFields[key] = VanLiveConnectField(key, value, at) }
+        if (decoded.isNotEmpty()) {
+            val metric = vanFields["mfd_distance_unit"]?.value != "MILES_YARDS"
+            val celsius = vanFields["mfd_temperature_unit"]?.value != "FAHRENHEIT"
+            fun number(key: String): Double? = decoded[key]?.replace(',', '.')?.toDoubleOrNull()
+            fun switch(key: String): Double? = when (decoded[key]?.uppercase()) {
+                "YES", "ON", "OPEN", "TRUE", "1" -> 1.0
+                "NO", "OFF", "CLOSED", "FALSE", "0" -> 0.0
+                else -> null
+            }
+            fun distance(value: Double) = if (metric) value else value * 1.609344
+            fun temperature(value: Double) = if (celsius) value else (value - 32.0) * 5.0 / 9.0
+            fun consumption(value: Double) = if (metric) value else 235.214583 / value
+            val values = LinkedHashMap<VehicleSignal, Double>()
+            fun numeric(signal: VehicleSignal, key: String, convert: (Double) -> Double = { it }) {
+                number(key)?.let { convert(it) }?.takeIf(signal::accepts)?.let { values[signal] = it }
+            }
+            fun binary(signal: VehicleSignal, key: String) { switch(key)?.let { values[signal] = it } }
+            numeric(VehicleSignal.SPEED, "vehicle_speed", ::distance)
+            numeric(VehicleSignal.RPM, "engine_rpm")
+            numeric(VehicleSignal.COOLANT, "coolant_temp", ::temperature)
+            numeric(VehicleSignal.OUTSIDE, "exterior_temp", ::temperature)
+            numeric(VehicleSignal.OIL_TEMPERATURE, "oil_temp", ::temperature)
+            numeric(VehicleSignal.EVAPORATOR_TEMPERATURE, "evaporator_temp", ::temperature)
+            numeric(VehicleSignal.CONDENSER_PRESSURE, "condenser_pressure_bar")
+            numeric(VehicleSignal.FAN_SPEED_REPORTED, "reported_fan_speed")
+            numeric(VehicleSignal.FAN_SPEED_SET, "set_fan_speed")
+            numeric(VehicleSignal.AVERAGE_SPEED_RECENT, "exp_moving_avg_speed", ::distance)
+            numeric(VehicleSignal.DASHBOARD_BRIGHTNESS, "dash_actual_brightness")
+            numeric(VehicleSignal.DASHBOARD_PROGRAMMED_BRIGHTNESS, "dashboard_programmed_brightness")
+            numeric(VehicleSignal.ODOMETER, "odometer_1", ::distance)
+            if ("odometer_1" !in decoded) numeric(VehicleSignal.ODOMETER, "odometer_2", ::distance)
+            numeric(VehicleSignal.RANGE, "distance_to_empty", ::distance)
+            numeric(VehicleSignal.SERVICE_DISTANCE, "distance_to_service", ::distance)
+            numeric(VehicleSignal.TRIP_DISTANCE_1, "distance_1", ::distance)
+            numeric(VehicleSignal.TRIP_DISTANCE_2, "distance_2", ::distance)
+            numeric(VehicleSignal.AVERAGE_SPEED, "avg_speed_1", ::distance)
+            numeric(VehicleSignal.AVERAGE_SPEED_2, "avg_speed_2", ::distance)
+            numeric(VehicleSignal.INSTANT_CONSUMPTION, "inst_consumption", ::consumption)
+            numeric(VehicleSignal.AVERAGE_CONSUMPTION_1, "avg_consumption_1", ::consumption)
+            numeric(VehicleSignal.AVERAGE_CONSUMPTION_2, "avg_consumption_2", ::consumption)
+            decoded["fuel_level"]?.let { fuel ->
+                fuel.replace(',', '.').toDoubleOrNull()?.let { amount ->
+                    val litres = if (decoded["fuel_level_unit"] == "gl") amount * 3.785412 else amount
+                    if (VehicleSignal.FUEL_LITRES.accepts(litres)) values[VehicleSignal.FUEL_LITRES] = litres
+                }
+            }
+            fun gaugePercent(key: String): Double? {
+                val transform = data.optJSONObject(key)?.optJSONObject("style")?.optString("transform") ?: return null
+                return Regex("scaleX\\(([0-9]+(?:\\.[0-9]+)?)\\)").find(transform)
+                    ?.groupValues?.getOrNull(1)?.toDoubleOrNull()?.times(100.0)
+            }
+            gaugePercent("fuel_level_perc")?.takeIf(VehicleSignal.FUEL_PERCENT::accepts)
+                ?.let { values[VehicleSignal.FUEL_PERCENT] = it }
+            number("oil_level_raw")?.let { (it * 100.0 / 85.0).coerceIn(0.0, 100.0) }
+                ?.takeIf(VehicleSignal.OIL_LEVEL::accepts)?.let { values[VehicleSignal.OIL_LEVEL] = it }
+            val contactPosition = when (decoded["contact_key_position"]?.uppercase()) {
+                "OFF" -> 0.0
+                "ACC" -> 1.0
+                "START" -> 2.0
+                "ON" -> 3.0
+                else -> null
+            }
+            if (contactPosition != null) values[VehicleSignal.KEY_POSITION] = contactPosition
+            val contactTransition = when (decoded["contact_key_position_ac"]?.uppercase()) {
+                "ACC_OR_OFF" -> 0.0
+                "ACC-->OFF" -> 1.0
+                "ON-->ACC" -> 2.0
+                "ON" -> 3.0
+                else -> null
+            }
+            if (contactTransition != null) values[VehicleSignal.AC_CONTACT_TRANSITION] = contactTransition
+            val dashboardLight = when (decoded["dash_light"]?.uppercase()) {
+                "FULL" -> 1.0
+                "DIMMED (LIGHTS ON)" -> 0.0
+                else -> null
+            }
+            if (dashboardLight != null) values[VehicleSignal.DASH_LIGHT_FULL] = dashboardLight
+            if ("instrument_cluster" in decoded) {
+                values[VehicleSignal.CLUSTER_ACTIVE] = bit(decoded["instrument_cluster"]?.startsWith("NOT") != true)
+            }
+            val cruise = decoded["cruise_control"]?.lowercase()
+            val cruiseMode = when {
+                cruise == null -> null
+                cruise.contains("limiter") && cruise.contains("speed") -> 4.0
+                cruise.contains("limiter") -> 3.0
+                cruise.contains("cruise") && cruise.contains("speed") -> 2.0
+                cruise.contains("cruise") -> 1.0
+                cruise == "off" -> 0.0
+                else -> null
+            }
+            if (cruiseMode != null) values[VehicleSignal.CRUISE_MODE] = cruiseMode
+            numeric(VehicleSignal.CRUISE_SPEED, "cruise_control_speed", ::distance)
+            listOf(
+                VehicleSignal.DOOR_FRONT_RIGHT to "door_front_right",
+                VehicleSignal.DOOR_FRONT_LEFT to "door_front_left",
+                VehicleSignal.DOOR_REAR_RIGHT to "door_rear_right",
+                VehicleSignal.DOOR_REAR_LEFT to "door_rear_left",
+                VehicleSignal.TAILGATE to "door_boot",
+                VehicleSignal.REVERSE to "in_reverse",
+                VehicleSignal.ENGINE_RUNNING to "engine_running",
+                VehicleSignal.TRAILER to "trailer",
+                VehicleSignal.ECONOMY_MODE to "economy_mode",
+                VehicleSignal.HAZARD_LIGHTS to "hazard_lights",
+                VehicleSignal.HAZARD_BUTTON to "hazard_lights_button",
+                VehicleSignal.DOOR_LOCKED to "door_lock",
+                VehicleSignal.ESP_ACTIVE to "esp",
+                VehicleSignal.ANY_DOOR_OPEN to "door_open",
+                VehicleSignal.CRUISE_WHEEL to "speed_regulator_wheel",
+                VehicleSignal.AC_ICON to "ac_icon",
+                VehicleSignal.AC_ENABLED to "ac_enabled",
+                VehicleSignal.AIR_RECIRCULATION to "recirc",
+                VehicleSignal.REAR_WINDOW_HEATER to "rear_heater_1",
+                VehicleSignal.REAR_HEATER_2 to "rear_heater_2",
+                VehicleSignal.AC_COMPRESSOR to "ac_compressor",
+                VehicleSignal.AC_CONTACT_ON to "contact_key_on"
+            ).forEach { (signal, key) -> binary(signal, key) }
+            val lightNames = decoded["lights"].orEmpty()
+            listOf(
+                VehicleSignal.LOW_BEAM to "DIPPED_BEAM",
+                VehicleSignal.HIGH_BEAM to "HIGH_BEAM",
+                VehicleSignal.FOG_FRONT to "FOG_FRONT",
+                VehicleSignal.FOG_REAR to "FOG_REAR"
+            ).forEach { (signal, name) ->
+                if ("lights" in decoded) values[signal] = bit(name in lightNames)
+            }
+            val glow = switch("diesel_glow_plugs")
+            if (glow != null) values[VehicleSignal.GLOW_PLUGS] = glow
+            if (values.isNotEmpty()) publish(values, HeadUnitSource.VAN_LIVE_CONNECT, now = at)
+            store.touch(HeadUnitSource.VAN_LIVE_CONNECT, at)
+            if (found.add(HeadUnitSource.VAN_LIVE_CONNECT)) context?.let { LauncherJournal.append(it, TOPIC, "source active : ${HeadUnitSource.VAN_LIVE_CONNECT.label}") }
+            changed()
+        }
+    }
+
+    internal fun vanJsonFields(at: Long = now()): List<VanLiveConnectField> =
+        vanFields.values.filter { at - it.atMillis in 0L..HeadUnitSource.VAN_LIVE_CONNECT.holdMillis }
+            .sortedBy { it.key }
+
+    internal fun clearVanJson() {
+        vanFields.clear()
+        store.forget(HeadUnitSource.VAN_LIVE_CONNECT)
+        found.remove(HeadUnitSource.VAN_LIVE_CONNECT)
+        changed()
+    }
+
     /** Short technical summary for the settings screen. */
     fun description(): String {
         if (!running) return "Lecture désactivée."
@@ -175,6 +370,19 @@ object HeadUnitMonitor {
         if (found.add(source)) context?.let { LauncherJournal.append(it, TOPIC, "source active : ${source.label}") }
         // No short-circuit: every value must be stored.
         if (values.map { (signal, value) -> store.publish(signal, value, source, now, holdMillis) }.any { it }) changed()
+    }
+
+    /** Entry point for a future passive VAN transport after it has checked the packet CRC. */
+    internal fun ingestVanPacket(iden: Int, payload: ByteArray, at: Long = now()) {
+        if (!running) return
+        val readings = HeadUnitDecoders.vanLiveConnect(iden, payload)
+        if (readings.isEmpty()) return
+        publish(readings, HeadUnitSource.VAN_LIVE_CONNECT, now = at)
+        store.touch(HeadUnitSource.VAN_LIVE_CONNECT, at)
+        if (found.add(HeadUnitSource.VAN_LIVE_CONNECT)) {
+            context?.let { LauncherJournal.append(it, TOPIC, "source active : ${HeadUnitSource.VAN_LIVE_CONNECT.label}") }
+        }
+        changed()
     }
 
     private fun changed() {

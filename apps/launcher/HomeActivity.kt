@@ -669,6 +669,7 @@ class HomeActivity : Activity() {
         "fuel" -> HeadUnitMonitor.reading(VehicleSignal.FUEL_PERCENT) ?: HeadUnitMonitor.reading(VehicleSignal.FUEL_LITRES)
         "temperature" -> HeadUnitMonitor.reading(VehicleSignal.OUTSIDE)
         "odometer" -> HeadUnitMonitor.reading(VehicleSignal.ODOMETER)
+        "trip" -> HeadUnitMonitor.reading(VehicleSignal.TRIP_DISTANCE_1)
         else -> null
     }
 

@@ -367,6 +367,8 @@ stateDiagram-v2
 | [arduino_tss463_van](https://github.com/morcibacsi/arduino_tss463_van) | à vérifier | Arduino | Oui | Hors périmètre (émission) |
 | [VanAnalyzer](https://github.com/morcibacsi/VanAnalyzer) | à vérifier | Saleae Logic | — | Analyse des captures à l'analyseur logique sur banc |
 
+Le Launcher prépare la consommation de payloads déjà reçus par IDEN. Des décodeurs Kotlin couvrent `0x8A4`, `0x564`, `0x664`, `0x4FC`, `0x464`, `0x4DC` et `0x824`. Les messages Radio et Navigation sont écartés ; les états de climatisation sont intégrés. Aucun transport de passerelle ni relevé sur la 307 n’est inclus ; les codes restent à qualifier. Voir [Récepteur VAN passif](../adapters/psa-van-recepteur-passif.md) et la page Auto Cloud « Documentation VAN ».
+
 La comparaison détaillée et la recommandation sont dans [Récepteur VAN passif](../adapters/psa-van-recepteur-passif.md). L'audit de licence est dans [OSS_AUDIT.md](../OSS_AUDIT.md).
 
 ## 2.8 Sécurité

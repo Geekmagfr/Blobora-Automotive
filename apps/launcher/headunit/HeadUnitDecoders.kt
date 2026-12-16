@@ -13,6 +13,213 @@ object HeadUnitDecoders {
         VehicleSignal.DOOR_REAR_LEFT, VehicleSignal.DOOR_REAR_RIGHT, VehicleSignal.TAILGATE
     )
 
+    /** IDEN table from VanLiveConnect/VanIden.h (MIT, Erik Tromp). */
+    object VanLiveConnectIden {
+        const val VIN = 0xE24
+        const val ENGINE = 0x8A4
+        const val HEAD_UNIT_STALK = 0x9C4
+        const val LIGHTS_STATUS = 0x4FC
+        const val DEVICE_REPORT = 0x8C4
+        const val CAR_STATUS_1 = 0x564
+        const val CAR_STATUS_2 = 0x524
+        const val DASHBOARD = 0x824
+        const val DASHBOARD_BUTTONS = 0x664
+        const val HEAD_UNIT = 0x554
+        const val MFD_LANGUAGE_UNITS = 0x984
+        const val AUDIO_SETTINGS = 0x4D4
+        const val MFD_STATUS = 0x5E4
+        const val AIRCON_1 = 0x464
+        const val AIRCON_2 = 0x4DC
+        const val CD_CHANGER = 0x4EC
+        const val SATNAV_STATUS_1 = 0x54E
+        const val SATNAV_STATUS_2 = 0x7CE
+        const val SATNAV_STATUS_3 = 0x8CE
+        const val SATNAV_GUIDANCE_DATA = 0x9CE
+        const val SATNAV_GUIDANCE = 0x64E
+        const val SATNAV_REPORT = 0x6CE
+        const val MFD_TO_SATNAV = 0x94E
+        const val SATNAV_TO_MFD = 0x74E
+        const val SATNAV_DOWNLOADING = 0x6F4
+        const val SATNAV_DOWNLOADED_1 = 0xA44
+        const val SATNAV_DOWNLOADED_2 = 0xAC4
+        const val WHEEL_SPEED = 0x744
+        const val ODOMETER = 0x8FC
+        const val COM2000 = 0x450
+        const val CD_CHANGER_COMMAND = 0x8EC
+        const val MFD_TO_HEAD_UNIT = 0x8D4
+        const val AIRCON_DIAGNOSTIC = 0xADC
+        const val AIRCON_DIAGNOSTIC_COMMAND = 0xA5C
+        const val SATNAV_GPS_INFO = 0xB0E
+    }
+
+    /** Decodes vehicle signals from the raw payloads documented by VanLiveConnect. */
+    fun vanLiveConnect(iden: Int, data: ByteArray): Map<VehicleSignal, Double> {
+        fun u8(at: Int) = data[at].toInt() and 0xFF
+        fun u16(at: Int) = (u8(at) shl 8) or u8(at + 1)
+
+        if (iden == VanLiveConnectIden.CAR_STATUS_1) {
+            // VanLiveConnect expects 27 data bytes for 0x564; byte 7 has five door/boot bits.
+            if (data.size != 27) return emptyMap()
+            val openings = u8(7)
+            val readings = linkedMapOf(
+                VehicleSignal.DOOR_FRONT_RIGHT to bit(openings and 0x80 != 0),
+                VehicleSignal.DOOR_FRONT_LEFT to bit(openings and 0x40 != 0),
+                VehicleSignal.DOOR_REAR_RIGHT to bit(openings and 0x20 != 0),
+                VehicleSignal.DOOR_REAR_LEFT to bit(openings and 0x10 != 0),
+                VehicleSignal.TAILGATE to bit(openings and 0x08 != 0)
+            )
+            fun add(signal: VehicleSignal, value: Double, valid: Boolean = true) {
+                if (valid && signal.accepts(value)) readings[signal] = value
+            }
+            add(VehicleSignal.AVERAGE_SPEED, u8(11).toDouble())
+            add(VehicleSignal.AVERAGE_SPEED_2, u8(12).toDouble())
+            add(VehicleSignal.AVERAGE_SPEED_RECENT, u8(13).toDouble())
+            add(VehicleSignal.TRIP_DISTANCE_1, u16(14).toDouble(), u16(14) != 0xFFFF)
+            add(VehicleSignal.AVERAGE_CONSUMPTION_1, u16(16) / 10.0, u16(16) != 0xFFFF)
+            add(VehicleSignal.TRIP_DISTANCE_2, u16(18).toDouble(), u16(18) != 0xFFFF)
+            add(VehicleSignal.AVERAGE_CONSUMPTION_2, u16(20) / 10.0, u16(20) != 0xFFFF)
+            add(VehicleSignal.INSTANT_CONSUMPTION, u16(22) / 10.0, u16(22) != 0xFFFF)
+            add(VehicleSignal.RANGE, u16(24).toDouble(), u16(24) != 0xFFFF)
+            return readings
+        }
+
+        if (iden == VanLiveConnectIden.DASHBOARD) {
+            if (data.size != 7) return emptyMap()
+            val rpmRaw = u16(0)
+            val speedRaw = u16(2)
+            return buildMap {
+                if (rpmRaw != 0xFFFF) put(VehicleSignal.RPM, rpmRaw / 8.0)
+                if (speedRaw != 0xFFFF) put(VehicleSignal.SPEED, speedRaw / 100.0)
+            }
+        }
+
+        if (iden == VanLiveConnectIden.ENGINE) {
+            if (data.size != 7) return emptyMap()
+            val status = u8(1)
+            val dash = u8(0)
+            val coolant = u8(2)
+            val odometerRaw = (u8(3) shl 16) or (u8(4) shl 8) or u8(5)
+            val exteriorRaw = u8(6)
+            return buildMap {
+                put(VehicleSignal.DASHBOARD_BRIGHTNESS, (dash and 0x0F).toDouble())
+                put(VehicleSignal.DASH_LIGHT_FULL, bit(dash and 0x80 != 0))
+                put(VehicleSignal.KEY_POSITION, (status and 0x03).toDouble())
+                put(VehicleSignal.ENGINE_RUNNING, bit(status and 0x04 != 0))
+                put(VehicleSignal.ECONOMY_MODE, bit(status and 0x10 != 0))
+                put(VehicleSignal.REVERSE, bit(status and 0x20 != 0))
+                put(VehicleSignal.TRAILER, bit(status and 0x40 != 0))
+                if (coolant != 0xFF) put(VehicleSignal.COOLANT, (coolant - 38).toDouble())
+                if (odometerRaw != 0xFFFFFF) put(VehicleSignal.ODOMETER, odometerRaw / 10.0)
+                if (exteriorRaw != 0xFF) put(VehicleSignal.OUTSIDE, exteriorRaw / 2.0 - 40.0)
+            }.filter { (signal, value) -> signal.accepts(value) }
+        }
+
+        if (iden == VanLiveConnectIden.DASHBOARD_BUTTONS) {
+            if (data.size != 11 && data.size != 12) return emptyMap()
+            val fuelHalfLitres = u8(4)
+            return buildMap {
+                put(VehicleSignal.HAZARD_BUTTON, bit(u8(0) and 0x02 != 0))
+                put(VehicleSignal.DOOR_LOCKED, bit(u8(2) and 0x40 != 0))
+                put(VehicleSignal.DASHBOARD_PROGRAMMED_BRIGHTNESS, (u8(2) and 0x0F).toDouble())
+                put(VehicleSignal.ESP_ACTIVE, bit(u8(3) and 0x02 != 0))
+                if (fuelHalfLitres in 1..200) put(VehicleSignal.FUEL_LITRES, fuelHalfLitres / 2.0)
+            }
+        }
+
+        if (iden == VanLiveConnectIden.LIGHTS_STATUS) {
+            if (data.size != 11 && data.size != 14) return emptyMap()
+            val readings = LinkedHashMap<VehicleSignal, Double>()
+            val cluster = u8(0)
+            val lightFlags = u8(5)
+            readings[VehicleSignal.LIGHTS] = bit(lightFlags and 0x80 != 0)
+            readings[VehicleSignal.LOW_BEAM] = bit(lightFlags and 0x80 != 0)
+            readings[VehicleSignal.HIGH_BEAM] = bit(lightFlags and 0x40 != 0)
+            readings[VehicleSignal.FOG_FRONT] = bit(lightFlags and 0x20 != 0)
+            readings[VehicleSignal.FOG_REAR] = bit(lightFlags and 0x10 != 0)
+            readings[VehicleSignal.INDICATOR_RIGHT] = bit(lightFlags and 0x08 != 0)
+            readings[VehicleSignal.INDICATOR_LEFT] = bit(lightFlags and 0x04 != 0)
+            readings[VehicleSignal.HAZARD_LIGHTS] = bit(cluster and 0x20 != 0)
+            readings[VehicleSignal.CLUSTER_ACTIVE] = bit(cluster and 0x80 != 0)
+            readings[VehicleSignal.GLOW_PLUGS] = bit(cluster and 0x04 != 0)
+            readings[VehicleSignal.CRUISE_WHEEL] = bit(cluster and 0x40 != 0)
+            readings[VehicleSignal.ANY_DOOR_OPEN] = bit(u8(1) and 0x01 != 0)
+            val distanceToService20 = ((u8(2) and 0x7F) shl 8) or u8(3)
+            val overdue = u8(2) and 0x80 != 0
+            readings[VehicleSignal.SERVICE_DISTANCE] = (distanceToService20 * 20.0) * if (overdue) -1 else 1
+            if (data.size == 14) {
+                val cruiseRaw = u8(11)
+                val cruiseMode = when (cruiseRaw) {
+                    0x41 -> 0.0
+                    0x49 -> 1.0
+                    0x59 -> 2.0
+                    0x81 -> 3.0
+                    0x89 -> 4.0
+                    else -> null
+                }
+                if (cruiseMode != null) readings[VehicleSignal.CRUISE_MODE] = cruiseMode
+                if (cruiseRaw in setOf(0x49, 0x59, 0x81, 0x89)) readings[VehicleSignal.CRUISE_SPEED] = u8(12).toDouble()
+            }
+            val fuelPercent = u8(7)
+            if (fuelPercent <= 120) readings[VehicleSignal.FUEL_PERCENT] = minOf(fuelPercent, 100).toDouble()
+            val oilLevelRaw = u8(8)
+            readings[VehicleSignal.OIL_LEVEL] = (oilLevelRaw * 100.0 / 85.0).coerceAtMost(100.0)
+            val oilTempRaw = u8(6)
+            if (oilTempRaw != 0xFF) readings[VehicleSignal.OIL_TEMPERATURE] = (oilTempRaw - 40).toDouble()
+            return readings.filter { (signal, value) -> signal.accepts(value) }
+        }
+
+        if (iden == VanLiveConnectIden.AIRCON_1) {
+            if (data.size != 5) return emptyMap()
+            val flags = u8(0)
+            val rearHeater = flags and 0x01 != 0
+            val acIcon = flags and 0x10 != 0
+            val reportedFan = u8(4)
+            val adjustedFan = (reportedFan - (if (rearHeater) 12 else 0) - (if (acIcon) 2 else 0)) and 0xFF
+            val normalizedFan = when {
+                adjustedFan >= 18 -> 7
+                adjustedFan >= 10 -> 6
+                adjustedFan >= 8 -> 5
+                adjustedFan == 7 -> 4
+                adjustedFan >= 5 -> 3
+                adjustedFan == 4 -> 2
+                adjustedFan == 3 -> 1
+                else -> 0
+            }
+            return mapOf(
+                VehicleSignal.AC_ICON to bit(acIcon),
+                VehicleSignal.AIR_RECIRCULATION to bit(flags and 0x04 != 0),
+                VehicleSignal.REAR_WINDOW_HEATER to bit(rearHeater),
+                VehicleSignal.FAN_SPEED_REPORTED to reportedFan.toDouble(),
+                VehicleSignal.FAN_SPEED_SET to normalizedFan.toDouble()
+            )
+        }
+
+        if (iden == VanLiveConnectIden.AIRCON_2) {
+            if (data.size != 7) return emptyMap()
+            val status = u8(0)
+            val contact = when (u8(1)) {
+                0x1C -> 0.0 // ACC_OR_OFF
+                0x18 -> 1.0 // ACC -> OFF
+                0x04 -> 2.0 // ON -> ACC
+                0x00 -> 3.0 // ON
+                else -> null
+            }
+            val pressure = u8(2)
+            val evaporatorRaw = u16(3)
+            return buildMap {
+                put(VehicleSignal.AC_CONTACT_ON, bit(status and 0x80 != 0))
+                put(VehicleSignal.AC_ENABLED, bit(status and 0x40 != 0))
+                put(VehicleSignal.REAR_HEATER_2, bit(status and 0x20 != 0))
+                put(VehicleSignal.AC_COMPRESSOR, bit(status and 0x01 != 0))
+                if (contact != null) put(VehicleSignal.AC_CONTACT_TRANSITION, contact)
+                if (pressure != 0xFF) put(VehicleSignal.CONDENSER_PRESSURE, pressure / 4.0)
+                if (evaporatorRaw != 0xFFFF) put(VehicleSignal.EVAPORATOR_TEMPERATURE, evaporatorRaw / 10.0 - 40.0)
+            }
+        }
+
+        return emptyMap()
+    }
+
     /** Names worth polling on "hcn" units (Junsun and relatives). */
     val polledProperties: List<String> = propertyDoors.indices.map { "${PROPERTY_PREFIX}cardoor${it + 1}" } +
         listOf("${PROPERTY_PREFIX}light0", "${PROPERTY_PREFIX}light1", "${PROPERTY_PREFIX}speed", SPEED_FROM_CAN)

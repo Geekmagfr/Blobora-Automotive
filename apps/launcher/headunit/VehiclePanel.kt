@@ -92,7 +92,8 @@ internal class VehiclePanel(context: Context, private val detailed: Boolean) : L
     private fun render() {
         val readings = HeadUnitMonitor.snapshot()
         val visible = readings.values.filter { detailed || !it.signal.isSwitch }
-        val state = VehicleText.summary(readings) + visible.joinToString { it.signal.key + VehicleText.value(it) + it.source }
+        val vanFields = if (detailed) HeadUnitMonitor.vanJsonFields() else emptyList()
+        val state = VehicleText.summary(readings) + visible.joinToString { it.signal.key + VehicleText.value(it) + it.source } + vanFields.joinToString { it.key + it.value }
         if (state == shown) return
         shown = state
         summary.text = VehicleText.summary(readings)
@@ -113,6 +114,21 @@ internal class VehiclePanel(context: Context, private val detailed: Boolean) : L
                 }, style.share())
                 addView(style.text(VehicleText.value(reading), 20f, if (reading.signal.isSwitch && reading.isOn) style.alert else style.ink))
             }, style.spaced())
+        }
+        if (vanFields.isNotEmpty()) {
+            rows.addView(style.text("Données VanLiveConnect", 16f, style.accent), style.spaced(16))
+            vanFields.forEach { field ->
+                rows.addView(style.row().apply {
+                    background = style.card()
+                    setPadding(style.dp(16), style.dp(10), style.dp(16), style.dp(10))
+                    contentDescription = "${field.key} : ${field.value}"
+                    addView(style.column().apply {
+                        addView(style.text(field.key))
+                        addView(style.text("VanLiveConnect JSON", 12f, style.muted))
+                    }, style.share())
+                    addView(style.text(field.value, 16f), LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
+                }, style.spaced())
+            }
         }
     }
 }
