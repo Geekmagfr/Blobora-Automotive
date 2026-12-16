@@ -151,7 +151,7 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 
 **Fichiers :** `apps/launcher/headunit/`, `HomeActivity.kt`, `LauncherApplication.kt`, `SettingsActivity.kt`, `AndroidManifest.xml`, `ui/index.html`, `probe/build.sh`, tests, workflow Android, ADR-0019 et documentation.
 
-**Extension VAN :** catalogue des 35 IDEN et parseurs actifs de VanLiveConnect conservé avec attribution MIT ; décodeurs purs Kotlin pour `0x8A4`, `0x564`, `0x664`, `0x4FC`, `0x464`, `0x4DC` et `0x824`. Les signaux de climatisation sont normalisés séparément entre état lu, code brut de soufflerie et niveau calculé. Les événements JSON `display/data` sont limités aux mêmes familles de données : radio et navigation ne sont ni normalisées ni affichées. Aucun transport matériel n’est inclus et aucun code n’est qualifié sur la 307.
+**Extension VAN :** catalogue des 35 IDEN et parseurs actifs de VanLiveConnect conservé avec attribution MIT ; décodeurs purs Kotlin pour `0x8A4`, `0x564`, `0x664`, `0x4FC`, `0x464`, `0x4DC` et `0x824` conservés. Les événements JSON `display/data` acceptent aussi les champs véhicule, afficheur, équipements, radio/CD, compteur et COM2000 de `0xE24`, `0x9C4`, `0x8C4`, `0x524`, `0x554`, `0x984`, `0x4D4`, `0x5E4`, `0x4EC`, `0x8EC`, `0x8D4`, `0x744`, `0x8FC` et `0x450` ; radio/CD ne sont pas convertis en signaux véhicule. Le VIN est masqué dans « Mon véhicule ». `0x9C4` expose suivant, précédent, source, volume ± et molette en événements locaux d’appui/relâchement. Navigation exclue. Aucun transport USB/réseau n’est raccordé et aucune compatibilité 307 n’est revendiquée.
 
 **Fini quand**
 

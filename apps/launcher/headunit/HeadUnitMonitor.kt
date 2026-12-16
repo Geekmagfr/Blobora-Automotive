@@ -39,6 +39,8 @@ object HeadUnitMonitor {
     private val main = Handler(Looper.getMainLooper())
     private val listeners = CopyOnWriteArraySet<() -> Unit>()
     private val sinks = CopyOnWriteArraySet<RawSink>()
+    private val stalkListeners = CopyOnWriteArraySet<(VanStalkEvent) -> Unit>()
+    @Volatile private var stalkState: VanStalkState? = null
     private val notify = Runnable { listeners.forEach { it() } }
 
     private var context: Context? = null
@@ -137,6 +139,7 @@ object HeadUnitMonitor {
         latest.clear()
         receivedAt.clear()
         vanFields.clear()
+        stalkState = null
         changed()
     }
 
@@ -163,6 +166,24 @@ object HeadUnitMonitor {
 
     fun addListener(listener: () -> Unit) { listeners.add(listener) }
     fun removeListener(listener: () -> Unit) { listeners.remove(listener) }
+    fun addStalkListener(listener: (VanStalkEvent) -> Unit) { stalkListeners.add(listener) }
+    fun removeStalkListener(listener: (VanStalkEvent) -> Unit) { stalkListeners.remove(listener) }
+
+    @Synchronized
+    private fun updateStalk(next: VanStalkState, at: Long) {
+        val previous = stalkState
+        stalkState = next
+        next.buttons.forEach { (button, pressed) ->
+            if (previous?.buttons?.get(button) != pressed) {
+                val event = VanStalkEvent.Button(button, pressed, at)
+                main.post { stalkListeners.forEach { it(event) } }
+            }
+        }
+        if (previous != null && (previous.wheelPosition != next.wheelPosition || previous.wheelRollover != next.wheelRollover)) {
+            val event = VanStalkEvent.Wheel(next.wheelPosition, next.wheelRollover, at)
+            main.post { stalkListeners.forEach { it(event) } }
+        }
+    }
     /** The sink first receives the values already known, then every new one. */
     fun addSink(sink: RawSink) {
         messages().forEach { (key, variants) -> variants.forEach { sink.message(key, it) } }
@@ -190,20 +211,21 @@ object HeadUnitMonitor {
         fun flatten(prefix: String, value: Any?) {
             when (value) {
                 is JSONObject -> value.keys().forEach { key ->
-                    if (key != "style" && key != "transform") flatten(if (prefix.isEmpty()) key else "$prefix.$key", value.opt(key))
+                    if (key != "style" && key != "transform") flatten(if (prefix.isEmpty()) key else "${prefix}_$key", value.opt(key))
                 }
-                is JSONArray -> if (prefix in supportedVanDisplayKeys) {
+                is JSONArray -> if ((prefix in supportedVanDisplayKeys || VanLiveConnectDecoder.supportsField(prefix))) {
                     decoded[prefix] = value.toString()
                 } else {
                     (0 until value.length()).forEach { index -> flatten("$prefix[$index]", value.opt(index)) }
                 }
                 null, JSONObject.NULL -> Unit
-                else -> if (prefix in supportedVanDisplayKeys) decoded[prefix] = value.toString()
+                else -> if ((prefix in supportedVanDisplayKeys || VanLiveConnectDecoder.supportsField(prefix))) decoded[prefix] = value.toString()
             }
         }
         flatten("", data)
         vanFields.replaceAll { _, field -> field.copy(atMillis = at) }
-        decoded.forEach { (key, value) -> vanFields[key] = VanLiveConnectField(key, value, at) }
+        decoded.forEach { (key, value) -> vanFields[key] = VanLiveConnectField(key, value, at, VanLiveConnectDecoder.idenForField(key)) }
+        VanLiveConnectDecoder.stalk(decoded)?.let { updateStalk(it, at) }
         fun gaugePercent(key: String): Double? {
             val transform = data.optJSONObject(key)?.optJSONObject("style")?.optString("transform") ?: return null
             return Regex("scaleX\\(([0-9]+(?:\\.[0-9]+)?)\\)").find(transform)
@@ -345,6 +367,7 @@ object HeadUnitMonitor {
 
     internal fun clearVanJson() {
         vanFields.clear()
+        stalkState = null
         store.forget(HeadUnitSource.VAN_LIVE_CONNECT)
         found.remove(HeadUnitSource.VAN_LIVE_CONNECT)
         changed()
@@ -376,6 +399,12 @@ object HeadUnitMonitor {
     /** Entry point for a future passive VAN transport after it has checked the packet CRC. */
     internal fun ingestVanPacket(iden: Int, payload: ByteArray, at: Long = now()) {
         if (!running) return
+        VanLiveConnectDecoder.stalk(iden, payload)?.let { state ->
+            updateStalk(state, at)
+            if (found.add(HeadUnitSource.VAN_LIVE_CONNECT_PACKETS)) context?.let { LauncherJournal.append(it, TOPIC, "source active : ${HeadUnitSource.VAN_LIVE_CONNECT_PACKETS.label}") }
+            changed()
+            return
+        }
         val readings = HeadUnitDecoders.vanLiveConnect(iden, payload)
         if (readings.isEmpty()) return
         publish(readings, HeadUnitSource.VAN_LIVE_CONNECT_PACKETS, now = at)
