@@ -16,6 +16,8 @@ private fun <T> same(actual: T, expected: T, label: String) = expect(actual == e
 /** Every frame and value here is synthetic. */
 fun main() {
     qualifyStore()
+    qualifyVanPacketFreshness()
+    qualifyVanLiveConnect()
     qualifyProperties()
     qualifyTopWay()
     qualifySimpleSoft()
@@ -25,6 +27,135 @@ fun main() {
     qualifyDiscovery()
     qualifyWording()
     println("Head unit reading qualified: $checks checks")
+}
+
+private fun qualifyVanPacketFreshness() {
+    val store = VehicleStore()
+    store.publish(VehicleSignal.SPEED, 42.0, HeadUnitSource.VAN_LIVE_CONNECT_PACKETS, 1_000L)
+    store.publish(VehicleSignal.AC_ENABLED, 1.0, HeadUnitSource.VAN_LIVE_CONNECT_PACKETS, 14_000L)
+    same(store.resolve(VehicleSignal.SPEED, 16_001L), null, "climate frames do not keep a lost dashboard signal alive")
+    same(store.resolve(VehicleSignal.AC_ENABLED, 16_001L)?.value, 1.0, "the latest climate value remains current")
+
+    val mixed = VehicleStore()
+    mixed.publish(VehicleSignal.SPEED, 42.0, HeadUnitSource.VAN_LIVE_CONNECT_PACKETS, 1_000L)
+    mixed.publish(VehicleSignal.AC_ENABLED, 1.0, HeadUnitSource.VAN_LIVE_CONNECT, 1_000L)
+    mixed.touch(HeadUnitSource.VAN_LIVE_CONNECT, 15_000L)
+    same(mixed.resolve(VehicleSignal.SPEED, 16_001L), null, "JSON activity does not keep a raw-packet reading alive")
+}
+
+private fun qualifyVanLiveConnect() {
+    val iden = HeadUnitDecoders.VanLiveConnectIden
+    val engine = HeadUnitDecoders.vanLiveConnect(iden.ENGINE, byteArrayOf(
+        0x8B.toByte(), 0x77, 78, 0x01, 0xE2.toByte(), 0x40, 100
+    ))
+    same(engine[VehicleSignal.DASHBOARD_BRIGHTNESS], 11.0, "0x8A4 brightness")
+    same(engine[VehicleSignal.DASH_LIGHT_FULL], 1.0, "0x8A4 full dash light")
+    same(engine[VehicleSignal.KEY_POSITION], 3.0, "0x8A4 key position")
+    same(engine[VehicleSignal.COOLANT], 40.0, "0x8A4 coolant temperature")
+    same(engine[VehicleSignal.ODOMETER], 12_345.6, "0x8A4 odometer")
+    same(engine[VehicleSignal.OUTSIDE], 10.0, "0x8A4 exterior temperature")
+    same(HeadUnitDecoders.vanLiveConnect(iden.ENGINE, byteArrayOf(1, 2)), emptyMap(), "0x8A4 wrong length")
+    val invalidEngine = HeadUnitDecoders.vanLiveConnect(iden.ENGINE, ByteArray(7) { 0xFF.toByte() })
+    expect(VehicleSignal.COOLANT !in invalidEngine && VehicleSignal.ODOMETER !in invalidEngine && VehicleSignal.OUTSIDE !in invalidEngine) {
+        "0x8A4 reserved markers are unknown"
+    }
+
+    val dashboard = HeadUnitDecoders.vanLiveConnect(iden.DASHBOARD, byteArrayOf(0x1A, 0x90.toByte(), 0x04, 0xE2.toByte(), 0, 0, 0))
+    same(dashboard[VehicleSignal.RPM], 850.0, "0x824 rpm")
+    same(dashboard[VehicleSignal.SPEED], 12.5, "0x824 speed")
+    val invalidDashboard = HeadUnitDecoders.vanLiveConnect(iden.DASHBOARD, byteArrayOf(0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte(), 0, 0, 0))
+    expect(VehicleSignal.RPM !in invalidDashboard && VehicleSignal.SPEED !in invalidDashboard) { "0x824 reserved markers are unknown" }
+    same(HeadUnitDecoders.vanLiveConnect(iden.DASHBOARD, byteArrayOf()).size, 0, "0x824 wrong length")
+
+    val carStatus = ByteArray(27)
+    carStatus[7] = 0xA8.toByte()
+    carStatus[11] = 65
+    carStatus[12] = 70
+    carStatus[13] = 50
+    fun putU16(index: Int, value: Int) {
+        carStatus[index] = (value ushr 8).toByte()
+        carStatus[index + 1] = value.toByte()
+    }
+    putU16(14, 1234)
+    putU16(16, 85)
+    putU16(18, 3456)
+    putU16(20, 125)
+    putU16(22, 42)
+    putU16(24, 800)
+    val trips = HeadUnitDecoders.vanLiveConnect(iden.CAR_STATUS_1, carStatus)
+    same(trips[VehicleSignal.DOOR_FRONT_RIGHT], 1.0, "0x564 front right door")
+    same(trips[VehicleSignal.TAILGATE], 1.0, "0x564 tailgate")
+    same(trips[VehicleSignal.AVERAGE_SPEED_RECENT], 50.0, "0x564 recent average speed")
+    same(trips[VehicleSignal.TRIP_DISTANCE_1], 1234.0, "0x564 trip one distance")
+    same(trips[VehicleSignal.AVERAGE_CONSUMPTION_1], 8.5, "0x564 trip one consumption")
+    same(trips[VehicleSignal.INSTANT_CONSUMPTION], 4.2, "0x564 instantaneous consumption")
+    same(trips[VehicleSignal.RANGE], 800.0, "0x564 range")
+    val invalidTrips = carStatus.copyOf().apply { this[14] = 0xFF.toByte(); this[15] = 0xFF.toByte() }
+    expect(VehicleSignal.TRIP_DISTANCE_1 !in HeadUnitDecoders.vanLiveConnect(iden.CAR_STATUS_1, invalidTrips)) {
+        "0x564 reserved trip marker is unknown"
+    }
+    same(HeadUnitDecoders.vanLiveConnect(iden.CAR_STATUS_1, ByteArray(26)).size, 0, "0x564 wrong length")
+
+    val buttons = ByteArray(11).apply {
+        this[0] = 0x02
+        this[2] = 0x4D
+        this[3] = 0x02
+        this[4] = 74
+    }
+    val buttonSignals = HeadUnitDecoders.vanLiveConnect(iden.DASHBOARD_BUTTONS, buttons)
+    same(buttonSignals[VehicleSignal.HAZARD_BUTTON], 1.0, "0x664 hazard button")
+    same(buttonSignals[VehicleSignal.DOOR_LOCKED], 1.0, "0x664 central lock")
+    same(buttonSignals[VehicleSignal.DASHBOARD_PROGRAMMED_BRIGHTNESS], 13.0, "0x664 programmed brightness")
+    same(buttonSignals[VehicleSignal.ESP_ACTIVE], 1.0, "0x664 ESP")
+    same(buttonSignals[VehicleSignal.FUEL_LITRES], 37.0, "0x664 filtered fuel")
+    expect(VehicleSignal.FUEL_LITRES !in HeadUnitDecoders.vanLiveConnect(iden.DASHBOARD_BUTTONS, buttons.copyOf().apply { this[4] = 0 })) {
+        "0x664 empty fuel marker is unknown"
+    }
+    same(HeadUnitDecoders.vanLiveConnect(iden.DASHBOARD_BUTTONS, ByteArray(10)).size, 0, "0x664 wrong length")
+
+    val lights = ByteArray(14).apply {
+        this[0] = 0xE4.toByte()
+        this[1] = 0x01
+        this[3] = 0x10
+        this[5] = 0xFC.toByte()
+        this[6] = 90
+        this[7] = 75
+        this[8] = 85.toByte()
+        this[11] = 0x59
+        this[12] = 110
+    }
+    val lightSignals = HeadUnitDecoders.vanLiveConnect(iden.LIGHTS_STATUS, lights)
+    same(lightSignals[VehicleSignal.LOW_BEAM], 1.0, "0x4FC low beam")
+    same(lightSignals[VehicleSignal.FOG_FRONT], 1.0, "0x4FC front fog")
+    same(lightSignals[VehicleSignal.ANY_DOOR_OPEN], 1.0, "0x4FC any door")
+    same(lightSignals[VehicleSignal.SERVICE_DISTANCE], 320.0, "0x4FC service distance")
+    same(lightSignals[VehicleSignal.OIL_TEMPERATURE], 50.0, "0x4FC oil temperature")
+    same(lightSignals[VehicleSignal.FUEL_PERCENT], 75.0, "0x4FC fuel percent")
+    same(lightSignals[VehicleSignal.CRUISE_MODE], 2.0, "0x4FC cruise mode")
+    same(lightSignals[VehicleSignal.CRUISE_SPEED], 110.0, "0x4FC cruise target")
+    same(HeadUnitDecoders.vanLiveConnect(iden.LIGHTS_STATUS, ByteArray(12)).size, 0, "0x4FC wrong length")
+
+    val aircon1 = HeadUnitDecoders.vanLiveConnect(iden.AIRCON_1, byteArrayOf(0x15, 0, 0, 0, 19))
+    same(aircon1[VehicleSignal.AC_ICON], 1.0, "0x464 AC icon")
+    same(aircon1[VehicleSignal.AIR_RECIRCULATION], 1.0, "0x464 recirculation")
+    same(aircon1[VehicleSignal.REAR_WINDOW_HEATER], 1.0, "0x464 rear window heater")
+    same(aircon1[VehicleSignal.FAN_SPEED_REPORTED], 19.0, "0x464 reported fan code")
+    same(aircon1[VehicleSignal.FAN_SPEED_SET], 3.0, "0x464 derived fan level")
+    same(HeadUnitDecoders.vanLiveConnect(iden.AIRCON_1, ByteArray(4)).size, 0, "0x464 wrong length")
+
+    val aircon2 = HeadUnitDecoders.vanLiveConnect(iden.AIRCON_2, byteArrayOf(0xE1.toByte(), 0x04, 32, 0x02, 0x58, 0, 0))
+    same(aircon2[VehicleSignal.AC_CONTACT_ON], 1.0, "0x4DC contact")
+    same(aircon2[VehicleSignal.AC_ENABLED], 1.0, "0x4DC AC enabled")
+    same(aircon2[VehicleSignal.AC_COMPRESSOR], 1.0, "0x4DC compressor")
+    same(aircon2[VehicleSignal.AC_CONTACT_TRANSITION], 2.0, "0x4DC contact transition")
+    same(aircon2[VehicleSignal.CONDENSER_PRESSURE], 8.0, "0x4DC condenser pressure")
+    same(aircon2[VehicleSignal.EVAPORATOR_TEMPERATURE], 20.0, "0x4DC evaporator temperature")
+    val invalidAircon2 = HeadUnitDecoders.vanLiveConnect(iden.AIRCON_2, byteArrayOf(0, 0, 0xFF.toByte(), 0xFF.toByte(), 0xFF.toByte(), 0, 0))
+    expect(VehicleSignal.CONDENSER_PRESSURE !in invalidAircon2 && VehicleSignal.EVAPORATOR_TEMPERATURE !in invalidAircon2) {
+        "0x4DC reserved pressure and temperature are unknown"
+    }
+    same(HeadUnitDecoders.vanLiveConnect(iden.AIRCON_2, ByteArray(6)).size, 0, "0x4DC wrong length")
+    same(HeadUnitDecoders.vanLiveConnect(0x123, ByteArray(10)).size, 0, "unknown IDEN ignored")
 }
 
 private fun qualifyStore() {
