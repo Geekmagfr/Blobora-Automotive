@@ -79,6 +79,16 @@ Intérêt : annuaire de vu-mètres libres consulté le 13/12/2026 pour le style 
 
 Intérêt : launcher Android vendu avec son code, sans licence de réutilisation. Principe de lecture des données de l’autoradio et parcours d’apprentissage étudiés le 15/12/2026 dans l’exemplaire acheté par Eric. Décision : **INSPIRE** seulement. Le code, les textes et les écrans Blobora sont écrits à neuf ; seuls des faits d’interopérabilité sont repris (noms de propriétés, de services et de diffusions, numéros de messages, positions de bits).
 
+### Open Headunit (audit du 17/12/2026)
+
+Source : https://github.com/andreknieriem/open-headunit. Le dépôt amont déclare **AGPL-3.0**. Il s’agit d’une application Android complète, pas d’une bibliothèque prête à intégrer : son module `app` utilise Gradle/AGP, Kotlin, un manifeste applicatif, CMake 3.22.1, NDK 29.0.14206865 et du code C++/FFmpeg, avec plusieurs dépendances AndroidX, Google Play Services et cryptographiques. La configuration amont indique compileSdk/targetSdk 36. La révision `6eef519f4c9bcc4ee7b18807fd2f421b5e70eb53` a été intégrée sous `apps/open-headunit/`; le manifeste et les points d'entrée Android ont été adaptés au package Launcher.
+
+Le build Android combiné utilise le build Gradle Open Headunit et importe les sources Launcher, son diagnostic natif, son UI et ses assets dans le même APK (`org.blobora.automotive.launcher`). Le chemin `build.sh ... launcher` assemble la variante GitHub ; les sorties Gradle sont redirigées hors du dépôt pour éviter les fichiers AppleDouble du disque externe.
+
+**Décision :** Eric a confirmé le 17/12/2026 que le Launcher combiné passe sous AGPL-3.0. Le texte de licence, l'attribution amont et la révision source sont conservés dans le dépôt. Le projet reste responsable de fournir le code source correspondant complet de l'APK combiné, y compris les adaptations et les notices de dépendances applicables. Ce constat est une alerte de compatibilité de licence, pas un avis juridique.
+
+**État et limites :** compilation `:app:assembleGithubDebug` réussie sur JDK 21, API 36, NDK 29.0.14206865 et CMake 3.22.1. La préférence Launcher est désactivée par défaut ; le widget n'apparaît qu'après activation et ouvre l'écran Open Headunit dans une tâche séparée. Aucun test d'installation, d'appairage, de transport sans fil ni d'affichage réel n'a été exécuté. L’amont décrit un mode sans fil natif Wi-Fi Direct / point d’accès et signale que Android Auto 17.4 et versions ultérieures peuvent empêcher certains déclencheurs sans fil historiques. Les licences des dépendances transitives et leurs notices de redistribution restent à inventorier avant une distribution.
+
 ## Méthode
 
 Pour chaque projet :

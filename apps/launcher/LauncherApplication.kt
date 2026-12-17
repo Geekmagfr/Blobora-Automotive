@@ -1,18 +1,18 @@
 package org.blobora.automotive.launcher
 
-import android.app.Application
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
+import com.andrerinas.openheadunit.App
 import org.blobora.automotive.diagnostic.AndroidDiagnostic
 import org.blobora.automotive.launcher.headunit.HeadUnitMonitor
 import org.json.JSONObject
 import kotlin.concurrent.thread
 
 /** Collects local capability evidence in the background, without delaying the startup screen. */
-class LauncherApplication : Application() {
+class LauncherApplication : App() {
     private val main = Handler(Looper.getMainLooper())
     private val waiting = ArrayList<(LauncherStartup) -> Unit>()
     private var trace: StartupTrace? = null

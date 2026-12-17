@@ -14,15 +14,28 @@ apk="blobora-diagnostic.apk"
 extra=()
 launcher_assets=""
 if [[ "$variant" == launcher ]]; then
-  launcher="$(cd "$root/../../launcher" && pwd)"
-  manifest="$launcher/AndroidManifest.xml"
-  apk="blobora-launcher.apk"
-  launcher_assets="$launcher/ui"
-  if grep -Eiq '<script|https?://' "$launcher_assets/index.html" "$launcher_assets/ui.css"; then
-    echo "Launcher UI assets must remain script-free and offline" >&2
-    exit 1
-  fi
-  extra+=("$launcher/SettingsActivity.kt" "$launcher/LauncherApplication.kt" "$launcher/LauncherShortcuts.kt" "$launcher/LauncherTheme.kt" "$launcher/LauncherHomePreferences.kt" "$launcher/LauncherDashboardPreferences.kt" "$launcher/LauncherGearAdvicePreferences.kt" "$launcher/GearAdvisor.kt" "$launcher/OelLkdDecoder.kt" "$launcher/PioneerOelWidgetView.kt" "$launcher/VuMeterModel.kt" "$launcher/VuMeterCapture.kt" "$launcher/StereoVuMeterView.kt" "$launcher/WebEngineRecovery.kt" "$launcher/LauncherHomeRole.kt" "$launcher/LauncherJournal.kt" "$launcher/StartupTrace.kt" "$launcher/StartupLogo.kt" "$launcher/StartupScreen.kt" "$launcher/HomeActivity.kt" "$launcher"/headunit/*.kt)
+  project="$(cd "$root/../../open-headunit" && pwd)"
+  gradle_user_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
+  gradle_build_root="${BLOBORA_GRADLE_BUILD_ROOT:-$out/gradle}"
+  init_script="$out/blobora-build.init.gradle"
+  cat > "$init_script" <<'EOF'
+def bloboraBuildRoot = new File(System.getenv('BLOBORA_GRADLE_BUILD_ROOT'))
+allprojects {
+    def safePath = project.path == ':' ? 'root' : project.path.replace(':', '_')
+    layout.buildDirectory.set(new File(bloboraBuildRoot, safePath))
+}
+EOF
+  BLOBORA_GRADLE_BUILD_ROOT="$gradle_build_root" "$project/gradlew" --project-dir "$project" --gradle-user-home "$gradle_user_home" --init-script "$init_script" --no-daemon :app:assembleGithubDebug
+  built_apk="$(find "$gradle_build_root/_app/outputs/apk/github/debug" -type f -name '*.apk' -print -quit)"
+  test -n "$built_apk"
+  cp "$built_apk" "$out/blobora-launcher.apk"
+  "$tools/apksigner" verify "$out/blobora-launcher.apk"
+  unzip -l "$out/blobora-launcher.apk" > "$out/archive-list.txt"
+  grep -Fq 'assets/launcher-ui/index.html' "$out/archive-list.txt"
+  grep -Fq 'assets/oel-clips/' "$out/archive-list.txt"
+  grep -Fq 'assets/root/LICENSE' "$out/archive-list.txt"
+  grep -Fq 'assets/root/UPSTREAM_NOTICE.md' "$out/archive-list.txt"
+  exit 0
 elif [[ "$variant" != probe ]]; then
   echo "Unknown variant: $variant" >&2; exit 1
 fi

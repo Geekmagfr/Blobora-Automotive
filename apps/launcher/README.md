@@ -15,6 +15,12 @@ La cible prioritaire est un autoradio sous Android. À terme, le Launcher pourra
 
 Le Launcher de qualification ouvre une page Paramètres, puis le même écran diagnostic et le même collecteur que l'APK autonome. Aucun code de collecte dupliqué. Le fournisseur de rapports utilise une autorité propre à chaque application ; aucune permission réseau, véhicule ou stockage étendue. Le choix de l'accueil Android est décrit dans LCH-18. Build : `bash apps/core/android-diagnostic/probe/build.sh /tmp/blobora-launcher launcher`. CI API 28/36 : installation, navigation aller-retour et présence des actions ; export et matériel à vérifier manuellement. Aucun minSdk produit définitif.
 
+## Projection Android Auto
+
+Open Headunit est intégré au même APK, sous `apps/open-headunit/`, avec sa révision et son attribution dans ce répertoire. L'application combinée est distribuée sous AGPL-3.0 ; voir [`LICENSE`](../../LICENSE) et [`UPSTREAM_NOTICE.md`](../open-headunit/UPSTREAM_NOTICE.md). Dans Paramètres, « Activer Open Headunit » est désactivé par défaut. Une fois activé, le widget « Android Auto · Open Headunit » apparaît dans le sélecteur. Le toucher ouvre l'écran de connexion Open Headunit dans une tâche séparée ; Retour revient au Launcher. L'option ne lance pas seule une connexion.
+
+Le transport sans fil doit être configuré et qualifié sur le couple autoradio/téléphone visé. Open Headunit signale une limitation des déclencheurs sans fil historiques avec Android Auto 17.4 et versions ultérieures ; le mode natif Wi-Fi Direct/point d'accès ou un dongle USB sans fil peut être nécessaire. Aucune connexion ni projection sur un téléphone ou autoradio réel n'est revendiquée par le build émulateur.
+
 ## LCH-02 — Socle et démarrage
 
 `LCH-02` a livré l'accueil minimal ; depuis `LCH-03`, `HomeActivity` héberge l'interface locale décrite ci-dessous. `LauncherApplication` collecte les capacités locales avec CORE-06, en arrière-plan depuis LCH-19. La décision suit le principe CORE-05 : seules les capacités marquées observées satisfont un prérequis ; les valeurs rapportées et inconnues gardent le profil léger dégradé. Les fonctions coûteuses restent inactives tant que leurs prérequis n'ont pas été définis et observés. L'accueil permet d'ouvrir le diagnostic, les paramètres du Launcher (LCH-01) et les paramètres Android ; une destination indisponible affiche une erreur lisible. Aucun accès réseau ou véhicule n'est activé. Le Launcher peut être l'accueil Android depuis LCH-18.

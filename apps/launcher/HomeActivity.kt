@@ -40,6 +40,7 @@ import org.blobora.automotive.launcher.headunit.VehiclePanel
 import org.blobora.automotive.launcher.headunit.VehicleReading
 import org.blobora.automotive.launcher.headunit.VehicleSignal
 import org.blobora.automotive.launcher.headunit.VehicleText
+import com.andrerinas.openheadunit.main.MainActivity as OpenHeadunitMainActivity
 import java.util.Locale
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -418,7 +419,8 @@ class HomeActivity : Activity() {
 
     private fun homeSettingsSignature(): String = "${LauncherHomePreferences.appRows(this)}:${LauncherGearAdvicePreferences.enabled(this)}"
 
-    private fun dashboardSignature(): String = LauncherDashboardPreferences.state(this).toString()
+    private fun dashboardSignature(): String =
+        "${LauncherDashboardPreferences.state(this)}:${OpenHeadunitPreferences.enabled(this)}"
 
     private fun clockSignature(): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date())
 
@@ -551,6 +553,12 @@ class HomeActivity : Activity() {
             setTextColor(foreground)
             setOnClickListener { startSafely(Intent(this@HomeActivity, VehicleActivity::class.java)) }
         })
+        if (OpenHeadunitPreferences.enabled(this)) content.addView(Button(this).apply {
+            text = "Android Auto · Open Headunit"
+            minHeight = dp(56)
+            setTextColor(foreground)
+            setOnClickListener { openHeadunitScreen() }
+        })
         return scroll
     }
 
@@ -633,6 +641,10 @@ class HomeActivity : Activity() {
     }
 
     private fun renderDashboardWidget(type: String, zone: String): String {
+        if (type == LauncherDashboardPreferences.ANDROID_AUTO) {
+            if (!OpenHeadunitPreferences.enabled(this)) return ""
+            return "<a class=\"vehicle-widget\" data-zone=\"$zone\" href=\"blobora://open/headunit\" aria-label=\"Ouvrir Android Auto avec Open Headunit\"><span class=\"vehicle-identity\">↗</span><strong>Android Auto</strong><small>Open Headunit · toucher pour ouvrir</small></a>"
+        }
         val label = when (type) {
             "speed" -> "Vitesse"
             "rpm" -> "Compte-tours"
@@ -720,14 +732,18 @@ class HomeActivity : Activity() {
             val enabled: Boolean = true,
             val disabledReason: String? = null
         )
-        val items = listOf(
+        val headunitEnabled = OpenHeadunitPreferences.enabled(this)
+        val items = buildList {
+            addAll(listOf(
             Item("speed", "vehicle", "Vitesse", "◔"), Item("rpm", "vehicle", "Compte-tours", "⟳"),
             Item("fuel", "vehicle", "Carburant", "⛽"), Item("temperature", "vehicle", "Température extérieure", "°C"),
             Item("odometer", "vehicle", "Kilométrage total", "Σ"), Item("trip", "vehicle", "Kilométrage trajet", "↦"),
             Item("vehicle", "identity", "Marque / Modèle", "🚗"), Item("brand", "identity", "Logo de marque", "◆"),
             Item(null, "audio", "Pioneer OEL", "▦", false, "À intégrer dans le tableau de bord"),
             Item(null, "audio", "Vu-mètre stéréo", "◠", false, "À intégrer dans le tableau de bord")
-        )
+            ))
+            if (headunitEnabled) add(Item(LauncherDashboardPreferences.ANDROID_AUTO, "android", "Android Auto · Open Headunit", "↗"))
+        }
         val categories = listOf("all" to "Tous", "vehicle" to "Données véhicule", "identity" to "Identité", "audio" to "Audio", "android" to "Android")
         val prefs = getSharedPreferences("launcher-dashboard", MODE_PRIVATE)
         var selectedCategory = prefs.getString("picker-category", "all") ?: "all"
@@ -765,7 +781,6 @@ class HomeActivity : Activity() {
             visibleCategories.forEach { (category, label) ->
                 val count = when (category) {
                     "all" -> items.size
-                    "android" -> 0
                     else -> items.count { it.category == category }
                 }
                 categoryRow.addView(Button(this).apply {
@@ -782,11 +797,11 @@ class HomeActivity : Activity() {
             }
             if (selectedCategory == "android") {
                 optionGrid.addView(TextView(this).apply {
-                    text = "Disponible sur l’appareil uniquement\nLes widgets d’applications Android seront proposés ici lorsqu’ils seront pris en charge."
+                    text = if (headunitEnabled) "Disponible sur l’appareil uniquement\nLe widget lance l’écran Open Headunit intégré au Launcher."
+                        else "Disponible sur l’appareil uniquement\nActivez Open Headunit dans Paramètres pour ajouter le widget Android Auto."
                     textSize = 16f; setTextColor(android.graphics.Color.WHITE); setPadding(dp(16), dp(18), dp(16), dp(18))
                     contentDescription = text.toString()
                 }, GridLayout.LayoutParams().apply { columnSpec = GridLayout.spec(0, columns); width = widthPx })
-                return
             }
             val filtered = items.filter { selectedCategory == "all" || it.category == selectedCategory }
             filtered.forEachIndexed { index, item ->
@@ -861,6 +876,14 @@ class HomeActivity : Activity() {
         }
     }
 
+    private fun openHeadunitScreen() {
+        if (!OpenHeadunitPreferences.enabled(this)) {
+            Toast.makeText(this, "Activez Open Headunit dans les paramètres du Launcher", Toast.LENGTH_LONG).show()
+            return
+        }
+        startSafely(Intent(this, OpenHeadunitMainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
     /** Other applications get their own task: they must not pile up on the home task. */
     private fun openAndroidSettings() =
         startSafely(Intent(android.provider.Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -893,6 +916,7 @@ class HomeActivity : Activity() {
             "/diagnostic" -> startSafely(DiagnosticActivity.intent(this, LauncherTheme.isLight(this)))
             "/vehicle" -> startSafely(Intent(this, VehicleActivity::class.java))
             "/launcher-settings" -> startSafely(Intent(this, SettingsActivity::class.java))
+            "/headunit" -> openHeadunitScreen()
             "/android-settings" -> openAndroidSettings()
             "/app/${uri.pathSegments.getOrNull(1)}" -> launchPackage(uri.pathSegments.getOrNull(1))
             "/dashboard/page" -> {

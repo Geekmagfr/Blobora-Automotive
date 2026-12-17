@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 13/35
+**Préfixe :** LCH · **Progression :** 13/36
 
 La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
@@ -23,6 +23,7 @@ La liste des attentes IHM, leur état d'intégration et les validations restante
 | LCH-J15 | Thèmes d’interface et widgets universels | LCH-29 à LCH-33 | 0/5 |
 | LCH-J16 | Diagnostic harmonisé | LCH-28 | 0/1 |
 | LCH-J17 | Historique des pleins et coût du trajet | LCH-34 à LCH-35 | 0/2 |
+| LCH-J18 | Android Auto avec Open Headunit | LCH-36 | 0/1 |
 
 ## Tâches
 
@@ -89,3 +90,4 @@ Demandé par Eric le 15/12/2026 : le Launcher récupère et interprète ce que l
 
 - ◐ **LCH-34 — Historique des pleins et coûts dans le Launcher virtuel** : icône pompe et panneau prototype avec saisie/correction, filtres par période, véhicule et énergie, totaux et prix moyen par énergie, évolution mensuelle, kilométrage prérempli si fourni, capture GPS locale masquée et création d’une entrée incomplète après hausse stable du niveau simulé. Le stockage reste local au navigateur ; aucune connexion au bus réel ni adaptation Android/Portal dans ce périmètre. Critères dans `CURRENT_SPRINT.md`.
 - ◐ **LCH-35 — Widget coût du trajet** : widget prototype facultatif ; coût estimé depuis la distance parcourue et la consommation instantanée disponible ou une moyenne configurée, au dernier tarif unitaire complet du véhicule et de l’énergie. Options distinctes par widget pour moyenne, devise avec taux saisi et remise à zéro. États manquants explicites ; aucun chiffre inventé. Maquette web seulement, sans bus réel, intégration Android ou copie Portal. Critères dans `CURRENT_SPRINT.md`.
+- ◐ **LCH-36 — Open Headunit intégré au Launcher Android** : application AGPL-3.0 assemblée dans le même APK à la révision amont épinglée ; réglage désactivé par défaut, tuile/widget conditionnel, écran de connexion dans une tâche dédiée et retour au Launcher. Build Gradle réussi ; installation, projection physique et audit détaillé des licences transitives restent à valider. Critères dans `CURRENT_SPRINT.md`.
