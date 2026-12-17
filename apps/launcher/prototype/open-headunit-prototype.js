@@ -10,6 +10,7 @@
 
   window.BloboraHeadunit = { enabled };
   setting.checked = enabled();
+  if (setting.checked) window.dispatchEvent(new Event('blobora:headunit-enabled'));
   setting.addEventListener('change', () => {
     try { localStorage.setItem(enabledKey, String(setting.checked)); }
     catch { /* La fonction reste disponible pendant la session si le stockage est bloqué. */ }
