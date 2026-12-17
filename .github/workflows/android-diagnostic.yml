@@ -6,6 +6,7 @@ on:
       - 'apps/launcher/**'
       - 'contracts/android-diagnostic/**'
       - '.github/workflows/android-diagnostic.yml'
+      - 'tests/android-diagnostic-qualification.sh'
       - 'requirements-contracts.txt'
   workflow_dispatch:
 permissions:
@@ -71,6 +72,13 @@ jobs:
       - name: Run native diagnostic qualification
         shell: bash
         run: bash tests/android-diagnostic-qualification.sh "${{ matrix.api }}"
+      - name: Upload Origin home review capture
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: launcher-origin-api-${{ matrix.api }}
+          path: ${{ runner.temp }}/launcher-origin/
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload qualification failure diagnostics
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

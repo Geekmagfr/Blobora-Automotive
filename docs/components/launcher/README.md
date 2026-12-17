@@ -29,3 +29,7 @@ La cible exacte doit préciser si « Android Auto » désigne un autoradio sous 
 ## Interfaces interchangeables
 
 La proposition validée le 15/12/2026 est détaillée dans [Theme Engine & Universal Widgets](THEME_ENGINE.md). Origin est le thème historique par défaut ; Horizon constitue la première alternative. Le web Auto Cloud est la première cible de réalisation, suivie du report local puis Android après validation ergonomique.
+
+## Validation visuelle Origin (LCH-37)
+
+[Procédure de développement et qualification](VISUAL_VALIDATION.md) : aperçu de l'adaptation HTML/CSS Android sans APK, puis validation sur émulateur. Les thèmes alternatifs restent hors lot.

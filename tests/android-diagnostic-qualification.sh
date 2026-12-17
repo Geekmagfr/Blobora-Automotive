@@ -159,6 +159,16 @@ if left != screen[0] or top != screen[1] or right != screen[2] or bottom != scre
     raise SystemExit(f"Launcher content must fill the screen {screen}, got {(left, top, right, bottom)}")
 print(f"Full-screen Launcher content qualified: {(left, top, right, bottom)}")
 PY
+# LCH-37: capture the verified Origin home before navigating away (API 28 is native fallback).
+mkdir -p "$RUNNER_TEMP/launcher-origin"
+adb exec-out screencap -p > "$RUNNER_TEMP/launcher-origin/home.png"
+test -s "$RUNNER_TEMP/launcher-origin/home.png"
+{
+  git rev-parse HEAD
+  printf "API qualification: %s\n" "$api_version"
+  adb shell wm size
+  adb shell wm density
+} > "$RUNNER_TEMP/launcher-origin/context.txt"
 if [[ "$api_version" == "36" ]]; then
   tap_accessible "Bibliothèque d’applications" "$RUNNER_TEMP/home.xml"
   dump_ui "/sdcard/blobora-library.xml" "$RUNNER_TEMP/library.xml"
@@ -267,12 +277,30 @@ for attempt in {1..8}; do
     theme_auto_ready=1
     break
   fi
-  # Selecting Automatic rebuilds the native settings page and may
-  # preserve its old scroll offset. Return toward the theme controls.
-  adb shell input swipe 160 130 160 430 300
+  # API 28's short viewport places the headlights option below the fold
+  # after selecting Automatic. Reveal it with small forward scrolls.
+  # On API 36 preserve the existing return toward the theme controls.
+  if [[ "$api_version" == "28" ]]; then
+    adb shell input swipe 160 400 160 270 350
+  else
+    adb shell input swipe 160 130 160 430 300
+  fi
   sleep 1
 done
 if [[ "$theme_auto_ready" != 1 ]]; then
+  cat "$RUNNER_TEMP/theme-auto.xml"
+  exit 1
+fi
+# The manual option may have moved above the viewport while revealing
+# the automatic choices. Locate it again before tapping, without weakening
+# either automatic-choice assertion.
+for attempt in {1..8}; do
+  if node_visible 'Sombre · manuel' "$RUNNER_TEMP/theme-auto.xml"; then break; fi
+  adb shell input swipe 160 130 160 330 350
+  sleep 1
+  dump_ui "/sdcard/blobora-theme-auto.xml" "$RUNNER_TEMP/theme-auto.xml"
+done
+if ! node_visible 'Sombre · manuel' "$RUNNER_TEMP/theme-auto.xml"; then
   cat "$RUNNER_TEMP/theme-auto.xml"
   exit 1
 fi
