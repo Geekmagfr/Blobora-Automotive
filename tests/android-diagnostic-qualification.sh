@@ -159,6 +159,16 @@ if left != screen[0] or top != screen[1] or right != screen[2] or bottom != scre
     raise SystemExit(f"Launcher content must fill the screen {screen}, got {(left, top, right, bottom)}")
 print(f"Full-screen Launcher content qualified: {(left, top, right, bottom)}")
 PY
+# LCH-37: capture the verified Origin home before navigating away (API 28 is native fallback).
+mkdir -p "$RUNNER_TEMP/launcher-origin"
+adb exec-out screencap -p > "$RUNNER_TEMP/launcher-origin/home.png"
+test -s "$RUNNER_TEMP/launcher-origin/home.png"
+{
+  git rev-parse HEAD
+  printf "API qualification: %s\n" "$api_version"
+  adb shell wm size
+  adb shell wm density
+} > "$RUNNER_TEMP/launcher-origin/context.txt"
 if [[ "$api_version" == "36" ]]; then
   tap_accessible "Bibliothèque d’applications" "$RUNNER_TEMP/home.xml"
   dump_ui "/sdcard/blobora-library.xml" "$RUNNER_TEMP/library.xml"

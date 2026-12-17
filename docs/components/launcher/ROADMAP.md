@@ -1,6 +1,6 @@
 # Roadmap — Launcher
 
-**Préfixe :** LCH · **Progression :** 13/36
+**Préfixe :** LCH · **Progression :** 13/37
 
 La liste des attentes IHM, leur état d'intégration et les validations restantes est suivie dans [la checklist fonctionnelle](FEATURE_CHECKLIST.md).
 
@@ -24,6 +24,7 @@ La liste des attentes IHM, leur état d'intégration et les validations restante
 | LCH-J16 | Diagnostic harmonisé | LCH-28 | 0/1 |
 | LCH-J17 | Historique des pleins et coût du trajet | LCH-34 à LCH-35 | 0/2 |
 | LCH-J18 | Android Auto avec Open Headunit | LCH-36 | 0/1 |
+| LCH-J19 | Validation visuelle native et aperçu rapide Origin | LCH-37 | 0/1 |
 
 ## Tâches
 
@@ -91,3 +92,5 @@ Demandé par Eric le 15/12/2026 : le Launcher récupère et interprète ce que l
 - ◐ **LCH-34 — Historique des pleins et coûts dans le Launcher virtuel** : icône pompe et panneau prototype avec saisie/correction, filtres par période, véhicule et énergie, totaux et prix moyen par énergie, évolution mensuelle, kilométrage prérempli si fourni, capture GPS locale masquée et création d’une entrée incomplète après hausse stable du niveau simulé. Le stockage reste local au navigateur ; aucune connexion au bus réel ni adaptation Android/Portal dans ce périmètre. Critères dans `CURRENT_SPRINT.md`.
 - ◐ **LCH-35 — Widget coût du trajet** : widget prototype facultatif ; coût estimé depuis la distance parcourue et la consommation instantanée disponible ou une moyenne configurée, au dernier tarif unitaire complet du véhicule et de l’énergie. Options distinctes par widget pour moyenne, devise avec taux saisi et remise à zéro. États manquants explicites ; aucun chiffre inventé. Maquette web seulement, sans bus réel, intégration Android ou copie Portal. Critères dans `CURRENT_SPRINT.md`.
 - ◐ **LCH-36 — Open Headunit intégré au Launcher Android** : même APK, réglage désactivé par défaut, tuile Android Auto et écran de projection avec barre latérale Blobora, saisie carburant superposée, menu Personnaliser/Véhicule/Paramètres/Infos autoradio, héritage de langue avec choix étendu dans l’assistant et prototype web aligné. L’extension d’interface n’a pas encore été compilée ni installée ; projection physique, connexion sans fil et audit des licences transitives restent à valider. Critères dans `CURRENT_SPRINT.md`.
+
+- ◐ **LCH-37 — Validation visuelle Origin et outillage de développement** : aperçu local HTML/CSS à rechargement automatique sans APK, modes clair/sombre et deux formats ; captures de qualification API 28/36, installation Android Studio et qualification Apply Changes sur Mac à effectuer. Aucune migration Compose, aucun autre thème. [Procédure et critères](VISUAL_VALIDATION.md). Dépend de : LCH-24, ADR-0018.

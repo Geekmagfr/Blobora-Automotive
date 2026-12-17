@@ -265,3 +265,19 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Le prototype web montre la barre et les volets au-dessus de la projection simulée ; ses quatre entrées de menu ouvrent les volets correspondants.
 - [ ] Installer, activer, démarrer une connexion, revenir et désactiver sur un appareil Android ; qualifier l'autoradio et le téléphone séparément.
 - [ ] Inventorier et intégrer les notices de licences des dépendances transitives avant toute distribution.
+
+## LCH-37 — Validation visuelle Origin · ◐
+
+**Demande :** Eric, 17/12/2026. **Branche :** `lch-37-origin-visual-validation`. **Dépend de :** LCH-24, ADR-0018. Outillage uniquement, thème Origin en clair/sombre ; toutes les alternatives sont différées. Ne pas modifier le WebView embarqué ni ajouter Compose.
+
+**Fichiers :** `tools/launcher_preview.py`, `tests/test_launcher_preview.py`, qualification et workflow Android existants, documentation Launcher, roadmaps et CHANGELOG.
+
+**Fini quand**
+
+- [x] Aperçu du gabarit Android sans APK, écoute localhost, deux formats et palettes, marqueurs et actions natives neutralisés, tests HTTP et révision passés localement.
+- [ ] Relecture graphique dans le navigateur, actualisation automatique au changement de fichier, sans modification de l'APK ni de la référence Portal.
+- [ ] Android Studio/SDK/AVD installés ou vérifiés sur le Mac mini Apple Silicon ; qualification Apply Changes et inspection native selon compatibilité réelle (Live Edit Compose non applicable).
+- [ ] CI API 28 et 36 verte, captures d'accueil téléchargeables séparément ; validation humaine Origin et autoradio réel distinctes.
+- [ ] Formaliser le prochain lot Local Manager / galerie privée Auto Cloud après revue de ce premier outillage.
+
+**Blocage environnement :** Mac non connecté à la session de préparation Linux. La procédure est dans [la validation visuelle](docs/components/launcher/VISUAL_VALIDATION.md). Le code produit est réservé à la préparation locale et le build Android reste inchangé.

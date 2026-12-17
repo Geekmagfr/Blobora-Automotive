@@ -1,7 +1,7 @@
 # ROADMAP.md — Roadmap maître de Blobora Automotive
 
 **Version :** 0.x — projet en phase de cadrage et de structuration  
-**Mise à jour :** 2026-12-12
+**Mise à jour :** 2026-12-17
 **Rôle :** vue d'ensemble des composants, de leur progression et des jalons transversaux. Le détail des tâches appartient aux roadmaps de composants ; le travail actif est exclusivement dans `CURRENT_SPRINT.md` ; les idées non engagées sont dans `IDEES.md`.
 
 ## Règles de lecture
@@ -15,7 +15,7 @@ La progression est toujours **tâches validées / tâches planifiées ou en cour
 | Composant | Roadmap détaillée | Préfixe | Périmètre | Progression |
 |---|---|---:|---|---:|
 | Core & Vehicle API | [docs/core/ROADMAP.md](docs/core/ROADMAP.md) | CORE | Noyau embarqué, contrats, capacités, données véhicule | 11/11 |
-| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 13/33 |
+| Launcher | [docs/components/launcher/ROADMAP.md](docs/components/launcher/ROADMAP.md) | LCH | Interface embarquée, widgets et navigation | 13/37 |
 | Companion | [docs/components/companion/ROADMAP.md](docs/components/companion/ROADMAP.md) | CMP | Application compagnon responsive/PWA | 2/6 |
 | Blobora Auto Cloud | [docs/components/cloud/ROADMAP.md](docs/components/cloud/ROADMAP.md) | CLD | Application privée intégrée à Blobora Portal | 4/12 |
 | Blobbox | [docs/components/blobbox/ROADMAP.md](docs/components/blobbox/ROADMAP.md) | BBX | Matériel, périphériques et traitements externes | 1/7 |
@@ -49,6 +49,8 @@ Les jalons transversaux ne dupliquent pas le statut des tâches de composants. I
 **LCH-13 — Référence Launcher unique** est en revue dans la [PR #89](https://github.com/Geekmagfr/Blobora-Automotive/pull/89). À la demande d’Eric, **LCH-16 / ID-17** avance sur une branche empilée sur cette référence : widget Android OEL 4:1, animation seule et 83 clips intégrés. LCH-14/15 restent réservées dans le cadrage d’entretien en revue. La licence amont des clips OEL est documentée comme non déterminée.
 
 **LCH-29 à LCH-33 — Thèmes d’interface et widgets universels** : chantier explicitement autorisé le 15/12/2026. Cadrage et réalisation web CLD-31 dans Portal d’abord, puis report Automotive après validation. Voir [spécification](docs/components/launcher/THEME_ENGINE.md).
+
+**LCH-37 — Validation visuelle Origin** : outillage de développement autorisé le 17/12/2026 ; [procédure](docs/components/launcher/VISUAL_VALIDATION.md). Les autres thèmes sont différés.
 
 ## Documents de pilotage
 
