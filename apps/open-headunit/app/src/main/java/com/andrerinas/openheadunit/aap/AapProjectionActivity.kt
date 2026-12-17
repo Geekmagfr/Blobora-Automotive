@@ -117,12 +117,14 @@ import com.andrerinas.openheadunit.main.MainActivity
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.ExternalBtTransportPolicy
 import com.andrerinas.openheadunit.connection.wifi.modes.nativeaa.NativeAaHandshakeManager
 import java.io.File
+import org.blobora.automotive.launcher.BloboraProjectionOverlay
 
 class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, VideoDimensionsListener {
 
     private enum class OverlayState { STARTING, RECONNECTING, USB_IDLE, HIDDEN }
 
     private lateinit var projectionView: IProjectionView
+    private var bloboraProjectionOverlay: BloboraProjectionOverlay? = null
     private val videoDecoder: VideoDecoder by lazy { App.provide(this).videoDecoder }
     private val settings: Settings by lazy { Settings(this) }
     private val keyBindingSnapshot = KeyBindingSnapshot { settings.keyBindings }
@@ -1257,6 +1259,7 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (bloboraProjectionOverlay?.dismissIfOpen() == true) return
                 // While locked, Back is the way to unlock: the system shows its PIN screen.
                 if (LockedInputPolicy.engaged) requestUnlock() else showExitDialog()
             }
@@ -1436,6 +1439,9 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
                 }
             }
         }
+        // Blobora owns the projection controls; its panels stay above Android Auto without
+        // sending the user back to the Launcher home screen.
+        bloboraProjectionOverlay = BloboraProjectionOverlay(this).also { it.attach(container) }
         placeDimmer()
         // The overlay is built hidden, so one lost to a recreation counts as closed.
         commManager.dimState.resumeAfterOverlay()

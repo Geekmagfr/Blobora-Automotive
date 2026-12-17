@@ -18,14 +18,25 @@
 .headunit-mirror__status { display: flex; align-items: center; gap: 7px; color: #b7c3ca; font-size: .82rem; white-space: nowrap; }
 .headunit-mirror__status i { width: 8px; height: 8px; border-radius: 50%; background: #48d597; box-shadow: 0 0 8px #48d597; }
 .headunit-mirror__screen { position: relative; overflow: hidden; min-height: 0; border: 1px solid rgb(255 255 255 / 10%); border-radius: 22px; background: #dce8df; }
+.fuel-icon { width: 23px; height: 23px; fill: #fff; }
+.blobora-mirror-rail { position: absolute; z-index: 4; top: 50%; left: 10px; display: grid; gap: 10px; padding: 9px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 19px; background: rgb(12 30 49 / 91%); box-shadow: 0 8px 26px rgb(0 0 0 / 35%); transform: translateY(-50%); }
+.blobora-mirror-action { display: grid; place-items: center; width: 50px; height: 50px; padding: 12px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 15px; color: #fff; background: linear-gradient(145deg, #39b9f1, #137dc4); cursor: pointer; }
+.blobora-mirror-action svg { width: 25px; height: 25px; fill: currentColor; }
+.blobora-mirror-tools { position: relative; }
+.blobora-mirror-menu { position: absolute; z-index: 5; top: 0; left: calc(100% + 10px); display: grid; gap: 4px; width: 190px; padding: 8px; border: 1px solid rgb(255 255 255 / 17%); border-radius: 16px; background: rgb(11 23 37 / 97%); box-shadow: 0 12px 32px rgb(0 0 0 / 46%); }
+.blobora-mirror-menu[hidden] { display: none; }
+.blobora-mirror-menu button { min-height: 42px; padding: 8px 12px; border: 0; border-radius: 10px; color: #f7fafb; background: transparent; text-align: left; cursor: pointer; }
+.blobora-mirror-menu button:hover, .blobora-mirror-menu button:focus-visible { background: rgb(85 200 250 / 20%); }
+.headunit-mirror-open .drawer-backdrop { z-index: 70; }
+.headunit-mirror-open .drawer { z-index: 71; }
 .headunit-mirror__top { position: absolute; z-index: 2; top: 10px; right: 18px; left: 18px; display: flex; justify-content: space-between; color: #fff; font-weight: 750; text-shadow: 0 1px 5px #17212b; }
 .headunit-mirror__map { position: absolute; inset: 0; width: 100%; height: 100%; }
-.headunit-mirror__nav-card { position: absolute; z-index: 2; top: 42px; left: 18px; display: flex; align-items: center; gap: 14px; min-width: 265px; padding: 12px 16px; border-radius: 14px; color: #fff; background: #202a32; box-shadow: 0 8px 24px rgb(0 0 0 / 28%); }
+.headunit-mirror__nav-card { position: absolute; z-index: 2; top: 42px; left: 82px; display: flex; align-items: center; gap: 14px; min-width: 265px; padding: 12px 16px; border-radius: 14px; color: #fff; background: #202a32; box-shadow: 0 8px 24px rgb(0 0 0 / 28%); }
 .headunit-mirror__nav-card div { display: grid; gap: 3px; flex: 1; }
 .headunit-mirror__nav-card div span { color: #cbd4da; font-size: .8rem; }
 .headunit-mirror__turn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; color: #202a32; background: #f5f7f8; font-size: 2rem; }
 .headunit-mirror__road-label { position: absolute; top: 48%; left: 54%; transform: rotate(-23deg); padding: 3px 8px; border-radius: 7px; color: #687880; background: #fff; font-size: .76rem; font-weight: 750; }
-.headunit-mirror__bottom { position: absolute; z-index: 2; right: 16px; bottom: 15px; left: 16px; display: flex; align-items: center; gap: 10px; }
+.headunit-mirror__bottom { position: absolute; z-index: 2; right: 16px; bottom: 15px; left: 82px; display: flex; align-items: center; gap: 10px; }
 .headunit-mirror__bottom > button { width: 46px; height: 46px; border: 0; border-radius: 50%; color: #fff; background: #273139; font-size: 1.25rem; }
 .headunit-mirror__media { display: flex; align-items: center; gap: 12px; min-width: 0; margin-left: auto; padding: 10px 15px; border-radius: 13px; color: #fff; background: #202a32; box-shadow: 0 8px 24px rgb(0 0 0 / 22%); }
 .headunit-mirror__media > span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #53636e; }
@@ -40,9 +51,13 @@ body.headunit-mirror-open { overflow: hidden; }
   .headunit-mirror__bar { gap: 6px; }
   .headunit-mirror__bar strong { display: none; }
   .headunit-mirror__status { margin-left: auto; font-size: .72rem; }
-  .headunit-mirror__nav-card { top: 35px; left: 9px; min-width: 210px; padding: 8px; }
+  .blobora-mirror-rail { top: auto; bottom: 12px; left: 8px; display: flex; padding: 6px; border-radius: 15px; transform: none; }
+  .blobora-mirror-action { width: 42px; height: 42px; padding: 9px; border-radius: 13px; }
+  .blobora-mirror-action svg { width: 22px; height: 22px; }
+  .blobora-mirror-menu { top: auto; bottom: calc(100% + 8px); left: 0; width: 174px; }
+  .headunit-mirror__nav-card { top: 35px; left: 60px; min-width: 210px; padding: 8px; }
   .headunit-mirror__turn { width: 40px; height: 40px; }
-  .headunit-mirror__bottom { right: 9px; bottom: 9px; left: 9px; gap: 6px; }
+  .headunit-mirror__bottom { right: 9px; bottom: 9px; left: 110px; gap: 6px; }
   .headunit-mirror__bottom > button { width: 38px; height: 38px; }
   .headunit-mirror__media { gap: 7px; padding: 8px; }
   .headunit-mirror__media small { display: none; }

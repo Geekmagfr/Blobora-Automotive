@@ -554,7 +554,7 @@ class HomeActivity : Activity() {
             setOnClickListener { startSafely(Intent(this@HomeActivity, VehicleActivity::class.java)) }
         })
         if (OpenHeadunitPreferences.enabled(this)) content.addView(Button(this).apply {
-            text = "Android Auto · Open Headunit"
+            text = "Android Auto"
             minHeight = dp(56)
             setTextColor(foreground)
             setOnClickListener { openHeadunitScreen() }
@@ -643,7 +643,7 @@ class HomeActivity : Activity() {
     private fun renderDashboardWidget(type: String, zone: String): String {
         if (type == LauncherDashboardPreferences.ANDROID_AUTO) {
             if (!OpenHeadunitPreferences.enabled(this)) return ""
-            return "<a class=\"vehicle-widget\" data-zone=\"$zone\" href=\"blobora://open/headunit\" aria-label=\"Ouvrir Android Auto avec Open Headunit\"><span class=\"vehicle-identity\">↗</span><strong>Android Auto</strong><small>Open Headunit · toucher pour ouvrir</small></a>"
+            return "<a class=\"vehicle-widget\" data-zone=\"$zone\" href=\"blobora://open/headunit\" aria-label=\"Ouvrir Android Auto\"><span class=\"vehicle-identity\">↗</span><strong>Android Auto</strong><small>Projection Blobora · toucher pour ouvrir</small></a>"
         }
         val label = when (type) {
             "speed" -> "Vitesse"
@@ -742,7 +742,7 @@ class HomeActivity : Activity() {
             Item(null, "audio", "Pioneer OEL", "▦", false, "À intégrer dans le tableau de bord"),
             Item(null, "audio", "Vu-mètre stéréo", "◠", false, "À intégrer dans le tableau de bord")
             ))
-            if (headunitEnabled) add(Item(LauncherDashboardPreferences.ANDROID_AUTO, "android", "Android Auto · Open Headunit", "↗"))
+            if (headunitEnabled) add(Item(LauncherDashboardPreferences.ANDROID_AUTO, "android", "Android Auto", "↗"))
         }
         val categories = listOf("all" to "Tous", "vehicle" to "Données véhicule", "identity" to "Identité", "audio" to "Audio", "android" to "Android")
         val prefs = getSharedPreferences("launcher-dashboard", MODE_PRIVATE)
@@ -797,8 +797,8 @@ class HomeActivity : Activity() {
             }
             if (selectedCategory == "android") {
                 optionGrid.addView(TextView(this).apply {
-                    text = if (headunitEnabled) "Disponible sur l’appareil uniquement\nLe widget lance l’écran Open Headunit intégré au Launcher."
-                        else "Disponible sur l’appareil uniquement\nActivez Open Headunit dans Paramètres pour ajouter le widget Android Auto."
+                    text = if (headunitEnabled) "Disponible sur l’appareil uniquement\nLe widget ouvre la projection Android Auto intégrée à Blobora."
+                        else "Disponible sur l’appareil uniquement\nActivez Android Auto dans Paramètres pour ajouter le widget."
                     textSize = 16f; setTextColor(android.graphics.Color.WHITE); setPadding(dp(16), dp(18), dp(16), dp(18))
                     contentDescription = text.toString()
                 }, GridLayout.LayoutParams().apply { columnSpec = GridLayout.spec(0, columns); width = widthPx })
@@ -878,9 +878,10 @@ class HomeActivity : Activity() {
 
     private fun openHeadunitScreen() {
         if (!OpenHeadunitPreferences.enabled(this)) {
-            Toast.makeText(this, "Activez Open Headunit dans les paramètres du Launcher", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Activez Android Auto dans les paramètres de Blobora", Toast.LENGTH_LONG).show()
             return
         }
+        LauncherLocaleBridge.syncBeforeProjection(this)
         startSafely(Intent(this, OpenHeadunitMainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 

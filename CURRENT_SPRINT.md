@@ -251,14 +251,17 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 ## LCH-36 — Intégration Open Headunit au Launcher Android · ◐
 
 **Demande :** Eric, 17/12/2026. **Licence confirmée :** AGPL-3.0 pour l'application combinée. **Source amont :** Open Headunit `6eef519f4c9bcc4ee7b18807fd2f421b5e70eb53`.
-**Périmètre :** Open Headunit compilé dans le même APK que Blobora Launcher ; option désactivée par défaut ; widget « Android Auto · Open Headunit » disponible après activation ; toucher ouvre l'écran de connexion dans une tâche séparée, Retour revient au Launcher.
-**Livré dans cette branche :** sources Android, variante GitHub, ressources et licences amont importées ; adaptation de l'identité et du manifeste ; build Gradle intégré à `apps/core/android-diagnostic/probe/build.sh` ; compilation APK `assembleGithubDebug` réussie.
-**Limites :** aucune installation ni projection sur appareil réel ; configuration de la connexion sans fil non qualifiée ; inventaire détaillé des licences transitives à terminer avant distribution.
+**Périmètre :** Open Headunit compilé dans le même APK que Blobora Launcher ; option désactivée par défaut ; widget « Android Auto » disponible après activation ; toucher ouvre la connexion. L’écran de projection intègre la barre latérale Blobora, son volet de saisie carburant superposé au miroir et le menu Personnaliser / Véhicule / Paramètres / Infos autoradio. La langue est héritée du Launcher/système, mais le choix étendu de langue reste dans l’assistant.
+**Livré dans cette branche :** sources Android, variante GitHub, ressources et licences amont importées ; adaptation d’identité et manifeste ; build Gradle intégré à `apps/core/android-diagnostic/probe/build.sh` ; UI Android et prototype web adaptés. Le build antérieur `assembleGithubDebug` avait réussi avant l’ajout de la barre Blobora ; cette extension n’a pas été compilée ni installée.
+**Limites :** aucune installation ni projection sur appareil réel ; configuration de connexion sans fil non qualifiée ; saisie des pleins locale au Launcher et non synchronisée avec la maquette web ; inventaire de licences transitives à terminer avant distribution.
 
 **Fini quand**
 
 - [x] Open Headunit et Launcher sont compilés dans un APK unique signé debug avec l'identité `org.blobora.automotive.launcher`.
 - [x] Le réglage est désactivé par défaut ; activer/désactiver le réglage gouverne la tuile et l'entrée du widget.
 - [x] L'écran Open Headunit est lancé dans une tâche séparée pour que Retour revienne au Launcher.
+- [ ] La projection affiche la barre Blobora et permet d’ouvrir/fermer la saisie carburant et le menu des quatre destinations sans quitter le miroir ; Retour ferme d’abord le volet.
+- [ ] La langue de projection suit le Launcher/système si aucune langue n’a été choisie dans l’assistant ; les autres langues disponibles restent sélectionnables dans cet assistant.
+- [ ] Le prototype web montre la barre et les volets au-dessus de la projection simulée ; ses quatre entrées de menu ouvrent les volets correspondants.
 - [ ] Installer, activer, démarrer une connexion, revenir et désactiver sur un appareil Android ; qualifier l'autoradio et le téléphone séparément.
 - [ ] Inventorier et intégrer les notices de licences des dépendances transitives avant toute distribution.
