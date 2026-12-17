@@ -3,6 +3,8 @@
   const setting = document.getElementById('settings-headunit-toggle');
   const mirror = document.querySelector('[data-headunit-mirror]');
   const back = mirror?.querySelector('[data-headunit-back]');
+  const mirrorToolsToggle = mirror?.querySelector('[data-mirror-tools-toggle]');
+  const mirrorToolsMenu = mirror?.querySelector('[data-mirror-tools-menu]');
   const enabled = () => {
     try { return localStorage.getItem(enabledKey) === 'true'; }
     catch { return false; }
@@ -33,11 +35,30 @@
     back.focus();
   });
   back.addEventListener('click', closeMirror);
+  mirrorToolsToggle?.addEventListener('click', () => {
+    const opening = mirrorToolsMenu.hidden;
+    mirrorToolsMenu.hidden = !opening;
+    mirrorToolsToggle.setAttribute('aria-expanded', String(opening));
+  });
+  mirrorToolsMenu?.querySelectorAll('[data-open]').forEach(item => item.addEventListener('click', () => {
+    mirrorToolsMenu.hidden = true;
+    mirrorToolsToggle?.setAttribute('aria-expanded', 'false');
+  }));
   mirror.addEventListener('click', event => {
     if (event.target === mirror) closeMirror();
+    if (!event.target.closest('.blobora-mirror-tools')) {
+      mirrorToolsMenu.hidden = true;
+      mirrorToolsToggle?.setAttribute('aria-expanded', 'false');
+    }
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !mirror.hidden) {
+      if (document.querySelector('.drawer:not([hidden])')) return;
+      if (!mirrorToolsMenu.hidden) {
+        mirrorToolsMenu.hidden = true;
+        mirrorToolsToggle?.setAttribute('aria-expanded', 'false');
+        return;
+      }
       event.preventDefault();
       closeMirror();
     }

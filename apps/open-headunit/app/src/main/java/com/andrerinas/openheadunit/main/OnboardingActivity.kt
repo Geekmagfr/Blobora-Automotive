@@ -40,6 +40,7 @@ import com.andrerinas.openheadunit.utils.AppPermissions
 import com.andrerinas.openheadunit.utils.AppThemeManager
 import com.andrerinas.openheadunit.utils.CarLauncherManager
 import com.andrerinas.openheadunit.utils.LocaleHelper
+import org.blobora.automotive.launcher.LauncherLocaleBridge
 import com.andrerinas.openheadunit.utils.PermissionRowBinder
 import com.andrerinas.openheadunit.utils.Settings
 import com.andrerinas.openheadunit.utils.SettingsBackupManager
@@ -1047,10 +1048,9 @@ class OnboardingActivity : BaseActivity() {
             .setTitle(R.string.app_language)
             .setItems(labels.toTypedArray()) { _, which ->
                 val newLang = if (which == 0) "" else LocaleHelper.localeToString(locales[which - 1])
-                if (newLang != settings.appLanguage) {
-                    settings.appLanguage = newLang
-                    recreate()
-                }
+                val changed = newLang != settings.appLanguage
+                LauncherLocaleBridge.onboardingLanguageSelected(this, newLang)
+                if (changed) recreate()
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

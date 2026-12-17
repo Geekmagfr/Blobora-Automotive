@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
+import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.LinearLayout
@@ -43,6 +44,11 @@ class SettingsActivity : Activity() {
         }
         settingsContent = content
         renderShortcuts(content)
+        if (intent.getBooleanExtra(EXTRA_SHOW_CUSTOMIZATION, false)) {
+            content.findViewWithTag<View>("launcher-customization-section")?.let { target ->
+                scroll.post { scroll.smoothScrollTo(0, target.top) }
+            }
+        }
     }
 
     override fun onResume() {
@@ -141,12 +147,12 @@ class SettingsActivity : Activity() {
             setPadding(0, dp(24), 0, dp(4))
         })
         content.addView(TextView(this).apply {
-            text = "Open Headunit est intégré à cette application. Activez-le pour ajouter le widget Android Auto au tableau de bord. Aucun appairage ni connexion ne démarre avant l’ouverture du widget."
+            text = "La projection Android Auto est intégrée à Blobora. Activez-la pour ajouter le widget au tableau de bord. Aucun appairage ni connexion ne démarre avant l’ouverture du widget."
             setPadding(0, 0, 0, dp(8))
         })
         content.addView(CheckBox(this).apply {
-            text = "Activer Open Headunit"
-            contentDescription = "Activer Open Headunit pour Android Auto"
+            text = "Activer Android Auto"
+            contentDescription = "Activer la projection Android Auto dans Blobora"
             textSize = 16f
             minHeight = dp(56)
             isChecked = OpenHeadunitPreferences.enabled(this@SettingsActivity)
@@ -339,6 +345,7 @@ class SettingsActivity : Activity() {
     private fun renderHomeSettings(content: LinearLayout) {
         content.addView(TextView(this).apply {
             text = "Accueil et bibliothèque d’applications"
+            tag = "launcher-customization-section"
             textSize = 20f
             setPadding(0, dp(24), 0, dp(4))
         })
@@ -479,6 +486,7 @@ class SettingsActivity : Activity() {
     }
 
     companion object {
+        const val EXTRA_SHOW_CUSTOMIZATION = "org.blobora.automotive.launcher.SHOW_CUSTOMIZATION"
         private const val LOCATION_PERMISSION_REQUEST = 14
         private const val STARTUP_LOGO_REQUEST = 19
     }
