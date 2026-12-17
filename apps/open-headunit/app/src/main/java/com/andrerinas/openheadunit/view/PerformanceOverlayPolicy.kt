@@ -1,0 +1,238 @@
+package com.andrerinas.openheadunit.view
+
+import com.andrerinas.openheadunit.aap.InboundRateMonitor
+import java.util.Locale
+
+/** One overlay line each. Declaration order is the print order; the bit is the stored flag. */
+enum class PerformanceOverlayField(val bit: Int) {
+    FPS(1), CPU(2), TEMP(4), FRAME(8), BATTERY(16), MEMORY(32), WIFI(64), BITRATE(128)
+}
+
+/** What the sampler must read for the chosen lines. */
+enum class PerformanceOverlaySource { CPU, TEMP, BATTERY, MEMORY, WIFI }
+
+/** The head unit's own state. Null is a value that could not be read and prints as dashes. */
+data class DeviceReadings(
+    val batteryPercent: Int? = null,
+    val pluggedIn: Boolean = false,
+    val freeMemoryMb: Long? = null,
+    val stationRssiDbm: Int? = null
+)
+
+/** Inbound payload rate over one interval, in decimal Mbps. */
+data class LinkRate(val totalMbps: Double, val videoMbps: Double, val audioMbps: Double)
+
+/** What a built overlay shows: the lines, their order and the side. A stored config that differs needs a reload. */
+data class OverlayConfig(
+    val fields: Set<PerformanceOverlayField>,
+    val onRight: Boolean,
+    val order: List<PerformanceOverlayField> = PerformanceOverlayPolicy.DEFAULT_ORDER
+)
+
+/**
+ * The decidable half of the projection performance overlay: which lines print, what they say, what
+ * must be sampled for them, the two CPU figures and the temperature it picks out of the thermal zones.
+ */
+object PerformanceOverlayPolicy {
+
+    const val DEFAULT_BITS = 0b1111
+
+    val DEFAULT_ORDER: List<PerformanceOverlayField> = PerformanceOverlayField.values().toList()
+
+    /** Stored names in order; unknown and repeated names drop out and missing ones follow in declaration order. */
+    fun normalizeOrder(stored: String?): List<PerformanceOverlayField> {
+        val named = stored.orEmpty().split(",").mapNotNull { name ->
+            PerformanceOverlayField.values().firstOrNull { it.name == name.trim() }
+        }.distinct()
+        return named + DEFAULT_ORDER.filter { it !in named }
+    }
+
+    /** A new list with one item moved; an index out of range returns the input. */
+    fun <T> moved(order: List<T>, from: Int, to: Int): List<T> {
+        if (from !in order.indices || to !in order.indices) return order
+        val list = order.toMutableList()
+        list.add(to, list.removeAt(from))
+        return list
+    }
+
+    /** The items of [order] that have a row, in order. */
+    fun <T> rowsWithLine(order: List<T>, withLine: Set<T>): List<T> = order.filter { it in withLine }
+
+    /** Moves one row, [from] and [to] index the rows; an item with no row keeps its slot in [order]. */
+    fun <T> movedAmong(order: List<T>, withLine: Set<T>, from: Int, to: Int): List<T> {
+        val rows = rowsWithLine(order, withLine)
+        val next = moved(rows, from, to)
+        if (next == rows) return order
+        val rowIt = next.iterator()
+        return order.map { if (it in withLine) rowIt.next() else it }
+    }
+
+    fun orderToSave(
+        pending: List<PerformanceOverlayField>,
+        current: List<PerformanceOverlayField>
+    ): List<PerformanceOverlayField>? = if (pending == current) null else pending
+
+    fun toBits(fields: Set<PerformanceOverlayField>): Int = fields.fold(0) { acc, f -> acc or f.bit }
+
+    fun fromBits(bits: Int): Set<PerformanceOverlayField> =
+        PerformanceOverlayField.values().filter { bits and it.bit != 0 }.toSet()
+
+    fun isEmpty(fields: Set<PerformanceOverlayField>): Boolean = fields.isEmpty()
+
+    fun format(
+        fields: Set<PerformanceOverlayField>,
+        fps: Int?,
+        appCpu: Int?,
+        totalCpu: Int?,
+        loadAverage: Double?,
+        tempC: Int?,
+        frameAgeMs: Long?,
+        device: DeviceReadings = DeviceReadings(),
+        link: LinkRate? = null,
+        order: List<PerformanceOverlayField> = DEFAULT_ORDER
+    ): String = order.filter { it in fields }.joinToString("\n") { field ->
+        when (field) {
+            PerformanceOverlayField.FPS -> "FPS: ${fps?.toString() ?: "--"}"
+            PerformanceOverlayField.CPU -> {
+                val app = appCpu?.let { "$it%" } ?: "--"
+                val sys = totalCpu?.let { "$it%" }
+                    ?: loadAverage?.let { String.format(Locale.US, "%.2f load", it) }
+                    ?: "--"
+                "CPU: app $app / sys $sys"
+            }
+            PerformanceOverlayField.TEMP -> "Temp: ${tempC?.let { "${it}C" } ?: "--"}"
+            PerformanceOverlayField.FRAME -> "Frame: ${frameAgeMs?.let { "${it}ms" } ?: "--"}"
+            PerformanceOverlayField.BATTERY -> {
+                val level = device.batteryPercent?.let { "$it%" } ?: "--"
+                // The mark says the car is feeding the unit, which a full battery alone does not.
+                if (device.batteryPercent != null && device.pluggedIn) "Batt: $level +" else "Batt: $level"
+            }
+            PerformanceOverlayField.MEMORY -> "Mem: ${device.freeMemoryMb?.let { "${it}MB" } ?: "--"}"
+            PerformanceOverlayField.WIFI -> "RSSI: ${device.stationRssiDbm?.let { "${it}dBm" } ?: "--"}"
+            PerformanceOverlayField.BITRATE -> if (link == null) "Link: --" else String.format(
+                Locale.US, "Link: %.1f Mbps (V %.1f / A %.1f)", link.totalMbps, link.videoMbps, link.audioMbps
+            )
+        }
+    }
+
+    /** Null on a missing snapshot, a session change, a backwards count or no elapsed time. */
+    fun linkRate(
+        previous: InboundRateMonitor.Totals?,
+        current: InboundRateMonitor.Totals?,
+        elapsedMs: Long
+    ): LinkRate? {
+        if (previous == null || current == null || previous.session != current.session || elapsedMs <= 0L) return null
+        val video = current.video - previous.video
+        val audio = current.audio - previous.audio
+        val other = current.other - previous.other
+        val aux = current.auxVideo - previous.auxVideo
+        if (video < 0L || audio < 0L || other < 0L || aux < 0L) return null
+        fun mbps(bytes: Long) = bytes * 8 / (elapsedMs * 1000.0)
+        return LinkRate(mbps(video + audio + other + aux), mbps(video), mbps(audio))
+    }
+
+    /** The rate of exactly one monitor window: two consecutive edges of one session. */
+    fun windowRate(previousEdge: InboundRateMonitor.Totals?, edge: InboundRateMonitor.Totals?): LinkRate? {
+        if (previousEdge == null || edge == null || previousEdge.session != edge.session ||
+            edge.windows != previousEdge.windows + 1
+        ) return null
+        return linkRate(previousEdge, edge, edge.atMs - previousEdge.atMs)
+    }
+
+    fun linkLogLine(rate: LinkRate?, windowMs: Long): String =
+        if (rate == null) "link --" else String.format(
+            Locale.US, "link over %dms total %.1f V %.1f A %.1f Mbps",
+            windowMs, rate.totalMbps, rate.videoMbps, rate.audioMbps
+        )
+
+    fun sampling(fields: Set<PerformanceOverlayField>): Set<PerformanceOverlaySource> {
+        val sources = mutableSetOf<PerformanceOverlaySource>()
+        if (PerformanceOverlayField.CPU in fields) sources.add(PerformanceOverlaySource.CPU)
+        if (PerformanceOverlayField.TEMP in fields) sources.add(PerformanceOverlaySource.TEMP)
+        if (PerformanceOverlayField.BATTERY in fields) sources.add(PerformanceOverlaySource.BATTERY)
+        if (PerformanceOverlayField.MEMORY in fields) sources.add(PerformanceOverlaySource.MEMORY)
+        if (PerformanceOverlayField.WIFI in fields) sources.add(PerformanceOverlaySource.WIFI)
+        return sources
+    }
+
+    /** The settings row's value: the chosen lines and the side, or [off] while the overlay is off. */
+    fun entrySummary(
+        show: Boolean,
+        fields: Set<PerformanceOverlayField>,
+        labels: Map<PerformanceOverlayField, String>,
+        off: String,
+        none: String,
+        side: String,
+        order: List<PerformanceOverlayField> = DEFAULT_ORDER
+    ): String {
+        if (!show) return off
+        val names = order.filter { it in fields }
+            .joinToString(", ") { labels[it] ?: it.name }
+        return "${names.ifEmpty { none }} ($side)"
+    }
+
+    fun needsReload(cached: OverlayConfig, stored: OverlayConfig): Boolean = cached != stored
+
+    /** The one-second tick runs only for a visible overlay with at least one line. */
+    fun tickWanted(fields: Set<PerformanceOverlayField>, visible: Boolean): Boolean =
+        visible && !isEmpty(fields)
+
+    fun describe(
+        fields: Set<PerformanceOverlayField>,
+        onRight: Boolean = false,
+        order: List<PerformanceOverlayField> = DEFAULT_ORDER
+    ): String {
+        val names = order.filter { it in fields }.joinToString(",") { it.name }
+        val sources = PerformanceOverlaySource.values().filter { it in sampling(fields) }
+            .joinToString(",") { it.name.lowercase(Locale.US) }
+        return "fields=${names.ifEmpty { "none" }} sources=${sources.ifEmpty { "none" }} " +
+            "side=${if (onRight) "right" else "left"}"
+    }
+
+    /**
+     * Process CPU time sums every thread, so on a multi-core unit it can exceed the wall clock it
+     * is measured over. Divided by the core count it reads on the same 0-100 scale as the system
+     * figure printed next to it, and the clamp covers a unit that hotplugs cores offline.
+     */
+    fun appCpuPercent(cpuDeltaMs: Long, elapsedDeltaMs: Long, coreCount: Int): Int {
+        val elapsed = elapsedDeltaMs.coerceAtLeast(1L)
+        val cpu = cpuDeltaMs.coerceAtLeast(0L)
+        val cores = coreCount.coerceAtLeast(1)
+        return ((cpu.toDouble() / (elapsed * cores)) * 100.0).toInt().coerceIn(0, 100)
+    }
+
+    /** Busy share of /proc/stat's aggregate cpu line, which already sums every core. */
+    fun totalCpuPercent(totalDelta: Long, idleDelta: Long): Int {
+        val total = totalDelta.coerceAtLeast(1L)
+        val idle = idleDelta.coerceAtLeast(0L)
+        return (((total - idle).toDouble() / total) * 100.0).toInt().coerceIn(0, 100)
+    }
+
+    /**
+     * The hottest zone that answered. A zone that could not be read is a null entry and is skipped:
+     * one EINVAL zone used to discard the whole scan, including the seventeen that read fine.
+     */
+    fun temperatureC(rawZoneValues: List<Int?>): Int? = rawZoneValues
+        .mapNotNull { raw ->
+            when {
+                raw == null -> null
+                raw in 10000..125000 -> raw / 1000
+                raw in 10..125 -> raw
+                else -> null
+            }
+        }
+        .maxOrNull()
+
+    /** The sticky battery broadcast reports -1 for a missing extra; a scale of 0 is a broken ROM. */
+    fun batteryPercent(level: Int, scale: Int): Int? =
+        if (level < 0 || scale <= 0) null else (level * 100 / scale).coerceIn(0, 100)
+
+    fun megabytes(bytes: Long): Long? = if (bytes < 0L) null else bytes / (1024L * 1024L)
+
+    /**
+     * Only a station that finished association has a signal. A disconnected one reports -127 or
+     * an older platform's -200, and P2P groups have no public RSSI at all, so those print dashes.
+     */
+    fun stationRssi(rssi: Int, associated: Boolean): Int? =
+        if (associated && rssi in -126..-1) rssi else null
+}

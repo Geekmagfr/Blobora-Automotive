@@ -15,9 +15,10 @@ internal object LauncherDashboardPreferences {
     const val LEFT_STACKED_RIGHT_FOUR = "left-stacked-right-four"
     const val FOUR_RECTANGLES = "four-rectangles"
     const val EQUAL = "equal"
+    const val ANDROID_AUTO = "android-auto"
 
     val layouts = listOf(LEFT_LARGE, SINGLE, TWO_LARGE, LEFT_STACKED_RIGHT_FOUR, FOUR_RECTANGLES, EQUAL)
-    val widgetTypes = listOf("speed", "rpm", "fuel", "temperature", "vehicle", "odometer", "trip", "brand")
+    val widgetTypes = listOf("speed", "rpm", "fuel", "temperature", "vehicle", "odometer", "trip", "brand", ANDROID_AUTO)
 
     data class Widget(val type: String, val zone: String)
     data class Page(val layout: String, val widgets: List<Widget>)

@@ -71,6 +71,7 @@ class SettingsActivity : Activity() {
         renderStartupSettings(content)
         renderHomeSettings(content)
         renderGearAdviceSettings(content)
+        renderOpenHeadunitSettings(content)
         content.addView(TextView(this).apply {
             text = "Véhicule"
             textSize = 20f
@@ -130,6 +131,28 @@ class SettingsActivity : Activity() {
         content.addView(Button(this).apply {
             text = "Retour au Launcher"
             setOnClickListener { finish() }
+        })
+    }
+
+    private fun renderOpenHeadunitSettings(content: LinearLayout) {
+        content.addView(TextView(this).apply {
+            text = "Projection Android Auto"
+            textSize = 20f
+            setPadding(0, dp(24), 0, dp(4))
+        })
+        content.addView(TextView(this).apply {
+            text = "Open Headunit est intégré à cette application. Activez-le pour ajouter le widget Android Auto au tableau de bord. Aucun appairage ni connexion ne démarre avant l’ouverture du widget."
+            setPadding(0, 0, 0, dp(8))
+        })
+        content.addView(CheckBox(this).apply {
+            text = "Activer Open Headunit"
+            contentDescription = "Activer Open Headunit pour Android Auto"
+            textSize = 16f
+            minHeight = dp(56)
+            isChecked = OpenHeadunitPreferences.enabled(this@SettingsActivity)
+            setOnCheckedChangeListener { _, checked ->
+                OpenHeadunitPreferences.setEnabled(this@SettingsActivity, checked)
+            }
         })
     }
 

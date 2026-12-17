@@ -247,3 +247,18 @@ Branche `lch-13-canonical-launcher-interface` · tâche explicitement autorisée
 - [ ] Options indépendantes par instance : moyenne, EUR/USD/GBP/CHF avec taux saisi si nécessaire, compteur réinitialisable.
 - [ ] Sans tarif, consommation ou taux requis, le widget présente un état explicite et ne fabrique pas de valeur.
 - [ ] Revue navigateur en grand format et 800×480 ; documentation et limites mises à jour ; aucun bus réel, APK, Portal ou test matériel revendiqué.
+
+## LCH-36 — Intégration Open Headunit au Launcher Android · ◐
+
+**Demande :** Eric, 17/12/2026. **Licence confirmée :** AGPL-3.0 pour l'application combinée. **Source amont :** Open Headunit `6eef519f4c9bcc4ee7b18807fd2f421b5e70eb53`.
+**Périmètre :** Open Headunit compilé dans le même APK que Blobora Launcher ; option désactivée par défaut ; widget « Android Auto · Open Headunit » disponible après activation ; toucher ouvre l'écran de connexion dans une tâche séparée, Retour revient au Launcher.
+**Livré dans cette branche :** sources Android, variante GitHub, ressources et licences amont importées ; adaptation de l'identité et du manifeste ; build Gradle intégré à `apps/core/android-diagnostic/probe/build.sh` ; compilation APK `assembleGithubDebug` réussie.
+**Limites :** aucune installation ni projection sur appareil réel ; configuration de la connexion sans fil non qualifiée ; inventaire détaillé des licences transitives à terminer avant distribution.
+
+**Fini quand**
+
+- [x] Open Headunit et Launcher sont compilés dans un APK unique signé debug avec l'identité `org.blobora.automotive.launcher`.
+- [x] Le réglage est désactivé par défaut ; activer/désactiver le réglage gouverne la tuile et l'entrée du widget.
+- [x] L'écran Open Headunit est lancé dans une tâche séparée pour que Retour revienne au Launcher.
+- [ ] Installer, activer, démarrer une connexion, revenir et désactiver sur un appareil Android ; qualifier l'autoradio et le téléphone séparément.
+- [ ] Inventorier et intégrer les notices de licences des dépendances transitives avant toute distribution.

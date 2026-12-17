@@ -61,7 +61,7 @@ Critères de validation :
 
 - [OpenLauncher](https://github.com/dw2lam/openlauncher) : première inspiration, code public ; vérification 15/12/2026 (métadonnées GitHub : licence null ; racine sans fichier LICENSE). Décision **INSPIRE** uniquement, aucune copie de code/ressource ; réemploi éventuel soumis à autorisation/licence vérifiée.
 - AGAMA, CarWebGuru, Car Launcher et Car Nebula : inspirations ergonomiques commerciales, pas de réutilisation de leur interface propriétaire. Toute ressource à distribuer doit avoir sa propre licence.
-- Open Headunit : candidat à auditer pour la projection, distinct d'un thème. Statut de licence indiqué par le dossier à confirmer avant réutilisation.
+- Open Headunit : moteur de projection, distinct d'un thème. L'audit du 17/12/2026 a relevé AGPL-3.0 et un module Android applicatif avec dépendances natives. Eric a validé le passage de l'application combinée sous AGPL-3.0 ; le build intégré est suivi par LCH-36. Voir [l'audit Open Headunit](../../OSS_AUDIT.md#open-headunit-audit-du-17122026).
 
 ## Découpage
 
