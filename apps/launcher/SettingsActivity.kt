@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowInsets
+import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.LinearLayout
@@ -20,10 +21,6 @@ import org.blobora.automotive.launcher.headunit.VehicleActivity
 
 /** Local Launcher preferences and navigation; it shows the Android home choice but never changes it. */
 class SettingsActivity : Activity() {
-    companion object {
-        const val EXTRA_SHOW_CUSTOMIZATION = "org.blobora.automotive.launcher.SHOW_CUSTOMIZATION"
-    }
-
     private var settingsContent: LinearLayout? = null
     private var homeStatus: TextView? = null
 
@@ -489,6 +486,7 @@ class SettingsActivity : Activity() {
     }
 
     companion object {
+        const val EXTRA_SHOW_CUSTOMIZATION = "org.blobora.automotive.launcher.SHOW_CUSTOMIZATION"
         private const val LOCATION_PERMISSION_REQUEST = 14
         private const val STARTUP_LOGO_REQUEST = 19
     }

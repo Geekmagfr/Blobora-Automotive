@@ -25,6 +25,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.text.NumberFormat
 import java.util.Currency
+import com.andrerinas.openheadunit.R
 
 /** Blobora controls drawn in the projection window, so they never have to leave Android Auto. */
 class BloboraProjectionOverlay(private val activity: Activity) {
